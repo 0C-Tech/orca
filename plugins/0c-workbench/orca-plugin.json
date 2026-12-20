@@ -1,0 +1,45 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "0c-workbench",
+  "name": "0C 工作台",
+  "version": "0.1.0",
+  "description": "登录 0C（基础业务平台）。登录后 JWT 只保存在本机 Orca 的加密凭据里，有效期 10 天。",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "pluginApi": 1,
+  "main": "worker/main.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "0c-account",
+        "title": "0C 登录",
+        "icon": "globe",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "settings": [
+      {
+        "key": "apiBaseUrl",
+        "title": "0C API 地址",
+        "description": "基础业务平台地址（不含结尾的 /）。",
+        "type": "string",
+        "default": "https://test-hx.0tan.com",
+        "placeholder": "https://test-hx.0tan.com"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ]
+}
