@@ -1,5 +1,18 @@
-import { atom, Badge, Button, Heading, Input, plugin, read, Row, set, Stack, Text } from 'orca'
-import type { SessionView } from './protocol'
+import {
+  atom,
+  Badge,
+  Button,
+  Heading,
+  Input,
+  plugin,
+  read,
+  Row,
+  set,
+  shell,
+  Stack,
+  Text
+} from 'orca'
+import type { SessionView, WorkbenchTask } from './protocol'
 
 const checking = atom(true)
 const busy = atom(false)
@@ -8,6 +21,9 @@ const employeeNo = atom('')
 const password = atom('')
 const error = atom<string | null>(null)
 const notice = atom<string | null>(null)
+const tasks = atom<WorkbenchTask[] | null>(null)
+const tasksLoading = atom(false)
+const tasksError = atom<string | null>(null)
 
 function messageOf(cause: unknown): string {
   return cause instanceof Error ? cause.message : String(cause)
@@ -15,6 +31,29 @@ function messageOf(cause: unknown): string {
 
 function formatLocal(ms: number): string {
   return new Date(ms).toLocaleString('zh-CN', { hour12: false })
+}
+
+async function loadTasks(): Promise<void> {
+  set(tasksLoading, true)
+  set(tasksError, null)
+  try {
+    const result = await plugin.request('workbench.tasks', {})
+    if (!result.ok) {
+      set(tasks, null)
+      if (result.reason === 'unauthorized') {
+        set(session, null)
+        set(notice, '登录已失效，请重新登录')
+      } else if (result.reason !== 'not-logged-in') {
+        set(tasksError, result.message ?? '读取待办失败')
+      }
+      return
+    }
+    set(tasks, result.tasks)
+  } catch (cause) {
+    set(tasksError, `读取待办失败：${messageOf(cause)}`)
+  } finally {
+    set(tasksLoading, false)
+  }
 }
 
 async function refresh(): Promise<void> {
@@ -27,10 +66,24 @@ async function refresh(): Promise<void> {
     if (!status.loggedIn && status.reason === 'protected-unavailable') {
       set(notice, '这台电脑的系统钥匙串不可用，无法保存登录凭据')
     }
+    if (status.loggedIn) {
+      await loadTasks()
+    }
   } catch (cause) {
     set(error, `读取登录状态失败：${messageOf(cause)}`)
   } finally {
     set(checking, false)
+  }
+}
+
+async function openTask(href: string | null): Promise<void> {
+  if (!href) {
+    return
+  }
+  try {
+    await shell.openExternal(href)
+  } catch (cause) {
+    set(error, messageOf(cause))
   }
 }
 
@@ -59,6 +112,7 @@ async function signIn(): Promise<void> {
     }
     set(session, result.session)
     set(password, '')
+    void loadTasks()
   } catch (cause) {
     set(error, messageOf(cause))
   } finally {
@@ -75,6 +129,8 @@ async function signOut(): Promise<void> {
   try {
     await plugin.request('auth.logout', {})
     set(session, null)
+    set(tasks, null)
+    set(tasksError, null)
     set(password, '')
     set(notice, '已退出登录，本机保存的 JWT 已删除')
   } catch (cause) {
@@ -155,11 +211,44 @@ export default function Panel() {
       </Stack>
       {read(notice) ? <Text tone="success">{read(notice)}</Text> : null}
       {read(error) ? <Text tone="danger">{read(error)}</Text> : null}
-      <Row>
+      <Row justify="between">
         <Button variant="ghost" onPress={() => void signOut()} disabled={read(busy)}>
           退出登录
         </Button>
+        <Button variant="outline" onPress={() => void loadTasks()} disabled={read(tasksLoading)}>
+          {read(tasksLoading) ? '刷新中…' : '刷新待办'}
+        </Button>
       </Row>
+      <Stack gap="sm">
+        <Heading>我的待办</Heading>
+        {read(tasksError) ? <Text tone="danger">{read(tasksError)}</Text> : null}
+        {read(tasks) === null ? (
+          <Text muted size="sm">
+            {read(tasksLoading) ? '正在读取…' : '暂无待办数据'}
+          </Text>
+        ) : read(tasks).length === 0 ? (
+          <Text muted size="sm">
+            当前没有已授权的岗位待办任务。
+          </Text>
+        ) : (
+          <Stack gap="xs">
+            {read(tasks).map((task) => (
+              <Button
+                key={task.taskCode}
+                variant="ghost"
+                onPress={() => void openTask(task.href)}
+                disabled={!task.href}
+              >
+                {task.label}
+                {task.badgeCount > 0 ? `（${task.badgeCount}）` : ''}
+              </Button>
+            ))}
+          </Stack>
+        )}
+        <Text muted size="xs">
+          待办由 0C 按你本人的角色与授权计算；点击在浏览器打开 0C 对应页面。
+        </Text>
+      </Stack>
     </Stack>
   )
 }

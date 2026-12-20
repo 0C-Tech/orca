@@ -11,7 +11,8 @@ import {
 } from './session.mjs'
 
 const DEFAULT_API_BASE_URL = 'https://test-hx.0tan.com'
-const LOGIN_TIMEOUT_MS = 20_000
+const REQUEST_TIMEOUT_MS = 20_000
+const WORKBENCH_CLIENT_HEADER = { 'X-0C-Client': 'erx' }
 
 async function apiBaseUrl(orca) {
   const configured = String((await orca.settings.get('apiBaseUrl')) ?? '').trim()
@@ -76,7 +77,7 @@ export default async function activate(orca) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ employeeNo, password, client: 'erx' }),
-        signal: AbortSignal.timeout(LOGIN_TIMEOUT_MS)
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
       })
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error)
@@ -103,5 +104,50 @@ export default async function activate(orca) {
   orca.panels.handle('auth.logout', async () => {
     await clearSession(orca)
     return { loggedIn: false }
+  })
+
+  orca.panels.handle('workbench.tasks', async () => {
+    const token = await orca.secrets.get(JWT_SECRET_KEY)
+    if (!token) {
+      return { ok: false, reason: 'not-logged-in' }
+    }
+    const base = await apiBaseUrl(orca)
+    let response
+    try {
+      response = await fetch(`${base}/api/home/tasks`, {
+        headers: {
+          Accept: 'application/json',
+          Authorization: `Bearer ${token}`,
+          ...WORKBENCH_CLIENT_HEADER
+        },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+      })
+    } catch (error) {
+      return {
+        ok: false,
+        reason: 'error',
+        message: `无法连接 0C：${error instanceof Error ? error.message : String(error)}`
+      }
+    }
+    if (response.status === 401) {
+      await clearSession(orca)
+      return { ok: false, reason: 'unauthorized' }
+    }
+    const body = await readJson(response)
+    if (!response.ok) {
+      return { ok: false, reason: 'error', message: errorMessage(body, response.status) }
+    }
+    const rows = Array.isArray(body?.tasks) ? body.tasks : []
+    return {
+      ok: true,
+      employeeNo: typeof body?.employeeNo === 'string' ? body.employeeNo : '',
+      tasks: rows.map((task) => ({
+        taskCode: String(task?.taskCode ?? ''),
+        label: String(task?.label ?? ''),
+        badgeCount: Number.isFinite(Number(task?.badgeCount)) ? Number(task.badgeCount) : 0,
+        href: task?.navigableRoute ? `${base}${String(task.navigableRoute)}` : null
+      })),
+      degraded: Array.isArray(body?.degraded) ? body.degraded.length : 0
+    }
   })
 }

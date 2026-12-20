@@ -14,6 +14,22 @@ export type AuthStatus =
 
 export type LoginResult = { ok: true; session: SessionView } | { ok: false; message: string }
 
+export type WorkbenchTask = {
+  taskCode: string
+  label: string
+  badgeCount: number
+  /** Full 0C URL of navigableRoute, or null when the task needs an object first. */
+  href: string | null
+}
+
+export type WorkbenchResult =
+  | { ok: true; employeeNo: string; tasks: WorkbenchTask[]; degraded: number }
+  | {
+      ok: false
+      reason: 'not-logged-in' | 'unauthorized' | 'error'
+      message?: string
+    }
+
 declare module 'orca' {
   // oxlint-disable-next-line typescript/consistent-type-definitions -- declaration merging needs an interface
   interface PluginRequests {
@@ -23,5 +39,6 @@ declare module 'orca' {
       output: LoginResult
     }
     'auth.logout': { input: Record<string, never>; output: { loggedIn: false } }
+    'workbench.tasks': { input: Record<string, never>; output: WorkbenchResult }
   }
 }
