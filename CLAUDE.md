@@ -6,7 +6,7 @@
 ## 这是什么
 
 - 0C 工作区产品语境里叫 **ERX**（父仓目录 `erx/`）；代码实体是开源 **Orca**——"Bots inside your agent IDE" 的并行 agentic 开发 IDE（Electron 桌面端 + CLI + 移动端 + 远程主机/云）。
-- 仓库是 `stablyai/orca` 的 fork：`origin` = `git@github.com:0C-Tech/orca.git`，跟踪分支 `main`。当前 HEAD `1d721512b6`（2026-12-16，`fix(terminal-links): … (#70658)`）。
+- 仓库是 `stablyai/orca` 的 fork：`origin` = `git@github.com:0C-Tech/orca.git`，跟踪分支 `main`。调研基线 `1d721512b6`（2026-12-16，`fix(terminal-links): … (#70658)`）；之后新增了本文件与 `erx` 纳入父仓的记录，当前 HEAD 以 `git log -1` 为准。
 - 包名、二进制、环境变量仍用上游名：`orca` / `orca-dev` / `orcad` / `ORCA_*`；目录改叫 `erx` 只是父仓命名，不要跟着改代码标识符。
 - 许可证 MIT。产品介绍：[README.md](./README.md)，中文：[docs/readme/README.zh-CN.md](./docs/readme/README.zh-CN.md)。
 
@@ -32,7 +32,7 @@ Electron 45 · electron-vite 6 · React 19 · TypeScript 7 · Tailwind 4 · Vite
 | `config/`                              | 构建 / 类型检查 / lint / CI 脚本与配置（大部分 package script 的实际实现）                                                                                                                                                            |
 | `tests/`                               | Playwright E2E（`e2e/`）、component fixtures、工具                                                                                                                                                                                    |
 | `docs/`                                | `STYLEGUIDE.md`、`development.md`、`agents-md-refs/`、`reference/`（插件）、`site/content/docs/`（官网 MDX 文档源）                                                                                                                   |
-| `skills/`                              | 随仓库分发的 agent skills（orca-cli、orchestration、plugin-authoring …）                                                                                                                                                              |
+| `skills/`                              | 随仓库分发的 agent skills（orca-cli、orchestration、orca-plugin-authoring …）                                                                                                                                                         |
 
 ## 读代码前的心智模型
 
