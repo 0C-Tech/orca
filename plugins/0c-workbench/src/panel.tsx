@@ -185,7 +185,7 @@ export default function Panel() {
           </Button>
         </Row>
         <Text muted size="xs">
-          0C 地址可在 Orca 设置 → 插件 → 0C 工作台里修改。
+          0C 地址由本客户端打包时确定的环境决定。
         </Text>
       </Stack>
     )

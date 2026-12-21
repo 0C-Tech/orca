@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { appendBuildOldSpaceOption } from '../../tool-invocation/node-old-space-limit.mjs'
+import { writeErxClientEnvironment } from '../../../erx/client-environment.mjs'
 import { ensureUnpackagedProviderExec } from '../../native-build/posix/unpackaged-provider-exec.mjs'
 import { withRolldownThreadLimit } from '../../tool-invocation/rolldown-thread-limit.mjs'
 import {
@@ -14,6 +15,16 @@ import {
   isProductionElectronViteBuild,
   verifyProductionTestSeamsInTarget
 } from '../output-contracts/verify-production-test-seams.mjs'
+
+// The 0C environment is fixed by the build (ERX_ENV=test|prod), not a client setting.
+// Fail before building when it is missing so a packaged client can't carry the wrong URL.
+try {
+  const environment = writeErxClientEnvironment(process.env.ERX_ENV)
+  console.log(`[erx] client environment: ${environment.name} -> ${environment.apiBaseUrl}`)
+} catch (error) {
+  console.error(`[erx] ${error instanceof Error ? error.message : String(error)}`)
+  process.exit(1)
+}
 
 const require = createRequire(import.meta.url)
 const electronVitePackageJson = require.resolve('electron-vite/package.json')

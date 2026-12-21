@@ -19,16 +19,6 @@
         "entry": "src/panel.tsx",
         "ui": "components"
       }
-    ],
-    "settings": [
-      {
-        "key": "apiBaseUrl",
-        "title": "0C API 地址",
-        "description": "基础业务平台地址（不含结尾的 /）。",
-        "type": "string",
-        "default": "https://test-hx.0tan.com",
-        "placeholder": "https://test-hx.0tan.com"
-      }
     ]
   },
   "capabilities": [
@@ -37,9 +27,6 @@
     },
     {
       "kind": "storage:own"
-    },
-    {
-      "kind": "settings:own"
     }
   ]
 }

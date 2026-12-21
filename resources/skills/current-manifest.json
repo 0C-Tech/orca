@@ -2,6 +2,22 @@
   "schemaVersion": 3,
   "skills": [
     {
+      "name": "0c-erp-capabilities",
+      "sourcePath": "skills/0c-erp-capabilities",
+      "packageDigest": "0683782eb6ed9eadc55600a52ae0bac8af60e995759d4994bcd6371c1d7d15ab",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 4983,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "89117e36c96ffe57413a22ea1a8af310934c42e25836ce3d187e28f1842a8d5b",
+          "textNormalizedSha256": "89117e36c96ffe57413a22ea1a8af310934c42e25836ce3d187e28f1842a8d5b",
+          "identitySha256": "89117e36c96ffe57413a22ea1a8af310934c42e25836ce3d187e28f1842a8d5b"
+        }
+      ]
+    },
+    {
       "name": "jira-tickets",
       "sourcePath": "skills/jira-tickets",
       "packageDigest": "4b6de414b46818864a26006bb2d8f247d6ace24f521ffeaadb864e427382edf0",

@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
   "skills": {
+    "0c-erp-capabilities": [
+      "89117e36c96ffe57413a22ea1a8af310934c42e25836ce3d187e28f1842a8d5b",
+      "9d4d486e996bbd55fbe32e39cabf0aca4ebb1947858ec38d606115c1fd4b17d4"
+    ],
     "computer-use": [
       "1b6e39080305dea665ce2c05c4c53ad5b49697db874920dab758d7a5cdc8292c",
       "244b06656c849aaaa79c29a6053fd4c2be98933ca10bd1edaeb727ce73ede793",

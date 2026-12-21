@@ -1,5 +1,6 @@
 // 0C login worker. The panel has no network: it asks this worker over `plugin.request`.
 // The JWT 0C returns is kept only in Orca's encrypted plugin secrets; the panel never sees it.
+import { readFileSync } from 'node:fs'
 import {
   JWT_SECRET_KEY,
   SESSION_STORAGE_KEY,
@@ -10,13 +11,13 @@ import {
   sessionView
 } from './session.mjs'
 
-const DEFAULT_API_BASE_URL = 'https://test-hx.0tan.com'
+// Written by the client build (ERX_ENV=test|prod): the URL is fixed per build, not a client setting.
+const CLIENT_ENV = JSON.parse(readFileSync(new URL('../env.json', import.meta.url), 'utf8'))
 const REQUEST_TIMEOUT_MS = 20_000
 const WORKBENCH_CLIENT_HEADER = { 'X-0C-Client': 'erx' }
 
-async function apiBaseUrl(orca) {
-  const configured = String((await orca.settings.get('apiBaseUrl')) ?? '').trim()
-  return (configured || DEFAULT_API_BASE_URL).replace(/\/+$/, '')
+function apiBaseUrl() {
+  return String(CLIENT_ENV.apiBaseUrl).replace(/\/+$/, '')
 }
 
 async function secretsWritable(orca) {
@@ -73,7 +74,7 @@ export default async function activate(orca) {
 
     let response
     try {
-      response = await fetch(`${await apiBaseUrl(orca)}/api/public/auth/login`, {
+      response = await fetch(`${apiBaseUrl()}/api/public/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ employeeNo, password, client: 'erx' }),
@@ -111,7 +112,7 @@ export default async function activate(orca) {
     if (!token) {
       return { ok: false, reason: 'not-logged-in' }
     }
-    const base = await apiBaseUrl(orca)
+    const base = apiBaseUrl()
     let response
     try {
       response = await fetch(`${base}/api/home/tasks`, {

@@ -29,8 +29,15 @@ orca plugin dev watch .     # 加载、写 .orca/types 并热重载；面板出�
 orca plugin validate .      # 清单校验
 ```
 
-设置：Orca → Settings → 插件 → 0C 工作台 → 「0C API 地址」，默认 `https://test-hx.0tan.com`
-（生产改 `https://hx.0tan.com`）。修改设置后重新登录即可。
+**环境地址由打包时确定，客户端没有可配置项**：打包（`electron-vite build`）读 `ERX_ENV=test|prod`，写成
+`plugins/0c-workbench/env.json`（`test` → `https://test-hx.0tan.com`，`prod` → `https://hx.0tan.com`），
+worker 只读这份构建产物；没设 `ERX_ENV` 或值未知时构建直接失败。
+
+```sh
+ERX_ENV=test pnpm build:desktop:assets   # 或 ERX_ENV=prod
+```
+
+本地开发前先生成一次：`node config/scripts/erx/write-client-env.mjs test`（`env.json` 已 gitignore）。
 
 ## 行为
 

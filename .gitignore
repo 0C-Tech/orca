@@ -163,3 +163,6 @@ ci-shards/
 /.build/windows-native-benchmark/
 
 .local/static-analysis-research/
+
+# ERX build-time 0C environment (written by the packaged build from ERX_ENV)
+/plugins/0c-workbench/env.json
