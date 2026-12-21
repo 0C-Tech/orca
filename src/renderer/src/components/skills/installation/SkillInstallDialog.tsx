@@ -86,10 +86,7 @@ export function SkillInstallDialog({
     const shareId = parseSkillShareId(value)
     if (!shareId) {
       setError(
-        translate(
-          'auto.components.skills.install.enterShareLink',
-          'Enter a 0tan skill share link.'
-        )
+        translate('auto.components.skills.install.enterShareLink', 'Enter a 0tan skill share link.')
       )
       return
     }
