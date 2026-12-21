@@ -117,7 +117,7 @@ function MobileTasksJiraConnectDrawer({ model }: { model: JiraConnectDrawerModel
         err instanceof JiraConnectRefusedError
           ? t(
               'tasks.jiraConnect.serverNeedsUpdate',
-              'This server needs an Orca update first. Connect Jira in Orca desktop instead.'
+              'This server needs a 0tan update first. Connect Jira in 0tan desktop instead.'
             )
           : err instanceof Error && err.message
             ? err.message

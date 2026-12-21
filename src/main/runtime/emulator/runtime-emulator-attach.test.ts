@@ -10,7 +10,7 @@ import {
 import { RuntimeEmulatorAttach } from './runtime-emulator-attach'
 import { setRuntimeDesktopSurface } from '../construction/runtime-desktop-surface'
 
-/** The simctl/serve-sim boundary: which simulators are booted, and what Orca did to them. */
+/** The simctl/serve-sim boundary: which simulators are booted, and what 0tan did to them. */
 const sim = vi.hoisted(() => ({
   booted: new Set<string>(),
   /** A boot reads Booted before simctl's poll lets the booting attach go on. */
@@ -163,7 +163,7 @@ describe('ending an iOS simulator session', () => {
     { userBooted: ['SIM-A', 'SIM-B'], poweredOff: [] },
     { userBooted: ['SIM-B'], poweredOff: ['SIM-A'] }
   ])(
-    'powers off the previous simulator on a switch only when Orca booted it (user booted: $userBooted)',
+    'powers off the previous simulator on a switch only when 0tan booted it (user booted: $userBooted)',
     async ({ userBooted, poweredOff }) => {
       const ios = iosHost(userBooted)
 
@@ -176,7 +176,7 @@ describe('ending an iOS simulator session', () => {
     }
   )
 
-  it('powers off only the simulators Orca booted when their pane closes or Orca quits', async () => {
+  it('powers off only the simulators 0tan booted when their pane closes or 0tan quits', async () => {
     const ios = iosHost(['SIM-A', 'SIM-B'])
     await ios.attach.attach({ worktree: 'wt1', device: 'SIM-A' })
     await ios.attach.attach({ worktree: 'wt2', device: 'SIM-C' })
@@ -195,7 +195,7 @@ describe('ending an iOS simulator session', () => {
   it.each([
     { reattach: 'another workspace attaches it', kill: false, worktree: 'wt2' },
     { reattach: 'its helper is killed and it is attached again', kill: true, worktree: 'wt1' }
-  ])('keeps Orca as the owner of a simulator it booted when $reattach', async (row) => {
+  ])('keeps 0tan as the owner of a simulator it booted when $reattach', async (row) => {
     const ios = iosHost([])
     await ios.attach.attach({ worktree: 'wt1', device: 'SIM-A' })
     if (row.kill) {
@@ -209,7 +209,7 @@ describe('ending an iOS simulator session', () => {
     expect(sim.poweredOff).toEqual(['SIM-A'])
   })
 
-  it('powers off a simulator two workspaces attached while Orca was booting it once both panes close', async () => {
+  it('powers off a simulator two workspaces attached while 0tan was booting it once both panes close', async () => {
     const bootPolled = Promise.withResolvers<void>()
     const firstAttached = Promise.withResolvers<void>()
     let secondResolves = 0

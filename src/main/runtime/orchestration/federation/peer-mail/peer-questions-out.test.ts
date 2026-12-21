@@ -8,7 +8,7 @@ import {
 } from './peer-questions-out'
 import { storePeerReply } from './peer-reply-store'
 
-const REMOVED = "Build Box was removed from this Orca's paired servers."
+const REMOVED = "Build Box was removed from this 0tan's paired servers."
 
 describe('questions asked of an agent on a paired computer', () => {
   let db: OrchestrationDb
@@ -81,7 +81,7 @@ describe('questions asked of an agent on a paired computer', () => {
       notice: { requestId: 'msg_answered' },
       threadId: null
     })
-    // An older paired Orca names no request: its reply settles the question's thread.
+    // An older paired 0tan names no request: its reply settles the question's thread.
     settlePeerQuestionsOut(db, conversation, { threadId: 'thread_1' })
     unpair()
 
@@ -108,7 +108,7 @@ describe('questions asked of an agent on a paired computer', () => {
     expect(open()).toEqual(['msg_q'])
   })
 
-  it("settles the oldest open question of its thread for an older Orca's reply, once per reply", () => {
+  it("settles the oldest open question of its thread for an older 0tan's reply, once per reply", () => {
     asked('msg_q1', 'fp-1', 'thread_1')
     asked('msg_q2', 'fp-1', 'thread_1')
     asked('msg_q3', 'fp-1', 'thread_1')
@@ -129,7 +129,7 @@ describe('questions asked of an agent on a paired computer', () => {
     expect(open()).toEqual(['msg_q3'])
   })
 
-  it("never says a question won't be answered after an older Orca's reply in its thread", () => {
+  it("never says a question won't be answered after an older 0tan's reply in its thread", () => {
     asked('msg_q1', 'fp-1', 'thread_1')
     asked('msg_q2', 'fp-1', 'thread_1')
     asked('msg_other', 'fp-1', 'thread_2')

@@ -1,13 +1,13 @@
 import { providerDiagnostic } from '../../shared/agent-session/failures/agent-session-failure'
 import type { ProviderRelayPlacementLogFields } from './provider-relay-placed-records'
 const KEPT_UNREACHABLE_START_DETAIL =
-  "Orca can't reach this chat's agent, which may still be running, so it won't start a second one. Send again once Orca reconnects to it."
+  "0tan can't reach this chat's agent, which may still be running, so it won't start a second one. Send again once 0tan reconnects to it."
 const KEPT_UNDER_NEWER_ORCA_START_DETAIL =
-  "This chat's agent may still be running under a newer version of Orca, so this version won't start a second one. Update Orca to reconnect to it."
+  "This chat's agent may still be running under a newer version of 0tan, so this version won't start a second one. Update 0tan to reconnect to it."
 const KEPT_UNROUTED_START_DETAIL =
   "This chat's agent may still be running from an earlier session. Send again once it stops."
 const KEPT_TREE_CLOSE_UNPROVEN_START_DETAIL =
-  "This chat's previous agent exited, but Orca couldn't confirm all of its subprocesses stopped, so it won't start a second one yet. Send again in a moment. If it keeps happening, restart the terminal daemon on the computer running this chat."
+  "This chat's previous agent exited, but 0tan couldn't confirm all of its subprocesses stopped, so it won't start a second one yet. Send again in a moment. If it keeps happening, restart the terminal daemon on the computer running this chat."
 
 export type KeptProviderRelayUnreachableReason =
   | 'unreachable'
@@ -17,7 +17,7 @@ export type KeptProviderRelayUnreachableReason =
   | 'held-by-other'
   | 'attach-failed'
 
-/** Chats whose run a newer Orca holds out of this build's reach; cleared with their run verdict. */
+/** Chats whose run a newer 0tan holds out of this build's reach; cleared with their run verdict. */
 const underNewerOrca = new Set<string>()
 
 export function noteKeptProviderRelayUnderNewerOrca(chatKey: string, held: boolean): void {

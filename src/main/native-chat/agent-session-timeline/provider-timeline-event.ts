@@ -36,7 +36,7 @@ export type ProviderTimelineJoin = {
   scopeItems?: readonly string[]
 }
 
-/** A withdrawal with no cause records `aborted`: Orca cannot tell why the agent dropped it. */
+/** A withdrawal with no cause records `aborted`: 0tan cannot tell why the agent dropped it. */
 export type ProviderTimelineWithdrawalCause = Extract<
   AgentJournalPromptCancelCause,
   'turnEnded' | 'agentEnded'
@@ -72,7 +72,7 @@ export type ProviderTimelineEvent =
       state: 'completed' | 'interrupted'
       /** Absent provider verdict remains unknown. */
       outcome?: AgentJournalTurnOutcome
-      /** A cancellation Orca made only to take a newer message (AgentJournalTurnLifecycle). */
+      /** A cancellation 0tan made only to take a newer message (AgentJournalTurnLifecycle). */
       steered?: true
       durationMs?: number
     }

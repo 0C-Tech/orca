@@ -30,7 +30,7 @@ beforeEach(async () => {
   vi.useFakeTimers({ shouldAdvanceTime: true })
   root = await realpath(await mkdtemp(join(tmpdir(), 'orca-merge-proof-memo-')))
   git(root, ['init', '-q'])
-  git(root, ['config', 'user.name', 'Orca Test'])
+  git(root, ['config', 'user.name', '0tan Test'])
   git(root, ['config', 'user.email', 'orca@example.invalid'])
   await commitFile(root, 'base')
   git(root, ['branch', '-M', 'main'])

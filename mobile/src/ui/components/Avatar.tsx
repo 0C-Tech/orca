@@ -47,7 +47,7 @@ const styles = uiStyleSheet(({ colors }) => ({
   faint: { backgroundColor: colors.faintForeground }
 }))
 
-// "Kelvin Amoaba" → KA, "orca-mobile" → OM, "Orca" → OR; punctuation never becomes a letter.
+// "Kelvin Amoaba" → KA, "orca-mobile" → OM, "0tan" → OR; punctuation never becomes a letter.
 function initials(name: string, letters: 1 | 2): string {
   // A word starts with a letter or digit, so stray marks and emoji selectors never become initials.
   const words = name.toUpperCase().match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu) ?? []

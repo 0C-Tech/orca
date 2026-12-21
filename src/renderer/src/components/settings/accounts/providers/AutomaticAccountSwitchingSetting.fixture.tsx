@@ -138,7 +138,7 @@ function AccountsSwitchFixture({ initialEnabled }: { initialEnabled: boolean }):
         <SettingsSection
           id="accounts"
           title="AI provider accounts"
-          description="Optional. Orca works with your existing provider logins; add accounts only if you want Orca to help switch between them."
+          description="Optional. 0tan works with your existing provider logins; add accounts only if you want 0tan to help switch between them."
           forceVisible
         >
           <SettingsSectionStack

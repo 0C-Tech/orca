@@ -102,7 +102,7 @@ test('a switch-on profile opens in the last release, and survives alternating bu
 {}, testInfo) => {
   test.skip(
     packagedExecutableMissing,
-    'ORCA_CROSS_VERSION_PACKAGED_EXECUTABLE must point at a released Orca'
+    'ORCA_CROSS_VERSION_PACKAGED_EXECUTABLE must point at a released 0tan'
   )
   test.setTimeout(600_000)
   const repoPath = readFileSync(TEST_REPO_PATH_FILE, 'utf8').trim()

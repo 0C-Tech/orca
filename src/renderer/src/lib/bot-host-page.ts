@@ -1,5 +1,5 @@
 // Opens a bot host's page in this computer's browser for local bots, or in a paired server's own
-// Orca browser tab when a caller explicitly routes through the server's session (or falls back on
+// 0tan browser tab when a caller explicitly routes through the server's session (or falls back on
 // an older host). The link setting still picks foreground or background there.
 import { useSyncExternalStore } from 'react'
 import { toast } from 'sonner'
@@ -36,7 +36,7 @@ export type BotHostPageOptions = {
   /** The bot the page is for, whose workspace it must open in; without one, any bot of the host
    *  lends its workspace. */
   bot?: BotRef
-  /** This app's own bots: `system` opens the system browser, `link-setting` follows "Open links in Orca". */
+  /** This app's own bots: `system` opens the system browser, `link-setting` follows "Open links in 0tan". */
   local: 'system' | 'link-setting'
   onBrowserOpenComplete?: OpenHttpLinkOptions['onBrowserOpenComplete']
   linkContext?: OpenHttpLinkOptions['linkContext']
@@ -131,7 +131,7 @@ export function openOnServer(
     return false
   }
   const worktreeId = folderWorkspaceKey(bot.folderWorkspaceId)
-  // An Orca-browser page is owned as resolved here; routed only when that owner is another computer.
+  // A 0tan-browser page is owned as resolved here; routed only when that owner is another computer.
   const state = useAppStore.getState()
   const owner = resolveNativeChatHttpLinkSourceOwner(state, worktreeId)
   // Decided before opening: a link the workspace's browser can't host would go to the system browser.

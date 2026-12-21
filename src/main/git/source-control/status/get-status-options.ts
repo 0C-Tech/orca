@@ -9,6 +9,6 @@ export type GetStatusOptions = GitRuntimeOptions & {
   /** Keep this many entries (plus up to as many staged and as many conflicted index rows past them) and mark didHitLimit; defaults to DEFAULT_GIT_STATUS_LIMIT, 0 disables. */
   limit?: number
   bypassEffectiveUpstreamNegativeCache?: boolean
-  /** Hide real symlinks at Orca-shared paths; directory-only ignore rules cannot hide those links. */
+  /** Hide real symlinks at 0tan-shared paths; directory-only ignore rules cannot hide those links. */
   sharedLinkPaths?: readonly string[]
 }

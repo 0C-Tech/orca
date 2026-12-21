@@ -1,4 +1,4 @@
-// Orca's own sign-in to a bot's app run on the bot's host for this window (`bots.tools.signIn.*`):
+// 0tan's own sign-in to a bot's app run on the bot's host for this window (`bots.tools.signIn.*`):
 // the page opens routed through the host, or on this device with its address pasted back.
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import {
@@ -39,7 +39,7 @@ const HOST_RETRY_MS = 2_000
 
 export { useBotToolHostSignIn, type BotToolHostSignInView } from './bot-tool-sign-in-state'
 
-/** The name of each bot host's computer as it last said it, for "Update Orca on …". */
+/** The name of each bot host's computer as it last said it, for "Update 0tan on …". */
 const hostNames = new Map<ExecutionHostId, string>()
 export function botToolHostName(hostId: ExecutionHostId): string | null {
   return hostNames.get(hostId) ?? null
@@ -54,7 +54,7 @@ async function hostSignsInForDevices(hostId: ExecutionHostId): Promise<boolean> 
 }
 
 /**
- * Orca's own sign-in run on the bot's host for this window. `routed`: the page opens in the bot's
+ * 0tan's own sign-in run on the bot's host for this window. `routed`: the page opens in the bot's
  * workspace browser, whose traffic goes through the host, so the app returns to the host's own
  * listener; when it can't open there, it signs in by paste instead. `paste`: the page opens in this
  * device's browser and the address it lands on is pasted back. Answers the page, to open again.

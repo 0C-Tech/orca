@@ -1,5 +1,5 @@
 // Pure helpers for the 0C login panel worker. Kept apart from the worker so they can be exercised
-// without Orca.
+// without 0tan.
 export const TEN_DAYS_MS = 10 * 24 * 60 * 60 * 1000
 export const JWT_SECRET_KEY = 'jwt'
 export const SESSION_STORAGE_KEY = 'session'

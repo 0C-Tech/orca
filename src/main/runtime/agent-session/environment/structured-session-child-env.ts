@@ -1,6 +1,6 @@
-/** Name children by stable Orca session id; provider ids rotate on clear. Reject cross-host claims; retain worker handles for non-orchestration surfaces.
+/** Name children by stable 0tan session id; provider ids rotate on clear. Reject cross-host claims; retain worker handles for non-orchestration surfaces.
  * Pin the CLI by absolute launcher and user-data path because login shells can reorder PATH; older CLIs refuse the structured marker.
- * Reuse the PTY CLI-path rule: Linux installs as orca-ide to avoid GNOME Orca (#7904). Never fall back to bare or inherited launchers.
+ * Reuse the PTY CLI-path rule: Linux installs as orca-ide to avoid GNOME 0tan (#7904). Never fall back to bare or inherited launchers.
  * Empty remote selectors to mask the parent env; explicit flags still work, and login profiles can re-export selectors.
  * Omit pane identity: hooks and mobile status assume a live PTY leaf. Resolve worker identity at every spawn, including recovery and clear. */
 
@@ -141,7 +141,7 @@ function applyThisAppCli(env: Record<string, string>): Record<string, string> {
 }
 
 /** A sealed child's environment without its caller identity; the structured marker stays, so
- *  Orca's CLI refuses to guess a caller rather than name another chat. */
+ *  0tan's CLI refuses to guess a caller rather than name another chat. */
 export function withoutCallerIdentity(
   env: Readonly<Record<string, string>>,
   envToDelete: readonly string[]

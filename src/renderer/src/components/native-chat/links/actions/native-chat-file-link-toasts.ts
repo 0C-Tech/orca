@@ -46,12 +46,12 @@ export function showFileLinkUnresolvedToast(pathText: string): void {
   )
 }
 
-/** An explicit "Open in Orca Browser" that showed no page; it never falls back to the editor silently. */
+/** An explicit "Open in 0tan Browser" that showed no page; it never falls back to the editor silently. */
 export function showFileOrcaBrowserOpenFailureToast(filePath: string): void {
   toast.error(
     translate(
       'components.native-chat.fileLinks.orcaBrowserFailed',
-      "Couldn't open {{value0}} in the Orca Browser",
+      "Couldn't open {{value0}} in the 0tan Browser",
       { value0: filePath.split(/[\\/]/).pop() || filePath }
     )
   )

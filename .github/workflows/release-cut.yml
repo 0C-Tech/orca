@@ -1750,8 +1750,8 @@ jobs:
               $list.Add($relative)
             }
 
-          if (-not ($list -contains 'Orca.exe')) {
-            throw 'Orca.exe was not staged for signing; unpacked layout changed?'
+          if (-not ($list -contains '0tan.exe')) {
+            throw '0tan.exe was not staged for signing; unpacked layout changed?'
           }
           if (-not ($list | Where-Object { $_ -like '*conpty_console_list.node' })) {
             throw 'node-pty conpty_console_list.node was not staged; this is the file from issue #7785.'
@@ -1766,7 +1766,7 @@ jobs:
           Write-Host "Skipped $($skipped.Count) already-signed files:"
           $skipped | ForEach-Object { Write-Host "  $_" }
 
-          # Include MDE-flagged old-uninstaller.exe/Uninstall Orca.exe in this approval without another wait.
+          # Include MDE-flagged old-uninstaller.exe/Uninstall 0tan.exe in this approval without another wait.
           # Exclude it from win-unpacked’s copy-back list; the sign hook re-injects it during rebuild.
           $exportedUninstaller = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\unsigned\orca-uninstaller.exe'
           if (-not (Test-Path -LiteralPath $exportedUninstaller)) {
@@ -2296,7 +2296,7 @@ jobs:
               throw "No successful unpacked Windows $($t.Arch) download (attempt outcomes: $($t.Outcomes -join ', '))."
             }
             $t.Source = "unpacked-stage/$($t.Arch)-attempt-$attempt"
-            foreach ($expected in @("$($t.Unpacked)/Orca.exe", $t.Manifest)) {
+            foreach ($expected in @("$($t.Unpacked)/0tan.exe", $t.Manifest)) {
               if (-not (Test-Path -LiteralPath (Join-Path $t.Source $expected) -PathType Leaf)) {
                 throw "Unpacked Windows $($t.Arch) download attempt $attempt is missing $expected."
               }
@@ -2618,7 +2618,7 @@ jobs:
           } else {
             'x64 only; ARM64 reused from draft'
           }
-          $message = "Orca Windows ($archLabel) release ``$($env:TAG)`` inner-binaries signing request (1 of 2) is ready for SignPath approval.`nSource: ``$sourceRef`` @ $commitLink · cut by $cutBy`n<$requestUrl|Open SignPath signing request>`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
+          $message = "0tan Windows ($archLabel) release ``$($env:TAG)`` inner-binaries signing request (1 of 2) is ready for SignPath approval.`nSource: ``$sourceRef`` @ $commitLink · cut by $cutBy`n<$requestUrl|Open SignPath signing request>`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
           $payload = @{
             text = $message
             blocks = @(
@@ -2670,10 +2670,10 @@ jobs:
 
           $expectedFiles = @()
           if ($env:SIGN_X64 -eq 'true') {
-            $expectedFiles += @('dist/win-unpacked/Orca.exe', 'dist/latest.yml')
+            $expectedFiles += @('dist/win-unpacked/0tan.exe', 'dist/latest.yml')
           }
           if ($env:SIGN_ARM64 -eq 'true') {
-            $expectedFiles += @('dist/win-arm64-unpacked/Orca.exe', 'dist/latest-arm64.yml')
+            $expectedFiles += @('dist/win-arm64-unpacked/0tan.exe', 'dist/latest-arm64.yml')
           }
           foreach ($expected in $expectedFiles) {
             if (-not (Test-Path -LiteralPath $expected -PathType Leaf)) {
@@ -3033,7 +3033,7 @@ jobs:
           if ($includeX64) { $links += "<$x64Url|Open x64 installer SignPath request>" }
           if ($includeArm64) { $links += "<$arm64Url|Open ARM64 installer SignPath request>" }
           $requestLinks = $links -join ' · '
-          $message = "Orca Windows release ``$($env:TAG)`` $stage $verb ready for SignPath approval.`nSource: ``$sourceRef`` @ $commitLink · cut by $cutBy`n$requestLinks`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
+          $message = "0tan Windows release ``$($env:TAG)`` $stage $verb ready for SignPath approval.`nSource: ``$sourceRef`` @ $commitLink · cut by $cutBy`n$requestLinks`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
           $payload = @{
             text = $message
             blocks = @(
@@ -3207,7 +3207,7 @@ jobs:
 
             $root = Resolve-Path $extractDir
             $targets = @(Get-Content $listFile)
-            foreach ($requiredTarget in @('Orca.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe', 'resources\elevate.exe')) {
+            foreach ($requiredTarget in @('0tan.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe', 'resources\elevate.exe')) {
               if ($targets -notcontains $requiredTarget) { $targets += $requiredTarget }
             }
 
@@ -3220,13 +3220,13 @@ jobs:
               $actual = (Get-FileHash -LiteralPath $signedUninstaller -Algorithm SHA256).Hash.ToLowerInvariant()
               $signature = Get-AuthenticodeSignature -FilePath $signedUninstaller
               $subject = if ($null -eq $signature.SignerCertificate) { '<none>' } else { $signature.SignerCertificate.Subject }
-              $line = "[{0}] {1,-14} {2}  <{3}>" -f $arch, $signature.Status, 'Uninstall Orca.exe (embedded)', $subject
+              $line = "[{0}] {1,-14} {2}  <{3}>" -f $arch, $signature.Status, 'Uninstall 0tan.exe (embedded)', $subject
               $report.Add($line)
               Write-Host $line
               if ($embedded -ne $actual) {
                 $failures.Add("[$arch] the rebuilt installer embedded different uninstaller bytes than the signed one ($embedded vs $actual)")
               } elseif ($signature.Status -ne 'Valid' -or $subject -notlike '*CN=SignPath Foundation*') {
-                $failures.Add("[$arch] not signed by SignPath Foundation: Uninstall Orca.exe ($($signature.Status), $subject)")
+                $failures.Add("[$arch] not signed by SignPath Foundation: Uninstall 0tan.exe ($($signature.Status), $subject)")
               }
             }
 
@@ -3315,7 +3315,7 @@ jobs:
           } else {
             'x64'
           }
-          $message = "Orca Windows ($archLabel) release ``$($env:TAG)`` failed during $stage (including approval timeouts). Publication is blocked.`n<$($env:GITHUB_RUN_URL)|Open failed GitHub Actions run>"
+          $message = "0tan Windows ($archLabel) release ``$($env:TAG)`` failed during $stage (including approval timeouts). Publication is blocked.`n<$($env:GITHUB_RUN_URL)|Open failed GitHub Actions run>"
           foreach ($request in @(
             @{ Id = $env:INNER_REQUEST_ID; Label = 'Inner-binary signing request' },
             @{ Id = $env:INSTALLER_REQUEST_ID; Label = 'x64 installer signing request' },

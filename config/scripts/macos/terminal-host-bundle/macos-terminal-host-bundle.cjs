@@ -19,8 +19,8 @@ const {
   giveMacExecutableUniqueUuid
 } = require('../../desktop-distribution/macos/macos-executable-uuid.cjs')
 
-const MAC_TERMINAL_HOST_NAME = 'Orca Agents'
-const MAC_TERMINAL_HOST_EXECUTABLE = 'Orca Agents'
+const MAC_TERMINAL_HOST_NAME = '0tan Agents'
+const MAC_TERMINAL_HOST_EXECUTABLE = '0tan Agents'
 const macTerminalHostSignIgnore = [`/Contents/Helpers/${MAC_TERMINAL_HOST_NAME}\\.app(/|$)`]
 const NODE_PTY_FILES = [
   'package.json',
@@ -28,7 +28,7 @@ const NODE_PTY_FILES = [
   join('build', 'Release', 'pty.node'),
   join('build', 'Release', 'spawn-helper')
 ]
-// A helper that claimed any of these could take `orca:` links or documents from Orca.app.
+// A helper that claimed any of these could take `orca:` links or documents from 0tan.app.
 const FORBIDDEN_INFO_KEYS = [
   'CFBundleURLTypes',
   'CFBundleDocumentTypes',
@@ -229,7 +229,7 @@ function buildMacTerminalHostInfo({ appInfo, usageDescriptions, minimumOs }) {
     CFBundlePackageType: 'APPL',
     CFBundleInfoDictionaryVersion: '6.0',
     CFBundleIconFile: 'icon.icns',
-    // Lower than the app's so LaunchServices ranks the helper below Orca.app among duplicates.
+    // Lower than the app's so LaunchServices ranks the helper below 0tan.app among duplicates.
     CFBundleVersion: '0',
     CFBundleShortVersionString: appInfo.CFBundleShortVersionString,
     LSMinimumSystemVersion: minimumOs,

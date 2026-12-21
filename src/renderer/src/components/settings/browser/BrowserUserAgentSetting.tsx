@@ -82,7 +82,7 @@ export function BrowserUserAgentSetting(): React.JSX.Element {
       <span className="text-xs text-muted-foreground">
         {t(
           'settings.browser.userAgent.remoteUnsupported',
-          'Manage browser identity on the remote host with the Orca CLI.'
+          'Manage browser identity on the remote host with the 0tan CLI.'
         )}
       </span>
     )
@@ -93,7 +93,7 @@ export function BrowserUserAgentSetting(): React.JSX.Element {
       </span>
     )
   } else if (status.identity.configuredMode === null) {
-    // Name the CLI escape: UI reset could overwrite newer Orca data, but refusal still needs an actionable recovery route.
+    // Name the CLI escape: UI reset could overwrite newer 0tan data, but refusal still needs an actionable recovery route.
     control = (
       <div className="space-y-1 text-right">
         <div className="text-xs text-destructive">
@@ -125,7 +125,7 @@ export function BrowserUserAgentSetting(): React.JSX.Element {
               label: t('settings.browser.userAgent.optionClean', 'Cleaned'),
               tooltip: t(
                 'settings.browser.userAgent.optionCleanTooltip',
-                'Removes Orca and Electron tokens to match imported Chrome sessions.'
+                'Removes 0tan and Electron tokens to match imported Chrome sessions.'
               )
             },
             {

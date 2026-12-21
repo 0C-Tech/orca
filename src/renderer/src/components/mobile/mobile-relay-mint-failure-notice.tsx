@@ -48,26 +48,26 @@ export function MobileRelayMintFailureNotice({
   }, [busy])
   const visibleBusy = busy && showBusyFeedback
   const title = visibleBusy
-    ? t('auto.components.mobile.MobileRelayMintFailureNotice.retryingTitle', 'Retrying Orca Relay…')
+    ? t('auto.components.mobile.MobileRelayMintFailureNotice.retryingTitle', 'Retrying 0tan Relay…')
     : providerMissing
       ? t(
           'auto.components.mobile.MobileRelayMintFailureNotice.unavailableTitle',
-          'Orca Relay isn’t available on this desktop.'
+          '0tan Relay isn’t available on this desktop.'
         )
       : signInPrompt === 'expired'
         ? t(
             'auto.components.mobile.MobileRelayMintFailureNotice.reconnectTitle',
-            'Your Orca account session expired.'
+            'Your 0tan account session expired.'
           )
         : signInPrompt === 'sign-in'
           ? t(
               'auto.components.mobile.MobileRelayMintFailureNotice.signInTitle',
-              'Orca Relay needs an Orca account.'
+              '0tan Relay needs a 0tan account.'
             )
           : notEntitled
             ? t(
                 'auto.components.mobile.MobileRelayMintFailureNotice.notEntitledTitle',
-                'Orca Relay isn’t included with this Orca account.'
+                '0tan Relay isn’t included with this 0tan account.'
               )
             : t(
                 'auto.components.mobile.MobileRelayMintFailureNotice.title',
@@ -86,12 +86,12 @@ export function MobileRelayMintFailureNotice({
       : signInPrompt === 'expired'
         ? t(
             'auto.components.mobile.MobileRelayMintFailureNotice.reconnectBody',
-            'Sign in again to use Orca Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
+            'Sign in again to use 0tan Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
           )
         : signInPrompt === 'sign-in'
           ? t(
               'auto.components.mobile.MobileRelayMintFailureNotice.signInBody',
-              'Sign in under Settings > Orca Account to use Orca Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
+              'Sign in under Settings > 0tan Account to use 0tan Relay, or use LAN to pair over Tailscale or the same Wi‑Fi.'
             )
           : notEntitled
             ? t(
@@ -101,7 +101,7 @@ export function MobileRelayMintFailureNotice({
             : failure.code === 'relay_rate_limited'
               ? t(
                   'auto.components.mobile.MobileRelayMintFailureNotice.rateLimitedBody',
-                  'Orca Relay is busy. Wait a minute and retry, or use LAN to pair over Tailscale or the same Wi‑Fi.'
+                  '0tan Relay is busy. Wait a minute and retry, or use LAN to pair over Tailscale or the same Wi‑Fi.'
                 )
               : failure.code === 'relay_clock_skew' && failure.clockOffsetMs !== undefined
                 ? relayClockSkewMessage(failure.clockOffsetMs, t)

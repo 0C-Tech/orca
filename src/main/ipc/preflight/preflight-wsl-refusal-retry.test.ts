@@ -86,9 +86,9 @@ afterEach(() => {
 const refuse = (distro: string, inUse?: () => ReadonlySet<string>) =>
   broadcastWhenRefusedWslDistroRuns(new WslDistroStoppedError(distro), { key: 'fs-read', inUse })
 
-it('tells renderers a refusing distro runs once it is started outside Orca, with no Orca act', async () => {
+it('tells renderers a refusing distro runs once it is started outside 0tan, with no 0tan act', async () => {
   await refuse('orca-qa-f4')
-  // Started from another app: nothing in Orca touched it.
+  // Started from another app: nothing in 0tan touched it.
   running.distros = ['orca-qa-f4']
 
   await vi.advanceTimersByTimeAsync(WSL_DEFERRED_RECHECK_FIRST_MS)
@@ -198,7 +198,7 @@ it('never polls for a launch whose window was never shown, though Windows calls 
   expect((await refuseEveryMinuteFor12Minutes()).pollLists).toBe(0)
 })
 
-it('never polls when the only visible window is a hidden helper (a page Orca loads for itself)', async () => {
+it('never polls when the only visible window is a hidden helper (a page 0tan loads for itself)', async () => {
   helpers.visibleOnlyHelper = true
   expect((await refuseEveryMinuteFor12Minutes()).pollLists).toBe(0)
 })

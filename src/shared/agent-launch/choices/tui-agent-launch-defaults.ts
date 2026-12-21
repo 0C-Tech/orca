@@ -42,7 +42,7 @@ export type AgentLaunchProfileSettings = Partial<
   >
 >
 
-/** Launch intent overrides only Orca's injected permission, preserving the user's args and env. */
+/** Launch intent overrides only 0tan's injected permission, preserving the user's args and env. */
 export function agentLaunchPermissionSettings<T extends AgentLaunchProfileSettings>(
   agent: TuiAgent,
   settings: T,
@@ -211,7 +211,7 @@ export function resolveTuiAgentLaunchRawArgs(
   )
 }
 
-/** Legacy missing Arguments use Orca’s bypass default; Manual stores an explicit empty value that overrides it. */
+/** Legacy missing Arguments use 0tan’s bypass default; Manual stores an explicit empty value that overrides it. */
 export function resolvedTuiAgentArgsBypassPermissions(
   agent: TuiAgent,
   settings:
@@ -231,7 +231,7 @@ export function resolvedTuiAgentArgsBypassPermissions(
   return tuiAgentArgsBypassPermissions(agent, resolveTuiAgentLaunchArgs(agent, settings), shell)
 }
 
-/** The env a terminal launch of this agent gets; the user's own entries win over Orca's. */
+/** The env a terminal launch of this agent gets; the user's own entries win over 0tan's. */
 export function resolveTuiAgentLaunchEnv(
   agent: string,
   settings: AgentLaunchProfileSettings | null | undefined,

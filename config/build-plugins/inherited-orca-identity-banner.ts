@@ -1,5 +1,5 @@
 // Rolldown loads a shared chunk's dependencies (thousands of modules) before an entry's first import
-// runs, so the built Electron host entries drop inherited Orca identity from their banner instead.
+// runs, so the built Electron host entries drop inherited 0tan identity from their banner instead.
 import type { Plugin } from 'vite'
 import {
   AGENT_TEAMS_TEAM_ID_ENV,
@@ -43,7 +43,7 @@ export function createInheritedOrcaIdentityFirstGuardPlugin(): Plugin {
       for (const fileName of HOST_ENTRY_FILE_NAMES) {
         const chunk = bundle[fileName]
         if (chunk?.type === 'chunk' && !runsInheritedOrcaIdentityDropFirst(chunk.code)) {
-          throw new Error(`${fileName} must drop inherited Orca identity env before anything else`)
+          throw new Error(`${fileName} must drop inherited 0tan identity env before anything else`)
         }
       }
     }

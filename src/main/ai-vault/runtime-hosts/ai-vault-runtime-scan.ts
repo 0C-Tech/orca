@@ -22,7 +22,7 @@ export type RuntimeAiVaultScanOptions = {
   signal?: AbortSignal
   /** An automatic refresh: sent as a poll, so it never wakes or keeps awake an idle host. */
   background?: boolean
-  /** A person's list of this one host: it may start the host if Orca stopped it idle. */
+  /** A person's list of this one host: it may start the host if 0tan stopped it idle. */
   wake?: boolean
 }
 
@@ -64,7 +64,7 @@ export async function scanRuntimeAiVaultSessions(args: {
     }
     return runtimeScanIssueResult(
       args.hostInfo,
-      error instanceof Error ? error.message : 'Remote Orca server is unavailable.'
+      error instanceof Error ? error.message : 'Remote 0tan server is unavailable.'
     )
   }
 }

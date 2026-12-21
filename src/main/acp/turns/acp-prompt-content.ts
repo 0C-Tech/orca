@@ -252,7 +252,7 @@ function withEscapedCommands(
   return { ...body, blocks }
 }
 
-/** Ends each text block that another follows: Orca's leading context blocks with a paragraph
+/** Ends each text block that another follows: 0tan's leading context blocks with a paragraph
  *  break, as one merged block has it, and the rest with the line break the journal joins them by. */
 function separatedTextBlocks(blocks: ContentBlock[], contextBlocks: number): ContentBlock[] {
   const lastText = blocks.findLastIndex((block) => block.type === 'text')

@@ -1,4 +1,4 @@
-// A new bot's first screen, read from its Home Chat: Orca's kickoff turn until the bot speaks, and why
+// A new bot's first screen, read from its Home Chat: 0tan's kickoff turn until the bot speaks, and why
 // that turn failed. The desktop and the phone draw it from the same transcript.
 import type { NativeChatMessage } from '../native-chat/native-chat-types'
 import type { AgentSessionLatestTurn } from '../agent-session/agent-session-wire'
@@ -44,7 +44,7 @@ function firstScreenFactsOf(message: NativeChatMessage): { spoke: boolean; impor
   return facts
 }
 
-/** Orca's kickoff turn until the bot speaks, or the owner writes; null for any other chat. */
+/** 0tan's kickoff turn until the bot speaks, or the owner writes; null for any other chat. */
 export function nativeChatFirstScreen(
   messages: readonly NativeChatMessage[],
   turnEnded: boolean,
@@ -113,7 +113,7 @@ export function nativeChatFirstScreenSignIn(
 
 /** Ended once the host has a turn record that no longer runs, refused the kickoff before any turn
  *  opened (its agent failed to start), or no longer owes it because its agent ended before taking it
- *  (it exited, or Orca restarted); before that the kickoff is still starting. */
+ *  (it exited, or 0tan restarted); before that the kickoff is still starting. */
 export function nativeChatKickoffEnded(session: KickoffSession): boolean {
   if (session.isWorking) {
     return false

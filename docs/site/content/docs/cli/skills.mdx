@@ -1,23 +1,23 @@
 ---
-title: Orca skills registry & MCP
-description: Install Orca agent skills with npx skills add. Thin hybrid stubs load version-matched guides via orca skills get, and Orca updates them without npx.
+title: 0tan skills registry & MCP
+description: Install 0tan agent skills with npx skills add. Thin hybrid stubs load version-matched guides via orca skills get, and 0tan updates them without npx.
 keywords:
-  - Orca skills
+  - 0tan skills
   - npx skills add
   - orca-cli skill
   - orchestration skill
-  - Orca Computer Use skill
+  - 0tan Computer Use skill
   - orca-linear skill
   - orca-emulator skill
   - orca-emulator-android skill
   - orca-plugin-authoring skill
 ---
 
-Orca ships **skills** that agents install into their skill directories. Public install packages are **hybrid discovery stubs**: short `SKILL.md` files that tell the agent _when_ to engage Orca and how to load the full guide from the running CLI. Command flags live in the binary so they cannot drift from the app version.
+0tan ships **skills** that agents install into their skill directories. Public install packages are **hybrid discovery stubs**: short `SKILL.md` files that tell the agent _when_ to engage 0tan and how to load the full guide from the running CLI. Command flags live in the binary so they cannot drift from the app version.
 
-## Installable Orca skills
+## Installable 0tan skills
 
-Use `npx skills add` with the public Orca repo and the skill name. Default agent setup usually installs `orca-cli`, `orca-computer-use`, and `orchestration`.
+Use `npx skills add` with the public 0tan repo and the skill name. Default agent setup usually installs `orca-cli`, `orca-computer-use`, and `orchestration`.
 
 | Skill                                               | Install                                                                                   | Use it for                                                    |
 | --------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
@@ -28,7 +28,7 @@ Use `npx skills add` with the public Orca repo and the skill name. Default agent
 | [`orca-emulator`](#orca-emulator)                   | `npx skills add https://github.com/stablyai/orca --skill orca-emulator --global`          | iOS Simulator control.                                        |
 | [`orca-emulator-android`](#orca-emulator-android)   | `npx skills add https://github.com/stablyai/orca --skill orca-emulator-android --global`  | Android emulator/device via adb.                              |
 | [`orca-per-workspace-env`](#orca-per-workspace-env) | `npx skills add https://github.com/stablyai/orca --skill orca-per-workspace-env --global` | Per-workspace environment recipes (`orca.yaml`).              |
-| [`orca-plugin-authoring`](#orca-plugin-authoring)   | `npx skills add https://github.com/stablyai/orca --skill orca-plugin-authoring --global`  | Build, debug and publish Orca plugins.                        |
+| [`orca-plugin-authoring`](#orca-plugin-authoring)   | `npx skills add https://github.com/stablyai/orca --skill orca-plugin-authoring --global`  | Build, debug and publish 0tan plugins.                        |
 
 ## Hybrid stubs vs the live guide
 
@@ -52,18 +52,18 @@ Add `--json` when a script needs the guide as structured data; agents read the p
 
 ## Keep skills up to date
 
-Orca updates its own skills itself, with no `npx`, Git, Node or network. A copy counts as Orca's untouched copy when its folder holds only `SKILL.md` and that file matches a version Orca has shipped. Only those copies are rewritten, in place (the shared `~/.agents/skills/<name>` or a real folder in an agent's skills folder such as `~/.claude/skills/<name>`). Anything else is left alone and reported: **You've changed this copy**, or **A different skill already uses this name**. Orca never deletes a folder it did not create.
+0tan updates its own skills itself, with no `npx`, Git, Node or network. A copy counts as 0tan's untouched copy when its folder holds only `SKILL.md` and that file matches a version 0tan has shipped. Only those copies are rewritten, in place (the shared `~/.agents/skills/<name>` or a real folder in an agent's skills folder such as `~/.claude/skills/<name>`). Anything else is left alone and reported: **You've changed this copy**, or **A different skill already uses this name**. 0tan never deletes a folder it did not create.
 
-When this Orca build ships a newer version of a skill you installed, the app:
+When this 0tan build ships a newer version of a skill you installed, the app:
 
 - Shows an **update available** nudge and badge. Update only touches locations that already hold the skill; it never adds the skill for another agent.
-- Opens **Update skills**, which lists every location and what Update does there: **No change**, **Will update**, **Will link**, or **Left alone** with the reason. A copy left alone has a **Replace** choice (off by default); Replace first moves that copy to `~/.agents/.orca-skill-backups/`, then puts Orca's copy in its place.
+- Opens **Update skills**, which lists every location and what Update does there: **No change**, **Will update**, **Will link**, or **Left alone** with the reason. A copy left alone has a **Replace** choice (off by default); Replace first moves that copy to `~/.agents/.orca-skill-backups/`, then puts 0tan's copy in its place.
 - Runs exactly the plan you reviewed: if a folder changed after you opened the dialog, that skill reports **Changed since you reviewed it** and nothing is written there.
 - Shows the result per skill, for example `Updated · 1 left alone: You've changed this copy`, and a status-bar segment while it runs.
 
-This covers skills installed on this computer. The app does not check WSL projects, SSH hosts or paired Orca servers yet; run `orca skills update` there.
+This covers skills installed on this computer. The app does not check WSL projects, SSH hosts or paired 0tan servers yet; run `orca skills update` there.
 
-On headless hosts (SSH, containers, CI, `orca serve`) use the CLI. It runs the same planner on the machine that runs it and does **not** need a running Orca app:
+On headless hosts (SSH, containers, CI, `orca serve`) use the CLI. It runs the same planner on the machine that runs it and does **not** need a running 0tan app:
 
 ```bash
 orca skills install                                      # list installable names
@@ -74,25 +74,25 @@ orca skills update --all
 orca skills update --all --force                         # also replace copies left alone (backup kept)
 ```
 
-- Default scope is **global**; pass `--local` for the current project only (Orca links only into agent folders the project already has).
-- Targets the agents Orca detects on the host plus the shared `.agents/skills` folder. Use `--agent <name>[,<name>…]` to choose (the skills CLI's keys such as `claude-code` still work), or `--agent universal` for the shared folder alone.
+- Default scope is **global**; pass `--local` for the current project only (0tan links only into agent folders the project already has).
+- Targets the agents 0tan detects on the host plus the shared `.agents/skills` folder. Use `--agent <name>[,<name>…]` to choose (the skills CLI's keys such as `claude-code` still work), or `--agent universal` for the shared folder alone.
 - `update` only touches locations that already hold the skill; `install` adds it, including for newly detected agents.
 - `--dry-run` prints the plan and its digest without writing. A real run plans again and writes only while the plan still matches.
 - `--json` works for dry runs and real runs. The exit code is 1 when a location failed or changed during the run; folders left alone are warnings.
 
 ## Install and delete from the Skills page
 
-When an in-app install asks for a workspace target, search the picker by workspace name or by kind (**worktree** / **folder**). The agent picker separates directories Orca always includes from additional agent directories you can select, so you can review the exact installation targets before continuing.
+When an in-app install asks for a workspace target, search the picker by workspace name or by kind (**worktree** / **folder**). The agent picker separates directories 0tan always includes from additional agent directories you can select, so you can review the exact installation targets before continuing.
 
-To remove a scanned skill, open its actions menu and choose **Delete…**. For several skills, open the page's **More actions** menu, choose **Delete skills…**, and select the eligible results. Orca explains why a copy cannot be deleted—for example because it is bundled, plugin-managed, read-only, or outside a removable skill folder—before you confirm. This is separate from **Manage installs**, which manages copies installed from shared links.
+To remove a scanned skill, open its actions menu and choose **Delete…**. For several skills, open the page's **More actions** menu, choose **Delete skills…**, and select the eligible results. 0tan explains why a copy cannot be deleted—for example because it is bundled, plugin-managed, read-only, or outside a removable skill folder—before you confirm. This is separate from **Manage installs**, which manages copies installed from shared links.
 
 ## Share private skills between hosts
 
-Open **Skills → Share skills** to publish one skill or a bundle behind one unlisted, revocable link. Publishing requires your Orca account. Review the included files, scripts, executables, digest, and optional release notes before you publish; each published version is immutable, so later local edits do not silently change what recipients install.
+Open **Skills → Share skills** to publish one skill or a bundle behind one unlisted, revocable link. Publishing requires your 0tan account. Review the included files, scripts, executables, digest, and optional release notes before you publish; each published version is immutable, so later local edits do not silently change what recipients install.
 
-Anyone with an active link can inspect and install the shared skills without signing in, so treat the link like a credential. A recipient reviews the exact version, chooses all or a subset of its skills, then selects global or workspace scope on this computer, a paired Orca runtime, WSL, or an SSH host. Existing modified skills default to **Keep local**. Use **Skills → Manage installs** to update, roll back, or remove copies Orca installed, and **Settings → Share Skills** to copy or revoke your active links. Revoking a link blocks future access but does not remove copies already installed.
+Anyone with an active link can inspect and install the shared skills without signing in, so treat the link like a credential. A recipient reviews the exact version, chooses all or a subset of its skills, then selects global or workspace scope on this computer, a paired 0tan runtime, WSL, or an SSH host. Existing modified skills default to **Keep local**. Use **Skills → Manage installs** to update, roll back, or remove copies 0tan installed, and **Settings → Share Skills** to copy or revoke your active links. Revoking a link blocks future access but does not remove copies already installed.
 
-Agents can publish an explicitly named set from the CLI after you enable the separate, default-off **Settings → Share Skills → Allow agents and the Orca CLI to publish skill links** permission:
+Agents can publish an explicitly named set from the CLI after you enable the separate, default-off **Settings → Share Skills → Allow agents and the 0tan CLI to publish skill links** permission:
 
 ```bash
 orca skills installed --json
@@ -107,7 +107,7 @@ orca skills share --skill frontend --skill testing --bundle-name "Team Toolkit" 
 npx skills add https://github.com/stablyai/orca --skill orca-cli --global
 ```
 
-After install, load the version-matched command guide with `orca skills get orca-cli`. See [Orca CLI](/docs/cli/overview).
+After install, load the version-matched command guide with `orca skills get orca-cli`. See [0tan CLI](/docs/cli/overview).
 
 ## orchestration
 
@@ -141,7 +141,7 @@ Agents should load `orca skills get orca-linear` before mutating tickets. Covers
 npx skills add https://github.com/stablyai/orca --skill orca-emulator --global
 ```
 
-Use this when an agent should control an iOS Simulator from inside Orca through `orca emulator` commands.
+Use this when an agent should control an iOS Simulator from inside 0tan through `orca emulator` commands.
 
 ## orca-emulator-android
 
@@ -157,7 +157,7 @@ Use for adb-connected Android AVDs/devices: list/boot, tap/swipe/type, hardware 
 npx skills add https://github.com/stablyai/orca --skill orca-per-workspace-env --global
 ```
 
-Use when setting up or debugging per-workspace environment recipes in `orca.yaml`. See [Ways to run Orca](/docs/ways-to-run#4-cloud-vms-per-workspace-environments).
+Use when setting up or debugging per-workspace environment recipes in `orca.yaml`. See [Ways to run 0tan](/docs/ways-to-run#4-cloud-vms-per-workspace-environments).
 
 ## orca-plugin-authoring
 
@@ -167,11 +167,11 @@ For a hands-on example, [build a theme and publish it in a custom catalog](/docs
 npx skills add https://github.com/stablyai/orca --skill orca-plugin-authoring --global
 ```
 
-Use when an agent should make, debug, test or publish an Orca plugin: themes, syntaxes, custom editors, TSX components panels and worker commands. Load it with `orca skills get orca-plugin-authoring`; its references (components, host API, events, manifest fields, CLI) are generated from the running Orca.
+Use when an agent should make, debug, test or publish a 0tan plugin: themes, syntaxes, custom editors, TSX components panels and worker commands. Load it with `orca skills get orca-plugin-authoring`; its references (components, host API, events, manifest fields, CLI) are generated from the running 0tan.
 
 ## Discovery sources
 
-Orca's skill UI scans installed skill homes for Claude, Codex, Agent Skills, and **OMP** (`~/.omp/agent/skills`), so skills placed there show up without a manual symlink.
+0tan's skill UI scans installed skill homes for Claude, Codex, Agent Skills, and **OMP** (`~/.omp/agent/skills`), so skills placed there show up without a manual symlink.
 
 ## Add your own skills
 

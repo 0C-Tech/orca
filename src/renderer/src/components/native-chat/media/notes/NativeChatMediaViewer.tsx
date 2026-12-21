@@ -222,7 +222,7 @@ function ViewerBody({
   // While a video is annotated it holds still and fitted.
   const still = useNativeChatVideoAnnotatingStill(isVideo && annotating, fullPanZoom, video.player)
   const { panZoom } = still
-  // ⌘+ ⌘− ⌘0 zoom here as in Orca's other image viewers.
+  // ⌘+ ⌘− ⌘0 zoom here as in 0tan's other image viewers.
   useViewerZoomCommands(panZoom, 'popup')
   const { setCanvas, canvasHandlers, cursor, scale, offset: viewOffset } = panZoom
   const imageCursor = !annotating && (cursor === 'zoom-in' || cursor === 'zoom-out')

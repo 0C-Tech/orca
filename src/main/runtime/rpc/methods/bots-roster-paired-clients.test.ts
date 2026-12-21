@@ -22,7 +22,7 @@ import { RpcDispatcher } from '../dispatcher'
 import { BOT_METHODS } from './bots'
 
 describe("bots.roster's paired computers", () => {
-  it("gives them to this Orca's own callers and never to a paired caller", async () => {
+  it("gives them to this 0tan's own callers and never to a paired caller", async () => {
     const runtime = new OrcaRuntimeService(null)
     vi.spyOn(runtime.bots, 'roster').mockResolvedValue([])
     vi.spyOn(runtime, 'listOrchestrationWorkerServers').mockResolvedValue([])

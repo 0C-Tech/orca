@@ -89,7 +89,7 @@ describe.skipIf(process.platform !== 'darwin' && process.platform !== 'linux')(
           cli
         ],
         {
-          // Orca opened from the Dock runs as an app job; its own tools must still be reaped.
+          // 0tan opened from the Dock runs as an app job; its own tools must still be reaped.
           env: {
             ...process.env,
             ELECTRON_RUN_AS_NODE: '1',

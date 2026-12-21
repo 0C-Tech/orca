@@ -13,12 +13,12 @@ beforeEach(() => {
 afterEach(() => rmSync(directory, { recursive: true, force: true }))
 it('preserves the helper bytes under the packaged executable name and tolerates builder renaming', () => {
   writeFileSync(join(directory, 'electron_wer.dll'), 'helper')
-  packageWindowsWerHelper(directory, 'Orca')
+  packageWindowsWerHelper(directory, '0tan')
   expect(readFileSync(join(directory, 'Orca_wer.dll'), 'utf8')).toBe('helper')
-  packageWindowsWerHelper(directory, 'Orca')
+  packageWindowsWerHelper(directory, '0tan')
 })
 it('fails packaging when the crash reporting helper is absent', () => {
-  expect(() => packageWindowsWerHelper(directory, 'Orca')).toThrow(
+  expect(() => packageWindowsWerHelper(directory, '0tan')).toThrow(
     'Missing Electron Windows Error Reporting helper'
   )
 })

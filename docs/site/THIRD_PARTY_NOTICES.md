@@ -105,7 +105,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ## heic-to, libheif and libde265
 
-Orca's desktop app converts HEIC/HEIF chat attachments to JPEG with
+0tan's desktop app converts HEIC/HEIF chat attachments to JPEG with
 [heic-to](https://github.com/hoppergee/heic-to), which bundles
 [libheif](https://github.com/strukturag/libheif) and
 [libde265](https://github.com/strukturag/libde265). All three are distributed under

@@ -6,7 +6,7 @@ afterEach(() => {
   setMainHttpClient(null)
 })
 
-it('routes GraphQL requests through the main HTTP client so Orca proxy settings apply', async () => {
+it('routes GraphQL requests through the main HTTP client so 0tan proxy settings apply', async () => {
   const seen: {
     url: string
     credentials: RequestInit['credentials']

@@ -1,4 +1,4 @@
-// Whether agy may hold a login here, read without a prompt, so Orca never starts agy where its
+// Whether agy may hold a login here, read without a prompt, so 0tan never starts agy where its
 // keyring lookup could raise an unlock dialog.
 
 import { stat } from 'node:fs/promises'
@@ -28,7 +28,7 @@ import { antigravityTokenFileForSlot, resolveActiveAntigravitySlot } from './nat
 import { publishStrandedAgyLoginFromSlots } from './agy-stranded-login'
 import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
 
-/** `locked`: the keyring can't be read without unlocking it, or Orca can't tell, so asking agy
+/** `locked`: the keyring can't be read without unlocking it, or 0tan can't tell, so asking agy
  *  could prompt. `keyring-tool-missing`: Linux Secret Service is unlocked, `secret-tool` is absent,
  *  and no token file confirms a login when `requireConfirmedCredentials` is set. */
 export type AgyCredentialPresence = 'present' | 'absent' | 'locked' | 'keyring-tool-missing'
@@ -42,7 +42,7 @@ export type AgyCredentialPresenceOptions = {
   signal?: AbortSignal
 }
 
-// False where Orca's data folder can't be resolved.
+// False where 0tan's data folder can't be resolved.
 const strandedLoginPublished = async (
   homePath: string,
   keychainItem: 'absent' | 'present',
@@ -166,7 +166,7 @@ export async function agyCredentialPresence(
     const file = found === 'present' ? 'present' : await tokenFile()
     return file === 'present' ? 'present' : found === 'unread' ? 'locked' : 'absent'
   }
-  // The read refuses a locked collection rather than unlocking it. Without gdbus Orca can't tell
+  // The read refuses a locked collection rather than unlocking it. Without gdbus 0tan can't tell
   // whether it is locked, so it stays `locked`; secret-tool is only needed after gdbus found the
   // collection unlocked, where asking agy can't prompt (though background usage polling still needs
   // a confirmed login so signed-out hosts never launch browser OAuth).

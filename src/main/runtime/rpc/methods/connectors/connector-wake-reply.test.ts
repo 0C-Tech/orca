@@ -1,5 +1,5 @@
 // A turn that starts on its own posts nothing to its thread or DM, so the bot posts itself: a worker
-// start names the place only when Orca proves the start came from it, in a chat of that place's own.
+// start names the place only when 0tan proves the start came from it, in a chat of that place's own.
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { AgentJournalRenderItem } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
@@ -82,7 +82,7 @@ const chatOn = (externalId: string, { kind = 'bot' }: { kind?: string } = {}) =>
   place: `the thread ${externalId}`
 })
 /** The running turn answered a message stamped with `externalId`'s delivery (or, `claim`, a
- *  continuation claiming its requests); null: one with no stamp, as a message typed in Orca. */
+ *  continuation claiming its requests); null: one with no stamp, as a message typed in 0tan. */
 const openedBy = (externalId: string | null, { claim = false }: { claim?: boolean } = {}) => {
   const stamp = externalId && {
     account: 'a',
@@ -128,7 +128,7 @@ describe('a turn that started on its own can tell the thread its work came from'
     // A restart's continuation of that thread's request.
     openedBy(THREAD, { claim: true })
     expect(await placeFor(CHAT)).toEqual({ place: `the thread ${THREAD}`, laterTurn: true })
-    // A turn that answered no message, one typed in Orca or another thread's: nothing.
+    // A turn that answered no message, one typed in 0tan or another thread's: nothing.
     answered.mockResolvedValue([])
     expect(await placeFor(CHAT)).toEqual({ place: null })
     openedBy(null)

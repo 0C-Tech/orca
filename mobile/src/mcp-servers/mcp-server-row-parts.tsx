@@ -32,7 +32,7 @@ export function McpServerMark({
 
 export function McpAppLogo({ slug }: { slug: string }) {
   const styles = useThemedStyles(stylesSheet)
-  // Orca's own marks follow the theme; Composio's GitHub logo is black on the dark page.
+  // 0tan's own marks follow the theme; Composio's GitHub logo is black on the dark page.
   if (slug === 'github' || slug === 'linear') {
     return <MobileConnectorLogo source={slug} size={LOGO} />
   }
@@ -81,7 +81,7 @@ export function McpDetailRow({
   )
 }
 
-/** How a server Orca doesn't sign in to runs: its command or address, with secrets as names only. */
+/** How a server 0tan doesn't sign in to runs: its command or address, with secrets as names only. */
 export function mcpDetailRows(details: BotToolDetails, t: Translate) {
   const { server } = details
   if ('url' in server) {

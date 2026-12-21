@@ -8,7 +8,7 @@ import { onConfirmedRunningWslDistros } from '../discovery/wsl-running-distro-ca
  * How long a background gate trusts a "stopped" read. Passive readers (port scan, skill discovery,
  * hooks checks) re-ask on every focus or poll; under the 15 s running lease each lapse cost one
  * `wsl --list --running`. Main hearing the distro start (a woken note, or a settled confirmed list
- * naming it) ends the hold at once, so only a start outside Orca with nothing waiting waits it out.
+ * naming it) ends the hold at once, so only a start outside 0tan with nothing waiting waits it out.
  */
 export const WSL_STOPPED_DISTRO_HOLD_MS = 60_000
 

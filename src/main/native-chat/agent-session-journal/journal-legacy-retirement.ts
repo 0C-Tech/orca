@@ -35,10 +35,10 @@ type DeleteAttempt = { step: NonNullable<LegacyJournalRetirementOutcome['delete_
 
 /**
  * Deletes the original journal once this store provably holds all of it, read from content: on a
- * later Orca version than the one that copied the profile, after the older-Orca reconcile absorbed
+ * later 0tan version than the one that copied the profile, after the older-0tan reconcile absorbed
  * the original as it is now, with every chat held here (converted, or deleted here) and its
  * uploads claimed. Where a chat's record or waiting text differ on the two sides, the original's
- * version is kept here verbatim first. Tabs an older Orca opened or closed are not adopted by
+ * version is kept here verbatim first. Tabs an older 0tan opened or closed are not adopted by
  * design. Every failed check keeps the file and retries later.
  */
 export class JournalLegacyRetirement {

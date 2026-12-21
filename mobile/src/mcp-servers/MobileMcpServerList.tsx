@@ -125,7 +125,7 @@ function McpServerRow(props: {
   const line =
     server.plugin?.name ?? [mcpServerAddress(server, false), where].filter(Boolean).join(' · ')
   const problemText = botToolProblemText(problem, t)
-  // Orca's own sentence wraps in full; host text keeps one line.
+  // 0tan's own sentence wraps in full; host text keeps one line.
   const ownWords = failed && botToolProblemOwnWords(problem) && problemText !== undefined
   const failureText =
     problemText?.trim() ||
@@ -161,7 +161,7 @@ function McpServerRow(props: {
       leading={<McpServerMark server={server} />}
       leadingAlign={ownWords ? 'firstLine' : 'center'}
       // Sign in reads as the row's value; the row opens the server's page, which leads with Sign in.
-      // Orca's own sentence takes the row's full width, so it has no value beside it.
+      // 0tan's own sentence takes the row's full width, so it has no value beside it.
       value={
         ownWords
           ? undefined
@@ -226,12 +226,12 @@ function DiscoveredRow(props: {
               onClose={() => setOpen(false)}
               groups={[
                 [
-                  // Orca's list reaches none of its agents: Move would take nothing out.
+                  // 0tan's list reaches none of its agents: Move would take nothing out.
                   ...(mcpMoveRemovesFrom(entry).length > 0
                     ? [
                         {
                           id: 'move',
-                          label: t('mcpServers.moveToOrca', 'Move to Orca'),
+                          label: t('mcpServers.moveToOrca', 'Move to 0tan'),
                           icon: ArrowDownToLine,
                           closeBeforePress: true,
                           onPress: props.onMove
@@ -240,7 +240,7 @@ function DiscoveredRow(props: {
                     : []),
                   {
                     id: 'copy',
-                    label: t('mcpServers.copyToOrca', 'Copy to Orca'),
+                    label: t('mcpServers.copyToOrca', 'Copy to 0tan'),
                     icon: Copy,
                     closeBeforePress: true,
                     onPress: props.onCopy

@@ -75,7 +75,7 @@ export function createTerminalAttentionSurface(
     },
     isSurfaceViewed: (subject) =>
       !ownerWindowClosed && isViewedTerminalPane(state, subject.workspaceId, subject.surfaceKey),
-    // Why: in-app selection alone is not viewing — a backgrounded Orca, Settings or an away user still need unread.
+    // Why: in-app selection alone is not viewing — a backgrounded 0tan, Settings or an away user still need unread.
     isWorkspaceViewed: (workspaceId) =>
       !ownerWindowClosed && isWorkspaceOnScreen(state, workspaceId),
     isWorkspaceActive: (workspaceId) =>

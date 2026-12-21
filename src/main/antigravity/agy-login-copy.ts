@@ -1,8 +1,8 @@
 // Where agy keeps its login in a file (SSH, WSL, containers, Linux without a session bus), it reads
 // it from the app data folder it runs with: `<home>/antigravity-acp/antigravity-oauth-token[-unified]`
-// on an Orca home, never agy's own `~/.gemini/antigravity-cli/…`. A copy of the slot agy reads, with
+// on a 0tan home, never agy's own `~/.gemini/antigravity-cli/…`. A copy of the slot agy reads, with
 // its unified session flag, refreshed at each chat start, lets the login agy signs in with serve
-// Orca's homes too. Not a link: agy rewrites the file in place on refresh, and through a link a
+// 0tan's homes too. Not a link: agy rewrites the file in place on refresh, and through a link a
 // running chat would write its login back into `~/.gemini`, undoing a logout or an account switch.
 
 import { randomUUID } from 'node:crypto'
@@ -104,9 +104,9 @@ async function settleCopiedSlot(
   )
 }
 
-/** Keeps an Orca home holding a private copy of agy's own login files for a Google method, and none
- *  for a key or gcloud, which mustn't find one, nor once agy has no login (signed out). Orca's
- *  server never wrote these files, so whatever is there is Orca's copy. False when the home may not
+/** Keeps a 0tan home holding a private copy of agy's own login files for a Google method, and none
+ *  for a key or gcloud, which mustn't find one, nor once agy has no login (signed out). 0tan's
+ *  server never wrote these files, so whatever is there is 0tan's copy. False when the home may not
  *  hold agy's current login; 'pending' when a switch or a stale copy must block the launch. */
 export function copyAgyLoginIntoOrcaHome(
   chatHome: string,
@@ -185,7 +185,7 @@ export async function copyAgyLoginIntoAppDataDir(
     if (!login) {
       staleCopyNeedsReplacement ||= Boolean(entry)
       await settleCopiedSlot(folder, null, false)
-      // Unmarked, a login agy strands here later is left as it was before Orca recovered any; agy
+      // Unmarked, a login agy strands here later is left as it was before 0tan recovered any; agy
       // on its unified login reads no legacy one, so none it strands then is to be recovered.
       await (
         slot === 'unified' || keyringBypassed

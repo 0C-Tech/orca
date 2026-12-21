@@ -56,7 +56,7 @@ export function describeRuntimeCompatBlock(
   if (verdict.reason === 'client-too-old') {
     return t(
       'runtime.compat.clientTooOld',
-      'This Orca client is too old for the selected server. Update Orca on this machine. Client protocol {{clientProtocol}}, server requires client protocol {{requiredProtocol}}.',
+      'This 0tan client is too old for the selected server. Update 0tan on this machine. Client protocol {{clientProtocol}}, server requires client protocol {{requiredProtocol}}.',
       {
         clientProtocol: verdict.clientProtocolVersion,
         requiredProtocol: verdict.requiredClientProtocolVersion
@@ -65,7 +65,7 @@ export function describeRuntimeCompatBlock(
   }
   return t(
     'runtime.compat.serverTooOld',
-    'The selected Orca server is too old for this client. Update Orca on the server. Server protocol {{serverProtocol}}, client requires server protocol {{requiredProtocol}}.',
+    'The selected 0tan server is too old for this client. Update 0tan on the server. Server protocol {{serverProtocol}}, client requires server protocol {{requiredProtocol}}.',
     {
       serverProtocol: verdict.serverProtocolVersion,
       requiredProtocol: verdict.requiredServerProtocolVersion

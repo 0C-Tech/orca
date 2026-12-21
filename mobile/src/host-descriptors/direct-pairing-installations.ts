@@ -1,4 +1,4 @@
-// The Orca installations this phone is paired with directly, from each host's own status on every
+// The 0tan installations this phone is paired with directly, from each host's own status on every
 // connect. A page hides a desktop's relayed copy of one of these, and Home's agents do while Home reads
 // the pairing live, so the phone uses one route per server. A pairing the host refused stops counting, so
 // its relayed copy shows again.
@@ -51,7 +51,7 @@ export function setHostPairingRefused(hostId: string, refused: boolean): void {
   }
 }
 
-/** Whether the host's pairing reaches it off its own network: through Orca Relay or Tailscale. */
+/** Whether the host's pairing reaches it off its own network: through 0tan Relay or Tailscale. */
 export function setHostReachesOffLan(hostId: string, reaches: boolean): void {
   if (offLanHosts.has(hostId) !== reaches) {
     if (reaches) {

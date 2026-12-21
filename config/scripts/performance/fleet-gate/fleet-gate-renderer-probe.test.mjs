@@ -131,7 +131,7 @@ describe('fleet gate store probe', () => {
       app.emit(
         'child-process-gone',
         {},
-        { type: 'Utility', serviceName: 'Orca backend', reason: 'clean-exit' }
+        { type: 'Utility', serviceName: '0tan backend', reason: 'clean-exit' }
       )
       const snap = await snapshotMainProbe(electronApp)
       expect(snap.backendExitedMidWindow).toBe(true)

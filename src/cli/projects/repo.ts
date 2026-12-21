@@ -17,7 +17,7 @@ import { RuntimeClientError } from '../runtime/connection/types'
 import { attachCliErrorData } from '../workspaces/worktree-setup-decision-recovery'
 import { resolveHostFlagTarget } from '../hosts/execution-host-flag'
 
-/** `inherit` clears the pick; anything else must name a profile on the repo's Orca host. */
+/** `inherit` clears the pick; anything else must name a profile on the repo's 0tan host. */
 async function resolveBrowserProfileFlag(
   client: HandlerContext['client'],
   value: string
@@ -126,8 +126,8 @@ export const REPO_HANDLERS: Record<string, CommandHandler> = {
       throw new RuntimeClientError(
         'incompatible_runtime',
         visibility === undefined
-          ? 'This Orca host does not support per-repo browser profiles. Update Orca on that host.'
-          : 'This Orca host does not support per-repo browser profiles, so only the worktree visibility was saved. Update Orca on that host.'
+          ? 'This 0tan host does not support per-repo browser profiles. Update 0tan on that host.'
+          : 'This 0tan host does not support per-repo browser profiles, so only the worktree visibility was saved. Update 0tan on that host.'
       )
     }
     printResult(result, json, formatRepoShow)

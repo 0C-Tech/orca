@@ -19,7 +19,7 @@ const STATE_WORDS: Record<OrchestrationSessionWorkerState, string> = {
   unverifiable: 'out of contact'
 }
 
-/** One line, at most 120 characters; nothing in it reads as Orca's own brackets, quotes or code. */
+/** One line, at most 120 characters; nothing in it reads as 0tan's own brackets, quotes or code. */
 export function cleanBotWorkText(text: string): string {
   return sliceAtCodeUnitLimit(text.replace(/[[\]`"\s]+/g, ' ').trim(), 120)
 }
@@ -28,7 +28,7 @@ export function botWorkTurnNote({ row, worker, workspace }: BotWorkCheck): strin
   const send = (dispatchId: string) =>
     `\`${BOT_ORCA_CLI} orchestration send --to dispatch:${dispatchId}\``
   if (!worker) {
-    return `[Orca: this conversation's code work belongs to worker dispatch:${row.dispatchId}, whose state can't be read now. Send follow-ups on this work to it with ${send(row.dispatchId)}; a new, unrelated request may start a new worker.]`
+    return `[0tan: this conversation's code work belongs to worker dispatch:${row.dispatchId}, whose state can't be read now. Send follow-ups on this work to it with ${send(row.dispatchId)}; a new, unrelated request may start a new worker.]`
   }
   const where = workspace ? ` in ${cleanBotWorkText(workspace.name)}` : ''
   const on = worker.hostName ? ` on ${cleanBotWorkText(worker.hostName)}` : ''
@@ -38,7 +38,7 @@ export function botWorkTurnNote({ row, worker, workspace }: BotWorkCheck): strin
     const worktree = worker.worktreeId
       ? ` --worktree ${quotePosixShellUnlessPlain(`id:${worker.worktreeId}`)}`
       : ''
-    return `[Orca: this conversation's code work belongs to ${who}. Its server takes no follow-ups for it, so start a new worker in its workspace: \`${BOT_ORCA_CLI} orchestration worker-start --on ${quotePosixDoubleQuotedUnlessPlain(cleanBotWorkText(worker.hostName ?? worker.host))}${worktree} --spec '...'\`.]`
+    return `[0tan: this conversation's code work belongs to ${who}. Its server takes no follow-ups for it, so start a new worker in its workspace: \`${BOT_ORCA_CLI} orchestration worker-start --on ${quotePosixDoubleQuotedUnlessPlain(cleanBotWorkText(worker.hostName ?? worker.host))}${worktree} --spec '...'\`.]`
   }
-  return `[Orca: this conversation's code work belongs to ${who}. Send follow-ups on this work to it with ${send(worker.dispatchId)}; a new, unrelated request may start a new worker.]`
+  return `[0tan: this conversation's code work belongs to ${who}. Send follow-ups on this work to it with ${send(worker.dispatchId)}; a new, unrelated request may start a new worker.]`
 }

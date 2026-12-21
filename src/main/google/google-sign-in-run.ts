@@ -47,7 +47,7 @@ import { getRuntimeDesktopSurface } from '../runtime/construction/runtime-deskto
 export const GOOGLE_SIGN_IN_TTL_MS = 5 * 60_000
 
 export const NO_GOOGLE_CLIENT =
-  'Add your team’s Google client first, in Orca, from its Desktop app client file.'
+  'Add your team’s Google client first, in 0tan, from its Desktop app client file.'
 
 export type GoogleSignInDeps = {
   http: GoogleHttp
@@ -204,7 +204,7 @@ export async function runGoogleSignIn(
               kind: 'stray',
               message: translate(
                 'bots.google.callback.notForThisOrca',
-                'This sign-in isn’t for this Orca. Return to Orca and try again.'
+                'This sign-in isn’t for this 0tan. Return to 0tan and try again.'
               )
             }
           }

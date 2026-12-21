@@ -54,7 +54,7 @@ function getConfigPath(): string {
 }
 
 const UNMERGEABLE_CONFIG_DETAIL =
-  "Could not add Orca's [[hooks]] without making Kimi config.toml invalid. Remove the inline `hooks = [...]` line from config.toml or convert it to [[hooks]] tables, then restart Orca."
+  "Could not add 0tan's [[hooks]] without making Kimi config.toml invalid. Remove the inline `hooks = [...]` line from config.toml or convert it to [[hooks]] tables, then restart 0tan."
 
 // Kimi uses cmd.exe on Windows and sh elsewhere; Git Bash is only for its Shell tool.
 const POSIX_SCRIPT_FILE_NAME = 'kimi-hook.sh'
@@ -80,7 +80,7 @@ function getManagedScript(target: 'local' | 'posix' = 'local'): string {
     return [
       '@echo off',
       'setlocal DisableDelayedExpansion',
-      // Refresh endpoint credentials for PTYs surviving an Orca restart.
+      // Refresh endpoint credentials for PTYs surviving a 0tan restart.
       WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
       ...buildWindowsHookEnvironmentGuardLines(),
       buildWindowsAgentHookCurlPostCommand('kimi'),
@@ -92,7 +92,7 @@ function getManagedScript(target: 'local' | 'posix' = 'local'): string {
     '#!/bin/sh',
     ...buildPosixHookPayloadCapture(),
     ...buildPosixHookSpoolLines('kimi'),
-    // Refresh endpoint credentials for PTYs surviving an Orca restart.
+    // Refresh endpoint credentials for PTYs surviving a 0tan restart.
     'if [ -n "$ORCA_AGENT_HOOK_ENDPOINT" ] && [ -r "$ORCA_AGENT_HOOK_ENDPOINT" ]; then',
     '  . "$ORCA_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',
     'fi',

@@ -32,9 +32,9 @@ export type MobileRelayHost = {
   /** This desktop's own WSL host, by its distro: the only kind a paired desktop/web client reaches. */
   wsl?: {
     distro: string
-    /** Its Orca predates relayed desktop/web clients: they can't open it until it updates. */
+    /** Its 0tan predates relayed desktop/web clients: they can't open it until it updates. */
     clientsNeedUpdate?: true
-    /** Orca stopped it idle: a person's own call wakes it, so clients follow it automatically
+    /** 0tan stopped it idle: a person's own call wakes it, so clients follow it automatically
      *  (streams, bot reads) only once it is awake again. */
     idle?: true
   }

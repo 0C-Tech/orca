@@ -63,7 +63,7 @@ export async function claudeUsesNonSubscriptionAuth(
     if (name !== 'ANTHROPIC_API_KEY') {
       return isSet(value)
     }
-    // Claude skips an env API key the user declined; Orca's launches apply the same rule.
+    // Claude skips an env API key the user declined; 0tan's launches apply the same rule.
     const env = await withoutRejectedClaudeApiKey({ ...configEnv, ANTHROPIC_API_KEY: value })
     return isSet(env.ANTHROPIC_API_KEY)
   }

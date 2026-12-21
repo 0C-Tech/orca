@@ -83,7 +83,7 @@ async function awaitBounded<T>(
   }
 }
 
-/** Precedence: inherited Go-usable proxy env > Orca Settings proxy > OS system proxy (Chromium session). */
+/** Precedence: inherited Go-usable proxy env > 0tan Settings proxy > OS system proxy (Chromium session). */
 export async function resolveConfiguredOrSystemProxyEnv(
   env: NodeJS.ProcessEnv | undefined,
   options: {

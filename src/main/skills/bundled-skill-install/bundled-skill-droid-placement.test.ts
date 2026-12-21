@@ -20,7 +20,7 @@ const droidSkill = (root: string) => join(root, '.factory', 'skills', NAME)
 afterEach(removeSkillHomes)
 
 describe('Droid bundled skill placement', () => {
-  it("retires Orca's former <repo>/.factory/skills link on a project install", async () => {
+  it("retires 0tan's former <repo>/.factory/skills link on a project install", async () => {
     const home = await makeSkillHome()
     const workspace = join(home.root, 'repo')
     const shared = join(workspace, '.agents', 'skills', NAME)

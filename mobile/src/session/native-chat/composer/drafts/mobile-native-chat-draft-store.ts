@@ -92,7 +92,7 @@ export function restoreMobileNativeChatPickedSkills(
   saveMobileNativeChatDraft(draftKey, 'deferred')
 }
 
-/** A later pick of Orca's same-named command row decides the send, as on desktop. */
+/** A later pick of 0tan's same-named command row decides the send, as on desktop. */
 export function forgetMobileNativeChatSkillOrigin(draftKey: string, token: string): void {
   const current = drafts.get(draftKey)
   if (current?.skillOrigin !== token) {

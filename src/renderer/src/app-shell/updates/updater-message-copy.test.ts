@@ -28,20 +28,20 @@ Object.assign(
 const SENT_ENGLISH: [UpdaterFailureCode, string][] = [
   [
     'restartToInstallFailedMac',
-    'Could not restart to install the update. Quit and reopen Orca, then try again.'
+    'Could not restart to install the update. Quit and reopen 0tan, then try again.'
   ],
-  ['installerStartFailed', 'Could not start the update installer. Orca remains open.'],
+  ['installerStartFailed', 'Could not start the update installer. 0tan remains open.'],
   [
     'runningInstancesCheckFailed',
-    'Could not check for other running Orca instances. Orca remains open. Try again. If the check keeps failing, close the other Orca instances and background orca serve servers, then quit Orca to let the update install on exit. Reopen Orca afterwards.'
+    'Could not check for other running 0tan instances. 0tan remains open. Try again. If the check keeps failing, close the other 0tan instances and background orca serve servers, then quit 0tan to let the update install on exit. Reopen 0tan afterwards.'
   ],
   [
     'serveRestartPrepareFailed',
-    'Could not prepare the supervised server restart. Orca remains running.'
+    'Could not prepare the supervised server restart. 0tan remains running.'
   ],
   [
     'serveNotSupervised',
-    'This orca serve process was not started by an update-capable supervisor. Keep it running and update Orca through its service manager.'
+    'This orca serve process was not started by an update-capable supervisor. Keep it running and update 0tan through its service manager.'
   ],
   [
     'serveUpdateIncomplete',

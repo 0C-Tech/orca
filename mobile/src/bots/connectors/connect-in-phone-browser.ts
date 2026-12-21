@@ -1,6 +1,6 @@
-// A sign-in nothing could show in Orca's browser (a host with no browser of its own, and no paired computer
+// A sign-in nothing could show in 0tan's browser (a host with no browser of its own, and no paired computer
 // showing it here) opens in this phone's browser instead, on a host that takes it back from here: Linear's
-// and GitHub's through "Open Orca"'s link, which this phone hands to that host to redeem; Google's by paste.
+// and GitHub's through "Open 0tan"'s link, which this phone hands to that host to redeem; Google's by paste.
 import { useState } from 'react'
 import { CONNECTOR_SIGN_IN_ON_PHONE_RUNTIME_CAPABILITY } from '../../../../src/shared/bot-runtime-capabilities'
 import { CONNECTOR_CONNECT_CODE_PATTERN } from '../../../../src/shared/connectors/connector-return-link-url'
@@ -19,7 +19,7 @@ import {
 } from './connector-return-link'
 import type { ConnectAsk } from './use-phone-connect-trip'
 
-/** The trip again with its page in this phone's browser: "Open Orca" brings its link back to this
+/** The trip again with its page in this phone's browser: "Open 0tan" brings its link back to this
  *  phone, which hands it to the host to redeem as its own account, as the desktop does. */
 async function beginConnectHere(
   client: RpcClient,
@@ -132,7 +132,7 @@ async function beginConnectHere(
   }
 }
 
-/** The host supports phone sign-in, but this Orca Mobile shell predates connector return-link forwarding. */
+/** The host supports phone sign-in, but this 0tan Mobile shell predates connector return-link forwarding. */
 export const CONNECT_UPDATE_MOBILE = 'update_mobile'
 
 /** The sign-in moved to this phone's browser, on a host that takes it back from here; null keeps not-routed. */
@@ -153,7 +153,7 @@ export async function signInHere(
   if (!connectorReturnReachesTrip()) {
     return { ok: false, error: CONNECT_UPDATE_MOBILE }
   }
-  // A new trip without the host's loopback, which replaces the one started for Orca's browser.
+  // A new trip without the host's loopback, which replaces the one started for 0tan's browser.
   const started = await beginConnectHere(client, ask.source, ask.switchAccount, current)
   if (!started.ok) {
     return started

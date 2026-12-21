@@ -91,7 +91,7 @@ export function useGitHubInstallDismiss(record: GitHubInstallRecord): {
     void attempt.then(clear, clear)
   }
   const dismiss = (): void => {
-    // An Orca sign-in started by this setup still needs its continuation in the pill.
+    // A 0tan sign-in started by this setup still needs its continuation in the pill.
     if (waiting || connecting || signInOwner.current?.bot === bot) {
       minimizeGitHubInstall()
     } else {
@@ -101,7 +101,7 @@ export function useGitHubInstallDismiss(record: GitHubInstallRecord): {
   return { dismiss, onSignInStart }
 }
 
-/** The setup's trips to GitHub's install page, kept in its saved record; Orca's browser minimizes it. */
+/** The setup's trips to GitHub's install page, kept in its saved record; 0tan's browser minimizes it. */
 export function useGitHubInstallTrip(record: GitHubInstallRecord): GitHubInstallTrip {
   return {
     bot: record.bot,

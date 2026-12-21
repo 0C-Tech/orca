@@ -18,7 +18,7 @@ search（自然语言找能力） → get_details（看参数 schema） → use�
 
 ## 0. 先确认连接
 
-没有 `0c-erp` 工具时，如实告诉用户：本机 Orca 还没配置/启用 MCP server「0c-erp」（host 级配置）。
+没有 `0c-erp` 工具时，如实告诉用户：本机 0tan 还没配置/启用 MCP server「0c-erp」（host 级配置）。
 地址由客户端打包时的环境决定（`test` → `https://test-hx.0tan.com/api/metadata/mcp`，`prod` → `https://hx.0tan.com/api/metadata/mcp`），
 客户端没有地址设置项；header 用用户本人的 `Authorization: SK …` 或登录 JWT `Bearer …`，并带 `X-0C-Client: erx`。
 **不要**自己拼 HTTP 请求绕过 MCP。

@@ -7,7 +7,7 @@ import * as childState from '../session/children/acp-structured-child'
 import { isAcpEditInsideScratchFolder } from './acp-scratch-edit-approval'
 import type { AcpStructuredPrompts } from './acp-structured-prompts'
 
-/** A chat's permission answers: none while nobody can answer, Orca's own in full access (and scratch edits in accept-edits), else the person's. */
+/** A chat's permission answers: none while nobody can answer, 0tan's own in full access (and scratch edits in accept-edits), else the person's. */
 export function acpStructuredPermissionHandler(
   session: () => childState.AcpStructuredChild | null,
   _spec: AcpLaunchSpec,

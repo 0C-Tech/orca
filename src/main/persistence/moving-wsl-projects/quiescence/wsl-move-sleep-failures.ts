@@ -1,6 +1,6 @@
 /**
  * The workspaces a move's Sleep left awake. Saved rows can outlive their worktree (a checkout
- * deleted outside Orca), and Sleep cannot find one; it is skipped only when nothing of it is left to
+ * deleted outside 0tan), and Sleep cannot find one; it is skipped only when nothing of it is left to
  * pause: Git does not list it, no terminal of it still runs, and its folder is gone or holds no
  * `.git` (a leftover or recreated empty folder, #61856).
  */

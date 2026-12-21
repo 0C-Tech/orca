@@ -27,7 +27,7 @@ const DEFAULT_ARCH_LAYOUTS = [
 ]
 
 const REQUIRED_UNPACKED_FILES = [
-  'Orca.exe',
+  '0tan.exe',
   'resources/bin/orca.exe',
   'resources/bin/orca-agent-hook.exe',
   'resources/bin/orca-terminal-host.exe',
@@ -207,8 +207,8 @@ export function runWindowsSigningPreflight({
     }
 
     const listedRelPaths = readSigningList(listPath)
-    if (!listedRelPaths.includes('Orca.exe')) {
-      errors.push(`[${arch}] inner-signing-list-${arch}.txt does not include Orca.exe`)
+    if (!listedRelPaths.includes('0tan.exe')) {
+      errors.push(`[${arch}] inner-signing-list-${arch}.txt does not include 0tan.exe`)
     }
     if (!listedRelPaths.some((p) => p.endsWith('conpty_console_list.node'))) {
       errors.push(

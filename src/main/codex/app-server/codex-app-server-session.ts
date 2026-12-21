@@ -66,7 +66,7 @@ export type CodexAppServerRpc = {
 
 const CODEX_APP_SERVER_KILL_SITE = 'codex-app-server-session'
 
-/** Runs a bounded JSONL session; the POSIX supervisor also stops its group if Orca dies. */
+/** Runs a bounded JSONL session; the POSIX supervisor also stops its group if 0tan dies. */
 export async function runCodexAppServerSession<T>(
   invocation: CodexAppServerInvocation,
   body: (rpc: CodexAppServerRpc) => Promise<T>,
@@ -292,7 +292,7 @@ async function runCodexAppServerSessionOnce<T>(
   try {
     const session = async (): Promise<T> => {
       const initializeResult = await requestRpc('initialize', {
-        clientInfo: { name: 'orca_desktop', title: 'Orca', version: '0.0.0' },
+        clientInfo: { name: 'orca_desktop', title: '0tan', version: '0.0.0' },
         ...(invocation.experimentalApi ? { capabilities: { experimentalApi: true } } : {})
       })
       notify('initialized')

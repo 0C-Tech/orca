@@ -22,14 +22,14 @@ import { isReverseLookupUnavailable } from '../../agent-hooks/identity/agent-ide
 export type ResolvedAgentConversation =
   | {
       kind: 'chat'
-      /** The conversation's /clear root, the ID Copy Orca Session ID copies. */
+      /** The conversation's /clear root, the ID Copy 0tan Session ID copies. */
       orcaSessionId: OrcaSessionId
       record: AgentSessionConversationView
       store: AgentSessionRecordReader
     }
   | { kind: 'terminal'; orcaSessionId: OrcaSessionId }
 
-/** One Orca session ID to the conversation it names on this host: chats first, from the chat
+/** One 0tan session ID to the conversation it names on this host: chats first, from the chat
  *  store alone, then this host's terminal agent ids. Resolution reads records only; it never
  *  needs, starts or wakes a running agent. */
 export async function resolveAgentConversation(
@@ -50,7 +50,7 @@ export async function resolveAgentConversation(
       .openAgentSessionRecordStore()
       .then(conversationRecordReader)
       .catch(() => null))
-  // A provider's own id is matched as typed; only Orca IDs are respelled.
+  // A provider's own id is matched as typed; only 0tan IDs are respelled.
   const asTyped = store ? lookupOrcaAgentSession(store, text) : null
   if (asTyped?.kind === 'provider-id') {
     throw providerIdRefusal(text, [asTyped.orcaSessionId], store)
@@ -72,16 +72,16 @@ export async function resolveAgentConversation(
     if (known === undefined) {
       throw new AgentConversationRefusal(
         CODES.unavailable,
-        `Orca can't look up terminal agent IDs right now, so it can't tell whether agent ${id} runs here. Try again in a moment.`
+        `0tan can't look up terminal agent IDs right now, so it can't tell whether agent ${id} runs here. Try again in a moment.`
       )
     }
   }
-  // A provider's own id (a bare UUID can also pass as an Orca ID) gets the ID to use instead.
+  // A provider's own id (a bare UUID can also pass as a 0tan ID) gets the ID to use instead.
   const linked = text ? await agentHookServer.terminalAgentIdsOfProviderSession(text) : []
   if (linked === undefined) {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Orca can't look up agent IDs right now, so it can't tell whether ${text} names an agent here. Try again in a moment.`
+      `0tan can't look up agent IDs right now, so it can't tell whether ${text} names an agent here. Try again in a moment.`
     )
   }
   if (isReverseLookupUnavailable(linked)) {
@@ -89,7 +89,7 @@ export async function resolveAgentConversation(
     // says nothing about whether the agent exists or where.
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Orca can't tell what ${text} names: no agent here has that ID, and this identity file can't look up provider conversation ids in the current version. Copy the agent's ID with Copy Orca Session ID, or find it with \`orca agent list\`.`
+      `0tan can't tell what ${text} names: no agent here has that ID, and this identity file can't look up provider conversation ids in the current version. Copy the agent's ID with Copy 0tan Session ID, or find it with \`orca agent list\`.`
     )
   }
   if (Array.isArray(linked) && linked.length > 0) {
@@ -98,15 +98,15 @@ export async function resolveAgentConversation(
   throw id
     ? new AgentConversationRefusal(
         CODES.unknown,
-        `No agent ${text} on this Orca. If it runs on another host, run this there or add \`--environment <host>\`.`
+        `No agent ${text} on this 0tan. If it runs on another host, run this there or add \`--environment <host>\`.`
       )
     : new AgentConversationRefusal(
         CODES.invalidId,
-        `${text || 'That'} is not an Orca session ID. Find agents' IDs with \`orca agent list\`, or copy one with Copy Orca Session ID.`
+        `${text || 'That'} is not a 0tan session ID. Find agents' IDs with \`orca agent list\`, or copy one with Copy 0tan Session ID.`
       )
 }
 
-/** The Orca ID `text` spells: an `orca_session_id:` address or a bare ID. Older IDs spell their
+/** The 0tan ID `text` spells: an `orca_session_id:` address or a bare ID. Older IDs spell their
  *  UUID with underscores, so a hyphenated legacy `<agent>_<uuid>` is respelled to match. */
 function orcaSessionIdOf(text: string): OrcaSessionId | null {
   const bare = (
@@ -135,6 +135,6 @@ function providerIdRefusal(
   )
   return new AgentConversationRefusal(
     CODES.providerId,
-    `${given} is the agent's own conversation id, not its Orca session ID. Address it as ${addresses.join(' or ')}.`
+    `${given} is the agent's own conversation id, not its 0tan session ID. Address it as ${addresses.join(' or ')}.`
   )
 }

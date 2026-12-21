@@ -17,7 +17,7 @@ const { darkBuildDefines } = require('../../../dark-build-switches.cjs')
 export const ORCAD_ENTRY_POINT = 'src/main/orcad/main.ts'
 export const ORCAD_LAUNCHER_ENTRY_POINT = 'src/main/orcad/launcher.ts'
 export const ORCAD_SERVER_BUILD_TARGET = 'node24'
-// Host entry points must load before Orca selects its bundled runtime.
+// Host entry points must load before 0tan selects its bundled runtime.
 const ORCAD_COMPAT_BUILD_TARGET = 'node18'
 export const ORCAD_CHILD_ENTRY_POINTS = {
   environmentStore:

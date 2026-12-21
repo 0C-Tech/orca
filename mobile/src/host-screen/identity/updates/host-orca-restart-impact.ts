@@ -35,7 +35,7 @@ export function restartImpactShown(
   shown: HostOrcaRestartImpact | null,
   next: Exclude<HostOrcaRestartImpact, { state: 'loading' }>
 ): boolean {
-  // An unknown confirm already warned that what Orca runs itself stops.
+  // An unknown confirm already warned that what 0tan runs itself stops.
   if (shown?.state === 'unknown') {
     return true
   }

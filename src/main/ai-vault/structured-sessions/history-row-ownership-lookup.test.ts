@@ -43,7 +43,7 @@ describe('parseResumeInvocations at the `--` terminator', () => {
     ['claude', '--continue'],
     ['grok', '-c'],
     ['devin', '--resume']
-  ] as const)('reads an Orca-launched %s prompt %s as the prompt', (agent, prompt) => {
+  ] as const)('reads a 0tan-launched %s prompt %s as the prompt', (agent, prompt) => {
     for (const shell of ['posix', 'powershell', 'cmd'] as const) {
       const plan = buildAgentStartupPlan({
         agent,

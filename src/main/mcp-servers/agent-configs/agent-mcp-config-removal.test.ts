@@ -75,7 +75,7 @@ beforeEach(() => {
   )
   write(
     '.cursor/mcp.json',
-    '{ "mcpServers": { "cur": { "url": "https://cur.dev/mcp" }, "orca-linear": { "command": "/Applications/Orca.app/Contents/Resources/bin/orca", "args": ["mcp", "connect", "linear"] } } }'
+    '{ "mcpServers": { "cur": { "url": "https://cur.dev/mcp" }, "orca-linear": { "command": "/Applications/0tan.app/Contents/Resources/bin/orca", "args": ["mcp", "connect", "linear"] } } }'
   )
   write(
     '.factory/mcp.json',
@@ -89,7 +89,7 @@ afterEach(() => {
 })
 
 describe('agent MCP config discovery and move', () => {
-  it('lists every agent’s own servers, merged by name and URL, without Orca’s own entries', async () => {
+  it('lists every agent’s own servers, merged by name and URL, without 0tan’s own entries', async () => {
     const found = await discoverAgentMcpServers(context(), (path) => path.startsWith('/orca-data/'))
     expect(
       found.map((row) => [
@@ -129,7 +129,7 @@ describe('agent MCP config discovery and move', () => {
       )
     profile('same', '')
     profile('edited', ', "headers": { "Authorization": "Bearer mine" }')
-    // Orca never launches Gemini CLI with its list, so Gemini keeps its copy.
+    // 0tan never launches Gemini CLI with its list, so Gemini keeps its copy.
     const gemini = `{ "mcpServers": { "github": { "httpUrl": "${GITHUB}" } } }`
     write('.gemini/settings.json', gemini)
     const host: AgentMcpImportHost = {
@@ -195,7 +195,7 @@ describe('agent MCP config discovery and move', () => {
     expect(read('orca-data/claude-profiles/edited/home/.claude.json')).toContain('github')
   })
 
-  it('keeps an agent’s copy when Orca stops reaching that agent while Move adds the server', async () => {
+  it('keeps an agent’s copy when 0tan stops reaching that agent while Move adds the server', async () => {
     const reached = new Set(['cursor'])
     const host: AgentMcpImportHost = {
       context: context(),
@@ -208,7 +208,7 @@ describe('agent MCP config discovery and move', () => {
     const row = (await listAgentMcpServers(host)).find((found) => found.name === 'cur')!
     expect(row.removesFrom).toEqual(['cursor'])
 
-    // The user withdraws Orca from Cursor's file while the add is saving.
+    // The user withdraws 0tan from Cursor's file while the add is saving.
     await moveAgentMcpServer(host, row.key, async () => reached.delete('cursor'))
 
     expect(read('.cursor/mcp.json')).toBe(cursor)

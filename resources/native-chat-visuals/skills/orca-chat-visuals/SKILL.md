@@ -1,14 +1,14 @@
 ---
 name: orca-chat-visuals
-description: Show a chart, diagram, table, report or mockup inline in this Orca chat as an HTML
+description: Show a chart, diagram, table, report or mockup inline in this 0tan chat as an HTML
   page. Use when a visual would help the user understand your answer. Only available when the
   ORCA_CHAT_SCRATCH_DIR environment variable is set.
 user-invocable: false
 ---
 
-# Inline visuals in an Orca chat
+# Inline visuals in a 0tan chat
 
-Orca can show an HTML page inside your reply. Use one whenever a visual would make the answer
+0tan can show an HTML page inside your reply. Use one whenever a visual would make the answer
 clearer.
 
 ## Writing the page
@@ -22,7 +22,7 @@ clearer.
 - Inline your styles, scripts and data. Libraries and fonts may load only from cdn.jsdelivr.net,
   unpkg.com, cdnjs.cloudflare.com, esm.sh, fonts.googleapis.com and fonts.gstatic.com. The page
   can't make network requests.
-- For screenshots and other images, name the file by path and Orca fills in the bytes when it shows
+- For screenshots and other images, name the file by path and 0tan fills in the bytes when it shows
   the page: `<img src="shot.png">`, `background: url('shots/bg.jpg')`. Relative paths resolve in the
   `ORCA_CHAT_SCRATCH_DIR` folder; absolute paths, `file://` URLs and `C:\...` paths work too. In a
   `<script>`, only `file://` URLs are filled in (`'file:///abs/path/shot.png'`). Never base64-encode
@@ -36,19 +36,19 @@ clearer.
 - `<audio>` and `<video>` elements can't load media here, even from `data:` URLs. To share a
   recording, save it as its own file in the `ORCA_CHAT_SCRATCH_DIR` folder (in the workspace only
   if the user wants it in the project) and give its path in your reply instead.
-- Don't size anything to the viewport height (`100vh`); Orca fits the frame to your content.
+- Don't size anything to the viewport height (`100vh`); 0tan fits the frame to your content.
 - The page is as wide as your reply, and its left edge lines up with your text. Don't add side
   padding, a max-width or centering to `html`, `body` or the outermost element, and don't wrap the
   page in an outer card or border.
 - If a box needs its own background (a mock of a screen, a panel that must stand apart), give it at
   least 16px of padding and `var(--radius)` corners.
-- Use Orca's theme variables for surfaces, text, and controls; pair hover `--accent` with
-  `--accent-foreground`. Scope fixed-palette CSS to its mockup. Orca updates tokens and
+- Use 0tan's theme variables for surfaces, text, and controls; pair hover `--accent` with
+  `--accent-foreground`. Scope fixed-palette CSS to its mockup. 0tan updates tokens and
   `color-scheme` live. Charts use `--chart-1` to `--chart-5`.
 - Make the saved HTML readable in an ordinary browser too: use paired fallback values such as
   `background:var(--background,#fff);color:var(--foreground,#171717)` for every theme-token use.
   Scripts reading chart colors need a fallback too: `getComputedStyle(document.documentElement)
-  .getPropertyValue('--chart-1').trim() || '#2563eb'`. Never redefine Orca's tokens on `:root`:
+  .getPropertyValue('--chart-1').trim() || '#2563eb'`. Never redefine 0tan's tokens on `:root`:
   those declarations would override the viewer's live theme. Use separate names for local colors.
 - Exposed tokens: `--background`, `--foreground`, `--card`, `--card-foreground`, `--popover`,
   `--popover-foreground`, `--primary`, `--primary-foreground`, `--secondary`,

@@ -37,7 +37,7 @@ describe('lookupWebSocketRoute', () => {
     setDefaultProxySessionResolver(null)
   })
 
-  it("uses Orca's proxy setting, honoring its bypass rules", async () => {
+  it("uses 0tan's proxy setting, honoring its bypass rules", async () => {
     setNetworkProxySettingsSource(() => ({ httpProxyUrl: 'http://user:pw@corp.example:3128' }))
     expect(await proxyOf(RELAY_URL)).toBe('http://user:pw@corp.example:3128/')
 

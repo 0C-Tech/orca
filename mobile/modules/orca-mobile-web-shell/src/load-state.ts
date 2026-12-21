@@ -18,7 +18,7 @@ export type MobileWebShellFailureReason = (typeof MOBILE_WEB_SHELL_FAILURE_REASO
 export type MobileWebShellLoadState =
   | { state: 'loading' }
   | { state: 'ready' }
-  // reclaimed: the OS took the renderer while Orca was off screen or for memory (Android didCrash false), not the page failing.
+  // reclaimed: the OS took the renderer while 0tan was off screen or for memory (Android didCrash false), not the page failing.
   | { state: 'failed'; reason: MobileWebShellFailureReason; reclaimed?: true }
 
 // Check own properties: Zod shape reads would otherwise accept inherited reason as a native event.

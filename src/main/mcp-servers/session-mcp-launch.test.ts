@@ -102,7 +102,7 @@ describe('the MCP servers a chat launches with', () => {
     expect(await names('claude', 'repo-2::/work/docs')).toEqual(['linear', 'notion', 'sentry'])
     expect(await names('claude', 'folder:scratch')).toEqual(['linear', 'notion', 'sentry'])
 
-    // A server Orca holds the values for goes through the relay under the host's token, never a bot's.
+    // A server 0tan holds the values for goes through the relay under the host's token, never a bot's.
     const chat = await sessionMcpLaunchTools(null, session('claude', 'repo-2::/d'), '/d', {
       relay,
       hostFolder
@@ -262,7 +262,7 @@ describe('the MCP servers a chat launches with', () => {
       listRepos: () => [
         {
           id: 'repo-1',
-          displayName: 'Orca',
+          displayName: '0tan',
           path: '/work/orca',
           badgeColor: '#000000',
           addedAt: 0
@@ -279,7 +279,7 @@ describe('the MCP servers a chat launches with', () => {
       listProjects: () => [
         {
           id: 'proj-1',
-          displayName: 'Orca Project',
+          displayName: '0tan Project',
           badgeColor: '#000000',
           sourceRepoIds: ['repo-1'],
           createdAt: 0,

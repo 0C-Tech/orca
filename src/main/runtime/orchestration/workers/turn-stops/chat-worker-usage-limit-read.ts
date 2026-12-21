@@ -1,8 +1,8 @@
 import { getStructuredAgentSessionHost } from '../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 
-/** A chat worker's usage-limit stop as Orca's automatic continue sees it. */
+/** A chat worker's usage-limit stop as 0tan's automatic continue sees it. */
 export type ChatWorkerUsageLimit = {
-  /** Orca still continues the chat by itself. */
+  /** 0tan still continues the chat by itself. */
   continues: boolean
   resetsAt?: number
   /** When it continues; absent while it waits for its account to show room. */
@@ -11,14 +11,14 @@ export type ChatWorkerUsageLimit = {
   cancelled?: true
 }
 
-/** What a report carries of a limit. `stalledSince`: Orca's promised continue never came; when it stopped. */
+/** What a report carries of a limit. `stalledSince`: 0tan's promised continue never came; when it stopped. */
 export type UsageLimitFacts = Partial<ChatWorkerUsageLimit> & {
   stalledSince?: number
-  /** When the first escalation said Orca would continue it. */
+  /** When the first escalation said 0tan would continue it. */
   promisedAt?: number
-  /** When the next reminder is due if Orca's planned continue never comes. */
+  /** When the next reminder is due if 0tan's planned continue never comes. */
   remindAt?: number
-  /** Orca may still continue it but could not say when. */
+  /** 0tan may still continue it but could not say when. */
   unconfirmed?: true
 }
 

@@ -12,7 +12,7 @@ import type { Translate } from '../../../i18n/mobile-i18n'
 export function mobileMcpSourceLabel(source: string, t: Translate): string {
   switch (source) {
     case 'orca':
-      return 'Orca'
+      return '0tan'
     case 'claudeai':
       return 'claude.ai'
     case 'project':
@@ -31,7 +31,7 @@ export function mobileMcpSourceLabel(source: string, t: Translate): string {
 }
 
 export function mobileMcpServerStatusLine(server: AgentSessionMcpServer, t: Translate): string {
-  // The chat keeps its launch copy of a server Orca changed until the next message restarts it.
+  // The chat keeps its launch copy of a server 0tan changed until the next message restarts it.
   if (server.orcaChange === 'removed') {
     return t('chat.mcp.status.orcaRemoved', 'Removed: restarts on next message')
   }
@@ -49,12 +49,12 @@ export function mobileMcpServerStatusLine(server: AgentSessionMcpServer, t: Tran
     case 'pending':
       return t('chat.mcp.status.pending', 'Connecting…')
     case 'needs-auth':
-      // Orca signs in to its own servers, from its MCP servers page.
+      // 0tan signs in to its own servers, from its MCP servers page.
       return server.canSignIn || server.source === ORCA_MCP_SOURCE
         ? t('chat.mcp.status.needsAuth', 'Needs sign-in')
         : t('chat.mcp.status.needsAuthAfterSend', 'Needs sign-in. Send a message to sign in here.')
     case 'failed':
-      // Orca's own check found it before the agent started, with the reason desktop gives.
+      // 0tan's own check found it before the agent started, with the reason desktop gives.
       if (server.orca && !server.error) {
         return server.orca.url === null
           ? t('chat.mcp.status.commandNotFound', 'Command not found')

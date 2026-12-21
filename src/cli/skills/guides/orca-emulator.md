@@ -1,7 +1,7 @@
 ---
 name: orca-emulator
 description: >-
-  iOS Simulator control from inside Orca, with the live device view in Orca's
+  iOS Simulator control from inside 0tan, with the live device view in 0tan's
   emulator pane. Use when driving a booted Apple Simulator on macOS: taps,
   gestures, typing, hardware buttons, rotation, and the accessibility tree, or
   when an iOS change needs simulator evidence. For an Android device or emulator
@@ -10,7 +10,7 @@ description: >-
 license: Apache-2.0
 ---
 
-# Orca Emulator (iOS)
+# 0tan Emulator (iOS)
 
 `ORCA` is a placeholder for the executable you resolved in the stub; substitute it before running.
 
@@ -24,7 +24,7 @@ unvalidated with the active device injected.
 device with `emulator_unsupported`. `tap`, `type`, `gesture`, `button`, `rotate`, `ax`, and
 `exec` work on both backends.
 
-Commands drive devices on the host that runs the Orca runtime. Simulators need that host to
+Commands drive devices on the host that runs the 0tan runtime. Simulators need that host to
 be a Mac, so a Linux `orca serve` or SSH host can drive only Android devices.
 
 ## Prerequisites
@@ -38,7 +38,7 @@ be a Mac, so a Linux `orca serve` or SSH host can drive only Android devices.
 - In a `pnpm dev` checkout, run `pnpm build:cli` before the first emulator command so the
   dev CLI shim reaches this worktree's runtime instead of a packaged install.
 
-Orca reports a clear error when the host is missing macOS or the Xcode tools.
+0tan reports a clear error when the host is missing macOS or the Xcode tools.
 
 ## Operations
 
@@ -83,7 +83,7 @@ and retry.
   element at its frame center: `x + width / 2`, `y + height / 2`.
 - `gesture` takes a JSON array of 2 to 64 touch points, or `{"points":[...]}`; one point
   object alone is rejected. Each point is `{"type":"begin","x":0.5,"y":0.8}` with `type`
-  `begin`, `move`, or `end`: send `begin`, then any `move` points, then `end`. Orca paces the
+  `begin`, `move`, or `end`: send `begin`, then any `move` points, then `end`. 0tan paces the
   points itself; there is no delay or duration field. An optional integer `edge` marks a system
   edge gesture: 0 none, 1 left, 2 top, 3 bottom, 4 right.
 - Prefer `tap` over `gesture` for a single tap. A separate gesture begin/end pair can be
@@ -91,13 +91,13 @@ and retry.
 - `type` accepts any text. Text that is not US keyboard text, or any text once the simulator's
   hardware keyboard is not U.S., goes through the simulator pasteboard and Cmd+V, so it needs an
   attached session and replaces the simulator's clipboard. Trailing newlines are still Enter.
-- While the pane has keyboard focus, Orca sets the simulator's hardware keyboard layout to the
+- While the pane has keyboard focus, 0tan sets the simulator's hardware keyboard layout to the
   Mac's current layout and restores it when the helper stops.
 - The pane and the CLI share one stream and one helper, so closing the pane can stop the
   stream.
-- Run `kill` when you are done. A helper left running holds the device until Orca quits.
+- Run `kill` when you are done. A helper left running holds the device until 0tan quits.
 - The iOS backend drives private simulator APIs, so an Xcode update can change its behavior.
-- While Xcode's Device Hub is running, the simulator drops Orca's touch and keyboard input, so
+- While Xcode's Device Hub is running, the simulator drops 0tan's touch and keyboard input, so
   `tap`, `type`, and `gesture` fail with `emulator_input_blocked`. Quit Device Hub, which shuts
   the simulator down, then attach again. If Device Hub must stay open, run
   `xcrun simctl spawn <udid> notifyutil -s com.apple.coredevice.dtuhidd.active 0` and

@@ -51,7 +51,7 @@ describe.skipIf(process.platform === 'win32')('after-install.sh permission harde
       mkdirSync(join(r, 'victim'))
       // chmod via execFileSync after mkdir: umask would otherwise clear the write bits under test.
       execFileSync('chmod', ['777', join(r, 'victim')])
-      symlinkSync(join(r, 'victim'), join(r, 'opt/Orca'))
+      symlinkSync(join(r, 'victim'), join(r, 'opt/0tan'))
     })
     expect(mode(join(root, 'victim'))).toBe(0o777)
   })
@@ -76,7 +76,7 @@ describe.skipIf(process.platform === 'win32')('after-install.sh permission harde
     })
     expect(mode(join(root, 'opt/orca/resources')) & 0o022).toBe(0)
     expect(mode(join(root, 'opt/orca/resources/loose-file')) & 0o022).toBe(0)
-    // Case-insensitive: on macOS dev machines the /opt/Orca candidate matches this opt/orca tree first.
+    // Case-insensitive: on macOS dev machines the /opt/0tan candidate matches this opt/orca tree first.
     expect(readlinkSync(join(root, 'usr/bin/orca-ide')).toLowerCase()).toBe(
       join(root, 'opt/orca/resources/bin/orca-ide').toLowerCase()
     )

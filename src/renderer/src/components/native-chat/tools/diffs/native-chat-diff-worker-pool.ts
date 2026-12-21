@@ -138,7 +138,7 @@ export function useNativeChatDiffHighlighterFailed(): boolean {
   )
 }
 
-/** Diffs tokenize only after Orca's highlighter loads, in the page or in the pool, whose workers also fill the page's shared highlighter. */
+/** Diffs tokenize only after 0tan's highlighter loads, in the page or in the pool, whose workers also fill the page's shared highlighter. */
 export function useNativeChatDiffHighlighterReady(): boolean {
   return useSyncExternalStore(subscribePierreHighlightsReady, isPierreHighlightsReady)
 }
@@ -150,7 +150,7 @@ export function warmNativeChatDiffHighlighter(path: string): void {
     return
   }
   warmed.add(language)
-  // In-page diffs share Orca's highlighter module, so it must be initialized before they tokenize.
+  // In-page diffs share 0tan's highlighter module, so it must be initialized before they tokenize.
   ensurePierreHighlightsLoaded()
     .then(() =>
       preloadHighlighter({

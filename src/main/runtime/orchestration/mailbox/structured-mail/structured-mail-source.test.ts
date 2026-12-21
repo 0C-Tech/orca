@@ -76,12 +76,12 @@ describe('structured mail conversation routing', () => {
     }
   )
 
-  it('keeps mail from an Orca-started Dispatch in Orca', () => {
+  it('keeps mail from a 0tan-started Dispatch in 0tan', () => {
     expect(deliveredAfter('failed')).toBe(false)
   })
 })
 
-it("sends the owner's answer to an item question a thread asked back to that thread, and only Orca's item mail", () => {
+it("sends the owner's answer to an item question a thread asked back to that thread, and only 0tan's item mail", () => {
   const db = new OrchestrationDb(':memory:')
   const asker = 'orca_session_id:11111111-1111-4111-8111-111111111111'
   const other = 'orca_session_id:22222222-2222-4222-8222-222222222222'
@@ -114,7 +114,7 @@ it("sends the owner's answer to an item question a thread asked back to that thr
     }
 
     expect(answersThere('orca:items', asker)).toBe(true)
-    // Another chat reading it, item mail no thread asked, and anyone else's payload stay in Orca.
+    // Another chat reading it, item mail no thread asked, and anyone else's payload stay in 0tan.
     expect(answersThere('orca:items', asker, other)).toBe(false)
     expect(answersThere('orca:items', undefined)).toBe(false)
     expect(answersThere(other, asker)).toBe(false)
@@ -210,8 +210,8 @@ describe('structured mail wake notes', () => {
   const threadPlace = 'Slack #release-check'
   const itemAnswer =
     "if this needs an answer, give it on the item with `orca bot item comment <n> --text '...'`, attaching any files with `--file <path>` on that comment."
-  const staysInOrca = `this mail did not come from ${threadPlace}, so your final message stays in Orca.`
-  const threadReply = `[Orca: your final message and \`orca bot reply\` (with any files) go to ${threadPlace}.]`
+  const staysInOrca = `this mail did not come from ${threadPlace}, so your final message stays in 0tan.`
+  const threadReply = `[0tan: your final message and \`orca bot reply\` (with any files) go to ${threadPlace}.]`
 
   afterEach(() => db?.close())
 
@@ -314,37 +314,37 @@ describe('structured mail wake notes', () => {
       () => itemMail('commented', readerSession),
       true,
       true,
-      `[Orca: ${itemAnswer} Your final message goes to ${threadPlace} with the outcome.]`
+      `[0tan: ${itemAnswer} Your final message goes to ${threadPlace} with the outcome.]`
     ],
     [
       'item mail on a bound chat without a thread ask',
       () => itemMail('commented'),
       true,
       false,
-      `[Orca: ${itemAnswer} This mail did not come from ${threadPlace}, so your final message stays in Orca.]`
+      `[0tan: ${itemAnswer} This mail did not come from ${threadPlace}, so your final message stays in 0tan.]`
     ],
     [
       'non-comment item mail (owner close) on an unbound chat',
       () => itemMail('status'),
       false,
       false,
-      `[Orca: ${itemAnswer}]`
+      `[0tan: ${itemAnswer}]`
     ],
     ['thread-routed peer answer mail', peerAnswer, true, true, threadReply],
     ['connector-started worker report', () => workerReport('connector'), true, true, threadReply],
     [
-      'Orca-started worker report on a bound chat',
+      '0tan-started worker report on a bound chat',
       () => workerReport(),
       true,
       false,
-      `[Agent mail. ${AGENT_STATUS_RULE}]\n[Orca: ${staysInOrca}]`
+      `[Agent mail. ${AGENT_STATUS_RULE}]\n[0tan: ${staysInOrca}]`
     ],
     [
       'peer agent mail on a bound chat',
       peerQuestion,
       true,
       false,
-      `[Agent mail. ${AGENT_STATUS_RULE}]\n[Orca: ${staysInOrca}]`
+      `[Agent mail. ${AGENT_STATUS_RULE}]\n[0tan: ${staysInOrca}]`
     ],
     [
       'peer agent mail on an unbound chat',

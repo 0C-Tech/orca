@@ -1,5 +1,5 @@
 #!/usr/bin/env npx tsx
-// Standalone E2EE WebSocket mock exposes desktop RPCs with fake data for mobile development without Orca.
+// Standalone E2EE WebSocket mock exposes desktop RPCs with fake data for mobile development without 0tan.
 import { WebSocketServer, type WebSocket } from 'ws'
 import { deriveSharedKey, e2eeDecrypt, e2eeEncrypt, type E2EEState } from './mock-server-encryption'
 import { loadOrCreateMockServerKeyPair } from './mock-server-key-pair'
@@ -126,7 +126,7 @@ wss.on('connection', (ws) => {
   })
 })
 
-console.log(`[mock] Orca mock server listening on ws://localhost:${PORT}`)
+console.log(`[mock] 0tan mock server listening on ws://localhost:${PORT}`)
 console.log(`[mock] Auth token: ${AUTH_TOKEN}`)
 console.log(`[mock] Server public key (base64): ${serverPublicKeyB64}`)
 console.log(

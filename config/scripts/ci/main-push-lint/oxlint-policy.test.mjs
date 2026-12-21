@@ -174,7 +174,7 @@ describe('main-push lint policy', { timeout: GIT_TEST_TIMEOUT_MS }, () => {
   })
 
   describe('keeps touched files the policy walk would skip', () => {
-    // As in Orca, where release/ is Git-ignored but files under worker/release/ are tracked.
+    // As in 0tan, where release/ is Git-ignored but files under worker/release/ are tracked.
     const setup = (config) => ({
       '.gitignore': 'release/\n',
       '.oxlintrc.json': config,

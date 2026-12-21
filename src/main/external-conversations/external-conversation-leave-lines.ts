@@ -14,7 +14,7 @@ import {
   type ExternalConversationLinkStore
 } from './external-conversation-links'
 
-/** The line Orca posts once the thread is left; never the agent's words. */
+/** The line 0tan posts once the thread is left; never the agent's words. */
 export const THREAD_LEFT_LINE = 'Left this thread. @mention the agent to bring it back.'
 
 // Waits between tries of a line the cloud didn't take; then the next watch or restart tries again.
@@ -181,7 +181,7 @@ export function leaveLines(deps: LeaveLinesDeps): LeaveLines {
       // Its answer goes first: the reply that carries it (looked up first, and a lookup that fails
       // is tried again), then the end that carries it or the end an owner's failed post holds, read
       // after that lookup so one that arrived meanwhile counts. Its acceptance wakes this; the waits
-      // cover a route that doesn't (Orca's /replies).
+      // cover a route that doesn't (0tan's /replies).
       const answering =
         owed(link, turnId) &&
         (await Promise.resolve(deps.answerPending?.(link, turnId)).then(
@@ -224,7 +224,7 @@ export function leaveLines(deps: LeaveLinesDeps): LeaveLines {
           conversation,
           turnId,
           text: THREAD_LEFT_LINE,
-          // Orca's own line, on no one's behalf: no bot hears it as a person's request.
+          // 0tan's own line, on no one's behalf: no bot hears it as a person's request.
           turnFor: 'none'
         },
         // An @mention during a retry's wait means it is no longer left.

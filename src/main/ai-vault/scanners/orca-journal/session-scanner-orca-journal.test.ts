@@ -45,7 +45,7 @@ import {
   seedJournalDb
 } from './session-scanner-orca-journal-seed.test-fixture'
 
-describe('Orca journal session scanner & search indexing', () => {
+describe('0tan journal session scanner & search indexing', () => {
   let root: string
 
   beforeEach(async () => {
@@ -207,7 +207,7 @@ describe('Orca journal session scanner & search indexing', () => {
     ])
   })
 
-  it('deduplicates against native Devin transcripts and prefers Orca journal over Cursor ACP metadata-only store.db', async () => {
+  it('deduplicates against native Devin transcripts and prefers 0tan journal over Cursor ACP metadata-only store.db', async () => {
     const roots = isolatedScanRoots(root)
     const worktreePath = join(root, 'repo-dedup')
     const nativeDevinId = 'devin-cli-transcript-1'
@@ -242,7 +242,7 @@ describe('Orca journal session scanner & search indexing', () => {
       })
     )
 
-    // Write a metadata-only Cursor ACP store.db alongside the Orca journal chat.
+    // Write a metadata-only Cursor ACP store.db alongside the 0tan journal chat.
     const cursorStoreDir = join(roots.cursorProjectsDir, 'acp-sessions', cursorAcpId)
     await mkdir(cursorStoreDir, { recursive: true })
     const cursorDb = new Database(join(cursorStoreDir, 'store.db'))
@@ -614,7 +614,7 @@ describe('Orca journal session scanner & search indexing', () => {
     }
   })
 
-  it('suppresses unowned and unprojected Orca journal hits before relay redaction strips filePath', async () => {
+  it('suppresses unowned and unprojected 0tan journal hits before relay redaction strips filePath', async () => {
     const dbPath = '/tmp/agent-sessions.sqlite'
     const journalPath = `${dbPath}#orca-journal:orca-mobile-deleted`
     const nativePath = '/tmp/.claude/projects/ws/native-1.jsonl'

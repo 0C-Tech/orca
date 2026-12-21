@@ -9,7 +9,7 @@ const OS_TONE: ChosenNotificationSound = { silent: false }
 
 /**
  * As for agent alerts, macOS mutes the banner and the window plays the chosen sound; a Focus that
- * may silence Orca mutes that sound too. Windows and Linux keep the OS tone: their per-app and DND
+ * may silence 0tan mutes that sound too. Windows and Linux keep the OS tone: their per-app and DND
  * muting can't be read.
  */
 export function resolveChosenNotificationSound(

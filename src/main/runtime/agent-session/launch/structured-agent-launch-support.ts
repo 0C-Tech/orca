@@ -101,7 +101,7 @@ export async function structuredAgentHostAlternativeReady(
 }
 
 /** Admission's answer in the workspace `cwd` names: only a too-old or unstartable binary, a workspace
- *  `cwd` the probe cannot enter, or, where Orca installs no release, a host program that cannot serve
+ *  `cwd` the probe cannot enter, or, where 0tan installs no release, a host program that cannot serve
  *  the chat keeps the terminal. A too-old release names itself, so a refusal can say which version
  *  chats need; an inaccessible `cwd` is flagged so the refusal blames the folder, not the agent. With
  *  `admitMissingCli`, a missing one is admitted: the start's cliMissing failure offers Install. */

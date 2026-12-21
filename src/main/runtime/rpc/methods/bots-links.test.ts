@@ -11,7 +11,7 @@ import { withTeamSharingOn } from '../../../bots/team-share/team-sharing-switch.
 
 type Context = Parameters<typeof list.handler>[1]
 
-/** The host's connector cloud over a fake Orca Cloud, through the real request and schema parsing. */
+/** The host's connector cloud over a fake 0tan Cloud, through the real request and schema parsing. */
 function host(answer: (method: string, path: string) => Response) {
   const calls: { method: string; path: string }[] = []
   const cloud = {
@@ -57,14 +57,14 @@ const linearLink = (workspaceId: string, userId: string) => ({
 afterEach(() => logins.clear.mockReset())
 
 describe('bots.links.* with team sharing off', () => {
-  it('refuses list and unlink without calling Orca Cloud', async () => {
+  it('refuses list and unlink without calling 0tan Cloud', async () => {
     const { calls, context } = host(() => json({ links: [] }))
     await expect(list.handler(undefined, context)).rejects.toThrow(
-      'Sharing with teammates is not on for this Orca account.'
+      'Sharing with teammates is not on for this 0tan account.'
     )
     await expect(
       unlink.handler({ source: 'slack', workspaceId: 'T1', userId: 'U1' }, context)
-    ).rejects.toThrow('Sharing with teammates is not on for this Orca account.')
+    ).rejects.toThrow('Sharing with teammates is not on for this 0tan account.')
     expect(calls).toEqual([])
   })
 })

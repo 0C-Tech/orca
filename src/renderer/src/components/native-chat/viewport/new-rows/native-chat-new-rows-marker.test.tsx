@@ -191,7 +191,7 @@ function watchedTurn() {
 }
 
 // Why: a browser pane's webview takes document focus without a blur while the window stays active,
-// so a reader working beside the chat in Orca is still watching it.
+// so a reader working beside the chat in 0tan is still watching it.
 it('keeps watching while focus sits in a browser pane in the same window, as rows stream', () => {
   const view = watchedTurn()
   const hasFocus = vi.spyOn(document, 'hasFocus').mockReturnValue(false)

@@ -52,7 +52,7 @@ type AutomationDetailProps = {
   onOpenRun: (run: AutomationRun) => void
   back: AutomationPageBack
   onShowAllRuns: () => void
-  /** Moves a row its host's Orca server now serves onto that server. */
+  /** Moves a row its host's 0tan server now serves onto that server. */
   onMigrate?: (automation: Automation) => void
   isMigrating?: boolean
 }
@@ -358,7 +358,7 @@ export function AutomationDetail({
         <DetailNotice>
           {t(
             'auto.components.automations.AutomationDetail.dbef8dc110',
-            'This SSH automation runs only while Orca can reach the SSH host. If reconnect needs interactive credentials or the host is unavailable, the run is recorded as skipped.'
+            'This SSH automation runs only while 0tan can reach the SSH host. If reconnect needs interactive credentials or the host is unavailable, the run is recorded as skipped.'
           )}
         </DetailNotice>
       ) : null}

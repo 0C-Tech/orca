@@ -7,7 +7,7 @@ index b773391f9645e157801aa6d6b1c10a08972fc5f3..f6852e5bdde5b91f1470a1c2a58bcde3
          this._array[i] = undefined;
        }
 +    } else if (newLength < this._length) {
-+      // Orca: release vacated tail references so shrunk scrollback buffers can be GC'd immediately.
++      // 0tan: release vacated tail references so shrunk scrollback buffers can be GC'd immediately.
 +      for (let i = newLength; i < this._length; i++) {
 +        this._array[this._getCyclicIndex(i)] = undefined;
 +      }
@@ -40,7 +40,7 @@ index b773391f9645e157801aa6d6b1c10a08972fc5f3..f6852e5bdde5b91f1470a1c2a58bcde3
      if (count > this._length) {
        count = this._length;
      }
-+    // Orca: release trimmed scrollback slots immediately (e.g. ED 3 / clear / Cmd+K).
++    // 0tan: release trimmed scrollback slots immediately (e.g. ED 3 / clear / Cmd+K).
 +    for (let i = 0; i < count; i++) {
 +      this._array[this._getCyclicIndex(i)] = undefined;
 +    }
@@ -56,7 +56,7 @@ index b3ad14ee041fac933a7f90bf66fe7985eef4beed..80699cbe254eef12987035541511d9b3
          }
        }
 +
-+      // Orca: re-compact scrollback lines after reflow/resize so unpacked or sliced
++      // 0tan: re-compact scrollback lines after reflow/resize so unpacked or sliced
 +      // lines do not retain full-width backing arrays.
 +      for (let i = 0; i < this.ybase; i++) {
 +        (this.lines.get(i) as BufferLine | undefined)?.compact();
@@ -1049,7 +1049,7 @@ index 3bd1f7e42df645b1a98af7feeb316784f06d754d..72b21a840d909c69635986953a154990
          }
        }
 +
-+      // Orca: compact the line that just scrolled off the viewport into scrollback.
++      // 0tan: compact the line that just scrolled off the viewport into scrollback.
 +      if (buffer.ybase > 0) {
 +        (buffer.lines.get(buffer.ybase - 1) as BufferLine | undefined)?.compact();
 +      }

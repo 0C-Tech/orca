@@ -15,7 +15,7 @@ import { journalItemOutputPreview } from './journal-stored-output'
  *  row with three maximum-length keys. */
 export const JOURNAL_PREVIEW_ITEM_MAX_BYTES = 96 * 1024
 
-/** The kinds a preview covers: every kind but Orca's cards, which have no preview. */
+/** The kinds a preview covers: every kind but 0tan's cards, which have no preview. */
 export type JournalPreviewKind = Exclude<
   AgentJournalItemBody['kind'],
   AgentJournalOrcaCardItem['kind']
@@ -143,7 +143,7 @@ function skeletonBody(body: AgentJournalItemBody): AgentJournalItemBody {
     case 'bot-item-note':
     case 'tool-added':
     case 'wait-ended':
-      // Orca's cards have no preview: `JournalItemKindsSelection` keeps them out of preview visits.
+      // 0tan's cards have no preview: `JournalItemKindsSelection` keeps them out of preview visits.
       return body
   }
 }

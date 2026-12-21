@@ -80,7 +80,7 @@ afterEach(() => {
 })
 
 describe('Delete with Descendants', () => {
-  // Orca places lineage children in sibling directories, so only lineage relates these rows.
+  // 0tan places lineage children in sibling directories, so only lineage relates these rows.
   const parent = makeTarget('parent', '/ws/parent')
   const child = makeTarget('child-with-long-id', '/ws/child-with-long-id')
   const grandchild = makeTarget('grandchild-with-longest-id', '/ws/grandchild-with-longest-id')

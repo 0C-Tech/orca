@@ -68,7 +68,7 @@ afterEach(() => {
 })
 
 describe('Antigravity startup hook refresh', () => {
-  it('refreshes an existing script without writing config that has no Orca commands', async () => {
+  it('refreshes an existing script without writing config that has no 0tan commands', async () => {
     seed('{ "orca-status": { "Stop": [{"command":"echo user"}] }, "other": 1 }\n')
     const scriptPath = join(
       home.dir,
@@ -146,7 +146,7 @@ describe('Antigravity startup hook refresh', () => {
     })
 
     await expect(new AntigravityHookService().refreshManagedScripts()).rejects.toThrow(
-      'changed while Orca was updating it'
+      'changed while 0tan was updating it'
     )
 
     expect(readFileSync(configPath(), 'utf8')).toBe('{ "user saved": "newer configuration" }\n')
@@ -189,7 +189,7 @@ describe('Antigravity startup hook refresh', () => {
     Object.defineProperty(process, 'platform', { configurable: true, value: 'win32' })
     try {
       const service = new AntigravityHookService()
-      service.setWindowsRuntimePathProvider(async () => 'C:\\Orca\\Orca.exe')
+      service.setWindowsRuntimePathProvider(async () => 'C:\\0tan\\0tan.exe')
       expect((await service.install()).state).toBe('installed')
 
       const installed = JSON.parse(readFileSync(configPath(), 'utf8'))
@@ -486,7 +486,7 @@ describe('Antigravity startup hook refresh', () => {
     Object.defineProperty(process, 'platform', { configurable: true, value: 'win32' })
     try {
       const service = new AntigravityHookService()
-      service.setWindowsRuntimePathProvider(async () => 'C:\\Orca\\Orca.exe')
+      service.setWindowsRuntimePathProvider(async () => 'C:\\0tan\\0tan.exe')
       expect((await service.install()).state).toBe('installed')
       const current = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
       const preCmd = JSON.stringify(current.PreInvocation[0].command)
@@ -544,7 +544,7 @@ describe('Antigravity startup hook refresh', () => {
 
   it('ignores user hooks with custom args, skips null array entries on refresh, and follows raw key order for repeated mixed-case Command/Timeout', async () => {
     const service = new AntigravityHookService()
-    // 1. Nested user hook with stale Orca launcher path + custom args must NOT be treated as managed.
+    // 1. Nested user hook with stale 0tan launcher path + custom args must NOT be treated as managed.
     seed(
       `{"orca-status":{"PreToolUse":[{"matcher":"*","hooks":[{"type":"command","command":${JSON.stringify(oldCommand)},"args":["--custom"]}]}]}}\n`
     )
@@ -732,7 +732,7 @@ describe('Antigravity startup hook refresh', () => {
     Object.defineProperty(process, 'platform', { configurable: true, value: 'win32' })
     try {
       const service = new AntigravityHookService()
-      const runtimeProvider = vi.fn(async () => 'C:\\Orca\\Orca.exe')
+      const runtimeProvider = vi.fn(async () => 'C:\\0tan\\0tan.exe')
       service.setWindowsRuntimePathProvider(runtimeProvider)
       const barePreTool = 'C:/Users/alice/.orca/agent-hooks/antigravity-pre-tool-use.cmd'
       const bareStop = 'C:/Users/alice/.orca/agent-hooks/antigravity-stop.cmd'
@@ -761,7 +761,7 @@ describe('Antigravity startup hook refresh', () => {
         })}\n`
       )
 
-      // Startup refresh repairs orphaned bare and ReadToEnd PowerShell Orca entries even when
+      // Startup refresh repairs orphaned bare and ReadToEnd PowerShell 0tan entries even when
       // ~/.orca/agent-hooks is absent, without resolving the runtime path or touching non-.orca paths.
       await service.refreshManagedScripts()
       expect(runtimeProvider).not.toHaveBeenCalled()

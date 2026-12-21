@@ -19,7 +19,7 @@ import {
 } from './cloud-lifecycle'
 
 /**
- * The desktop's or Electron `orca serve`'s connector, as this process's own Orca account.
+ * The desktop's or Electron `orca serve`'s connector, as this process's own 0tan account.
  * Created before the window exists, so its sign-in and sign-out hooks always find it.
  */
 export function installMainProcessConnectorCloud(serve: boolean): void {

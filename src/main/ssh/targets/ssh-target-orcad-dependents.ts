@@ -175,7 +175,7 @@ export function dependentStateSummary(dependencies: OrcadMigrationDependency[]):
 
 export function dependentStateMessage(dependencies: OrcadMigrationDependency[]): string {
   return (
-    'This SSH target is still referenced by saved Orca state that this host’s Orca server cannot take ' +
+    'This SSH target is still referenced by saved 0tan state that this host’s 0tan server cannot take ' +
     `over yet: ${dependentStateSummary(dependencies)}. Remove it, or keep this host in direct SSH mode.`
   )
 }

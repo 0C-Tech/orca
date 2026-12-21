@@ -25,7 +25,7 @@ export const requestedVersionUnavailable = (method: string, runtimeId: string | 
   fail(
     method,
     'remote_update_requested_version_unavailable',
-    'The requested Orca version is not available for this server.',
+    'The requested 0tan version is not available for this server.',
     runtimeId
   )
 

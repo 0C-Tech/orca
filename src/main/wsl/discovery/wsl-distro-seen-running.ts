@@ -16,7 +16,7 @@ export type WslDistroSeenRunningSource = {
 /**
  * A process running inside `distro` whose output proves the distro runs. When the last live one
  * is released (say, a watcher disposed with its workspace), its output stops counting at once:
- * no Orca process holds the distro any more, so WSL's own idle stop may follow, unsignalled.
+ * no 0tan process holds the distro any more, so WSL's own idle stop may follow, unsignalled.
  */
 export function trackWslDistroSeenRunning(distro: string): WslDistroSeenRunningSource {
   const key = wslStopWindowKey(distro)

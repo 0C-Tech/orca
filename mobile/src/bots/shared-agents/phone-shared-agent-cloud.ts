@@ -1,4 +1,4 @@
-// A teammate's phone on Orca Cloud's shares routes, with its share credential (it has no Orca sign-in):
+// A teammate's phone on 0tan Cloud's shares routes, with its share credential (it has no 0tan sign-in):
 // a message held for a host that is away, and the states of those it held.
 import {
   ConnectorShareHeldSchema,

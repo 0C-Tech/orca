@@ -80,8 +80,8 @@ function parseAnswer(value: unknown): BrowserJavaScriptDialogAnswer | undefined 
 }
 
 /**
- * Electron's own `-run-dialog` listener shows a sheet over the whole Orca window and refuses
- * prompts; agents answered the same dialog over CDP, which left that sheet stuck. Orca owns it
+ * Electron's own `-run-dialog` listener shows a sheet over the whole 0tan window and refuses
+ * prompts; agents answered the same dialog over CDP, which left that sheet stuck. 0tan owns it
  * instead, and every answer goes through it: a CDP close event can't say which dialog closed.
  */
 export function installBrowserJavaScriptDialogs(

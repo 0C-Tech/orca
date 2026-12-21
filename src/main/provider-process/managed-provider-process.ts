@@ -45,7 +45,7 @@ export type ProviderProcessExit = {
   processless: boolean
   /** Root absence is known independently of the missing CLI wait status. */
   outcomeLost?: true
-  /** The CLI's native owner ended without reporting it, as when both are killed from outside Orca. */
+  /** The CLI's native owner ended without reporting it, as when both are killed from outside 0tan. */
   ownerLost?: true
   /** Why the terminal daemon stopped a relayed agent itself; absent for the agent's own exit. */
   relayStop?: ProviderRelayStopReason
@@ -160,7 +160,7 @@ export function spawnManagedProviderProcess(
       code,
       signal,
       processless: false,
-      // Only a native owner loses an outcome; Orca never signals it, and it ignores TERM, INT and HUP.
+      // Only a native owner loses an outcome; 0tan never signals it, and it ignores TERM, INT and HUP.
       ...(child.outcomeLost ? { outcomeLost: true, ownerLost: true } : {})
     })
   const onChildError = (error: unknown): void => {
@@ -205,7 +205,7 @@ export function spawnManagedProviderProcess(
   child.on('exit', onChildExit).on('error', onChildError).on('close', onChildClose)
   // Hosted launches publish their pid only once the agent host starts them.
   void awaitProviderChildSpawn(child).then(() => {
-    // A chat running Orca's copy holds that release until it exits.
+    // A chat running 0tan's copy holds that release until it exits.
     void noteRuntimeReleaseUser([spec.command, ...spec.args], child.pid)
     if (child.pid !== undefined && !agentMemoryRetired && !child.numericIdentityRetired) {
       // A directly spawned owner keeps its pid until reaped, so its tree (what it still holds after the

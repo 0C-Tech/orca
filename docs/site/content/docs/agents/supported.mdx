@@ -1,11 +1,11 @@
 ---
 title: Supported agents
-description: Explore all coding CLI agents preconfigured in Orca, including Claude Code, Codex, Antigravity, Gemini, Grok, DeepSeek Harness, Qoder, and ZCode.
+description: Explore all coding CLI agents preconfigured in 0tan, including Claude Code, Codex, Antigravity, Gemini, Grok, DeepSeek Harness, Qoder, and ZCode.
 ---
 
 import { Callout } from '@/components/docs/prose'
 
-Orca works with **any CLI agent** — the agent combobox just launches a process in a terminal. The following ship preconfigured in the built-in agent picker with one-click launch/setup; deeper hooks, status, usage tracking, structured chat, and account switching are noted where supported.
+0tan works with **any CLI agent** — the agent combobox just launches a process in a terminal. The following ship preconfigured in the built-in agent picker with one-click launch/setup; deeper hooks, status, usage tracking, structured chat, and account switching are noted where supported.
 
 <Callout title="Permission safety">
   The defaults below pass each agent's permission-bypass flag for new launches. A worktree is an
@@ -16,13 +16,13 @@ Orca works with **any CLI agent** — the agent combobox just launches a process
 
 ## Permissions default
 
-For new launches, Orca pre-fills each supported CLI's permission-bypass flag — `--dangerously-skip-permissions` for Claude, `--dangerously-bypass-approvals-and-sandbox` for Codex, `--yolo` for Gemini / Cursor / Crush / Kimi / Muse / Rovo Dev / Hermes / GitHub Copilot / Command Code, `--mode yolo` for ZCode, plus the equivalent flag for every other agent that exposes one. These flags allow an agent to act without confirming every shell command; review the trust boundary before using them.
+For new launches, 0tan pre-fills each supported CLI's permission-bypass flag — `--dangerously-skip-permissions` for Claude, `--dangerously-bypass-approvals-and-sandbox` for Codex, `--yolo` for Gemini / Cursor / Crush / Kimi / Muse / Rovo Dev / Hermes / GitHub Copilot / Command Code, `--mode yolo` for ZCode, plus the equivalent flag for every other agent that exposes one. These flags allow an agent to act without confirming every shell command; review the trust boundary before using them.
 
-Use **Settings → Agents → Agent Permissions** when you want to switch all uncustomized terminal-agent launches between **Yolo** and **Manual**. Set the default for new Claude and Codex terminal and structured-chat sessions there as well; an existing chat keeps its own mode. If you already overrode a specific agent's launch arguments or environment, Orca leaves that agent alone so the global switch doesn't erase your custom command.
+Use **Settings → Agents → Agent Permissions** when you want to switch all uncustomized terminal-agent launches between **Yolo** and **Manual**. Set the default for new Claude and Codex terminal and structured-chat sessions there as well; an existing chat keeps its own mode. If you already overrode a specific agent's launch arguments or environment, 0tan leaves that agent alone so the global switch doesn't erase your custom command.
 
-To restore prompts for one agent only, edit that agent's default arguments or environment in Settings. Orca treats a non-empty custom value as an explicit override and opts that agent out of future permission-mode migrations.
+To restore prompts for one agent only, edit that agent's default arguments or environment in Settings. 0tan treats a non-empty custom value as an explicit override and opts that agent out of future permission-mode migrations.
 
-If an agent's CLI is installed outside `PATH`, expand its row in **Settings → Agents** and enter the executable's full path in **Command**. Orca lists the agent as installed once that path exists on the host that runs the workspace.
+If an agent's CLI is installed outside `PATH`, expand its row in **Settings → Agents** and enter the executable's full path in **Command**. 0tan lists the agent as installed once that path exists on the host that runs the workspace.
 
 | Agent              | Notes                                                                                                                                                                                                                                                   | Docs                                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -71,7 +71,7 @@ If an agent's CLI is installed outside `PATH`, expand its row in **Settings → 
 
 ## ZCode: pick a CLI that ships the TUI
 
-Orca drives ZCode through the `zcode` terminal CLI, so `zcode` on your `PATH` has to be a build that
+0tan drives ZCode through the `zcode` terminal CLI, so `zcode` on your `PATH` has to be a build that
 includes ZCode's TUI.
 
 The ZCode **desktop app** bundles the agent runtime without it. Pointing `zcode` at
@@ -81,10 +81,10 @@ The ZCode **desktop app** bundles the agent runtime without it. Pointing `zcode`
 Cannot find package '@zcode/tui' imported from .../zcode.cjs
 ```
 
-Orca's hooks still install correctly in that state, so the symptom looks like a broken integration when
+0tan's hooks still install correctly in that state, so the symptom looks like a broken integration when
 it is really a CLI that cannot render a session. Use a `zcode` that carries the TUI — build the CLI from
 [`zai-org/ZCode`](https://github.com/zai-org/ZCode) (`apps/zcode-cli`), or install a distribution that
 packages the runtime together with the TUI.
 
-Check what you have with `zcode --version`, and confirm `zcode` opens a session outside Orca before
+Check what you have with `zcode --version`, and confirm `zcode` opens a session outside 0tan before
 reporting a harness problem.

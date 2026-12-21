@@ -69,7 +69,7 @@ function getManagedScript(target: 'local' | 'posix' = 'local'): string {
     '#!/bin/sh',
     ...buildPosixHookPayloadCapture(),
     ...buildPosixHookSpoolLines('kiro'),
-    // Refresh endpoint credentials for PTYs surviving an Orca restart.
+    // Refresh endpoint credentials for PTYs surviving a 0tan restart.
     'if [ -n "$ORCA_AGENT_HOOK_ENDPOINT" ] && [ -r "$ORCA_AGENT_HOOK_ENDPOINT" ]; then',
     '  . "$ORCA_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',
     'fi',
@@ -86,7 +86,7 @@ function getManagedScript(target: 'local' | 'posix' = 'local'): string {
 }
 
 function noAgentsDetail(agentsDir: string): string {
-  return `No custom Kiro agents in ${agentsDir}. On Kiro's V2 engine the built-in default agent cannot carry hooks; create one with \`kiro-cli agent create\` and make it the default so Orca can track Kiro's status`
+  return `No custom Kiro agents in ${agentsDir}. On Kiro's V2 engine the built-in default agent cannot carry hooks; create one with \`kiro-cli agent create\` and make it the default so 0tan can track Kiro's status`
 }
 
 type AgentFileRead =
@@ -155,7 +155,7 @@ function buildStatus(agentsDir: string, files: AgentFileRead[]): AgentHookInstal
     } else if (present.size > 0) {
       problems.push(`${file.fileName} is missing managed hooks for: ${missing.join(', ')}`)
     } else {
-      problems.push(`${file.fileName} has no Orca hooks`)
+      problems.push(`${file.fileName} has no 0tan hooks`)
     }
   }
   if (problems.length === 0) {

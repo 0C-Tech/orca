@@ -1,9 +1,9 @@
 ---
 title: Scheduled automations
-description: Create, inspect, and run scheduled Orca automations from the CLI with cron or RRULE triggers, prechecks, session reuse, and extra agent arguments.
+description: Create, inspect, and run scheduled 0tan automations from the CLI with cron or RRULE triggers, prechecks, session reuse, and extra agent arguments.
 ---
 
-Orca automations run a prompt on a schedule from the CLI, so recurring triage, review, and maintenance tasks can start without you opening a worktree by hand. By the end of this page, you'll create a disabled automation, inspect it, and run it when you're ready.
+0tan automations run a prompt on a schedule from the CLI, so recurring triage, review, and maintenance tasks can start without you opening a worktree by hand. By the end of this page, you'll create a disabled automation, inspect it, and run it when you're ready.
 
 ## Create a safe first automation
 
@@ -25,7 +25,7 @@ orca automations create \
 
 ## Choose where runs happen
 
-Use `--repo <selector>` when each run should create or select work in a repository. Use `--workspace <selector>` when the automation should run inside an existing Orca worktree or folder workspace instead:
+Use `--repo <selector>` when each run should create or select work in a repository. Use `--workspace <selector>` when the automation should run inside an existing 0tan worktree or folder workspace instead:
 
 ```bash
 orca automations create \
@@ -37,13 +37,13 @@ orca automations create \
   --disabled
 ```
 
-When you omit both target flags, Orca resolves the enclosing worktree from the current shell directory when it can.
+When you omit both target flags, 0tan resolves the enclosing worktree from the current shell directory when it can.
 
-When a scheduled run happens in an existing workspace on an Orca server, Orca types the automation's prompt into agents that read it after they start (Aider, Goose, Amp, and similar) once they are ready, instead of leaving them idle. Agents that take the prompt on the command line, such as Claude and Codex, receive it at launch.
+When a scheduled run happens in an existing workspace on a 0tan server, 0tan types the automation's prompt into agents that read it after they start (Aider, Goose, Amp, and similar) once they are ready, instead of leaving them idle. Agents that take the prompt on the command line, such as Claude and Codex, receive it at launch.
 
 ## Precheck before a scheduled run
 
-Use `--precheck <command>` to run a shell command only before scheduled runs. Exit code `0` continues; any other exit, error, or timeout skips the run. Set the time limit with `--precheck-timeout <seconds>` (default `60`). Skips appear in Orca run history and `orca automations runs --id <automationId> --json` with status `skipped_precheck`.
+Use `--precheck <command>` to run a shell command only before scheduled runs. Exit code `0` continues; any other exit, error, or timeout skips the run. Set the time limit with `--precheck-timeout <seconds>` (default `60`). Skips appear in 0tan run history and `orca automations runs --id <automationId> --json` with status `skipped_precheck`.
 
 ```bash
 orca automations create \
@@ -74,15 +74,15 @@ orca automations create \
   --json
 ```
 
-`--project` takes the project id or the display name from `orca project list`. `--host` takes `local`, `ssh:<target-id>`, `runtime:<environment-id>`, or the bare name from `orca host list`, and it can be omitted entirely when the project is set up on only one host — Orca uses that one. When the project is set up on several, the error names each host and the flag to select it.
+`--project` takes the project id or the display name from `orca project list`. `--host` takes `local`, `ssh:<target-id>`, `runtime:<environment-id>`, or the bare name from `orca host list`, and it can be omitted entirely when the project is set up on only one host — 0tan uses that one. When the project is set up on several, the error names each host and the flag to select it.
 
 Use `--project-host-setup <id>` when you already have a setup id. Optional `--source-context '<json>'` pins task/provider data to a host/account (pass `null` on edit to clear).
 
 ## Manage automations across hosts
 
-The desktop **Automations** page loads schedules from this computer and supported connected Orca hosts into one table. The **Host** column shows where each automation is stored and scheduled; use **Filters → Host** to show one or more hosts, or return to **All hosts**.
+The desktop **Automations** page loads schedules from this computer and supported connected 0tan hosts into one table. The **Host** column shows where each automation is stored and scheduled; use **Filters → Host** to show one or more hosts, or return to **All hosts**.
 
-When you create an automation in the desktop UI, **Create on** chooses its host before you choose a project. The project picker then shows projects available on that destination. Connected hosts that need a newer Orca server stay visible but disabled, with an **Update server** message, instead of disappearing from the picker.
+When you create an automation in the desktop UI, **Create on** chooses its host before you choose a project. The project picker then shows projects available on that destination. Connected hosts that need a newer 0tan server stay visible but disabled, with an **Update server** message, instead of disappearing from the picker.
 
 ## Missed-run grace
 
@@ -121,9 +121,9 @@ orca automations create \
   --disabled
 ```
 
-In the desktop automation editor, the same field is **Advanced → Extra agent arguments**. On each fresh run, Orca starts from the host's default Arguments for that agent and appends the extras. A model or effort option in the extras replaces the one in the defaults. Pass the value with `=` because it starts with `--`.
+In the desktop automation editor, the same field is **Advanced → Extra agent arguments**. On each fresh run, 0tan starts from the host's default Arguments for that agent and appends the extras. A model or effort option in the extras replaces the one in the defaults. Pass the value with `=` because it starts with `--`.
 
-Saved extras use the same quoting on every host, including Windows: wrap values containing spaces in single or double quotes, and use single quotes to preserve backslashes in paths, such as `--add-dir 'C:\work\my docs'`. Orca passes these as literal arguments; shell commands and expansions are not supported.
+Saved extras use the same quoting on every host, including Windows: wrap values containing spaces in single or double quotes, and use single quotes to preserve backslashes in paths, such as `--add-dir 'C:\work\my docs'`. 0tan passes these as literal arguments; shell commands and expansions are not supported.
 
 Extras accept only model and effort options, plus Claude's `--add-dir` and Copilot's `--context` (`default` or `long_context`), for Antigravity, Claude, Codex, CodeBuddy, Copilot, Cursor, Grok, OMP, and Pi. For Pi, use `--model` and `--thinking`; a default `--provider` stays and scopes the model. Permission, config, prompt, and session options are rejected. Extras require a fresh session for every run, so they can't be combined with `--reuse-session`. Use `orca automations edit <automationId> --extra-agent-args=` to clear them.
 
@@ -151,16 +151,16 @@ Use `edit` to change the name, prompt, provider, target, schedule, or enabled st
 
 After creating an automation, trigger it manually to check the prompt and target before waiting for the next scheduled time:
 
-**Run now** in Orca and `orca automations run` intentionally bypass the precheck, so you can test the automation or override its scheduled condition.
+**Run now** in 0tan and `orca automations run` intentionally bypass the precheck, so you can test the automation or override its scheduled condition.
 
 ```bash
 orca automations run <automationId> --json
 orca automations runs --id <automationId> --json
 ```
 
-If a run fails before it opens a workspace or reconnects to its target, open that run in Orca and click **Rerun** to queue a fresh manual run for the same automation.
+If a run fails before it opens a workspace or reconnects to its target, open that run in 0tan and click **Rerun** to queue a fresh manual run for the same automation.
 
 ## Next steps
 
-- [Orca CLI overview](/docs/cli/overview) — see the rest of the CLI surface for worktrees, terminals, and browser control.
-- [Skills registry & MCP](/docs/cli/skills) — install the Orca CLI skill so agents can call the same commands.
+- [0tan CLI overview](/docs/cli/overview) — see the rest of the CLI surface for worktrees, terminals, and browser control.
+- [Skills registry & MCP](/docs/cli/skills) — install the 0tan CLI skill so agents can call the same commands.

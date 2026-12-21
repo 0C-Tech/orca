@@ -22,10 +22,10 @@ export type StructuredAgentDefinition = AgentSessionStoredAgent & {
   /** Every start gives the agent its session's current standing instructions, a reopened
    *  conversation included; otherwise a reopened one keeps those it began with. */
   instructionsEachStart: boolean
-  /** Whether the agent starts its own turn on background exit: `guaranteed` skips Orca wakes;
-   *  `fallback` lets the agent wake itself first and wakes via Orca only if no turn starts. */
+  /** Whether the agent starts its own turn on background exit: `guaranteed` skips 0tan wakes;
+   *  `fallback` lets the agent wake itself first and wakes via 0tan only if no turn starts. */
   wakesOnBackgroundExit?: 'guaranteed' | 'fallback'
-  /** Absent means Orca never supplies this agent’s managed runtime. */
+  /** Absent means 0tan never supplies this agent’s managed runtime. */
   managedRuntime?: () => boolean
   /** Whether a chat pinned to `home` runs a program the host has rather than the managed runtime. */
   runsHostProgram?: (home: AgentSessionAccountHome) => boolean

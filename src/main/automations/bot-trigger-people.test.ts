@@ -36,7 +36,7 @@ describe('assertCloudTakesTriggers: github.ci_finished', () => {
     subject
   }
 
-  it('takes a new rule only from an Orca Cloud that sends it, and keeps one already saved', () => {
+  it('takes a new rule only from a 0tan Cloud that sends it, and keeps one already saved', () => {
     expect(() => assertCloudTakesTriggers(ALL, [ciFinished])).not.toThrow()
     expect(() => assertCloudTakesTriggers({ ...ALL, ciFinished: false }, [ciFinished])).toThrow(
       CI_FINISHED_TRIGGERS_UNSUPPORTED
@@ -59,7 +59,7 @@ describe('except=', () => {
     exceptFrom: ['@ci']
   }
 
-  it('is refused by an Orca Cloud without triggers.except, which would start on those people', () => {
+  it('is refused by a 0tan Cloud without triggers.except, which would start on those people', () => {
     expect(() => assertCloudTakesTriggers({ ...ALL, except: false }, [moved])).toThrow(
       EXCEPT_TRIGGERS_UNSUPPORTED
     )
@@ -122,7 +122,7 @@ describe('project=', () => {
     project: ['linear:org-1:project:p-web']
   }
 
-  it('is refused by an Orca Cloud without triggers.project, which would start on every project', () => {
+  it('is refused by a 0tan Cloud without triggers.project, which would start on every project', () => {
     expect(() => assertCloudTakesTriggers({ ...ALL, project: false }, [inWeb])).toThrow(
       PROJECT_TRIGGERS_UNSUPPORTED
     )
@@ -140,7 +140,7 @@ describe('a person every linked Slack workspace lists', () => {
     event: 'mentioned',
     from: ['@Sam']
   }
-  // Orca Cloud's merged lists, workspace by workspace: an Enterprise Grid user keeps one id in each.
+  // 0tan Cloud's merged lists, workspace by workspace: an Enterprise Grid user keeps one id in each.
   const listing =
     (...people: { id: string; name: string }[]): TriggerPeopleSearch =>
     async () =>

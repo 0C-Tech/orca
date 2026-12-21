@@ -27,7 +27,7 @@ import {
 import type { ConversationKey } from '../external-conversations/external-conversation-types'
 
 export type BotRunNoteDependencies = {
-  /** An Orca note in that person's Home Chat: the agent reads it only with their next message. */
+  /** A 0tan note in that person's Home Chat: the agent reads it only with their next message. */
   noteToChat(bot: Bot, home: BotHomeOf, note: AutomationResultNote): Promise<unknown>
   /** Whose Home an automation's results use. */
   homeOf(bot: Bot, target: AutomationBotTarget | undefined): BotHomeOf
@@ -149,7 +149,7 @@ export function runSender(sessionId: string, name: string): AgentMessageSource {
   }
 }
 
-/** Why the result can't wake an Orca bot it mentions, said in the run where it shows. */
+/** Why the result can't wake a 0tan bot it mentions, said in the run where it shows. */
 export async function noteNotices(
   noteToRun: (sessionId: string, noteId: string, text: string) => Promise<unknown>,
   result: Pick<BotRunResult, 'sessionId' | 'run'>,

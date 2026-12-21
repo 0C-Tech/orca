@@ -16,7 +16,7 @@ index 452e93f..1039ce8 100644
              destination = path.join(path.dirname(appImageFile), path.basename(installerPath));
          }
 -        (0, child_process_1.execFileSync)("mv", ["-f", installerPath, destination]);
-+        // Orca: replace destination atomically via same-dir rename(2) instead of unlink+mv so inotify
++        // 0tan: replace destination atomically via same-dir rename(2) instead of unlink+mv so inotify
 +        // watchers (AppImageLauncher / appimaged) do not see IN_DELETE and remove the .desktop entry (#22540).
 +        const stagedPath = path.join(path.dirname(destination), `.${path.basename(destination)}.update-${process.pid}`);
 +        try {
@@ -45,7 +45,7 @@ index 452e93f..1039ce8 100644
              ...process.env,
              APPIMAGE_SILENT_INSTALL: "true",
          };
-+        // Orca: drop the outgoing AppImage mount env and NODE_CHANNEL_FD before relaunching (#68414).
++        // 0tan: drop the outgoing AppImage mount env and NODE_CHANNEL_FD before relaunching (#68414).
 +        const appDir = typeof process.env.APPDIR === "string" ? process.env.APPDIR.trim().replace(/\/+$/, "") : "";
 +        if (appDir.startsWith("/")) {
 +            const xdgSuffix = ":/usr/share/gnome:/usr/local/share/:/usr/share/";
@@ -86,12 +86,12 @@ index 452e93f..1039ce8 100644
 +            }
 +        }
          if (options.isForceRunAfter) {
-+            // Orca: keep the launch data root (stablyai/orca#53161); Chromium reads only the --user-data-dir=PATH form.
++            // 0tan: keep the launch data root (stablyai/orca#53161); Chromium reads only the --user-data-dir=PATH form.
 +            const userDataDir = require("electron").app.commandLine.getSwitchValue("user-data-dir");
 +            const relaunchArgs = userDataDir ? [`--user-data-dir=${userDataDir}`] : [];
-+            // Orca: wait for Linux to reparent the launcher when the old Electron process exits,
++            // 0tan: wait for Linux to reparent the launcher when the old Electron process exits,
 +            // so the replacement cannot lose the single-instance lock during quit cleanup.
-+            // The ~30 s cap (300 x 0.1 s) must stay above Orca's UPDATE_INSTALL_EXIT_TIMEOUT_MS exit watchdog.
++            // The ~30 s cap (300 x 0.1 s) must stay above 0tan's UPDATE_INSTALL_EXIT_TIMEOUT_MS exit watchdog.
 +            const waitForOldProcess = [
 +                "if [ -d /proc/self/fd ]; then",
 +                "  multi=0",

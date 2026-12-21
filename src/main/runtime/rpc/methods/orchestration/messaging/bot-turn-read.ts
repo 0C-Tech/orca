@@ -53,7 +53,7 @@ export async function readBotTurn(
   const people = botTurnPeople(runtime, sessionId)
   let recorded = readBotConversationActsFor(runtime, root)
   if (!recorded) {
-    // Conversations from before Orca recorded this, and ones a person opened: their first message
+    // Conversations from before 0tan recorded this, and ones a person opened: their first message
     // says, and is kept as the record.
     const first = await readFirstMessageActsFor(
       db,

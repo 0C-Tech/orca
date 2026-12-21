@@ -60,7 +60,7 @@ function openFailureDetail(
   if (state.sameBuildFailed) {
     return t(
       'webShell.shellStateScreen.sameBuildFailed',
-      'Your computer is still serving the same app build. Update Orca on your computer or check diagnostics.'
+      'Your computer is still serving the same app build. Update 0tan on your computer or check diagnostics.'
     )
   }
   if (state.reason === 'generation-unreadable') {
@@ -210,7 +210,7 @@ function Failed({
         {webViewTooOld
           ? t(
               'webShell.shellStateScreen.isolationUnavailableAndroid',
-              'Orca needs Android System WebView or Chrome 99 or newer. Update it from the Play Store, or pick a newer one in Developer options > WebView implementation.'
+              '0tan needs Android System WebView or Chrome 99 or newer. Update it from the Play Store, or pick a newer one in Developer options > WebView implementation.'
             )
           : failureMessage(state.reason, t)}
       </Text>

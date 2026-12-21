@@ -5,15 +5,15 @@ import {
   runCountRatchet
 } from '../../ratchet-baseline/ratchet-baseline.mjs'
 
-// Web links from Orca's UI go through openAppHttpLink so they honour the link setting (#28692).
+// Web links from 0tan's UI go through openAppHttpLink so they honour the link setting (#28692).
 
 const BASELINE_PATH = 'config/direct-link-open-baseline.txt'
 const SCAN_ROOTS = ['src/renderer/src']
 const HEADER = [
   '# Direct system-browser opens (shell.openUrl / window.open) per renderer file.',
   '# This is a RATCHET: counts may only go DOWN. Open web links with openAppHttpLink',
-  '# (src/renderer/src/lib/browser/navigation/app-http-link-open.ts). Only sign-in, API-token and star-Orca',
-  '# pages, explicit "open in default browser" actions, Orca installer recovery, port',
+  '# (src/renderer/src/lib/browser/navigation/app-http-link-open.ts). Only sign-in, API-token and star-0tan',
+  '# pages, explicit "open in default browser" actions, 0tan installer recovery, port',
   '# opens that route themselves, chat links whose owner is unresolved and windows',
   '# without a workspace browser stay here.',
   '# Prune after a fix: pnpm check:direct-link-open-ratchet --prune'

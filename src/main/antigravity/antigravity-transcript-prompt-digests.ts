@@ -39,10 +39,10 @@ export function agyRecordedSlashCommandPrompt(text: string): string | null {
 }
 
 /**
- * Matches an exact normalized prompt or one prefixed with Orca ride-along paragraphs (`\n\n`),
+ * Matches an exact normalized prompt or one prefixed with 0tan ride-along paragraphs (`\n\n`),
  * such as saved chat history, provider handoff, stopped-history carry, automation notes, or bot context.
  * Attachment sends may join prepended blocks with a single `\n`. Pre-#60026 transcripts may also
- * glue recognized Orca context blocks directly onto the prompt with no separator.
+ * glue recognized 0tan context blocks directly onto the prompt with no separator.
  */
 export function matchesAntigravityPromptText(
   transcriptText: string,

@@ -1,5 +1,5 @@
 // Whom an ended turn acts for, read from its journal as the Slack mirror and an adopted turn read it:
-// a paired device Orca can't place as the owner typing a steer the provider took into the turn makes
+// a paired device 0tan can't place as the owner typing a steer the provider took into the turn makes
 // it no longer the owner's; a send only scoped to the turn, which the provider never took, does not.
 import { describe, expect, it } from 'vitest'
 import type {
@@ -83,7 +83,7 @@ function chatOf(steer: 'taken' | 'scoped') {
 const ownerThread = chatTurnFor('local', 'owner')
 
 describe('an ended turn of the owner’s thread', () => {
-  it('is never the owner’s once a device Orca can’t place as the owner steered into it', async () => {
+  it('is never the owner’s once a device 0tan can’t place as the owner steered into it', async () => {
     const full = await endedTurn(chatOf('taken'), 'chat', TURN, CURSOR)
     expect(full.typedByAnother).toBe(true)
     expect(ownerThread(full).turnFor).toBe('someone_else')

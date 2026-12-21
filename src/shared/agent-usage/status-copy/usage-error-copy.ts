@@ -127,7 +127,7 @@ export function getProviderUsageStatusLabel(
           'auto.components.status.bar.tooltip.claude.waiting.label',
           'Updates when Claude runs'
         )
-      // Why: Orca never refreshes a Claude login; only an older host that still does reports these.
+      // Why: 0tan never refreshes a Claude login; only an older host that still does reports these.
       case 'refreshable-credentials-without-token':
       case 'delegated-refresh-required':
         return t('auto.components.status.bar.tooltip.1804cd8c3f', 'Refreshing sign-in')
@@ -164,7 +164,7 @@ export function getProviderUsageStatusLabel(
   ) {
     return t('auto.components.status.bar.tooltip.minimax.expired.label', 'Sign-in expired')
   }
-  // Cursor-agent owns token rotation; signing into its CLI repairs expiry, not another Orca fetch.
+  // Cursor-agent owns token rotation; signing into its CLI repairs expiry, not another 0tan fetch.
   if (p.provider === 'cursor' && p.usageMetadata?.failureKind === 'stale-token') {
     return t('auto.components.status.bar.tooltip.cursor.expired.label', 'Sign-in expired')
   }
@@ -217,7 +217,7 @@ export function getProviderUsageErrorMessage(
   if (delegatedCliProvider === 'grok') {
     return t(
       'auto.components.status.bar.tooltip.d1b7f509ac',
-      'Run grok in a terminal on the computer running Orca and wait for it to start. If prompted, complete sign-in, then retry usage. You do not need to send a chat message.'
+      'Run grok in a terminal on the computer running 0tan and wait for it to start. If prompted, complete sign-in, then retry usage. You do not need to send a chat message.'
     )
   }
   if (delegatedCliProvider === 'kimi') {
@@ -225,7 +225,7 @@ export function getProviderUsageErrorMessage(
       formatKimiSessionExpired(p, t) ??
       t(
         'auto.components.status.bar.tooltip.a37e8c15d4',
-        'Run kimi in a terminal on the computer running Orca and wait for it to start, then retry usage.'
+        'Run kimi in a terminal on the computer running 0tan and wait for it to start, then retry usage.'
       )
     )
   }
@@ -238,7 +238,7 @@ export function getProviderUsageErrorMessage(
   if (p.provider === 'cursor' && p.usageMetadata?.failureKind === 'stale-token') {
     return t(
       'auto.components.status.bar.tooltip.cursor.expired.message',
-      'Run cursor-agent login in a terminal on the computer running Orca, then retry usage.'
+      'Run cursor-agent login in a terminal on the computer running 0tan, then retry usage.'
     )
   }
   if (p.provider === 'claude') {

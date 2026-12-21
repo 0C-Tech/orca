@@ -4,7 +4,7 @@ import { LOCAL_COMMAND_FLAGS } from '../arguments/args'
 export const WINDOW_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['window', 'list'],
-    summary: 'List open Orca desktop windows',
+    summary: 'List open 0tan desktop windows',
     usage: 'orca window list [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS],
     notes: [
@@ -14,7 +14,7 @@ export const WINDOW_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['window', 'focus'],
-    summary: 'Focus an Orca desktop window (or reopen the main window)',
+    summary: 'Focus a 0tan desktop window (or reopen the main window)',
     usage: 'orca window focus <window> [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, 'window'],
     positionalArgs: ['window'],

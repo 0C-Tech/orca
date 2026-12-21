@@ -32,7 +32,7 @@ export type NativeChatWebLinkSource = Pick<NativeChatFileLinkContext, 'worktreeI
 /** Where a web link opens from, when it should not open from the transcript's own context. */
 export type NativeChatWebLinkSourceResolver = (state: AppState) => NativeChatWebLinkSource | null
 
-/** Match terminal destination popovers: files open in Orca/default app, HTTP(S) links in a browser. */
+/** Match terminal destination popovers: files open in 0tan/default app, HTTP(S) links in a browser. */
 export function useNativeChatLinkActions(
   context: NativeChatFileLinkContext | null,
   rootRef: RefObject<HTMLElement | null>,

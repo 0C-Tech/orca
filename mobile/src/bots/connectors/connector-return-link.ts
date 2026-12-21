@@ -1,4 +1,4 @@
-// "Open Orca"'s orca://<source>/link from a sign-in this phone opened in its own browser: it goes only to
+// "Open 0tan"'s orca://<source>/link from a sign-in this phone opened in its own browser: it goes only to
 // the trip waiting on it here, which hands it to its own host to redeem; with none waiting it is dropped.
 import {
   parseConnectorLinkUrl,
@@ -18,7 +18,7 @@ function notifyClaimChanged(): void {
   publishClaim?.([...waiting.keys()])
 }
 
-/** Set by a shell that hands "Open Orca"'s link to the page whose trip waits on it. */
+/** Set by a shell that hands "Open 0tan"'s link to the page whose trip waits on it. */
 export function publishConnectorReturnReach(reaches: boolean): void {
   reachesWaitingTrip = reaches
 }
@@ -51,7 +51,7 @@ export function publishConnectorReturnWaitStart(notify: (() => void) | null): ()
 /** Whether a trip waiting here can receive its link at all; without it, a sign-in can't move here. */
 export const connectorReturnReachesTrip = (): boolean => reachesWaitingTrip
 
-/** Whether any phone-browser trip on this page is waiting for its "Open Orca" return link or redeeming it. */
+/** Whether any phone-browser trip on this page is waiting for its "Open 0tan" return link or redeeming it. */
 export const hasWaitingConnectorReturn = (): boolean => waiting.size > 0 || redeeming > 0
 
 /** Holds swap-safety protection for an in-flight redeem even if the return-link timer expires mid-request. */

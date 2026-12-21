@@ -37,7 +37,7 @@ type TerminalRunRecord = {
   /** When main committed a process it started (spawn, split or cold restore); null for one it
    *  attached to, whose start main never saw. */
   processStartedAt: number | null
-  /** Options on the command Orca started this process with. */
+  /** Options on the command 0tan started this process with. */
   launchSessionOptions?: Readonly<Record<string, SessionOptionValue>>
 }
 
@@ -168,7 +168,7 @@ export class TerminalRunFactsRegister {
     }
   }
 
-  /** The options Orca launched this process with, only while no input has driven it (pointer
+  /** The options 0tan launched this process with, only while no input has driven it (pointer
    *  reports included, as a click can pick in a TUI): after that they may no longer hold. */
   readUntypedLaunchSessionOptions(
     ptyId: string,
@@ -199,7 +199,7 @@ export class TerminalRunFactsRegister {
     return this.lastInputAtByPtyId.get(ptyId) ?? null
   }
 
-  /** Like readLastInputAt, but only `driving` input, so Orca's own launch and orchestration writes don't count. */
+  /** Like readLastInputAt, but only `driving` input, so 0tan's own launch and orchestration writes don't count. */
   readLastDrivingInputAt(ptyId: string): number | null {
     return this.lastDrivingInputAtByPtyId.get(ptyId) ?? null
   }
@@ -224,7 +224,7 @@ export class TerminalRunFactsRegister {
     return this.typedInputRevisionByPtyId.get(ptyId) ?? 0
   }
 
-  /** When a composer draft no recorded input explains was first seen, e.g. one typed before an Orca
+  /** When a composer draft no recorded input explains was first seen, e.g. one typed before a 0tan
    *  restart into a process main later attached to; null, and forgotten, while there is none. */
   noteUnattributedDraft(ptyId: string, present: boolean, now = Date.now()): number | null {
     if (!present) {

@@ -188,7 +188,7 @@ export function boundAcpOptionWrite(
         throw new Error(`${agent} option write was withdrawn before it was sent`)
       }
       native = send(commit)
-      // Orca's own write stays in flight until the agent answers, so its echo is not drift.
+      // 0tan's own write stays in flight until the agent answers, so its echo is not drift.
       native.then(releaseWriting, releaseWriting)
       return native
     })

@@ -133,7 +133,7 @@ export function noteWslDistroLaunched(distro: string): void {
 }
 onWslDistroLaunchSignal(noteWslDistroLaunched)
 
-/** Whether a user act or Orca launch woke `distro` at or after `since` (performance.now()). */
+/** Whether a user act or 0tan launch woke `distro` at or after `since` (performance.now()). */
 export function wasWslDistroWokenSince(distro: string, since: number): boolean {
   return wslDistroWokenAt(distro) >= since
 }

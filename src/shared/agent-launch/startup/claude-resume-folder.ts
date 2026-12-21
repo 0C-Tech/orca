@@ -26,7 +26,7 @@ const PER_COMMAND_ASSIGNMENT_SHELLS = new Set(['sh', 'bash', 'zsh', 'dash', 'ksh
 
 /**
  * Assignments on the `claude` invocation alone, so its shell keeps following the selection after
- * it exits. The `claude` shell function runs a CLAUDE_CONFIG_DIR that is not Orca's own as that
+ * it exits. The `claude` shell function runs a CLAUDE_CONFIG_DIR that is not 0tan's own as that
  * launch's folder, and a pointer naming no account as System default (restoring the user's own
  * folder). Any other shell (csh, PowerShell, cmd, an unknown one) resumes on the selection.
  */

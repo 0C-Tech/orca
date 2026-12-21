@@ -129,7 +129,7 @@ index 2eccf43..b5dfad2 100644
    _eventEmitter: NativeEventEmitter<WebSocketEventDefinitions>;
    _subscriptions: Array<EventSubscription>;
    _binaryType: ?BinaryType;
-+  // Orca: opt-in per socket; binary messages arrive as {base64} so the app decodes them natively.
++  // 0tan: opt-in per socket; binary messages arrive as {base64} so the app decodes them natively.
 +  orcaBinaryAsBase64: boolean = false;
  
    bufferedAmount: number;

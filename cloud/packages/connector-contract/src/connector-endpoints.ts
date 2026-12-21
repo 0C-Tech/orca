@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 // Every route is POST except hello and a bot's avatar (PUT), a bot's Slack state (GET) and the DELETEs, with `Authorization: Bearer <connector token>`: the 5-minute
-// token Orca's auth service mints for a signed-in machine. The machine is that token's (sub, mid), the
+// token 0tan's auth service mints for a signed-in machine. The machine is that token's (sub, mid), the
 // user and the per-install machine id. A 401 means fetch a new token and try again.
 export const CONNECTOR_PATHS = {
   hello: '/v1/connector/hello',
@@ -20,7 +20,7 @@ export const CONNECTOR_PATHS = {
   // `${bots}/<bot id>/slack`: GET its Slack state, DELETE its install. POST `…/slack/apps` creates
   // or resumes its Slack app and answers the link that installs it. GET `…/slack/members?q=` lists
   // the installed app's workspace's full members whose names match, for the bot's Who can ask;
-  // `&includeBots=1` also lists the workspace's other Orca bots as apps (automation from= lookups).
+  // `&includeBots=1` also lists the workspace's other 0tan bots as apps (automation from= lookups).
   // POST `…/posts` posts as the bot. PUT `…/avatar` sets the bot's picture, which its app's icon follows.
   // POST `…/linear/comments` comments on a Linear issue as the bot.
   bots: '/v1/connector/bots',
@@ -50,7 +50,7 @@ export const CONNECTOR_PATHS = {
   // GET lists the account's linked people across sources (ConnectorLinksResponseSchema);
   // DELETE `${links}/<source>/<workspace id>/<user id>` unlinks one of its own: 204, or 404 not_linked.
   links: '/v1/connector/links',
-  // A teammate's Orca, for bots shared with its account (share-messages.ts): GET `${shares}/mine`; POST
+  // A teammate's 0tan, for bots shared with its account (share-messages.ts): GET `${shares}/mine`; POST
   // `…/<share id>/accept` (202 queued) and `…/<share id>/decline` (200 declined); POST and GET
   // `…/<share id>/messages` hold a message and read held states.
   // The messages routes also take a phone's `Bearer <share credential>` in place of a connector token.
@@ -94,7 +94,7 @@ export type ConnectorErrorCode = (typeof CONNECTOR_ERROR_CODES)[number]
 // Codes stay open so an older machine reads a newer one as a plain failure.
 export const ConnectorErrorResponseSchema = z.object({ error: z.string().min(1) })
 
-// Sources a person links to their Orca account; a source a newer cloud adds is skipped, not refused.
+// Sources a person links to their 0tan account; a source a newer cloud adds is skipped, not refused.
 export const CONNECTOR_LINK_SOURCES = ['slack', 'github', 'linear', 'discord'] as const
 export type ConnectorLinkSource = (typeof CONNECTOR_LINK_SOURCES)[number]
 

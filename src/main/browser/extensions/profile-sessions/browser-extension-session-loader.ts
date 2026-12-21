@@ -171,7 +171,7 @@ export function attachBrowserExtensionsToProfileSession(
   return sess
 }
 
-/** Unloads a profile session's extensions and Orca's wiring; its saved extension data stays. */
+/** Unloads a profile session's extensions and 0tan's wiring; its saved extension data stays. */
 async function unloadProfileSession(state: ProfileSessionState): Promise<void> {
   forgetBrowserExtensionLoadFailures({ profileId: state.profile.id })
   await Promise.all([state.loading.catch(() => {}), state.loads.close()])
@@ -315,7 +315,7 @@ export async function loadBrowserExtensionIntoProfile(
 }
 
 /**
- * Developer "Load unpacked": loads Orca's copy of the folder, whose key gives it `extensionId`.
+ * Developer "Load unpacked": loads 0tan's copy of the folder, whose key gives it `extensionId`.
  * `refresh` copies the folder again, so pass it only when no profile can be running the copy.
  */
 export async function loadBrowserExtensionFolderIntoProfile(

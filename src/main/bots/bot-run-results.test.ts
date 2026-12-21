@@ -176,7 +176,7 @@ describe('deliverBotRunResult status table', () => {
       status: 'dispatch_failed',
       alert: true,
       homeNote: 'couldNotFinish',
-      errorMatch: /Orca Cloud isn't connected/
+      errorMatch: /0tan Cloud isn't connected/
     },
     {
       name: 'signedOut on channel',

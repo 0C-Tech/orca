@@ -80,8 +80,8 @@ describe('Slack reads', () => {
         ]
       }
     )
-    expect(printed).toContain('[Orca: file F1: crash.log, 2 KB;')
-    expect(printed).toContain('[Orca: file F2: trace.zip, 26.0 MB;')
+    expect(printed).toContain('[0tan: file F1: crash.log, 2 KB;')
+    expect(printed).toContain('[0tan: file F2: trace.zip, 26.0 MB;')
   })
 
   it('streams a downloaded attachment to disk with its ticket', async () => {
@@ -183,13 +183,13 @@ const readRefusal = (result: Record<string, string>, ref = SLACK_REF) =>
 
 describe('Slack refs from other sources', () => {
   it.each(['STA-335', '4K-12', 'linear:org:ENG-1', 'stablyai/orca#12'])(
-    'refuses %s before calling Orca Cloud',
+    'refuses %s before calling 0tan Cloud',
     async (ref) => {
       await expect(runRead({ ref }, {})).rejects.toThrow('`orca slack` works only in Slack')
     }
   )
 
-  it.each(['2026-09', 'team-2'])('passes %s through to Orca Cloud', async (ref) => {
+  it.each(['2026-09', 'team-2'])('passes %s through to 0tan Cloud', async (ref) => {
     const { calls } = await runRead({ ref }, { messages: [] })
     expect(calls).toHaveLength(1)
   })
@@ -197,7 +197,7 @@ describe('Slack refs from other sources', () => {
 
 describe('Slack read refusals', () => {
   const UPDATE =
-    "This needs re-approval: open the bot in Orca and click Update in its Slack settings, then approve the app's new permissions. https://app.test/bots/b1/update"
+    "This needs re-approval: open the bot in 0tan and click Update in its Slack settings, then approve the app's new permissions. https://app.test/bots/b1/update"
 
   it.each([
     ['needs_reapproval', 'slack_history_scope_missing', UPDATE],

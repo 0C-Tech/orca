@@ -39,7 +39,7 @@ export type PeerMailMessageRow = {
   remote_party: string | null
 }
 
-/** The conversation this Orca opened for one local agent with one paired server's current pairing; reused for every send. */
+/** The conversation this 0tan opened for one local agent with one paired server's current pairing; reused for every send. */
 export function openHomePeerMailConversation(
   this: OrchestrationDb,
   params: {
@@ -95,8 +95,8 @@ export function listHomePeerMailEnvironments(this: OrchestrationDb): string[] {
   return rows.map((row) => row.environment_id)
 }
 
-/** Conversations a paired Orca opened here that hold replies it has not acknowledged yet, and, for a
- *  paired computer that takes asks (`clientEnvironmentId`), this Orca's conversations holding asks for it. */
+/** Conversations a paired 0tan opened here that hold replies it has not acknowledged yet, and, for a
+ *  paired computer that takes asks (`clientEnvironmentId`), this 0tan's conversations holding asks for it. */
 export function listPeerConversationIdsWithPendingReplies(
   this: OrchestrationDb,
   peerFingerprint: string,
@@ -133,12 +133,12 @@ export function isPeerMailSenderLabel(this: OrchestrationDb, label: string): boo
   )
 }
 
-/** The 'peer' conversation a paired Orca opened, created on its first mail; refused for another server's. */
+/** The 'peer' conversation a paired 0tan opened, created on its first mail; refused for another server's. */
 function openPeerConversation(
   db: OrchestrationDb,
   conversationId: string,
   peerFingerprint: string,
-  // Set when the far side is a server this Orca dials: the server opened it for its agents' asks.
+  // Set when the far side is a server this 0tan dials: the server opened it for its agents' asks.
   environmentId: string | null = null
 ): void {
   const conversation = db.getPeerMailConversation(conversationId)
@@ -208,14 +208,14 @@ export function linkPeerMailMessage(
     .run(params.messageId, params.conversationId, params.senderLabel)
 }
 
-/** Stores mail that crossed from a paired Orca once; a replayed id is a duplicate, even after a reset removed its row. */
+/** Stores mail that crossed from a paired 0tan once; a replayed id is a duplicate, even after a reset removed its row. */
 export function insertPeerMailMessage(
   this: OrchestrationDb,
   params: {
     conversationId: string
-    /** Only a 'peer' conversation is created here, by the paired Orca that opened it. */
+    /** Only a 'peer' conversation is created here, by the paired 0tan that opened it. */
     peerFingerprint?: string
-    /** With `peerFingerprint`: the server this Orca dials that opened it. */
+    /** With `peerFingerprint`: the server this 0tan dials that opened it. */
     environmentId?: string
     remoteParty: string | null
     message: MessageInsert & { id: string; from: string }

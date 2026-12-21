@@ -72,7 +72,7 @@ it('offers Interrupt & send only on a pick that goes next, counting work drawn o
     agentWorking: true
   })
   expect(noInterrupt.map((card) => card.waitsForAgent)).toEqual([true])
-  // An answer Orca sends goes first though it draws no card, so the pick behind it waits.
+  // An answer 0tan sends goes first though it draws no card, so the pick behind it waits.
   const answer = message('a1', 0, undefined, {
     body: {
       kind: 'message',

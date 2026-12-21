@@ -204,8 +204,8 @@ function shortPath(path: string): string {
 }
 
 /**
- * A server set up in the host's agents: Move to Orca, or from ⋯, copy it or open its files. When
- * Orca's list reaches none of its agents, Move would take nothing out, so the row offers Copy.
+ * A server set up in the host's agents: Move to 0tan, or from ⋯, copy it or open its files. When
+ * 0tan's list reaches none of its agents, Move would take nothing out, so the row offers Copy.
  */
 export function McpDiscoveredRow({
   server,
@@ -248,8 +248,8 @@ export function McpDiscoveredRow({
         {server.movable ? (
           <Button variant="outline" size="sm" disabled={busy} onClick={moves ? onMove : onCopy}>
             {moves
-              ? t('settings.mcpServers.found.move', 'Move to Orca')
-              : t('settings.mcpServers.found.copy', 'Copy to Orca')}
+              ? t('settings.mcpServers.found.move', 'Move to 0tan')
+              : t('settings.mcpServers.found.copy', 'Copy to 0tan')}
           </Button>
         ) : null}
         {(server.movable && moves) || (onOpenFile && server.files.length > 0) ? (
@@ -271,7 +271,7 @@ export function McpDiscoveredRow({
                 <>
                   <DropdownMenuItem onSelect={onCopy}>
                     <Copy />
-                    {t('settings.mcpServers.found.copy', 'Copy to Orca')}
+                    {t('settings.mcpServers.found.copy', 'Copy to 0tan')}
                   </DropdownMenuItem>
                   {onOpenFile && server.files.length > 0 ? <DropdownMenuSeparator /> : null}
                 </>

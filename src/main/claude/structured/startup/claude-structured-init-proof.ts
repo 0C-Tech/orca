@@ -79,7 +79,7 @@ export function readClaudeReportedPermissionMode(
   return readClaudePermissionMode(message.permissionMode)
 }
 
-/** Claude's wire name for a permission mode, in Orca's names; null for one Orca doesn't know. */
+/** Claude's wire name for a permission mode, in 0tan's names; null for one 0tan doesn't know. */
 export function readClaudePermissionMode(mode: unknown): string | null {
   switch (mode) {
     case 'default':
@@ -110,7 +110,7 @@ export function observeClaudeReportedPermissionMode(
   return true
 }
 
-/** Initialize answers before Orca's first message can switch the mode; older CLIs omit it. */
+/** Initialize answers before 0tan's first message can switch the mode; older CLIs omit it. */
 export function readClaudeOpenedPermissionMode(initialization: unknown): string | null {
   return isRecord(initialization)
     ? readClaudeFrameString(initialization, 'current_permission_mode')

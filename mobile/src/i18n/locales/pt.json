@@ -48,7 +48,7 @@
       "errors": {
         "ownerSilent": "O dispositivo que iniciou este login parou de responder.",
         "superseded": "Uma alteração de conta neste host interrompeu o login. Inicie novamente.",
-        "noPrompt": "O comando de login do servidor não mostrou um link de login em um minuto. Atualize o Orca no servidor e tente novamente.",
+        "noPrompt": "O comando de login do servidor não mostrou um link de login em um minuto. Atualize o 0tan no servidor e tente novamente.",
         "failed": "Falha no login. Tente novamente."
       },
       "starting": "Iniciando login em {{host}}…",
@@ -168,7 +168,7 @@
       "stepProgress": "Etapa {{step}} de {{total}}"
     },
     "notifications": {
-      "description": "Receba alertas dos agentes mesmo com o app fechado. Enviados pelo serviço de notificações push do Orca e pela Apple ou pelo Google."
+      "description": "Receba alertas dos agentes mesmo com o app fechado. Enviados pelo serviço de notificações push do 0tan e pela Apple ou pelo Google."
     },
     "pair": {
       "backToHome": "Voltar ao início",
@@ -188,20 +188,20 @@
     "pairScan": {
       "connecting": "Conectando…",
       "invalidPairingCode": "Código de pareamento inválido — copie-o do seu computador e cole novamente",
-      "invalidQrCode": "Código QR do Orca inválido",
+      "invalidQrCode": "Código QR do 0tan inválido",
       "openSettings": "Abrir Configurações",
       "pairingFailed": "Falha no pareamento: {{error}}",
       "pasteCodeMessage": "Copie o código que aparece abaixo do QR no seu computador.",
       "pasteCodePlaceholder": "orca://pair?code=... ou cole o código",
       "pasteCodeTitle": "Colar código de pareamento",
-      "runtimeAccessLink": "Este link é para outro app do Orca. Escaneie o código em Configurações → Mobile no seu computador ou execute orca pair --mobile no seu servidor.",
+      "runtimeAccessLink": "Este link é para outro app do 0tan. Escaneie o código em Configurações → Mobile no seu computador ou execute orca pair --mobile no seu servidor.",
       "couldNotPair": "Não foi possível parear",
       "pasteCode": "Colar código",
       "retry": "Tentar novamente",
       "cameraOff": "A câmera está desativada",
       "allowCameraOrPaste": "Permita o uso da câmera para escanear ou cole o código.",
       "allowCamera": "Permitir câmera",
-      "pointAtCode": "Aponte para o código no Orca do seu computador",
+      "pointAtCode": "Aponte para o código no 0tan do seu computador",
       "scanCode": "Escanear código",
       "downloadCodeScanned": "Esse é o código de download. Escaneie o código de pareamento em Configurações → Mobile no seu computador."
     },
@@ -230,7 +230,7 @@
       "weightMedium": "Médio",
       "fontPickerTitle": "Fonte do terminal",
       "fontsOnDevice": "Neste dispositivo",
-      "fontsIncluded": "Incluídas no Orca",
+      "fontsIncluded": "Incluídas no 0tan",
       "systemMono": "Monoespaçada do sistema",
       "defaultFont": "Padrão",
       "resetFont": "Restaurar configurações de fonte",
@@ -265,15 +265,15 @@
   },
   "appMove": {
     "play": {
-      "title": "O Orca agora está no Google Play",
+      "title": "O 0tan agora está no Google Play",
       "description": "Este app continua funcionando, mas as atualizações agora vêm do Google Play. A troca leva só alguns minutos.",
-      "installTitle": "Instale o Orca pelo Google Play",
+      "installTitle": "Instale o 0tan pelo Google Play",
       "installDescription": "Você pode fazer isso agora, de onde estiver.",
       "openGooglePlay": "Abrir o Google Play",
       "cantUseGooglePlay": "Não consigo usar o Google Play"
     },
     "download": {
-      "title": "Baixe o novo app do Orca",
+      "title": "Baixe o novo app do 0tan",
       "description": "Este app continua funcionando, mas as atualizações e correções de segurança agora vêm pelo novo app. A troca leva só alguns minutos.",
       "installTitle": "Baixe o novo app",
       "installDescription": "Se o celular pedir, permita que o navegador instale apps.",
@@ -282,7 +282,7 @@
       "keepThisVersionNote": "Você vai ficar sem as correções de segurança. Vamos lembrar você em uma semana."
     },
     "pairTitle": "Pareie com o seu computador",
-    "pairDescription": "No Orca do seu computador, vá em Configurações → Mobile e escaneie o código.",
+    "pairDescription": "No 0tan do seu computador, vá em Configurações → Mobile e escaneie o código.",
     "deleteTitle": "Exclua este app",
     "deleteDescription": "Assim que o novo app mostrar seus agentes. Até lá, continue usando este.",
     "dataKept": "Seus agentes, chats e workspaces ficam salvos no seu computador, então você verá tudo no novo app.",
@@ -330,7 +330,7 @@
       "typingFailed": "A digitação não chegou à página"
     },
     "stream": {
-      "updateApp": "Atualize o aplicativo Orca para transmitir as guias do navegador aqui.",
+      "updateApp": "Atualize o aplicativo 0tan para transmitir as guias do navegador aqui.",
       "hostCannotStream": "Este host não pode transmitir abas do navegador aqui.",
       "checking": "Verificando o suporte de streaming do navegador de desktop.",
       "pageUnavailable": "A página do navegador ainda não está disponível.",
@@ -344,13 +344,13 @@
       "connectionNotSecure": "A conexão não é segura",
       "certificateNameMismatch": "O certificado não corresponde a {{value0}}.",
       "certificateDateInvalid": "O certificado de {{value0}} não é válido na data e hora atuais.",
-      "certificateAuthorityInvalid": "O Orca não confia na autoridade que emitiu o certificado de {{value0}}.",
-      "certificateVerificationFailed": "O Orca não conseguiu verificar o certificado de {{value0}}.",
+      "certificateAuthorityInvalid": "O 0tan não confia na autoridade que emitiu o certificado de {{value0}}.",
+      "certificateVerificationFailed": "O 0tan não conseguiu verificar o certificado de {{value0}}.",
       "proceedUnsafe": "Continuar Assim Mesmo (Inseguro)",
       "connecting": "Conectando…",
       "certificateChallengeExpired": "Esta aprovação de certificado expirou. Tente novamente a página para solicitar uma nova.",
       "certificateChallengeChanged": "A solicitação de certificado foi alterada. Tente novamente a página e revise o novo aviso.",
-      "certificateProceedFailed": "O Orca não conseguiu aprovar esta solicitação de certificado. Tente novamente a página.",
+      "certificateProceedFailed": "O 0tan não conseguiu aprovar esta solicitação de certificado. Tente novamente a página.",
       "certificateChallengeUnavailable": "Esta solicitação de certificado não está mais disponível. Tente novamente a página para solicitar uma nova.",
       "thisAddress": "este endereço"
     },
@@ -505,7 +505,7 @@
       "copyFailed": "Não foi possível copiar a imagem",
       "saveFailed": "Não foi possível salvar a imagem",
       "shareFailed": "Não foi possível compartilhar a imagem",
-      "photosAccessDenied": "Permita que o Orca adicione fotos em Ajustes",
+      "photosAccessDenied": "Permita que o 0tan adicione fotos em Ajustes",
       "imageTooLarge": "Esta imagem é grande demais",
       "previousImage": "Imagem anterior",
       "nextImage": "Próxima imagem"
@@ -606,23 +606,23 @@
     },
     "orcaStop": {
       "canContinue": "Você pode continuar nesta conversa.",
-      "crash": "O Orca ({{machine}}) parou inesperadamente enquanto esta resposta estava em andamento.",
-      "quit": "O Orca ({{machine}}) foi fechado enquanto esta resposta estava em andamento.",
+      "crash": "O 0tan ({{machine}}) parou inesperadamente enquanto esta resposta estava em andamento.",
+      "quit": "O 0tan ({{machine}}) foi fechado enquanto esta resposta estava em andamento.",
       "reboot": "{{machine}} reiniciou enquanto esta resposta estava em andamento.",
       "rebootUnnamed": "O servidor remoto reiniciou enquanto esta resposta estava em andamento.",
-      "remote": "O Orca ({{machine}}) parou enquanto esta resposta estava em andamento.",
+      "remote": "O 0tan ({{machine}}) parou enquanto esta resposta estava em andamento.",
       "unnamedServer": "o servidor remoto",
-      "update": "O Orca ({{machine}}) reiniciou para uma atualização enquanto esta resposta estava em andamento."
+      "update": "O 0tan ({{machine}}) reiniciou para uma atualização enquanto esta resposta estava em andamento."
     },
     "interruptedContinue": {
       "failed": "Não foi possível continuar este chat. Tente novamente ou envie uma mensagem.",
       "explanation": "Ao continuar, o agente verifica primeiro se a última etapa foi concluída."
     },
     "restartNote": {
-      "continued": "O Orca pediu a este agente que continuasse após uma reinicialização. Seu próprio prompt não foi reenviado.",
-      "refused": "O Orca não conseguiu continuar este chat após a reinicialização. Envie uma mensagem para continuar.",
-      "unconfirmed": "O Orca pediu a este agente que continuasse após a reinicialização, mas não conseguiu confirmar que ele continuou. Confira a última resposta dele antes de enviar outra mensagem.",
-      "notConnected": "O Orca não conseguiu reconectar este chat após a reinicialização, por isso não pediu ao agente que continuasse."
+      "continued": "O 0tan pediu a este agente que continuasse após uma reinicialização. Seu próprio prompt não foi reenviado.",
+      "refused": "O 0tan não conseguiu continuar este chat após a reinicialização. Envie uma mensagem para continuar.",
+      "unconfirmed": "O 0tan pediu a este agente que continuasse após a reinicialização, mas não conseguiu confirmar que ele continuou. Confira a última resposta dele antes de enviar outra mensagem.",
+      "notConnected": "O 0tan não conseguiu reconectar este chat após a reinicialização, por isso não pediu ao agente que continuasse."
     },
     "sendError": {
       "dismiss": "Descartar",
@@ -633,7 +633,7 @@
     },
     "permission": {
       "needsAccessTo": "Precisa de acesso a: ",
-      "newerVersionRequired": "Esta solicitação requer uma versão mais recente do Orca.",
+      "newerVersionRequired": "Esta solicitação requer uma versão mais recente do 0tan.",
       "planFile": "Arquivo do plano: {{filePath}}",
       "reason": "Motivo: ",
       "denyAndSend": "Negar e enviar",
@@ -691,7 +691,7 @@
       "waitingFor": "Será enviada quando {{host}} voltar",
       "waiting": "Será enviada quando o computador voltar",
       "behind": "Aguardando — uma mensagem anterior precisa de atenção",
-      "closed": "Não enviada antes de o Orca fechar"
+      "closed": "Não enviada antes de o 0tan fechar"
     },
     "receipt": {
       "cancelled": "Cancelado",
@@ -976,9 +976,9 @@
       "autoContinueCancel": "Não continuar",
       "statusResetAt": "Redefinido às {{time}}",
       "statusResetsAt": "Redefine às {{time}}",
-      "statusContinuesShortly": "O Orca continuará em breve",
-      "statusContinuesThen": "O Orca continuará então",
-      "statusWontContinue": "O Orca não continuará automaticamente"
+      "statusContinuesShortly": "O 0tan continuará em breve",
+      "statusContinuesThen": "O 0tan continuará então",
+      "statusWontContinue": "O 0tan não continuará automaticamente"
     },
     "useImageUpload": {
       "attachFailed": "Falha ao anexar",
@@ -1085,16 +1085,16 @@
       "historyLimit": "Esta conversa é longa demais para voltar a uma mensagem anterior. Nada foi alterado.",
       "providerRefused": "O agente não conseguiu voltar a esta mensagem.",
       "proofMismatch": "O histórico do agente não corresponde a este chat. Confira a conversa antes de continuar.",
-      "outcomeUnknown": "O Orca não conseguiu confirmar se a conversa voltou a uma mensagem anterior. Ele verifica antes de enviar sua próxima mensagem.",
-      "refused": "O Orca não conseguiu voltar a esta mensagem. Confira a conversa antes de continuar.",
+      "outcomeUnknown": "O 0tan não conseguiu confirmar se a conversa voltou a uma mensagem anterior. Ele verifica antes de enviar sua próxima mensagem.",
+      "refused": "O 0tan não conseguiu voltar a esta mensagem. Confira a conversa antes de continuar.",
       "unavailable": "Aguarde o término da conexão do chat.",
-      "outcomeUnknownReturned": "O Orca não conseguiu confirmar se a conversa voltou a esta mensagem. Sua mensagem está de volta no campo de texto, e o Orca verifica a conversa antes de enviar sua próxima mensagem.",
+      "outcomeUnknownReturned": "O 0tan não conseguiu confirmar se a conversa voltou a esta mensagem. Sua mensagem está de volta no campo de texto, e o 0tan verifica a conversa antes de enviar sua próxima mensagem.",
       "timeout": "O chat não foi atualizado depois de voltar a esta mensagem. Abra novamente para ver a versão mais recente.",
       "pending": "Aguarde a conversa voltar à mensagem anterior.",
       "checkpointUnavailable": "O snapshot de arquivos desta mensagem não está mais disponível. Nada foi alterado.",
       "workspaceBusy": "Outro chat está ativo neste espaço de trabalho. Pare-o primeiro para reverter arquivos ou mantenha as alterações nos arquivos.",
       "gitIndexLocked": "O Git está ocupado neste espaço de trabalho (.git/index.lock está bloqueado). Aguarde a outra operação do Git terminar e tente novamente.",
-      "fileRestoreFailed": "O Orca não conseguiu restaurar os arquivos do espaço de trabalho para esta mensagem. Nada foi alterado.",
+      "fileRestoreFailed": "O 0tan não conseguiu restaurar os arquivos do espaço de trabalho para esta mensagem. Nada foi alterado.",
       "unavailableNonGit": "Esta pasta não é um repositório Git.",
       "unavailableWorkspaceBusy": "Outro chat está ativo neste espaço de trabalho. Pare-o primeiro para reverter arquivos.",
       "unavailableCaptureFailed": "Não foi possível salvar o snapshot de arquivos para esta mensagem.",
@@ -1236,7 +1236,7 @@
           "guideHere": "Me guie aqui",
           "guideBrowser": "Me guie no meu navegador",
           "doItNote": "{{bot}} clica por você",
-          "guideHereNote": "Você clica, no Orca",
+          "guideHereNote": "Você clica, no 0tan",
           "guideBrowserNote": "Você clica, no seu navegador"
         },
         "notNow": "Agora não",
@@ -1263,7 +1263,7 @@
         "connect": {
           "titleAccount": "Entre para conectar {{email}}",
           "title": "Entre para conectar",
-          "onComputer": "Entre no Google pelo Orca no seu computador.",
+          "onComputer": "Entre no Google pelo 0tan no seu computador.",
           "signIn": "Entrar no Google"
         },
         "movedDown": "Continua mais abaixo.",
@@ -1273,7 +1273,7 @@
         },
         "copied": "Copiado. Envie para o administrador do Google.",
         "action": {
-          "onComputer": "Para “{{action}}”, use o Orca no seu computador.",
+          "onComputer": "Para “{{action}}”, use o 0tan no seu computador.",
           "makeNewKey": "Criar nova chave",
           "importKey": "Importar arquivo de chave",
           "allow": "Permitir {{services}}",
@@ -1323,7 +1323,7 @@
           },
           "branding": {
             "start": "Clique em <b>Get started</b>.",
-            "name": "Nome do app <b>Orca</b> e seu e-mail como e-mail de suporte.",
+            "name": "Nome do app <b>0tan</b> e seu e-mail como e-mail de suporte.",
             "external": "Público: <b>External</b>.",
             "internal": "Público: <b>Internal</b>.",
             "either": "Público: <b>External</b> para uma conta do Gmail, <b>Internal</b> para uma conta de trabalho.",
@@ -1342,7 +1342,7 @@
           "client": {
             "type": "Tipo de aplicativo: <b>Desktop app</b>, depois <b>Create</b>.",
             "agent": "Se aparecer <b>Use this client for an AI-powered agent</b>, marque essa opção.",
-            "download": "Clique em <b>Download JSON</b>. O Orca salva a chave."
+            "download": "Clique em <b>Download JSON</b>. O 0tan salva a chave."
           }
         },
         "blocker": {
@@ -1350,7 +1350,7 @@
           "stopped": "Configuração interrompida.",
           "paused": "A configuração foi pausada em {{step}}. Tudo até aqui está salvo.",
           "yourTurn": "Sua vez: {{step}}.",
-          "noKey": "O Orca precisa da chave do app primeiro.",
+          "noKey": "O 0tan precisa da chave do app primeiro.",
           "keyGone": "A chave deste app não funciona mais: foi removida no Google Cloud.",
           "keyOtherProject": "A chave salva é para o projeto {{keyProject}}, não {{project}}.",
           "otherAccount": "Você entrou como {{signedIn}}; esta configuração era para {{wanted}}.",
@@ -1358,7 +1358,7 @@
           "needsPermission": "Quase lá: permita {{services}}. O Google mostra uma caixa para cada um; marque todas.",
           "apiOff": "{{services}} está desativado no Google Cloud.",
           "adminBlocked": "O administrador do Google da sua empresa bloqueou {{services}}.",
-          "checkFailed": "O Orca não conseguiu verificar {{services}}."
+          "checkFailed": "O 0tan não conseguiu verificar {{services}}."
         },
         "ownerStep": "Passo {{step}} de 3",
         "adminRequest": "Marque este app do Google como Confiável no Admin Console (Segurança › Controles de API › Gerenciar acesso de apps de terceiros): {{clientId}}"
@@ -1370,7 +1370,7 @@
         "stayed": "Permaneceu em {{app}}: {{things}}. Nada em {{app}} foi alterado.",
         "unchanged": "Nada em {{app}} foi alterado.",
         "paused": "As automações estão pausadas para que nada seja executado duas vezes. Ative-as depois que o bot antigo for desligado em {{app}}.",
-        "soulOnComputer": "Abra a alma e a memória no Orca do seu computador."
+        "soulOnComputer": "Abra a alma e a memória no 0tan do seu computador."
       },
       "importPlan": {
         "comes": "Será importado",
@@ -1398,8 +1398,8 @@
         "checkAgain": "Verificar novamente",
         "connectTitle": "Conectar {{app}}",
         "connecting": "Aguardando você concluir o login no navegador",
-        "connectKeyNote": "Abre o Composio para inserir sua chave de API do {{app}}. O Composio a guarda, não o Orca.",
-        "connectNote": "Abre o login do {{app}} pelo Composio no seu navegador. O Composio guarda este login, não o Orca.",
+        "connectKeyNote": "Abre o Composio para inserir sua chave de API do {{app}}. O Composio a guarda, não o 0tan.",
+        "connectNote": "Abre o login do {{app}} pelo Composio no seu navegador. O Composio guarda este login, não o 0tan.",
         "signInOnComposio": "Entre no {{app}} na página do Composio.",
         "openAgain": "Abrir novamente",
         "cancel": "Cancelar",
@@ -1409,10 +1409,10 @@
         "byHandPaste": "No Composio, abra as configurações do seu projeto, depois Webhooks, e cole o endereço.",
         "byHandOpen": "Abrir Composio",
         "byHandDone": "Concluído",
-        "byHandDoneNote": "O Orca então ativa o {{trigger}} e salva o segredo de assinatura do Composio.",
+        "byHandDoneNote": "O 0tan então ativa o {{trigger}} e salva o segredo de assinatura do Composio.",
         "eventsTitle": "Fazer o Composio chamar {{bot}} em {{trigger}}",
         "eventsReplaceNote": "Seu projeto no Composio já envia os eventos para outro endereço. Ao configurar isto, eles passam a ser enviados para cá, e aquele endereço deixa de recebê-los.",
-        "eventsOneAddressNote": "O Orca ativa o {{trigger}} para seu login. Os eventos do seu projeto no Composio chegam ao Orca em um endereço só, e cada um vai para o bot correspondente.",
+        "eventsOneAddressNote": "O 0tan ativa o {{trigger}} para seu login. Os eventos do seu projeto no Composio chegam ao 0tan em um endereço só, e cada um vai para o bot correspondente.",
         "eventsDone": "✓ Configurado",
         "eventsChosenByHand": "Fazendo no Composio",
         "eventsReplace": "Substituir e configurar",
@@ -1439,7 +1439,7 @@
         "goneDetail": "Configure novamente nas Ferramentas do bot.",
         "readyAs": "Como {{label}}. Seus logins nos apps ficam com o Composio.",
         "custody": "Seus logins nos apps ficam com o Composio.",
-        "browseOnComputer": "Veja mais apps nas Ferramentas do bot no Orca do seu computador.",
+        "browseOnComputer": "Veja mais apps nas Ferramentas do bot no 0tan do seu computador.",
         "browse": "Ver mais apps"
       },
       "webhookSetup": {
@@ -1564,7 +1564,7 @@
       "pasteHint": "Quando o navegador chegar a uma página que não carrega, copie o endereço e cole aqui.",
       "manage": "Gerenciar servidores MCP",
       "stillFailing": "Continua falhando após reconectar.",
-      "needsNewerOrca": "Atualize o Orca em {{host}} para gerenciar os servidores MCP aqui.",
+      "needsNewerOrca": "Atualize o 0tan em {{host}} para gerenciar os servidores MCP aqui.",
       "pasteHintCopyLink": "Não foi possível abrir o navegador automaticamente. Toque em “Copiar link”, abra-o no navegador e cole o endereço final aqui."
     },
     "lookAroundOff": {
@@ -1674,7 +1674,7 @@
     "offline": {
       "waitingFor": "Esperando por {{host}}",
       "waiting": "Aguardando host",
-      "message": "Verifique se o host está ativado e se o Orca está em execução.",
+      "message": "Verifique se o host está ativado e se o 0tan está em execução.",
       "reconnect": "Reconectar"
     },
     "noMatch": {
@@ -1706,7 +1706,7 @@
       "repair": "Parear novamente"
     },
     "desktopLinkPairing": {
-      "message": "Este telefone foi pareado com um link para outro app do Orca, por isso os chats estão ocultos. Pareie novamente com o código em Configurações → Mobile no seu computador ou execute orca pair --mobile no seu servidor.",
+      "message": "Este telefone foi pareado com um link para outro app do 0tan, por isso os chats estão ocultos. Pareie novamente com o código em Configurações → Mobile no seu computador ou execute orca pair --mobile no seu servidor.",
       "repair": "Parear novamente",
       "title": "Os chats estão ocultos neste telefone"
     },
@@ -1912,7 +1912,7 @@
     },
     "jiraConnectPrompt": {
       "checkAgain": "Verificar novamente",
-      "connectHint": "Adicione seu site do Jira no Orca para desktop em Configurações → Integrações e verifique novamente.",
+      "connectHint": "Adicione seu site do Jira no 0tan para desktop em Configurações → Integrações e verifique novamente.",
       "connectOnDesktop": "Conecte o Jira no seu desktop",
       "credentialUnreadable": "Não foi possível ler as credenciais salvas do Jira: {{credentialError}}",
       "connectTitle": "Conecte sua conta do Jira",
@@ -2000,22 +2000,22 @@
     },
     "protocolBlockScreen": {
       "backToHosts": "Voltar para hosts",
-      "getVersion": "Baixar o Orca {{version}}",
-      "mobileTooOldAppStore": "Este host precisa de uma versão mais recente do Orca Mobile. Atualize o Orca Mobile pela App Store e tente se conectar a este host novamente.",
-      "mobileTooOldGooglePlay": "Este host precisa de uma versão mais recente do Orca Mobile. Atualize o Orca Mobile pelo Google Play e tente se conectar a este host novamente.",
-      "mobileTooOldGitHubReleases": "Este host precisa de uma versão mais recente do Orca Mobile. Atualize o Orca Mobile pelo GitHub Releases e tente se conectar a este host novamente.",
+      "getVersion": "Baixar o 0tan {{version}}",
+      "mobileTooOldAppStore": "Este host precisa de uma versão mais recente do 0tan Mobile. Atualize o 0tan Mobile pela App Store e tente se conectar a este host novamente.",
+      "mobileTooOldGooglePlay": "Este host precisa de uma versão mais recente do 0tan Mobile. Atualize o 0tan Mobile pelo Google Play e tente se conectar a este host novamente.",
+      "mobileTooOldGitHubReleases": "Este host precisa de uma versão mais recente do 0tan Mobile. Atualize o 0tan Mobile pelo GitHub Releases e tente se conectar a este host novamente.",
       "openAppStore": "Abrir a App Store",
       "openGooglePlay": "Abrir o Google Play",
       "openGitHubReleases": "Abrir GitHub Releases",
       "refreshRecoveryNote": "Se esta mensagem persistir, remova este host e faça o pareamento novamente.",
       "refreshWorkspaceBody": "O espaço de trabalho em cache deste host é mais antigo do que o host espera. Reconecte-se a este host para baixar a versão atual.",
-      "desktopUpdateFeature": "Este celular precisa de uma versão mais recente do Orca no computador. Abra o Orca lá e verifique se há atualizações.",
+      "desktopUpdateFeature": "Este celular precisa de uma versão mais recente do 0tan no computador. Abra o 0tan lá e verifique se há atualizações.",
       "refreshWorkspaceTitle": "Atualizar o espaço de trabalho mobile",
-      "updateMobileTitle": "Atualizar o Orca Mobile",
+      "updateMobileTitle": "Atualizar o 0tan Mobile",
       "updateRecoveryNote": "Já atualizou? Volte para Hosts e atualize a conexão. Se esta mensagem persistir, remova este host e faça o pareamento novamente.",
-      "workspaceNeedsUpdateAppStore": "O espaço de trabalho mobile deste host precisa de uma versão mais recente do Orca Mobile. Atualize o Orca Mobile pela App Store e tente se conectar a este host novamente.",
-      "workspaceNeedsUpdateGooglePlay": "O espaço de trabalho mobile deste host precisa de uma versão mais recente do Orca Mobile. Atualize o Orca Mobile pelo Google Play e tente se conectar a este host novamente.",
-      "workspaceNeedsUpdateGitHubReleases": "O espaço de trabalho mobile deste host precisa de uma versão mais recente do Orca Mobile. Atualize o Orca Mobile pelo GitHub Releases e tente se conectar a este host novamente."
+      "workspaceNeedsUpdateAppStore": "O espaço de trabalho mobile deste host precisa de uma versão mais recente do 0tan Mobile. Atualize o 0tan Mobile pela App Store e tente se conectar a este host novamente.",
+      "workspaceNeedsUpdateGooglePlay": "O espaço de trabalho mobile deste host precisa de uma versão mais recente do 0tan Mobile. Atualize o 0tan Mobile pelo Google Play e tente se conectar a este host novamente.",
+      "workspaceNeedsUpdateGitHubReleases": "O espaço de trabalho mobile deste host precisa de uma versão mais recente do 0tan Mobile. Atualize o 0tan Mobile pelo GitHub Releases e tente se conectar a este host novamente."
     },
     "richMarkdownEditor": {
       "imageUrl": "URL da imagem",
@@ -2424,7 +2424,7 @@
       "disconnected": "Desconectado",
       "hostFallback": "Host",
       "hostOffline": "{{host}} está off-line",
-      "hostOfflineDetail": "Verifique se o computador não está suspenso, se o Orca está em execução e se você entrou na sua conta",
+      "hostOfflineDetail": "Verifique se o computador não está suspenso, se o 0tan está em execução e se você entrou na sua conta",
       "labelWithHint": "{{label}} — {{hint}}",
       "pairingInvalid": "Pareamento inválido — pareie novamente com seu desktop",
       "relayAccessRefreshDetail": "Conecte-se uma vez na mesma rede que {{host}} para renovar o acesso ao Relay. Se o Relay continuar recusando, pareie novamente",
@@ -2433,7 +2433,7 @@
       "relayAccessRefused": "O Relay recusou o acesso para {{host}}",
       "relayConnectFailed": "Não foi possível conectar via Relay",
       "relayUnreachable": "Não foi possível acessar o Relay",
-      "signInDetail": "Entre no Orca no seu desktop para se reconectar",
+      "signInDetail": "Entre no 0tan no seu desktop para se reconectar",
       "signInRequired": "Login necessário em {{host}}",
       "tailscaleHint": "verifique o Tailscale"
     },
@@ -2477,7 +2477,7 @@
         "reconnecting": "Reconectando",
         "authFailed": "Precisa parear novamente"
       },
-      "sendReport": "Enviar relatório ao Orca",
+      "sendReport": "Enviar relatório ao 0tan",
       "sendHint": "Dados sensíveis ocultados: sem conteúdo do terminal nem credenciais.",
       "connectionLog": "Log de conexão",
       "pickComputer": "Log de conexão de {{name}}, escolher computador",
@@ -2504,25 +2504,25 @@
       "title": "Atualizações de espaços de trabalho"
     },
     "troubleshootCommonIssues": {
-      "allowNotifications": "Verifique se as configurações do sistema permitem notificações do Orca e se o modo Foco ou Não Perturbe está desativado.",
+      "allowNotifications": "Verifique se as configurações do sistema permitem notificações do 0tan e se o modo Foco ou Não Perturbe está desativado.",
       "checkTailnet": "Verifique se o desktop está fora do modo de suspensão e aparece como conectado na sua tailnet.",
       "disableVpn": "Desative essa VPN ou ative o tunelamento dividido / \"Permitir LAN\".",
       "notificationsIssue": "As notificações não chegam",
       "wifiIssue": "Fora da mesma rede Wi-Fi",
-      "desktopIssue": "O Orca não está em execução no computador",
+      "desktopIssue": "O 0tan não está em execução no computador",
       "timeoutIssue": "A conexão excede o tempo limite",
       "tailscaleIssue": "O Tailscale não consegue acessar o computador",
       "vpnIssue": "Outra VPN está ativada",
       "firewallIssue": "A porta {{port}} está bloqueada",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
       "keepTailscaleOn": "Hosts com endereços como 100.x.x.x ou *.ts.net se conectam via Tailscale — mantenha-o ATIVADO.",
-      "macosFirewall": "macOS: Ajustes do Sistema → Rede → Firewall — permita o Orca.",
+      "macosFirewall": "macOS: Ajustes do Sistema → Rede → Firewall — permita o 0tan.",
       "notificationNetwork": "Tente usar os dados móveis ou outra rede Wi-Fi. Se os alertas chegarem após a troca, sua rede pode estar atrasando a entrega.",
-      "openDesktop": "O Orca precisa estar aberto no seu desktop para aceitar conexões.",
+      "openDesktop": "O 0tan precisa estar aberto no seu desktop para aceitar conexões.",
       "pairAfterUpdate": "Após uma atualização, pode ser necessário parear novamente usando um código QR.",
       "reconnectWifi": "Tente reconectar o Wi-Fi nos dois dispositivos.",
       "restartBothApps": "Reinicie os dois apps se os erros de tempo limite persistirem.",
-      "restartDesktop": "Tente reiniciar o Orca — o servidor de conexão com o celular inicia junto com o app.",
+      "restartDesktop": "Tente reiniciar o 0tan — o servidor de conexão com o celular inicia junto com o app.",
       "restartTailscale": "O iOS e o Android podem travar o túnel sem aviso: desative e reative o Tailscale no app Tailscale.",
       "restrictedNetwork": "Redes corporativas ou escolares podem bloquear P2P — tente usar um ponto de acesso pessoal.",
       "retryHost": "Volte à lista de hosts e toque no seu host para tentar novamente.",
@@ -2531,7 +2531,7 @@
       "updateTailscale": "Atualize o app Tailscale — as versões recentes corrigem falhas de reconexão.",
       "vpnRouting": "VPNs diferentes do Tailscale podem rotear o tráfego local por um servidor remoto.",
       "wifiSignal": "Verifique a intensidade do sinal Wi-Fi no seu celular.",
-      "windowsFirewall": "Windows: Firewall do Windows Defender → Permitir um aplicativo — habilite o Orca para redes privadas."
+      "windowsFirewall": "Windows: Firewall do Windows Defender → Permitir um aplicativo — habilite o 0tan para redes privadas."
     },
     "troubleshootView": {
       "commonIssues": "Problemas comuns",
@@ -2614,36 +2614,36 @@
       "checkNetworkAndDesktop": "Verifique a rede local/VPN e confirme que o desktop está ativo.",
       "connectedHost": "O host conectado",
       "directTimeout": "O endpoint direto salvo não respondeu antes do tempo limite de conexão.",
-      "handshakeTimeout": "O endpoint foi aberto, mas o handshake criptografado do Orca não foi concluído.",
-      "handshakeTimeoutNextStep": "Confirme se o desktop está executando uma versão compatível do Orca e tente novamente.",
+      "handshakeTimeout": "O endpoint foi aberto, mas o handshake criptografado do 0tan não foi concluído.",
+      "handshakeTimeoutNextStep": "Confirme se o desktop está executando uma versão compatível do 0tan e tente novamente.",
       "healthy": "A conexão está saudável.",
       "healthyViaPath": "A conexão está saudável via {{path}}.",
-      "keepOpenRetryAuto": "Mantenha o Orca aberto; a recuperação deve tentar novamente automaticamente.",
+      "keepOpenRetryAuto": "Mantenha o 0tan aberto; a recuperação deve tentar novamente automaticamente.",
       "livenessTimeout": "{{path}} parou de responder às verificações de integridade autenticadas.",
-      "livenessTimeoutNextStep": "O Orca encerrou a sessão obsoleta e iniciou a recuperação.",
+      "livenessTimeoutNextStep": "O 0tan encerrou a sessão obsoleta e iniciou a recuperação.",
       "noActionNeeded": "Nenhuma ação necessária.",
       "pathLanDirect": "LAN/direta",
       "pathTailscaleDirect": "Tailscale/direta",
       "relayCredentialRefused": "O Relay recusou a credencial de Relay deste dispositivo (código de fechamento {{code}}).",
       "relayCredentialRefusedNextStep": "Conecte-se uma vez na rede do desktop para atualizar o acesso ao Relay ou pareie novamente.",
       "relayDialBeforeCell": "A discagem do Relay falhou antes de a célula responder.",
-      "relayDialClosedNextStep": "Mantenha o Orca aberto enquanto a recuperação do Relay tenta novamente.",
+      "relayDialClosedNextStep": "Mantenha o 0tan aberto enquanto a recuperação do Relay tenta novamente.",
       "relayDialClosedRetry": "O Relay encerrou a discagem com o código {{code}}; a recuperação tentará novamente.",
       "relayHostOffline": "O Relay respondeu, mas o desktop não está conectado a ele (código de fechamento {{code}}, host offline).",
-      "relayHostOfflineNextStep": "Verifique se o desktop está ativo, o Orca está em execução e conectado ao Orca Cloud.",
+      "relayHostOfflineNextStep": "Verifique se o desktop está ativo, o 0tan está em execução e conectado ao 0tan Cloud.",
       "relayPending": "A recuperação por Relay está selecionada, mas nenhuma falha mais específica foi registrada ainda.",
       "relayPendingNextStep": "Mantenha esta página aberta enquanto o próximo evento de recuperação é registrado.",
-      "relayRecoveryInProgress": "Recuperação por Relay em andamento; mantenha o Orca aberto enquanto ele tenta novamente.",
+      "relayRecoveryInProgress": "Recuperação por Relay em andamento; mantenha o 0tan aberto enquanto ele tenta novamente.",
       "relayResumeRejected": "O Relay recusou a credencial de retomada salva.",
       "relaySessionFailed": "A sessão ativa do Relay foi encerrada inesperadamente.",
-      "relaySessionFailedNextStep": "O Orca iniciou a recuperação do Relay; o histórico de eventos inclui o motivo do fechamento da célula.",
+      "relaySessionFailedNextStep": "O 0tan iniciou a recuperação do Relay; o histórico de eventos inclui o motivo do fechamento da célula.",
       "relayUnavailable": "O serviço de Relay ficou temporariamente indisponível.",
-      "relayUnavailableRetry": "O serviço de Relay ficou temporariamente indisponível e pediu ao Orca para tentar novamente em {{delay}}.",
+      "relayUnavailableRetry": "O serviço de Relay ficou temporariamente indisponível e pediu ao 0tan para tentar novamente em {{delay}}.",
       "relayUnreachable": "O telefone não conseguiu alcançar a célula do Relay (fechamento de transporte {{code}}).",
       "relayUnreachableNextStep": "Verifique a conexão de rede deste telefone; a recuperação do Relay tenta novamente automaticamente.",
       "repairPhone": "Pareie este telefone novamente.",
       "suspendedDial": "A entrega do prazo de conexão atrasou; o app pode ter sido suspenso.",
-      "suspendedDialNextStep": "O Orca está rediscando para verificar a conexão. Mantenha o app aberto enquanto ele tenta novamente.",
+      "suspendedDialNextStep": "O 0tan está rediscando para verificar a conexão. Mantenha o app aberto enquanto ele tenta novamente.",
       "tailscaleTimeout": "O endpoint Tailscale salvo não respondeu antes do tempo limite de conexão.",
       "unknown": "Não é possível determinar uma única causa de falha a partir dos eventos registrados.",
       "unknownNextStep": "Execute o diagnóstico e copie o relatório novamente após a próxima tentativa de conexão."
@@ -2656,17 +2656,17 @@
   },
   "dictation": {
     "setup": {
-      "alreadyActive": "O ditado já está em uso no computador ou em outro celular. Atualize o Orca no computador para ditar em vários dispositivos ao mesmo tempo.",
+      "alreadyActive": "O ditado já está em uso no computador ou em outro celular. Atualize o 0tan no computador para ditar em vários dispositivos ao mesmo tempo.",
       "cloudModelNeedsKey": "Requer uma chave da OpenAI",
       "openAiCompatibleLabel": "Compatível com OpenAI",
-      "inUseNeedsUpdate": "O ditado já está em uso em outro dispositivo. Para ditar nos dois, atualize o Orca ({{update}}).",
+      "inUseNeedsUpdate": "O ditado já está em uso em outro dispositivo. Para ditar nos dois, atualize o 0tan ({{update}}).",
       "deleteFailed": "Falha ao excluir o modelo",
-      "desktopUpdateRequired": "Atualize o app Orca no desktop pareado para usar as configurações de voz do celular.",
+      "desktopUpdateRequired": "Atualize o app 0tan no desktop pareado para usar as configurações de voz do celular.",
       "downloadFailed": "Falha ao iniciar o download",
       "loadFailed": "Falha ao carregar os modelos de ditado",
       "modelBusy": "Outro dispositivo está ditando com um modelo de voz diferente. Tente de novo quando ele terminar.",
       "repairRequired": "Pareie este celular novamente com o computador para usar o ditado.",
-      "serverUpdateRequired": "Atualize o Orca neste servidor para usar o ditado por voz.",
+      "serverUpdateRequired": "Atualize o 0tan neste servidor para usar o ditado por voz.",
       "sessionLimit": "Há dispositivos demais ditando neste computador. Tente de novo quando um deles terminar.",
       "sessionLost": "O ditado perdeu a conexão com o computador. Tente novamente.",
       "updateFailed": "Falha ao atualizar as configurações de ditado",
@@ -2781,7 +2781,7 @@
       "share": "Compartilhar",
       "shareFailed": "Não foi possível compartilhar {{name}}",
       "shareTooLarge": "Arquivos maiores que 256 MB não podem ser compartilhados pelo celular",
-      "shareHostOutdated": "Atualize o Orca onde este workspace é executado para compartilhar arquivos",
+      "shareHostOutdated": "Atualize o 0tan onde este workspace é executado para compartilhar arquivos",
       "uploadHere": "Enviar para cá",
       "uploadFiles": "Enviar arquivos",
       "noFreeCopyName": "Nenhum nome livre para uma cópia de {{name}}"
@@ -2828,7 +2828,7 @@
       "loadFailed": "Não foi possível carregar a mídia",
       "loading": "Carregando mídia…",
       "needsNewerOrca": "A pré-visualização de mídia requer uma versão mais recente.",
-      "updateRequired": "Atualize o Orca Mobile para reproduzir mídia neste espaço de trabalho",
+      "updateRequired": "Atualize o 0tan Mobile para reproduzir mídia neste espaço de trabalho",
       "unsupportedCodec": "Não foi possível reproduzir este arquivo de mídia. O codec pode não ser compatível com este dispositivo."
     },
     "fileMutationOwnership": {
@@ -2897,19 +2897,19 @@
       "open": "Abrir PDF",
       "openFailed": "Não foi possível abrir este PDF",
       "opening": "Abrindo PDF…",
-      "updateRequired": "Atualize o Orca Mobile para abrir PDFs",
+      "updateRequired": "Atualize o 0tan Mobile para abrir PDFs",
       "needsNewerOrca": "Abrir PDFs requer uma versão mais recente.",
       "noViewer": "Nenhum app neste celular consegue abrir PDFs"
     },
     "documentPreview": {
       "openFailed": "Não foi possível abrir este documento",
-      "updateRequired": "Atualize o Orca Mobile para abrir documentos do Office",
+      "updateRequired": "Atualize o 0tan Mobile para abrir documentos do Office",
       "opening": "Abrindo documento…",
       "open": "Abrir documento",
       "needsNewerOrca": "Abrir documentos do Office requer uma versão mais recente.",
       "noViewer": "Nenhum app neste celular consegue abrir este documento",
       "tooLarge": "Arquivos maiores que 256 MB não podem ser abertos no celular",
-      "attachmentNeedsUpdate": "Atualize o Orca Mobile para abrir anexos de chat em outro aplicativo."
+      "attachmentNeedsUpdate": "Atualize o 0tan Mobile para abrir anexos de chat em outro aplicativo."
     },
     "unsavedEditsOffer": {
       "changedSince": "Alterado no desktop desde suas edições de {{time}}",
@@ -2936,14 +2936,14 @@
   },
   "home": {
     "appUpdateCard": {
-      "dismissAccessibilityLabel": "Descartar atualização do Orca {{version}}",
-      "title": "Orca {{version}} está disponível",
-      "updateAccessibilityLabel": "Orca {{version}} está disponível, toque para atualizar",
+      "dismissAccessibilityLabel": "Descartar atualização do 0tan {{version}}",
+      "title": "0tan {{version}} está disponível",
+      "updateAccessibilityLabel": "0tan {{version}} está disponível, toque para atualizar",
       "update": "Atualizar"
     },
     "emptyState": {
       "connectComputer": "Conecte seu computador",
-      "openSettingsMobile": "Abra o Orca no seu computador e vá em Configurações → Mobile."
+      "openSettingsMobile": "Abra o 0tan no seu computador e vá em Configurações → Mobile."
     },
     "automationsTab": {
       "connectDesktop": "Conecte {{desktop}} para ver e executar automações.",
@@ -3006,10 +3006,10 @@
     "bots": {
       "noBotsTitle": "Ainda não há bots",
       "seeAll": "Ver todos os bots",
-      "offOneBody": "Para ativá-los, abra o Orca em {{host}} e vá em Configurações › Bots › Ativar bots.",
-      "offServerBody": "Para ativá-los, abra o Orca em {{desktop}} e vá em Configurações › Bots › Ativar bots em {{host}}.",
+      "offOneBody": "Para ativá-los, abra o 0tan em {{host}} e vá em Configurações › Bots › Ativar bots.",
+      "offServerBody": "Para ativá-los, abra o 0tan em {{desktop}} e vá em Configurações › Bots › Ativar bots em {{host}}.",
       "offManyTitle": "Os bots estão desativados nos seus computadores",
-      "offManyBody": "Para ativá-los, abra o Orca em cada computador e vá em Configurações › Bots › Ativar bots.",
+      "offManyBody": "Para ativá-los, abra o 0tan em cada computador e vá em Configurações › Bots › Ativar bots.",
       "waits": {
         "questions_one": "{{count}} pergunta",
         "questions_many": "{{count}} perguntas",
@@ -3072,14 +3072,14 @@
       "connectionPreview": "Conecta a {{endpoint}}",
       "updateStepsServiceManager": "Atualize-o pelo gerenciador de pacotes ou pelo gerenciador de serviços.",
       "updateStepsSourceCheckout": "Atualize-o a partir do seu checkout de origem.",
-      "updateStepsServer": "Atualize o Orca no servidor e depois reinicie-o.",
-      "orcaVersion": "Versão do Orca",
+      "updateStepsServer": "Atualize o 0tan no servidor e depois reinicie-o.",
+      "orcaVersion": "Versão do 0tan",
       "computerNotFound": "Este computador não está na lista deste celular.",
       "goBack": "Voltar",
       "name": "Nome",
       "editComputer": "Editar host",
       "removeComputer": "Remover host",
-      "updateStepsDesktop": "No computador, abra o Orca e verifique se há atualizações.",
+      "updateStepsDesktop": "No computador, abra o 0tan e verifique se há atualizações.",
       "computerRemoved": "Este host foi removido deste celular.",
       "couldNotLoad": "Falha ao carregar o host.",
       "couldNotSave": "Falha ao salvar o host.",
@@ -3105,17 +3105,17 @@
       "title": "Atualizações",
       "updateAll": "Atualizar todos",
       "doneNote": "Os itens atualizados saem da lista na próxima vez que você abrir esta tela.",
-      "orca": "Orca",
+      "orca": "0tan",
       "updatingTo": "Atualizando para {{version}}…",
       "hide": "Ocultar",
       "version": "Versão",
-      "updateOrca": "Atualizar o Orca",
-      "restarting": "Reiniciando o Orca em {{host}}…",
+      "updateOrca": "Atualizar o 0tan",
+      "restarting": "Reiniciando o 0tan em {{host}}…",
       "notBack": "{{host}} ainda não voltou",
       "mayStillInstall": "A instalação ainda pode estar em andamento.",
       "checkAgain": "Verificar novamente",
       "couldntUpdate": "Não foi possível atualizar",
-      "restartOrca": "Reiniciar o Orca",
+      "restartOrca": "Reiniciar o 0tan",
       "downloading": "Baixando",
       "percent": "{{percent}}%",
       "download": "Baixar",
@@ -3124,12 +3124,12 @@
       "failedPolicy": "Esta atualização não é permitida pela sua política de atualização.",
       "failedServerPolicy": "A política do administrador deste servidor não permite esta atualização.",
       "failedVersionMismatch": "A atualização baixada mudou antes da instalação. Verifique novamente antes de tentar outra vez.",
-      "failedRuntimeChanged": "O Orca reiniciou desde a última verificação. Verifique novamente antes de tentar outra vez.",
+      "failedRuntimeChanged": "O 0tan reiniciou desde a última verificação. Verifique novamente antes de tentar outra vez.",
       "failedGone": "O computador não oferece mais esta atualização.",
       "failedDownload": "O download foi interrompido.",
       "failedTimeout": "O computador parou de responder sobre a atualização.",
       "failedOffline": "A conexão com o computador foi perdida.",
-      "impactUnknown": "Não foi possível verificar o que está em execução lá. Os agentes e terminais que o próprio Orca executa serão interrompidos.",
+      "impactUnknown": "Não foi possível verificar o que está em execução lá. Os agentes e terminais que o próprio 0tan executa serão interrompidos.",
       "willRestart": "Serão reiniciados",
       "moreRestart": "Mais {{number}}",
       "sshTerminal": "Terminal SSH",
@@ -3138,32 +3138,32 @@
       "terminals_one": "{{count}} terminal",
       "terminals_other": "{{count}} terminais",
       "upToDate": "Atualizado",
-      "alreadyCurrent": "O Orca está atualizado",
+      "alreadyCurrent": "O 0tan está atualizado",
       "serverUpdateAnyway": "Atualizar {{server}} mesmo assim?",
       "updateAnyway": "Atualizar mesmo assim",
       "notNow": "Agora não",
-      "updateAnywayUncounted": "O Orca não conseguiu contar os terminais neste host. A atualização só prossegue se nenhum daemon de terminal estiver em execução lá, e todos os terminais que o próprio servidor do Orca executa serão encerrados.",
-      "updateAnywayCounted": "Há terminais em execução neste host. Eles continuam em execução durante a atualização, e seus painéis se reconectam quando o servidor do Orca reiniciar.",
+      "updateAnywayUncounted": "O 0tan não conseguiu contar os terminais neste host. A atualização só prossegue se nenhum daemon de terminal estiver em execução lá, e todos os terminais que o próprio servidor do 0tan executa serão encerrados.",
+      "updateAnywayCounted": "Há terminais em execução neste host. Eles continuam em execução durante a atualização, e seus painéis se reconectam quando o servidor do 0tan reiniciar.",
       "serverUpdatedTo": "{{server}} atualizado para {{version}}",
       "updateComputerFirst": "Atualize {{computer}} primeiro",
       "updateInstructions": "Instruções de atualização:",
       "failure": {
-        "restartToInstallFailedMac": "Não foi possível reiniciar para instalar a atualização. Encerre e reabra o Orca e tente novamente.",
-        "installerStartFailed": "Não foi possível iniciar o instalador da atualização. O Orca permanece aberto.",
-        "runningInstancesCheckFailed": "Não foi possível verificar se há outras instâncias do Orca em execução. O Orca permanece aberto. Tente novamente. Se a verificação continuar falhando, feche as outras instâncias do Orca e os servidores orca serve em segundo plano e encerre o Orca para permitir que a atualização seja instalada ao sair. Reabra o Orca em seguida.",
-        "serveRestartPrepareFailed": "Não foi possível preparar a reinicialização supervisionada do servidor. O Orca continua em execução.",
-        "serveNotSupervised": "Este processo orca serve não foi iniciado por um supervisor compatível com atualizações. Mantenha-o em execução e atualize o Orca pelo seu gerenciador de serviços.",
+        "restartToInstallFailedMac": "Não foi possível reiniciar para instalar a atualização. Encerre e reabra o 0tan e tente novamente.",
+        "installerStartFailed": "Não foi possível iniciar o instalador da atualização. O 0tan permanece aberto.",
+        "runningInstancesCheckFailed": "Não foi possível verificar se há outras instâncias do 0tan em execução. O 0tan permanece aberto. Tente novamente. Se a verificação continuar falhando, feche as outras instâncias do 0tan e os servidores orca serve em segundo plano e encerre o 0tan para permitir que a atualização seja instalada ao sair. Reabra o 0tan em seguida.",
+        "serveRestartPrepareFailed": "Não foi possível preparar a reinicialização supervisionada do servidor. O 0tan continua em execução.",
+        "serveNotSupervised": "Este processo orca serve não foi iniciado por um supervisor compatível com atualizações. Mantenha-o em execução e atualize o 0tan pelo seu gerenciador de serviços.",
         "serveUpdateIncomplete": "A atualização do servidor não foi concluída: {{reason}}"
       }
     },
     "updateNotice": {
-      "toast": "Requer um Orca mais recente em {{host}}",
+      "toast": "Requer um 0tan mais recente em {{host}}",
       "update": "Atualizar",
       "howToUpdate": "Como atualizar",
-      "title": "Atualize o Orca em {{host}}"
+      "title": "Atualize o 0tan em {{host}}"
     },
     "removalRefusal": {
-      "useAppHostList": "Remova este host pela lista de hosts no app Orca."
+      "useAppHostList": "Remova este host pela lista de hosts no app 0tan."
     },
     "routeNotice": {
       "worktreeMissing": "Esse espaço de trabalho não existe mais neste host."
@@ -3206,12 +3206,12 @@
       "ignoredNamesCount": "{{names}} +{{value0}}",
       "ignoredUnchecked": "Não foi possível verificar completamente os arquivos ignorados",
       "removeTitle": "Remover Espaço de Trabalho",
-      "removeFolderMessage": "Remover \"{{name}}\" do Orca? A pasta no disco será mantida."
+      "removeFolderMessage": "Remover \"{{name}}\" do 0tan? A pasta no disco será mantida."
     },
     "hostScreenOverlays": {
       "deleteConfirmMessage": "Excluir \"{{name}}\" ({{branch}})?",
-      "deleteDestroysEnvironment": "Isto também destrói o ambiente \"{{environment}}\" que o Orca criou para ele, com as alterações não confirmadas e os terminais em execução nele.",
-      "deleteKeepsEnvironment": "O ambiente \"{{environment}}\" que o Orca criou para ele continua em execução: a receita não tem um passo de destruição.",
+      "deleteDestroysEnvironment": "Isto também destrói o ambiente \"{{environment}}\" que o 0tan criou para ele, com as alterações não confirmadas e os terminais em execução nele.",
+      "deleteKeepsEnvironment": "O ambiente \"{{environment}}\" que o 0tan criou para ele continua em execução: a receita não tem um passo de destruição.",
       "pin": "Fixar",
       "removeHost": "Remover host",
       "removeHostMessage": "Remover \"{{name}}\"? Você pode parear novamente mais tarde.",
@@ -3235,7 +3235,7 @@
       "closed": "Fechado",
       "createdByAutomation": "Criado por automação",
       "createdByNamedAutomation": "Criado pela automação “{{name}}”",
-      "createdFromCli": "Criado via Orca CLI",
+      "createdFromCli": "Criado via 0tan CLI",
       "draft": "Rascunho",
       "merged": "Mergeado",
       "openLink": "Abrir {{label}}",
@@ -3328,7 +3328,7 @@
       "hostNotFound": "Host não encontrado"
     },
     "serverOwnPairing": {
-      "updateDesktop": "Atualize o Orca em {{desktop}} para manter {{server}} acessível.",
+      "updateDesktop": "Atualize o 0tan em {{desktop}} para manter {{server}} acessível.",
       "failed": "Não foi possível acessar {{server}}. Tente novamente enquanto {{desktop}} estiver ativo.",
       "thisServer": "este servidor",
       "keepReachable": "Manter {{server}} acessível",
@@ -3370,7 +3370,7 @@
       "loading": "Carregando"
     },
     "createdSetupReview": {
-      "hostUnsupported": "Aprovado. Atualize o Orca no host do espaço de trabalho para executar a configuração em um espaço de trabalho existente.",
+      "hostUnsupported": "Aprovado. Atualize o 0tan no host do espaço de trabalho para executar a configuração em um espaço de trabalho existente.",
       "changedAgain": "A configuração não foi executada: o orca.yaml deste espaço de trabalho mudou novamente desde a sua revisão.",
       "runFailed": "Não foi possível iniciar a configuração."
     },
@@ -3395,7 +3395,7 @@
   "notifications": {
     "desktopChannel": {
       "name": "Notificações do desktop",
-      "silentName": "Notificações silenciosas do Orca"
+      "silentName": "Notificações silenciosas do 0tan"
     },
     "notificationDeliverySection": {
       "sound": "Som de notificação",
@@ -3424,7 +3424,7 @@
       "sessionViewTitle": "Como as sessões devem ser abertas?",
       "skipNotifications": "Pular notificações por enquanto",
       "sessionViewLine": "Você pode mudar isso a qualquer momento em Configurações → Chat.",
-      "notificationsLine": "O serviço de notificações push do Orca avisa este celular quando um agente termina ou precisa de você enquanto seu computador está inativo.",
+      "notificationsLine": "O serviço de notificações push do 0tan avisa este celular quando um agente termina ou precisa de você enquanto seu computador está inativo.",
       "useChatUi": "Usar interface de chat"
     }
   },
@@ -3893,8 +3893,8 @@
     },
     "aiVaultResumePreparation": {
       "openInChat": "Esta conversa de {{agent}} está aberta em um chat. Atualize o Histórico de sessões para abri-la.",
-      "ownershipUnknown": "O Orca não conseguiu confirmar quem é o proprietário desta conversa de {{agent}}. Atualize o Histórico de sessões e tente novamente.",
-      "preparationRefused": "O Orca não conseguiu preparar esta conversa do {{agent}}. Inicie um novo chat para continuar.",
+      "ownershipUnknown": "O 0tan não conseguiu confirmar quem é o proprietário desta conversa de {{agent}}. Atualize o Histórico de sessões e tente novamente.",
+      "preparationRefused": "O 0tan não conseguiu preparar esta conversa do {{agent}}. Inicie um novo chat para continuar.",
       "prepareFailed": "Não foi possível preparar esta sessão legada do Codex. Tente retomar novamente."
     },
     "backgroundTask": {
@@ -4032,7 +4032,7 @@
       "forkOriginalLatestOnly": "{{agent}} só consegue fazer fork da resposta mais recente no chat original. Abra esse chat e faça o fork da resposta mais recente quando ela terminar.",
       "forkOriginalLatestOnlyNamed": "{{agent}} só consegue fazer fork da resposta mais recente em \"{{detail}}\". Abra esse chat e faça o fork da resposta mais recente quando ela terminar.",
       "accountSwitchInProgress": "A configuração de {{agent}} está sendo alterada neste host. Tente novamente quando terminar.",
-      "agentCommandNotRunnable": "O Comando de {{agent}} em Configurações → Agentes deve ser o caminho ou nome de um programa que o Orca possa encontrar, sem argumentos nem variáveis. Altere-o ou redefina-o.",
+      "agentCommandNotRunnable": "O Comando de {{agent}} em Configurações → Agentes deve ser o caminho ou nome de um programa que o 0tan possa encontrar, sem argumentos nem variáveis. Altere-o ou redefina-o.",
       "agentCommandFailed": "O Comando do {{agent}} em Configurações → Agentes não iniciou o {{agent}}: {{detail}}. Altere ou redefina o comando.",
       "antigravityAccountTypeUnsupported": "O Antigravity não oferece suporte ao tipo de conta selecionado. Atualize o Antigravity ou altere o tipo de conta em Configurações.",
       "antigravityCloudProjectMissing": "O Google Agent Platform precisa de um projeto do Google Cloud. Execute `gcloud config set project <id>` ou informe um projeto em Configurações.",
@@ -4097,16 +4097,16 @@
       "emptyMessage": "Esta mensagem está vazia, por isso não foi enviada.",
       "fullAccessAsRoot": "{{agent}} não usará Acesso total enquanto for executado como root. Escolha outra permissão para {{agent}} em Configurações → Agentes para o computador que executa este chat e inicie um novo chat.",
       "botToolsNeedStatusHooks": "Os bots do {{agent}} precisam dos Hooks de status do agente: é por eles que as ferramentas de um bot agem como o bot. Ative-os para o {{agent}} em Configurações → Agentes e depois inicie um novo chat.",
-      "botToolsGatewayOutdated": "O gateway do {{agent}} ainda está executando uma versão antiga do plugin do Orca, então as ferramentas deste bot não podem agir como o bot. Execute `hermes gateway stop` e depois inicie um novo chat.",
+      "botToolsGatewayOutdated": "O gateway do {{agent}} ainda está executando uma versão antiga do plugin do 0tan, então as ferramentas deste bot não podem agir como o bot. Execute `hermes gateway stop` e depois inicie um novo chat.",
       "historyInOtherAccount": "O histórico deste chat está em outra conta do Claude. Volte para essa conta para continuar.",
       "historyTooLarge": "O histórico desta conversa é grande demais para ser restaurado aqui.",
-      "hostFault": "O Orca encontrou um problema, por isso isto não foi concluído.",
-      "hostFaultTryAgain": "O Orca encontrou um problema, por isso isto não foi concluído. Tente novamente.",
-      "hostRestarted": "O Orca reiniciou antes de esta mensagem ser enviada.",
-      "hostStopped": "{{agent}} não terminou de iniciar, por isso o Orca o parou.",
+      "hostFault": "O 0tan encontrou um problema, por isso isto não foi concluído.",
+      "hostFaultTryAgain": "O 0tan encontrou um problema, por isso isto não foi concluído. Tente novamente.",
+      "hostRestarted": "O 0tan reiniciou antes de esta mensagem ser enviada.",
+      "hostStopped": "{{agent}} não terminou de iniciar, por isso o 0tan o parou.",
       "interactiveAgentNotSignedIn": "Entre na conta de {{agent}} executando `{{loginCommand}}` e usando `{{slashCommand}}` no computador que executa este chat.",
       "launchFolderMissing": "A pasta em que este chat foi executado não existe mais. Restaure-a para continuar este chat.",
-      "launchPreparationFailed": "O Orca não conseguiu preparar a inicialização de {{agent}} no computador que executa este chat.",
+      "launchPreparationFailed": "O 0tan não conseguiu preparar a inicialização de {{agent}} no computador que executa este chat.",
       "managedAccountEnvOverride": "Esta inicialização do Claude define suas próprias variáveis de login da Anthropic. Remova-as para usar uma conta gerenciada do Claude.",
       "managedAccountUnsupported": "Embora uma conta do Claude tenha sido adicionada no WSL, os chats do Claude precisam de uma conta do Claude no Windows.",
       "modelUnavailable": "{{agent}} não conseguiu usar {{detail}}. Selecione outro modelo e envie novamente.",
@@ -4143,7 +4143,7 @@
       "quitTerminalAgent": "Encerre esse agente para continuar o chat aqui.",
       "runCommandAgain": "Execute /{{command}} novamente.",
       "runCommandWhenDone": "Execute /{{command}} quando terminar.",
-      "runtimeNotInstalled": "{{agent}} não está instalado no computador que executa este chat. Instale-o pelo chat em uma versão atual do Orca.",
+      "runtimeNotInstalled": "{{agent}} não está instalado no computador que executa este chat. Instale-o pelo chat em uma versão atual do 0tan.",
       "autoPermissionUnavailable": "{{agent}} não oferece Aprovar por mim neste computador ou nesta conta. Escolha outra permissão e envie sua mensagem novamente.",
       "sendAgainToTryOnceMore": "Envie sua mensagem novamente para fazer outra tentativa.",
       "sendToTryAgain": "Envie sua mensagem para tentar novamente.",
@@ -4169,7 +4169,7 @@
       "usageLimitWindowWeeklyModel": "uso semanal do modelo",
       "waitForBackgroundTasks": "Aguarde a conclusão das tarefas em segundo plano.",
       "waitForStart": "Aguarde o agente terminar de iniciar.",
-      "writeFailed": "O Orca não conseguiu repassar esta mensagem ao agente, por isso ela não foi enviada.",
+      "writeFailed": "O 0tan não conseguiu repassar esta mensagem ao agente, por isso ela não foi enviada.",
       "pluginInputRequired": "{{agent}} parou porque o plugin \"{{plugin}}\" está aguardando uma entrada em um painel de terminal. Desative o plugin para sessões de chat ou execute a tarefa em um terminal {{agent}}.",
       "unconfirmed": "Não foi possível confirmar se isto foi enviado. Não foi reenviado.",
       "agentSwitchUnavailable": "{{targetAgent}} não está disponível no computador que executa este chat, então este chat continua com {{agent}}. Instale {{targetAgent}} lá ou escolha outro agente.",
@@ -4465,7 +4465,7 @@
     },
     "useCloseActions": {
       "closeFailed": "Não foi possível fechar a aba. Tente novamente.",
-      "closeFailedDesktopNotReady": "Não foi possível fechar a aba. O Orca ainda está carregando no seu computador. Tente novamente em instantes.",
+      "closeFailedDesktopNotReady": "Não foi possível fechar a aba. O 0tan ainda está carregando no seu computador. Tente novamente em instantes.",
       "chatNameEmpty": "O nome do chat não pode ficar vazio",
       "chatRenameChangedElsewhere": "O chat foi renomeado em outro lugar.",
       "chatRenameNotConfirmed": "Tente novamente."
@@ -4494,7 +4494,7 @@
     "useDiffReviewController": {
       "loadFailed": "Não foi possível carregar a revisão",
       "missingWorktree": "Worktree ausente",
-      "commitMissing": "Atualize o aplicativo Orca para abrir arquivos de commit aqui."
+      "commitMissing": "Atualize o aplicativo 0tan para abrir arquivos de commit aqui."
     },
     "useDiffReviewDiffLoading": {
       "loadFailed": "Não foi possível carregar o diff"
@@ -4572,7 +4572,7 @@
       "liveInputInterrupted": "A entrada ao vivo foi interrompida. O campo foi limpo; verifique o terminal antes de continuar."
     },
     "useStartup": {
-      "wakeAgents": "Abra o Orca no host para ativar os agentes suspensos."
+      "wakeAgents": "Abra o 0tan no host para ativar os agentes suspensos."
     },
     "useTerminalCreateActions": {
       "createFailed": "Falha ao criar o terminal",
@@ -4607,10 +4607,10 @@
       "attachmentExpired": "Este anexo expirou.",
       "backgroundTasksRunning": "Ainda há tarefas em segundo plano em execução.",
       "cancelNotSaved": "Não foi possível cancelar esta pergunta ou pedido de aprovação.",
-      "cannotRunHere": "O Orca não pode executar este agente em um chat aqui.",
-      "capacity": "O Orca no computador que executa este chat atingiu um limite de requisições. Atualize o Orca lá e tente novamente.",
-      "chatNotFound": "O Orca não consegue encontrar este chat.",
-      "chatSavedByNewerOrca": "Este chat foi salvo por uma versão mais recente do Orca.",
+      "cannotRunHere": "O 0tan não pode executar este agente em um chat aqui.",
+      "capacity": "O 0tan no computador que executa este chat atingiu um limite de requisições. Atualize o 0tan lá e tente novamente.",
+      "chatNotFound": "O 0tan não consegue encontrar este chat.",
+      "chatSavedByNewerOrca": "Este chat foi salvo por uma versão mais recente do 0tan.",
       "clearAfterAnswer": "Responda à pergunta ou ao pedido de aprovação do agente e execute /clear.",
       "clearAfterRetry": "Tente enviar sua mensagem anterior novamente e execute /clear.",
       "clearAfterSending": "Sua mensagem anterior ainda está sendo enviada. Execute /clear após o envio.",
@@ -4623,13 +4623,13 @@
       "conversationCleared": "Esta conversa foi limpa.",
       "goalsUnsupported": "Este agente não aceita objetivos.",
       "goalsDisabled": "As metas estão desativadas na configuração deste agente, então a meta não foi alterada.",
-      "historyUnavailable": "O Orca não conseguiu abrir o histórico deste chat agora.",
+      "historyUnavailable": "O 0tan não conseguiu abrir o histórico deste chat agora.",
       "diskFull": "O disco do computador que executa este chat está cheio.",
       "freeDiskSpace": "Libere espaço nesse disco e tente novamente.",
       "savedInOtherFolder": "Esta conversa foi salva em outra pasta.",
-      "historyUnreadable": "O Orca não conseguiu ler o histórico salvo deste chat.",
+      "historyUnreadable": "O 0tan não conseguiu ler o histórico salvo deste chat.",
       "historyUnusable": "Não foi possível carregar este chat.",
-      "hostReconciling": "O Orca ainda está verificando este chat após reiniciar.",
+      "hostReconciling": "O 0tan ainda está verificando este chat após reiniciar.",
       "messageNotSaved": "Não foi possível salvar sua mensagem.",
       "messageTooLarge": "Ela ultrapassa o limite de 256 KB por mensagem.",
       "messagesUnsettled": "Uma mensagem enviada anteriormente ainda não foi confirmada.",
@@ -4646,7 +4646,7 @@
       "notDoneStopTasks": "As tarefas em segundo plano não foram interrompidas.",
       "openCurrentConversation": "Abra a conversa atual para continuar.",
       "optionRejected": "O agente não aceitou esta configuração.",
-      "outcomeUnknown": "O Orca não conseguiu confirmar o que aconteceu. Verifique o chat.",
+      "outcomeUnknown": "O 0tan não conseguiu confirmar o que aconteceu. Verifique o chat.",
       "ownerUnproven": "O agente anterior deste chat pode ainda estar em execução.",
       "pendingWork": "Aguarde a conclusão do trabalho e das mensagens pendentes antes de usar este comando.",
       "promptPending": "O agente está aguardando uma resposta a uma pergunta ou pedido de aprovação.",
@@ -4655,33 +4655,33 @@
       "quitTerminalAgent": "Encerre esse agente para continuar o chat aqui.",
       "reattachFile": "Remova-o e anexe-o novamente.",
       "reattachFiles": "Remova-os e anexe-os novamente.",
-      "recordFailed": "O Orca não conseguiu salvar isto no histórico do chat.",
-      "recordUnreadable": "O Orca não conseguiu ler o estado salvo deste chat.",
+      "recordFailed": "O 0tan não conseguiu salvar isto no histórico do chat.",
+      "recordUnreadable": "O 0tan não conseguiu ler o estado salvo deste chat.",
       "reopenChat": "Reabra o chat para verificar novamente.",
       "restartFailed": "Não foi possível reiniciar o agente.",
       "runClearWhenDone": "Execute /clear quando terminar.",
       "runCompactWhenDone": "Execute /compact quando terminar.",
-      "savedByNewerOrca": "Os chats foram salvos por uma versão mais recente do Orca.",
-      "sendOutcomeLost": "O Orca não conseguiu confirmar que sua mensagem chegou ao agente. Verifique o chat e envie-a novamente, se necessário.",
+      "savedByNewerOrca": "Os chats foram salvos por uma versão mais recente do 0tan.",
+      "sendOutcomeLost": "O 0tan não conseguiu confirmar que sua mensagem chegou ao agente. Verifique o chat e envie-a novamente, se necessário.",
       "settleEarlierMessage": "Aguarde o envio da sua mensagem anterior ou tente enviá-la novamente.",
       "shortenMessage": "Encurte ou divida a mensagem e envie novamente.",
       "shrinkQueue": "Exclua uma mensagem da fila ou aguarde o envio de uma delas e tente novamente.",
       "startNewChat": "Inicie um novo chat para continuar.",
       "terminalAgentHoldsChat": "Este chat ainda está aberto em um agente no terminal.",
       "tryAgain": "Tente novamente.",
-      "requestLimit": "O Orca atingiu um limite de solicitações.",
+      "requestLimit": "O 0tan atingiu um limite de solicitações.",
       "tryAgainComposerSend": "Envie-a novamente.",
       "turnActive": "O agente ainda está respondendo.",
-      "unreachable": "O Orca não conseguiu se conectar ao agente.",
-      "unsupported": "Isto exige uma versão mais recente do Orca no computador que executa este chat. Atualize o Orca lá e tente novamente.",
-      "updateOrcaToKeepUsing": "Atualize o Orca para continuar usando-os.",
-      "updateOrcaToOpenChat": "Atualize o Orca para abri-lo.",
+      "unreachable": "O 0tan não conseguiu se conectar ao agente.",
+      "unsupported": "Isto exige uma versão mais recente do 0tan no computador que executa este chat. Atualize o 0tan lá e tente novamente.",
+      "updateOrcaToKeepUsing": "Atualize o 0tan para continuar usando-os.",
+      "updateOrcaToOpenChat": "Atualize o 0tan para abri-lo.",
       "waitForBackgroundTasks": "Aguarde a conclusão das tarefas em segundo plano.",
       "waitForCommand": "Aguarde a conclusão do /compact ou /clear.",
       "waitForStart": "Aguarde o agente terminar de iniciar.",
       "waitForTurn": "Aguarde o agente terminar de responder ou interrompa-o.",
       "waitMoment": "Aguarde um momento.",
-      "mailOwnerUnconfirmed": "Orca não conseguiu confirmar se esta mensagem ainda se destina a este chat.",
+      "mailOwnerUnconfirmed": "0tan não conseguiu confirmar se esta mensagem ainda se destina a este chat.",
       "pickDropsApprovals": "Esse agente não pode pedir aprovação antes de agir, e este chat pede aprovação, então o chat permanece no agente atual.",
       "pickUnavailable": "Esse agente não está disponível no computador que executa este chat, então o chat permanece no agente atual. Instale-o lá ou escolha outro agente.",
       "workerTaskOpen": "Este chat ainda tem uma tarefa de worker aberta.",
@@ -4737,15 +4737,15 @@
     },
     "structuredOpen": {
       "worktreeDeleted": "A worktree foi excluída.",
-      "projectRemoved": "O projeto foi removido do Orca.",
+      "projectRemoved": "O projeto foi removido do 0tan.",
       "folderWorkspaceRemoved": "O espaço de trabalho de pasta foi removido.",
       "goneGeneric": "O chat do agente não está mais neste host, portanto não pode ser reaberto aqui.",
       "unknownGeneric": "Não foi possível encontrar o bate-papo do agente neste host. Reconecte-se ao computador e tente novamente.",
-      "unsupportedGeneric": "O chat do agente não pode ser reaberto até que o Orca seja atualizado.",
+      "unsupportedGeneric": "O chat do agente não pode ser reaberto até que o 0tan seja atualizado.",
       "unreachableGeneric": "O chat do agente ainda não está disponível. Tente novamente em alguns instantes.",
       "gone": "O bate-papo de {{agent}} não está mais neste host, portanto não pode ser reaberto aqui.",
       "unknown": "O bate-papo de {{agent}} não foi encontrado neste host. Reconecte-se ao computador e tente novamente.",
-      "unsupported": "O bate-papo de {{agent}} não pode ser reaberto até que o Orca seja atualizado.",
+      "unsupported": "O bate-papo de {{agent}} não pode ser reaberto até que o 0tan seja atualizado.",
       "unreachable": "O bate-papo de {{agent}} ainda não está disponível. Tente novamente em alguns instantes.",
       "paneUnavailable": "O painel do agente não está mais disponível."
     },
@@ -4770,7 +4770,7 @@
       "outsideWorkspace": "Este arquivo está fora do espaço de trabalho. Abra-o no computador para visualizá-lo."
     },
     "linkActionSheet": {
-      "openInOrca": "Abrir no navegador do Orca",
+      "openInOrca": "Abrir no navegador do 0tan",
       "openInBrowser": "Abrir no navegador do sistema",
       "copyLink": "Copiar link"
     },
@@ -4855,11 +4855,11 @@
       "failed": "Não foi possível continuar no chat. {{detail}}",
       "failedAfterClose": "Não foi possível continuar no chat. {{detail}} A conversa está no Histórico de Agentes.",
       "otherJob": "{{process}} está em execução neste terminal. Encerre-o e continue no chat.",
-      "terminalChanged": "Este terminal mudou enquanto o Orca o verificava. Tente novamente.",
+      "terminalChanged": "Este terminal mudou enquanto o 0tan o verificava. Tente novamente.",
       "tryAgain": "Tente novamente.",
       "unavailable": "Os chats do {{agent}} não estão disponíveis neste computador.",
-      "uncheckable": "O Orca não conseguiu verificar o que está em execução neste terminal. Tente novamente.",
-      "unconfirmed": "O Orca não conseguiu confirmar que o chat foi aberto. Verifique suas abas antes de tentar novamente."
+      "uncheckable": "O 0tan não conseguiu verificar o que está em execução neste terminal. Tente novamente.",
+      "unconfirmed": "O 0tan não conseguiu confirmar que o chat foi aberto. Verifique suas abas antes de tentar novamente."
     },
     "textSizeSheet": {
       "chatTitle": "Texto do chat",
@@ -4925,11 +4925,11 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "Não foi possível abrir o link. Tente novamente.",
-      "socialProfile": "Orca no X",
-      "sourceCode": "Código-fonte do Orca",
+      "socialProfile": "0tan no X",
+      "sourceCode": "Código-fonte do 0tan",
       "tagline": "IDE de código aberto com agentes para quem cria 100x mais",
       "title": "Sobre",
-      "website": "Site do Orca"
+      "website": "Site do 0tan"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "Falha ao verificar",
@@ -4948,7 +4948,7 @@
       "lastCheckedMinutes_other": "Última verificação há {{count}} min",
       "neverChecked": "Nunca",
       "upToDate": "Atualizado",
-      "updateToVersion": "Atualizar para o Orca {{version}}"
+      "updateToVersion": "Atualizar para o 0tan {{version}}"
     },
     "appearance": {
       "language": {
@@ -4973,7 +4973,7 @@
     },
     "browserSettingsScreen": {
       "askEachTime": "Perguntar sempre",
-      "desktopBrowser": "Navegador do Orca no desktop",
+      "desktopBrowser": "Navegador do 0tan no desktop",
       "loadFailed": "Não foi possível carregar as preferências do navegador. Tente novamente.",
       "openLinks": "Abrir links",
       "askHint": "Escolha um navegador ou copie o link",
@@ -5031,15 +5031,15 @@
       "needsNewerOrca": "As notificações neste celular requerem uma versão mais recente."
     },
     "notificationDisplayTest": {
-      "accepted": "O serviço de notificações push do Orca aceitou o teste. Verifique se a notificação chegou.",
+      "accepted": "O serviço de notificações push do 0tan aceitou o teste. Verifique se a notificação chegou.",
       "connectDesktop": "Conecte um desktop e tente novamente.",
       "description": "Teste a entrega de notificações push ou uma notificação local quando o push não estiver disponível.",
       "desktopUnreachable": "Não foi possível acessar o desktop. Tente novamente.",
       "loadFailed": "Não foi possível carregar os desktops pareados.",
       "pairDesktop": "Pareie um desktop e tente novamente.",
-      "pushServiceFailed": "Não foi possível enviar pelo serviço de notificações push do Orca. Tente novamente.",
-      "hostClockSkew": "O relógio de {{host}} está {{seconds}} segundos errado, por isso o serviço push do Orca o recusou. Ajuste o relógio para a hora correta e tente novamente.",
-      "hostClockSkewDuration": "O relógio de {{host}} está {{duration}} errado, por isso o serviço push do Orca o recusou. Ajuste o relógio para a hora correta e tente novamente.",
+      "pushServiceFailed": "Não foi possível enviar pelo serviço de notificações push do 0tan. Tente novamente.",
+      "hostClockSkew": "O relógio de {{host}} está {{seconds}} segundos errado, por isso o serviço push do 0tan o recusou. Ajuste o relógio para a hora correta e tente novamente.",
+      "hostClockSkewDuration": "O relógio de {{host}} está {{duration}} errado, por isso o serviço push do 0tan o recusou. Ajuste o relógio para a hora correta e tente novamente.",
       "rateLimited": "Notificações demais. Tente novamente mais tarde.",
       "sendButton": "Enviar Notificação de Teste",
       "sendFailed": "Não foi possível enviar o teste de notificação push.",
@@ -5049,11 +5049,11 @@
       "localTitle": "Notificação de teste",
       "localBody": "Teste de notificação local deste telefone.",
       "localScheduled": "{{reason}} Teste local agendado. Verifique a notificação. Este teste verifica apenas a exibição, não a entrega de alertas dos agentes.",
-      "disabled": "As notificações estão desativadas no Orca. Ative-as e tente novamente.",
+      "disabled": "As notificações estão desativadas no 0tan. Ative-as e tente novamente.",
       "osDisabled": "As notificações estão desativadas nas configurações do sistema. Permita-as e tente novamente.",
       "noToken": "Nenhum token push está disponível neste telefone.",
       "registrationPending": "O registro push ainda não está pronto neste computador. Tente novamente em instantes.",
-      "liveFallbackScheduled": "{{reason}} Teste local agendado. Verifique a notificação. Os alertas ao vivo estão disponíveis enquanto o Orca estiver em execução e conectado.",
+      "liveFallbackScheduled": "{{reason}} Teste local agendado. Verifique a notificação. Os alertas ao vivo estão disponíveis enquanto o 0tan estiver em execução e conectado.",
       "needsNewerOrca": "As notificações push requerem uma versão mais recente."
     },
     "notificationSettingsScreen": {
@@ -5137,12 +5137,12 @@
         "empty": "Nenhuma mudança ainda."
       },
       "githubStatus": {
-        "notInstalled": "Orca não instalado",
+        "notInstalled": "0tan não instalado",
         "unlinked": "Não vinculado"
       },
       "linearStatus": {
         "unlinked": "Não vinculado",
-        "notInstalled": "Orca não instalado"
+        "notInstalled": "0tan não instalado"
       }
     },
     "sharedLinks": {
@@ -5437,14 +5437,14 @@
       "createFailed": "Não foi possível criar uma worktree em {{repo}}.",
       "loadReposRetry": "Carregar repositórios",
       "setupChoiceTitle": "Tentar novamente sem configuração?",
-      "setupChoiceMessage": "O Orca não conseguiu confirmar a última criação em {{repo}}. Para tentar novamente, é preciso escolher a configuração: a worktree será criada sem executar a configuração do repositório.",
+      "setupChoiceMessage": "O 0tan não conseguiu confirmar a última criação em {{repo}}. Para tentar novamente, é preciso escolher a configuração: a worktree será criada sem executar a configuração do repositório.",
       "setupChoiceSkip": "Tentar novamente sem configuração",
       "checking": "Uma worktree de {{repo}} pode já ter sido criada. Verificando a pasta…"
     },
     "prCreate": {
       "authRequired": "Autentique-se antes de criar um {{reviewLabel}}.",
       "baseNotOnRemote": "Faça push da branch base antes de criar um {{reviewLabel}}.",
-      "createdNotRefreshed": "{{titleLabel}} criado, mas o Orca ainda não conseguiu atualizá-lo.",
+      "createdNotRefreshed": "{{titleLabel}} criado, mas o 0tan ainda não conseguiu atualizá-lo.",
       "defaultBranch": "Mude para uma branch de funcionalidade antes de criar um {{reviewLabel}}.",
       "detachedHead": "Faça checkout de uma branch antes de criar um {{reviewLabel}}.",
       "dirty": "Faça commit das alterações antes de criar um {{reviewLabel}}.",
@@ -5452,7 +5452,7 @@
       "existingNumber": "{{titleLabel}} #{{number}} já está aberto.",
       "existingReview": "Já existe um(a) {{reviewLabel}} para esta branch.",
       "forkHeadUnsupported": "Não há suporte à criação de um {{reviewLabel}} a partir deste fork.",
-      "lookupUnconfirmed": "O Orca não conseguiu confirmar se esta branch já tem um {{reviewLabel}}. Tente novamente em instantes.",
+      "lookupUnconfirmed": "O 0tan não conseguiu confirmar se esta branch já tem um {{reviewLabel}}. Tente novamente em instantes.",
       "needsSync": "Sincronize esta branch antes de criar um {{reviewLabel}}.",
       "noUpstream": "Publique os commits antes de criar um {{reviewLabel}}.",
       "notReady": "Esta branch ainda não está pronta para um {{reviewLabel}}.",
@@ -5554,7 +5554,7 @@
       "antigravityInvalidEvents": "Antigravity retornou eventos JSON inválidos.",
       "antigravityInvalidResult": "Antigravity retornou um resultado inválido.",
       "antigravityNoFinalResult": "Antigravity não retornou nenhum resultado final.",
-      "kimiUnreadableOutput": "Kimi retornou uma saída que o Orca não conseguiu ler. Tente novamente.",
+      "kimiUnreadableOutput": "Kimi retornou uma saída que o 0tan não conseguiu ler. Tente novamente.",
       "kimiSessionOccupied": "Kimi não pôde usar esta sessão porque ela está ativa em outro cliente. Pare a sessão nesse cliente ou saia dele e tente novamente.",
       "kimiInterrupted": "Kimi foi interrompido antes de concluir a geração de texto. Tente novamente.",
       "kimiFailed": "Kimi não conseguiu concluir a geração de texto. Abra o Kimi no host de execução para verificar a falha antes de tentar novamente.",
@@ -5589,7 +5589,7 @@
       "agentBinaryNotFound": "{{binary}} não foi encontrado no PATH. Instale {{label}} para usar mensagens de commit com IA.",
       "timedOut": "A geração excedeu o tempo limite de {{seconds}} s.",
       "outputTooLarge": "O comando CLI de {{label}} gerou saída demais. Verifique a configuração da CLI do agente e tente novamente.",
-      "windowsBatchUnsafeArguments": "{{label}} é executado por um script em lote do Windows que não aceita o prompt de várias linhas como argumento. Em Configurações, indique o executável do agente ou use um comando personalizado sem {prompt} para que o Orca envie o prompt pelo stdin.",
+      "windowsBatchUnsafeArguments": "{{label}} é executado por um script em lote do Windows que não aceita o prompt de várias linhas como argumento. Em Configurações, indique o executável do agente ou use um comando personalizado sem {prompt} para que o 0tan envie o prompt pelo stdin.",
       "cliTerminated": "O comando CLI de {{label}} foi interrompido antes de terminar.",
       "cliTerminatedWithDetail": "O comando CLI de {{label}} foi interrompido antes de terminar: {{detail}}",
       "cliFailed": "O comando CLI de {{label}} falhou com o código {{exitCode}}.",
@@ -5648,7 +5648,7 @@
       "commitFailed": "Falha no commit"
     },
     "conflictActions": {
-      "needsNewerHost": "Atualize o Orca no computador que executa este espaço de trabalho para resolver conflitos de mesclagem pelo celular.",
+      "needsNewerHost": "Atualize o 0tan no computador que executa este espaço de trabalho para resolver conflitos de mesclagem pelo celular.",
       "markResolved": "Marcar como resolvido",
       "keepFile": "Manter arquivo",
       "keepDeletion": "Manter exclusão",
@@ -5745,9 +5745,9 @@
       "failedToLoadJobLog": "Falha ao carregar log do job",
       "requestFailed": "Falha na solicitação",
       "unableToLoadPrDetails": "Não foi possível carregar os detalhes do pull request.",
-      "connectionChanged": "A conexão com o servidor Orca mudou. Tente novamente.",
-      "targetCheckTimedOut": "Tempo esgotado ao confirmar o servidor Orca de execução.",
-      "desktopUpdateRequired": "Atualize o Orca desktop para editar este item ou carregar as opções do repositório."
+      "connectionChanged": "A conexão com o servidor 0tan mudou. Tente novamente.",
+      "targetCheckTimedOut": "Tempo esgotado ao confirmar o servidor 0tan de execução.",
+      "desktopUpdateRequired": "Atualize o 0tan desktop para editar este item ou carregar as opções do repositório."
     },
     "createReviewFailure": {
       "baseAndTitleRequired": "A branch base e o título são obrigatórios.",
@@ -5822,7 +5822,7 @@
       "searchProjects": "Buscar projetos",
       "subtitle": "Selecione uma visualização de projeto para a página Tarefas.",
       "title": "GitHub Projects",
-      "unsupportedLayout": "O Orca ainda não oferece suporte a este layout de projeto do GitHub.",
+      "unsupportedLayout": "O 0tan ainda não oferece suporte a este layout de projeto do GitHub.",
       "view": "Visualização do projeto"
     },
     "githubViewControls": {
@@ -6040,7 +6040,7 @@
       "show": "Mostrar"
     },
     "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "{{repository}} não foi adicionado ao Orca. Adicione este repositório pelo app desktop e depois atualize Tarefas no celular.",
+      "addRepositoryFromDesktop": "{{repository}} não foi adicionado ao 0tan. Adicione este repositório pelo app desktop e depois atualize Tarefas no celular.",
       "clearType": "Limpar tipo",
       "closeItem": "Fechar item",
       "copyGitHubLink": "Copiar link do GitHub",
@@ -6051,7 +6051,7 @@
       "issueType": "Tipo de issue",
       "loadingIssueTypes": "Carregando tipos de issue…",
       "mergePullRequest": "Fazer merge do pull request",
-      "mergeRepositoryRequirement": "Para fazer merge, este repositório precisa estar no Orca.",
+      "mergeRepositoryRequirement": "Para fazer merge, este repositório precisa estar no 0tan.",
       "noIssueTypes": "Nenhum tipo de issue configurado para este repositório.",
       "noType": "Sem tipo",
       "openInGitHub": "Abrir no GitHub",
@@ -6059,11 +6059,11 @@
       "projectSubtitle": "Projeto do GitHub · {{repository}}{{itemNumber}}",
       "pullRequest": "Pull request",
       "reopenItem": "Reabrir item",
-      "repositoryNotInOrca": "Repositório não está no Orca",
+      "repositoryNotInOrca": "Repositório não está no 0tan",
       "status": "Status",
       "type": "Tipo",
       "workspaceCreationRequirement": "Espaços de trabalho só podem ser criados a partir de issues e pull requests do GitHub.",
-      "notInOrca": "Não está no Orca",
+      "notInOrca": "Não está no 0tan",
       "cloneTo": "Clonar em {{host}}",
       "chooseItsFolder": "Escolher a pasta…"
     },
@@ -6356,8 +6356,8 @@
       "storageHint": "Seu token fica armazenado neste host, criptografado quando o sistema operacional permite.",
       "createToken": "Criar um token de API",
       "failed": "Falha na conexão",
-      "serverNeedsUpdate": "Este servidor precisa de uma atualização do Orca primeiro. Conecte o Jira pelo Orca para desktop.",
-      "updateHost": "Atualize o Orca neste host para navegar pelo Jira no celular."
+      "serverNeedsUpdate": "Este servidor precisa de uma atualização do 0tan primeiro. Conecte o Jira pelo 0tan para desktop.",
+      "updateHost": "Atualize o 0tan neste host para navegar pelo Jira no celular."
     },
     "github": {
       "needsNewerOrca": "Editar itens do GitHub requer uma versão mais recente.",
@@ -6391,7 +6391,7 @@
     },
     "projectBoard": {
       "addProjectFailed": "Falha ao adicionar projeto.",
-      "addRepoBeforeCreateWorkspace": "Adicione o repositório do item do projeto ao Orca antes de criar um espaço de trabalho.",
+      "addRepoBeforeCreateWorkspace": "Adicione o repositório do item do projeto ao 0tan antes de criar um espaço de trabalho.",
       "commentNotDeletableOnMobile": "Este comentário de projeto não pode ser excluído no celular.",
       "commentNotEditableOnMobile": "Este comentário de projeto não pode ser editado no celular.",
       "deleteCommentFailed": "Falha ao excluir comentário",
@@ -6529,13 +6529,13 @@
       "downloadingLatestApp": "Baixando a versão mais recente do app",
       "hostProfileUnreadable": "Não foi possível ler os dados deste host no seu dispositivo. Tente novamente.",
       "isolationUnavailable": "O WebView deste dispositivo é antigo demais para abrir o espaço de trabalho com segurança.",
-      "isolationUnavailableAndroid": "O Orca precisa do Android System WebView ou do Chrome 99 ou mais recente. Atualize-o pela Play Store ou escolha uma versão mais recente em Opções do desenvolvedor > Implementação do WebView.",
+      "isolationUnavailableAndroid": "O 0tan precisa do Android System WebView ou do Chrome 99 ou mais recente. Atualize-o pela Play Store ou escolha uma versão mais recente em Opções do desenvolvedor > Implementação do WebView.",
       "webViewInUse": "Este dispositivo tem {{name}} {{version}}.",
       "openingWorkspace": "Abrindo espaço de trabalho",
       "renderProcessGone": "O espaço de trabalho parou de responder.",
       "statusUnreadable": "Não foi possível ler o status deste host. Volte e abra-o novamente.",
       "tryAgain": "Tentar novamente",
-      "sameBuildFailed": "Seu computador ainda está fornecendo o mesmo build do app. Atualize o Orca no seu computador ou verifique o diagnóstico.",
+      "sameBuildFailed": "Seu computador ainda está fornecendo o mesmo build do app. Atualize o 0tan no seu computador ou verifique o diagnóstico.",
       "generationUnreadableDetail": "Não foi possível ler os arquivos em cache do app.",
       "pageFaultDetail": "O app encontrou um erro ao abrir.",
       "documentLoadTimeoutDetail": "O app demorou demais para carregar.",
@@ -6544,17 +6544,17 @@
       "diagnostics": "Diagnóstico"
     },
     "pageRouteUnavailable": {
-      "updateTitle": "Atualize o Orca",
-      "updateMessage": "Esta tela precisa de uma versão mais recente do Orca no seu celular ou em {{host}}.",
-      "updateMessageNoHost": "Esta tela precisa de uma versão mais recente do Orca.",
+      "updateTitle": "Atualize o 0tan",
+      "updateMessage": "Esta tela precisa de uma versão mais recente do 0tan no seu celular ou em {{host}}.",
+      "updateMessageNoHost": "Esta tela precisa de uma versão mais recente do 0tan.",
       "serverTitle": "Não foi possível acessar este servidor",
       "serverMessage": "Seu celular não consegue acessar o servidor deste espaço de trabalho via {{host}}.",
       "updateFeature": "Esta tela requer uma versão mais recente."
     },
     "iosTooOld": {
-      "update": "O Orca precisa do iOS {{version}} ou mais recente. Atualize-o em Ajustes > Geral > Atualização de Software.",
-      "cannotUpdate": "O Orca precisa do iOS {{version}} ou mais recente, que este dispositivo não pode instalar.",
-      "noUpdateOffered": "Se nenhuma atualização for oferecida, o Orca não poderá ser executado neste dispositivo."
+      "update": "O 0tan precisa do iOS {{version}} ou mais recente. Atualize-o em Ajustes > Geral > Atualização de Software.",
+      "cannotUpdate": "O 0tan precisa do iOS {{version}} ou mais recente, que este dispositivo não pode instalar.",
+      "noUpdateOffered": "Se nenhuma atualização for oferecida, o 0tan não poderá ser executado neste dispositivo."
     }
   },
   "workspace": {
@@ -6574,9 +6574,9 @@
     "desktopWslHostNotice": {
       "yourComputer": "seu computador",
       "distroHost": "WSL {{distro}}",
-      "stopped": "Os projetos em {{host}} não estão disponíveis porque a distribuição está parada. Abra o Orca em {{computer}} para iniciá-la.",
-      "updateNeeded": "Os projetos em {{host}} não estão disponíveis porque o servidor Orca precisa ser atualizado. Abra o Orca em {{computer}} para atualizá-lo.",
-      "notConnected": "Os projetos em {{host}} não estão disponíveis porque {{computer}} não está conectado a esse host. Abra o Orca em {{computer}} para se conectar."
+      "stopped": "Os projetos em {{host}} não estão disponíveis porque a distribuição está parada. Abra o 0tan em {{computer}} para iniciá-la.",
+      "updateNeeded": "Os projetos em {{host}} não estão disponíveis porque o servidor 0tan precisa ser atualizado. Abra o 0tan em {{computer}} para atualizá-lo.",
+      "notConnected": "Os projetos em {{host}} não estão disponíveis porque {{computer}} não está conectado a esse host. Abra o 0tan em {{computer}} para se conectar."
     },
     "agentRowDisplay": {
       "blocked": "Bloqueado",
@@ -6603,12 +6603,12 @@
       "working": "Trabalhando"
     },
     "hostWorkspaceListStates": {
-      "checkHost": "Verifique se o computador não está suspenso e se o Orca está em execução",
+      "checkHost": "Verifique se o computador não está suspenso e se o 0tan está em execução",
       "empty": "Nenhum espaço de trabalho",
       "tapPlusToStart": "Toque em + para criar um",
       "loadFailed": "Não foi possível carregar os espaços de trabalho deste host",
       "pairingRefused": "O pareamento foi recusado",
-      "pairAgain": "Pareie novamente pelo Orca no seu computador.",
+      "pairAgain": "Pareie novamente pelo 0tan no seu computador.",
       "clearFilters": "Limpar filtros",
       "noFilterMatches": "Nenhum espaço de trabalho corresponde aos filtros",
       "reopen": "Reabrir para atualizar",
@@ -6642,8 +6642,8 @@
       "ctrlC": "Ctrl+C"
     },
     "bridge": {
-      "envelopeUngranted": "esta versão do app não pode enviar campos extras de solicitação; atualize o app Orca",
-      "requestOversized": "Esta ação envia dados demais de uma vez para o Orca. Tente em menos arquivos."
+      "envelopeUngranted": "esta versão do app não pode enviar campos extras de solicitação; atualize o app 0tan",
+      "requestOversized": "Esta ação envia dados demais de uma vez para o 0tan. Tente em menos arquivos."
     }
   },
   "automations": {
@@ -6730,7 +6730,7 @@
       "invalidDestination": "Esse host não está mais disponível nesta instância. Escolha um host e tente novamente.",
       "agentDiscoveryUnavailable": "A descoberta de agentes está indisponível para o host deste projeto. As escolhas salvas são preservadas.",
       "agentVerificationUnavailable": "Este host não pode verificar os agentes deste projeto. Atualize o host e tente novamente.",
-      "hostUnavailable": "As automações estão indisponíveis neste host. Atualize o Orca nesse host e reconecte.",
+      "hostUnavailable": "As automações estão indisponíveis neste host. Atualize o 0tan nesse host e reconecte.",
       "hostUnreachable": "Não foi possível acessar este host. Reconecte e atualize para verificar o estado atual.",
       "actionFailed": "Não foi possível concluir esta ação no host. Atualize e tente novamente.",
       "dispatched": "Enviada",
@@ -6812,19 +6812,19 @@
       "workspaceHostAmbiguous": "Seu espaço de trabalho abrange mais de um host, portanto não tem um único proprietário."
     },
     "runFailures": {
-      "noDispatchHost": "Nenhuma janela do Orca estava disponível para iniciar a automação.",
-      "unevaluableSchedule": "O Orca não conseguiu avaliar esta automação e ignorou esta execução.",
+      "noDispatchHost": "Nenhuma janela do 0tan estava disponível para iniciar a automação.",
+      "unevaluableSchedule": "O 0tan não conseguiu avaliar esta automação e ignorou esta execução.",
       "noRunnableHost": "Esta automação não tem host onde ser executada.",
-      "wslMoveInProgress": "O projeto desta automação está sendo movido para seu host WSL, por isso o Orca ignorou esta execução. As execuções serão retomadas quando a movimentação terminar.",
-      "wslMoveOwnedByHost": "O projeto desta automação agora é executado em seu host WSL, que também executa esta automação. O Orca não executa mais esta cópia local.",
+      "wslMoveInProgress": "O projeto desta automação está sendo movido para seu host WSL, por isso o 0tan ignorou esta execução. As execuções serão retomadas quando a movimentação terminar.",
+      "wslMoveOwnedByHost": "O projeto desta automação agora é executado em seu host WSL, que também executa esta automação. O 0tan não executa mais esta cópia local.",
       "managedHostServer": "Requer migração para {{host}}",
-      "missedGraceWindow": "Quando o Orca verificou novamente, o período de tolerância para recuperar esta execução perdida já havia expirado.",
+      "missedGraceWindow": "Quando o 0tan verificou novamente, o período de tolerância para recuperar esta execução perdida já havia expirado.",
       "targetMissing": "O host da automação não está mais registrado, então esta automação não tem onde ser executada.",
       "targetReplaced": "O host da automação foi removido e registrado novamente, então esta automação precisa ser vinculada novamente antes de poder ser executada.",
-      "workspaceHostAmbiguous": "O espaço de trabalho da automação abrange mais de um host, então o Orca não consegue determinar em qual deles executá-la.",
-      "legacyTwinHosts": "Esta automação foi salva antes de o Orca registrar em qual host ela é executada, e seu projeto está em mais de um host. Abra a automação e escolha o host em que ela deve ser executada.",
+      "workspaceHostAmbiguous": "O espaço de trabalho da automação abrange mais de um host, então o 0tan não consegue determinar em qual deles executá-la.",
+      "legacyTwinHosts": "Esta automação foi salva antes de o 0tan registrar em qual host ela é executada, e seu projeto está em mais de um host. Abra a automação e escolha o host em que ela deve ser executada.",
       "targetUnavailable": "O destino de execução da automação não está mais disponível.",
-      "remoteSchedulingUnavailable": "O agendamento de automações em servidores remotos ainda não está disponível neste cliente do Orca. Execute esta automação no servidor remoto ou atualize o Orca quando o agendamento remoto persistente estiver disponível.",
+      "remoteSchedulingUnavailable": "O agendamento de automações em servidores remotos ainda não está disponível neste cliente do 0tan. Execute esta automação no servidor remoto ou atualize o 0tan quando o agendamento remoto persistente estiver disponível.",
       "projectSetupMissing": "O projeto não está mais configurado no host selecionado para a automação.",
       "targetSetupMismatch": "O destino de execução da automação não corresponde mais à configuração do host selecionado para o projeto.",
       "repoUnavailable": "O repositório do host selecionado para a automação não está mais disponível.",
@@ -6836,7 +6836,7 @@
       "agentNeverStarted": "O agente da automação nunca foi iniciado após o envio do prompt.",
       "agentNoCompletion": "O agente da automação não informou a conclusão.",
       "agentInterrupted": "O agente foi interrompido antes de terminar esta execução.",
-      "watchTimedOut": "O Orca parou de monitorar esta execução após 6 horas sem um sinal de conclusão.",
+      "watchTimedOut": "O 0tan parou de monitorar esta execução após 6 horas sem um sinal de conclusão.",
       "projectSetupState": {
         "notSetUp": "O projeto não está configurado no host selecionado para a automação.",
         "settingUp": "O projeto ainda está sendo configurado no host selecionado para a automação.",
@@ -6844,19 +6844,19 @@
         "unsupported": "O host selecionado para a automação não oferece suporte a este projeto."
       },
       "wslDistroStopped": "A distribuição WSL {{distro}} está parada, então esta execução agendada não a iniciou. Inicie a distribuição ou use Executar agora; as próximas execuções acontecem enquanto ela estiver em execução.",
-      "wslBridgeOffline": "Os projetos de {{distro}} abertos pelo Windows estão offline. Mova-os para o host {{distro}} ou remova-os do Orca.",
-      "botsOff": "Os bots estão desativados nas Configurações, então o Orca pulou esta execução.",
-      "botsOffByTeam": "Os bots foram desativados pela sua equipe, então o Orca ignorou esta execução.",
+      "wslBridgeOffline": "Os projetos de {{distro}} abertos pelo Windows estão offline. Mova-os para o host {{distro}} ou remova-os do 0tan.",
+      "botsOff": "Os bots estão desativados nas Configurações, então o 0tan pulou esta execução.",
+      "botsOffByTeam": "Os bots foram desativados pela sua equipe, então o 0tan ignorou esta execução.",
       "botMissing": "O bot com que esta automação é executada não existe mais.",
       "botFolderMissing": "A pasta do bot não está mais disponível.",
-      "botPaused": "{{bot}} está pausado, então o Orca pulou esta execução.",
-      "earlierRunQueued": "Uma execução agendada anterior ainda aguardava para iniciar, então o Orca pulou esta.",
+      "botPaused": "{{bot}} está pausado, então o 0tan pulou esta execução.",
+      "earlierRunQueued": "Uma execução agendada anterior ainda aguardava para iniciar, então o 0tan pulou esta.",
       "sessionBusy": "Sessão ocupada",
       "precheckDidNotExit": "A pré-verificação não terminou em {{seconds}} s.",
       "newWorkspaceDidNotStart": "O novo espaço de trabalho e seu agente não iniciaram em {{seconds}} s.",
       "chatDidNotTakeRun": "O chat do agente não recebeu esta execução em {{seconds}} s.",
       "terminalDidNotStart": "O terminal do agente não iniciou em {{seconds}} s.",
-      "runCancelled": "Cancelada antes de o Orca ver a conclusão.",
+      "runCancelled": "Cancelada antes de o 0tan ver a conclusão.",
       "agentDidNotReceiveQueuedPrompt": "{{agent}} não recebeu este prompt na fila. Abra o chat antes de executar novamente.",
       "agentCouldNotConfirmPromptOpenChatRunningItAgain": "{{agent}} não pôde confirmar o prompt desta execução. Abra o chat antes de executá-la novamente.",
       "agentCouldNotConfirmPromptOpenChat": "{{agent}} não pôde confirmar o prompt desta execução. Abra o chat antes de executar novamente.",
@@ -6864,10 +6864,10 @@
       "agentInterruptedOpenChat": "{{agent}} foi interrompido. Abra o chat ou execute a automação novamente.",
       "agentDidNotComplete": "{{agent}} não concluiu esta execução. Abra o chat e tente novamente.",
       "agentDidNotStartSlept": "{{agent}} não iniciou (o computador pode ter entrado em suspensão ou o tempo de inicialização expirou) e nunca recebeu o prompt desta execução. Execute a automação novamente.",
-      "agentResultNotRecorded": "O Orca foi reiniciado antes que o resultado desta execução fosse registrado. Abra o chat de {{agent}} para ver como ela terminou.",
+      "agentResultNotRecorded": "O 0tan foi reiniciado antes que o resultado desta execução fosse registrado. Abra o chat de {{agent}} para ver como ela terminou.",
       "agentCommandMissing": "O agente de automação não iniciou; este host não conseguiu executar seu comando ({{missingCommandLine}}).",
       "agentNoResultWithin6h": "{{agent}} não informou um resultado em 6 horas. Abra o chat antes de executar novamente.",
-      "agentUnconfirmedAfterRestart": "{{agent}} não pôde confirmar esta execução após a reinicialização do Orca. Abra o espaço de trabalho antes de executar novamente.",
+      "agentUnconfirmedAfterRestart": "{{agent}} não pôde confirmar esta execução após a reinicialização do 0tan. Abra o espaço de trabalho antes de executar novamente.",
       "agentStoppedReporting": "{{agent}} parou de informar o resultado desta execução. Abra o chat antes de executar novamente."
     },
     "botTarget": {
@@ -7023,7 +7023,7 @@
             "cursor": {
               "expired": {
                 "label": "Login expirado",
-                "message": "Execute cursor-agent login em um terminal no computador que executa o Orca e tente consultar o uso novamente."
+                "message": "Execute cursor-agent login em um terminal no computador que executa o 0tan e tente consultar o uso novamente."
               }
             },
             "usage": {
@@ -7034,8 +7034,8 @@
             "7ad719c4bf": "Limitado",
             "e740f92596": "Falha ao atualizar",
             "2c35eca8d4": "Não foi possível obter o uso",
-            "d1b7f509ac": "Execute o grok em um terminal no computador que está executando o Orca e espere ele iniciar. Se solicitado, conclua o login e depois tente o uso novamente. Não é necessário enviar uma mensagem de chat.",
-            "a37e8c15d4": "Execute o kimi em um terminal no computador que está executando o Orca e espere ele iniciar, depois tente o uso novamente.",
+            "d1b7f509ac": "Execute o grok em um terminal no computador que está executando o 0tan e espere ele iniciar. Se solicitado, conclua o login e depois tente o uso novamente. Não é necessário enviar uma mensagem de chat.",
+            "a37e8c15d4": "Execute o kimi em um terminal no computador que está executando o 0tan e espere ele iniciar, depois tente o uso novamente.",
             "3d3c9c0c1f": "O uso do Claude será atualizado após o terminal ativo do Claude renovar suas credenciais.",
             "42fdd4da1d": "O login do Claude está sendo atualizado. As sessões de agente podem continuar conectadas.",
             "c06c1d215d": "Não foi possível atualizar o uso do Claude porque a solicitação de rede falhou.",
@@ -7076,7 +7076,7 @@
           "kimiCredentialsMissingToken": "O arquivo de credenciais do Kimi não tem um token de acesso",
           "kimiQuotaWindowsMissing": "A resposta de uso do Kimi não incluiu as janelas de cota",
           "wslKimiHomeUnavailable": "Diretório home do Kimi no WSL indisponível para {{distro}}",
-          "kimiSessionExpiredLocal": "A sessão do Kimi expirou — execute kimi no computador em que o Orca está rodando e tente consultar o uso novamente.",
+          "kimiSessionExpiredLocal": "A sessão do Kimi expirou — execute kimi no computador em que o 0tan está rodando e tente consultar o uso novamente.",
           "kimiSessionExpiredWsl": "A sessão do Kimi expirou — execute kimi dentro do WSL ({{distro}}) e tente consultar o uso novamente.",
           "kimiSessionExpiredWslDefault": "A sessão do Kimi expirou — execute kimi na distribuição padrão do WSL e tente consultar o uso novamente.",
           "kimiUsageUnauthorizedHttp": "Solicitação de uso do Kimi não autorizada (HTTP {{status}})",
@@ -7084,7 +7084,7 @@
           "grokNotSignedIn": "Não conectado ao Grok — execute grok login",
           "grokAuthInvalid": "O arquivo de autenticação do Grok é inválido",
           "grokAuthUnreadable": "Não foi possível ler o arquivo de autenticação do Grok",
-          "grokSignInExpired": "O login do Grok expirou — execute grok no computador que está rodando o Orca e faça login se for solicitado. Não é preciso enviar nenhuma mensagem no chat.",
+          "grokSignInExpired": "O login do Grok expirou — execute grok no computador que está rodando o 0tan e faça login se for solicitado. Não é preciso enviar nenhuma mensagem no chat.",
           "grokBillingConfigMissing": "A resposta de cobrança do Grok não incluiu a configuração",
           "grokBillingUsageMissing": "A resposta de cobrança do Grok não incluiu o uso de créditos",
           "grokUsageUnauthorizedHttp": "Solicitação de uso do Grok não autorizada (HTTP {{status}})",
@@ -7163,7 +7163,7 @@
           "antigravityRateLimited": "O uso do Antigravity não está disponível no momento. A API do Antigravity está limitando a taxa desta conta.",
           "antigravityNotEntitled": "O uso do Antigravity não está disponível. Esta conta está conectada, mas não tem direito à cota do Antigravity.",
           "antigravityServerError": "O uso do Antigravity não está disponível no momento. A API do Antigravity retornou um erro de servidor.",
-          "antigravityUsageCommandUnsupported": "O uso do Antigravity não está disponível. Esta versão do Antigravity CLI trata `/usage` como um prompt em vez de um comando, então o Orca parou de consultar para não gastar cota. Atualize o `agy` e reinicie o Orca.",
+          "antigravityUsageCommandUnsupported": "O uso do Antigravity não está disponível. Esta versão do Antigravity CLI trata `/usage` como um prompt em vez de um comando, então o 0tan parou de consultar para não gastar cota. Atualize o `agy` e reinicie o 0tan.",
           "antigravityCliStartFailed": "O uso do Antigravity não está disponível. Não foi possível iniciar o Antigravity CLI: {{error}}.",
           "antigravityUnsupportedSystemProxy": "O uso do Antigravity não está disponível. O proxy do sistema operacional usa um protocolo (SOCKS4/QUIC) que o `agy` não suporta. Configure um proxy HTTP, HTTPS ou SOCKS5 em Configurações → Avançado → Rede.",
           "antigravityConflictingSystemProxy": "O uso do Antigravity não está disponível. O proxy PAC do sistema operacional roteia os endpoints de cota e OAuth do Antigravity por proxies diferentes, o que o `agy` não consegue representar ao mesmo tempo. Configure um único proxy em Configurações → Avançado → Rede.",
@@ -7272,7 +7272,7 @@
       "clear": "Limpar"
     },
     "activity": {
-      "needsWindow": "Não foi possível atualizar. Abra o Orca em {{desktop}}.",
+      "needsWindow": "Não foi possível atualizar. Abra o 0tan em {{desktop}}.",
       "failed": "Não foi possível atualizar a lista de agentes."
     },
     "filterSheet": {
@@ -7288,7 +7288,7 @@
   },
   "bots": {
     "link": {
-      "updateOrca": "Atualize o Orca",
+      "updateOrca": "Atualize o 0tan",
       "openRequestFailed": "Não foi possível abrir o pedido",
       "botNotFound": "Bot não encontrado",
       "openOn": "Abrir {{name}} em",
@@ -7296,25 +7296,25 @@
       "pairRequired": "Para abrir este link, emparelhe este telefone com um computador e abra o link novamente.",
       "pairAction": "Emparelhar um computador",
       "openFailed": "Não foi possível abrir este link",
-      "ambiguous": "Este bot está em {{names}}. Abra a conversa no Orca no computador que você quiser.",
-      "ambiguousUnnamed": "Este bot está em mais de um computador. Abra a conversa no Orca no computador que você quiser.",
+      "ambiguous": "Este bot está em {{names}}. Abra a conversa no 0tan no computador que você quiser.",
+      "ambiguousUnnamed": "Este bot está em mais de um computador. Abra a conversa no 0tan no computador que você quiser.",
       "computer": "seu computador",
-      "updateNeeded": "Atualize o Orca em {{names}} para abrir este link.",
-      "updateNeededUnnamed": "Atualize o Orca no seu computador para abrir este link.",
-      "unreachable": "Não foi possível conectar a {{names}}. Verifique se o Orca está aberto em um deles e tente novamente.",
-      "unreachableUnnamed": "Não foi possível conectar ao seu computador. Verifique se o Orca está aberto nele e tente novamente.",
-      "unreachableUnnamedMany": "Não foi possível conectar aos seus computadores. Verifique se o Orca está aberto em um deles e tente novamente.",
+      "updateNeeded": "Atualize o 0tan em {{names}} para abrir este link.",
+      "updateNeededUnnamed": "Atualize o 0tan no seu computador para abrir este link.",
+      "unreachable": "Não foi possível conectar a {{names}}. Verifique se o 0tan está aberto em um deles e tente novamente.",
+      "unreachableUnnamed": "Não foi possível conectar ao seu computador. Verifique se o 0tan está aberto nele e tente novamente.",
+      "unreachableUnnamedMany": "Não foi possível conectar aos seus computadores. Verifique se o 0tan está aberto em um deles e tente novamente.",
       "missing": "Nenhum dos seus computadores emparelhados tem este bot.",
       "offline": "{{name}} está offline. Abra o link novamente quando ele se conectar.",
       "offlineUnnamed": "Seu computador está offline. Abra o link novamente quando ele se conectar.",
       "chatOpenFailed": "{{name}} não conseguiu abrir esta conversa. Tente o link novamente.",
       "chatOpenFailedUnnamed": "Seu computador não conseguiu abrir esta conversa. Tente o link novamente.",
-      "unreachableSingle": "Não foi possível conectar a {{name}}. Verifique se o Orca está aberto nele e tente novamente.",
+      "unreachableSingle": "Não foi possível conectar a {{name}}. Verifique se o 0tan está aberto nele e tente novamente.",
       "workspaceUnavailable": "O espaço de trabalho desta conversa não está mais disponível em {{name}}.",
       "workspaceUnavailableUnnamed": "O espaço de trabalho desta conversa não está mais disponível no seu computador.",
       "needsNewerOrca": "Abrir este link requer uma versão mais recente.",
       "itemNotOpened": "Não é possível abrir isto",
-      "itemNotOwner": "Este trabalho é acompanhado no Orca do proprietário. Só o proprietário do agente pode abri-lo.",
+      "itemNotOwner": "Este trabalho é acompanhado no 0tan do proprietário. Só o proprietário do agente pode abri-lo.",
       "itemMissing": "Esse item não está neste computador."
     },
     "activity": {
@@ -7355,8 +7355,8 @@
       "whoCanAsk": "Quem pode pedir",
       "deleteBot": "Excluir bot…",
       "accountChecking": "Verificando…",
-      "signedOut": "Sessão do Orca encerrada",
-      "orcaAccount": "Conta do Orca",
+      "signedOut": "Sessão do 0tan encerrada",
+      "orcaAccount": "Conta do 0tan",
       "folder": "Pasta",
       "copyPath": "Copiar caminho",
       "pathCopied": "Caminho copiado",
@@ -7367,7 +7367,7 @@
       "model": "Modelo",
       "effort": "Esforço",
       "modelDefault": "Padrão",
-      "signInChanged": "O login do Orca mudou",
+      "signInChanged": "O login do 0tan mudou",
       "whoCanAskName": "Quem pode pedir para {{name}}",
       "you": "Você",
       "owner": "Proprietário",
@@ -7443,10 +7443,10 @@
     },
     "connectorOffer": {
       "connected": "Conectado",
-      "paused": "Pausado até {{host}} fazer login no Orca.",
-      "onComputer": "Conecte-o no Orca do seu computador, pelo cartão neste chat.",
-      "addGitHubAccess": "Adicione repositórios ou organizações no Orca do seu computador, pelo cartão neste chat.",
-      "addWorkspace": "Adicione outro workspace no Orca do seu computador, pelo cartão neste chat.",
+      "paused": "Pausado até {{host}} fazer login no 0tan.",
+      "onComputer": "Conecte-o no 0tan do seu computador, pelo cartão neste chat.",
+      "addGitHubAccess": "Adicione repositórios ou organizações no 0tan do seu computador, pelo cartão neste chat.",
+      "addWorkspace": "Adicione outro workspace no 0tan do seu computador, pelo cartão neste chat.",
       "slack": "Converse com o bot em canais e mensagens diretas do Slack.",
       "google": "Deixe o bot trabalhar no seu Gmail, Agenda e Drive e inicie automações em novos e-mails.",
       "linear": "Passe issues ao bot mencionando-o com @ ou atribuindo a ele, e inicie automações em eventos do Linear.",
@@ -7511,7 +7511,7 @@
       "remoteMayAnswer": "Ainda pode responder em {{computer}}.",
       "remoteShortened": "Resposta abreviada. A resposta completa está em {{computer}}.",
       "needsLocalBot": "Este grupo precisa de pelo menos um bot neste computador.",
-      "remoteOnComputer": "Adicione ou remova bots de outros computadores no Orca em {{host}}.",
+      "remoteOnComputer": "Adicione ou remova bots de outros computadores no 0tan em {{host}}.",
       "handoffsPaused": "Pausado após {{count}} repasses. Responda para continuar.",
       "deleteTitle": "Excluir {{name}}?",
       "deleteDescription": "Os bots dele não são excluídos.",
@@ -7561,7 +7561,7 @@
       "title": "Modelos de bots",
       "blank": "Bot em branco",
       "blankLine": "Diga no primeiro chat para que ele serve.",
-      "byOrca": "{{category}} · pelo Orca",
+      "byOrca": "{{category}} · pelo 0tan",
       "useTemplate": "Usar modelo…",
       "firstChat": "O que ele faz primeiro",
       "needsSetup": "Precisa de configuração",
@@ -7625,8 +7625,8 @@
       "unreviewed-work": {
         "name": "Trabalho de agente não revisado",
         "line": "Uma lista diária do trabalho concluído pelos agentes que ninguém olhou ainda.",
-        "firstChat": "Lista espaços de trabalho cujo agente terminou com alterações que você não revisou nem transformou em pull request. O Orca já avisa quando um agente está esperando por você; isto cobre o que já está pronto.",
-        "watches": "Seus espaços de trabalho do Orca",
+        "firstChat": "Lista espaços de trabalho cujo agente terminou com alterações que você não revisou nem transformou em pull request. O 0tan já avisa quando um agente está esperando por você; isto cobre o que já está pronto.",
+        "watches": "Seus espaços de trabalho do 0tan",
         "does": "Lista espaços de trabalho cujo agente terminou com alterações que ninguém revisou nem transformou em pull request.",
         "reports": "Aqui, dias úteis às 9h",
         "example1": "mobile-pairing terminou ontem com um diff de 340 linhas, sem pull request.",
@@ -7642,7 +7642,7 @@
         "name": "Limpeza de espaços de trabalho",
         "line": "Encontra espaços de trabalho concluídos ou abandonados e oferece removê-los.",
         "firstChat": "Lista espaços de trabalho cujo pull request foi mesclado ou que não mudaram em duas semanas, com as alterações não commitadas que tiverem. Ele remove apenas os que você escolher.",
-        "watches": "Seus espaços de trabalho do Orca e os pull requests deles",
+        "watches": "Seus espaços de trabalho do 0tan e os pull requests deles",
         "does": "Lista espaços de trabalho concluídos ou abandonados, com alterações não commitadas; remove apenas os que você escolher.",
         "reports": "Aqui, sextas-feiras às 16h",
         "example1": "6 espaços de trabalho estão concluídos: os pull requests deles foram mesclados esta semana.",
@@ -8385,8 +8385,8 @@
     },
     "accessDecide": {
       "expired": "Esta solicitação já foi respondida ou expirou.",
-      "grantedNotAdded": "O acesso foi concedido, mas {{person}} ainda não está na lista. O Orca vai adicionar essa pessoa.",
-      "signedOut": "Entre no Orca no seu computador para responder às solicitações.",
+      "grantedNotAdded": "O acesso foi concedido, mas {{person}} ainda não está na lista. O 0tan vai adicionar essa pessoa.",
+      "signedOut": "Entre no 0tan no seu computador para responder às solicitações.",
       "whatTheyCanDoMany": "O que eles podem fazer"
     },
     "waits": {
@@ -8401,7 +8401,7 @@
       "resume": "Retomar",
       "pause": "Pausar",
       "more": "Mais ações",
-      "orphanedNote": "O Orca de {{bot}} não lista mais esta automação, então as chamadas não são executadas.",
+      "orphanedNote": "O 0tan de {{bot}} não lista mais esta automação, então as chamadas não são executadas.",
       "url": "URL",
       "copy": "Copiar",
       "copyUrl": "Copiar URL",
@@ -8439,9 +8439,9 @@
         "changeTitle": "Alterar segredo de assinatura",
         "addTitle": "Adicionar segredo de assinatura",
         "sender": "Remetente",
-        "modeGenerate": "O Orca cria um",
+        "modeGenerate": "O 0tan cria um",
         "modePaste": "Colar o do remetente",
-        "generateNote": "O Orca cria este segredo. Depois você o copia no {{sender}}.",
+        "generateNote": "O 0tan cria este segredo. Depois você o copia no {{sender}}.",
         "paste": "Segredo do {{sender}}",
         "save": "Salvar",
         "saved": "Segredo de assinatura salvo",
@@ -8564,9 +8564,9 @@
       "reading": "Conhecendo sua configuração…",
       "read": "Conhecendo sua configuração",
       "namesMore": "{{names}} e mais {{count}}",
-      "projectsReading": "Projetos: vendo o que você tem no Orca…",
+      "projectsReading": "Projetos: vendo o que você tem no 0tan…",
       "projectsDone": "Analisei seus projetos",
-      "projectsNone": "Ainda não há projetos no Orca",
+      "projectsNone": "Ainda não há projetos no 0tan",
       "projectsOne": "Encontrei 1 projeto: {{names}}",
       "projectsMany": "Encontrei {{count}} projetos: {{names}}",
       "githubReading": "GitHub: lendo seus PRs abertos…",
@@ -8595,7 +8595,7 @@
     "picture": {
       "invalid": "Não foi possível usar essa imagem. Escolha uma imagem PNG ou JPG.",
       "permissionDenied": "Permissão de acesso às fotos negada",
-      "unreadable": "O Orca não consegue ler essa imagem. Tente PNG ou JPEG.",
+      "unreadable": "O 0tan não consegue ler essa imagem. Tente PNG ou JPEG.",
       "colorSky": "Céu",
       "colorWhite": "Branco",
       "colorPink": "Rosa",
@@ -8669,7 +8669,7 @@
         "needsSignIn": "Precisa entrar",
         "finishInBrowser": "Concluir no navegador",
         "finishing": "Concluindo login…",
-        "updateHost": "Atualizar o Orca em {{host}}",
+        "updateHost": "Atualizar o 0tan em {{host}}",
         "cantReach": "Inacessível",
         "unsupported": "Este app ainda não tem suporte"
       },
@@ -8688,7 +8688,7 @@
         "step2": "Copie o endereço",
         "step2Detail": "A última página não vai carregar. Isso é esperado. Copie o endereço dela.",
         "step3": "Cole aqui",
-        "step3Detail": "O Orca conclui o login em {{host}}.",
+        "step3Detail": "O 0tan conclui o login em {{host}}.",
         "title": "Entrar no {{app}}",
         "pastePlaceholder": "Cole o endereço",
         "open": "Abrir página de login",
@@ -8735,7 +8735,7 @@
         "unsupported": "Este app ainda não é compatível.",
         "unavailable": "Não foi possível alcançar este app. Verifique o endereço e tente novamente.",
         "noTool": "Este bot não tem mais essa ferramenta.",
-        "desktopOnly": "Faça login pelo Orca em {{host}}.",
+        "desktopOnly": "Faça login pelo 0tan em {{host}}.",
         "denied": "O acesso não foi permitido.",
         "expired": "O login expirou. Tente novamente.",
         "couldNotSignIn": "Não foi possível fazer login. Tente novamente."
@@ -8920,10 +8920,10 @@
       "backTo": "Voltar para {{name}}"
     },
     "failures": {
-      "itemsReadOnly": "Este Orca é mais antigo que o que alterou seus itens pela última vez. Atualize o Orca para editá-los.",
+      "itemsReadOnly": "Este 0tan é mais antigo que o que alterou seus itens pela última vez. Atualize o 0tan para editá-los.",
       "lookUnfinished": "A última olhada não terminou.",
       "lookTimedOut": "A última olhada foi interrompida após {{minutes}} min.",
-      "lookInterrupted": "O Orca parou durante a última olhada.",
+      "lookInterrupted": "O 0tan parou durante a última olhada.",
       "lookCouldNotStart": "A última olhada não pôde começar.",
       "lookAsleep": "A última olhada foi perdida porque este computador estava em repouso.",
       "tidyUpUnfinished": "A última arrumação não terminou.",
@@ -8932,11 +8932,11 @@
       "tidyUpAsleep": "A última arrumação foi perdida porque este computador estava em repouso.",
       "tidyUpUnreadChats": "A última arrumação não conseguiu ler os chats, então não foi executada.",
       "tidyUpNoDraft": "A última arrumação não respondeu com um novo MEMORY.md.",
-      "tidyUpNoOps": "A resposta da última arrumação não era uma lista de alterações que o Orca conseguisse ler.",
-      "tidyUpAllSkipped": "O Orca ignorou todas as alterações pedidas pela última arrumação, então nada mudou. ({{detail}})",
+      "tidyUpNoOps": "A resposta da última arrumação não era uma lista de alterações que o 0tan conseguisse ler.",
+      "tidyUpAllSkipped": "O 0tan ignorou todas as alterações pedidas pela última arrumação, então nada mudou. ({{detail}})",
       "tidyUpNotListLines": "A última arrumação não foi executada: o MEMORY.md tem mais do que algumas linhas que não são de lista, e a arrumação só lê linhas de lista.",
-      "tidyUpMovedOnly": "A última arrumação moveu linhas de status para memory/journal/, mas o Orca não conseguiu usar o resto da resposta. ({{detail}})",
-      "tidyUpBadTopic": "A última arrumação indicou um arquivo de tópico que o Orca não pode gravar, então nada mudou.",
+      "tidyUpMovedOnly": "A última arrumação moveu linhas de status para memory/journal/, mas o 0tan não conseguiu usar o resto da resposta. ({{detail}})",
+      "tidyUpBadTopic": "A última arrumação indicou um arquivo de tópico que o 0tan não pode gravar, então nada mudou.",
       "tidyUpTooLong": "O MEMORY.md da última arrumação passava de {{max}} linhas e não ficou mais curto, então nada mudou.",
       "tidyUpTooManyRemoved": "A última arrumação removeu linhas demais de uma vez, então nada mudou.",
       "tidyUpTooManyAdded": "A última arrumação adicionou linhas novas demais de uma vez, então nada mudou.",
@@ -8950,9 +8950,9 @@
       "toolSavedValueGone": "Esse valor salvo não está mais disponível. Digite-o novamente ou remova a linha dele.",
       "toolValueMissing": "Digite um valor em cada linha ou remova a linha.",
       "toolCredentialsUnreadable": "As credenciais de ferramentas salvas do bot estão ilegíveis. Digite os valores da ferramenta novamente.",
-      "toolSignInManaged": "O Orca faz login nesta ferramenta. Em vez disso, entre ou saia dela.",
-      "toolCredentialsRaced": "As credenciais de ferramentas do bot mudaram em outro Orca. Tente novamente.",
-      "toolSourceManaged": "O Orca gerencia esta ferramenta. Altere-a onde você a configurou.",
+      "toolSignInManaged": "O 0tan faz login nesta ferramenta. Em vez disso, entre ou saia dela.",
+      "toolCredentialsRaced": "As credenciais de ferramentas do bot mudaram em outro 0tan. Tente novamente.",
+      "toolSourceManaged": "O 0tan gerencia esta ferramenta. Altere-a onde você a configurou.",
       "toolValuesUnmoved": "Uma ferramenta ainda guarda seus valores salvos. Abra as ferramentas do bot novamente para movê-los.",
       "googleAccountsChanged": "As contas do Google dele mudaram desde que você as abriu. Verifique-as e salve novamente.",
       "toolCodexCheckFailed": "O Codex não conseguiu verificar nem conectar as ferramentas. Verifique a configuração e tente novamente.",
@@ -8968,7 +8968,7 @@
       "toolSignInEnded": "O login já tinha terminado ou expirado. Comece de novo com Conectar.",
       "toolNotFound": "Este bot não tem nenhuma ferramenta chamada {{name}}.",
       "toolNeedsNoSignIn": "{{name}} usa seus valores salvos e não precisa de login.",
-      "toolSignInAgentUnsupported": "O Orca faz login em {{name}} só para Claude Code e Codex. Em vez disso, adicione-a com os valores de login.",
+      "toolSignInAgentUnsupported": "O 0tan faz login em {{name}} só para Claude Code e Codex. Em vez disso, adicione-a com os valores de login.",
       "toolCodexNoSignInPage": "O Codex não forneceu uma página de login para {{name}}.",
       "toolClaudeSignInFailed": "O Claude não conseguiu começar o login em {{name}}.",
       "toolClaudeNoSignInPage": "O Claude não abriu uma página de login para {{name}}.",
@@ -8987,7 +8987,7 @@
       "groupNeedsLocalBot": "Este grupo precisa de pelo menos um bot neste computador.",
       "groupNameTaken": "{{name}} já está neste grupo. Os membros precisam de nomes diferentes para que as menções não fiquem ambíguas.",
       "groupPostFromHost": "Para publicar em um grupo com bots em outros computadores, use {{host}}.",
-      "groupPeerTooOld": "Atualize o Orca em {{host}} para adicionar os bots dele a um grupo.",
+      "groupPeerTooOld": "Atualize o 0tan em {{host}} para adicionar os bots dele a um grupo.",
       "attachmentUnreadable": "Não é possível ler {{name}}.",
       "attachmentTooLarge": "{{name}} passa de {{maxMb}} MB.",
       "attachmentUploading": "{{name}} ainda está sendo enviado.",
@@ -9013,7 +9013,7 @@
       "groupRemoteUnreachableRetry": "Não foi possível alcançar {{host}}. {{detail}} Publique de novo para tentar outra vez.",
       "composioKeyCantCreateSessions": "Esta chave do Composio não consegue criar sessões. Ela precisa de {{permission}}.",
       "composioKeyNeedsPermission": "Esta chave do Composio não tem uma permissão. Ela precisa de {{permission}}.",
-      "composioKeyMissingPermission": "Esta chave do Composio não tem uma permissão de que o Orca precisa."
+      "composioKeyMissingPermission": "Esta chave do Composio não tem uma permissão de que o 0tan precisa."
     },
     "automations": {
       "couldNotFinish": "Não conseguiu terminar",
@@ -9183,9 +9183,9 @@
       "safetyCheck": "Verificação de segurança",
       "done": "Concluído",
       "waitingSignIn": "Aguardando login no seu navegador",
-      "signInFor": "Conecta {{host}} ao Orca.",
+      "signInFor": "Conecta {{host}} ao 0tan.",
       "cancelSignIn": "Cancelar login",
-      "signIn": "Entre no Orca para compartilhar.",
+      "signIn": "Entre no 0tan para compartilhar.",
       "signInToPublish": "Entrar para publicar",
       "reload": "Recarregar",
       "updateLink": "Atualizar link",
@@ -9243,11 +9243,11 @@
         "prepareAgain": "Este bot foi compartilhado de outra janela enquanto isso. Abra Compartilhar bot de novo.",
         "stopped": "Este link foi desativado. Publique para criar um novo link.",
         "moved": "Este link foi atualizado em outro lugar. Abra Compartilhar bot de novo para vê-lo.",
-        "unavailable": "O Orca Cloud ainda não aceita compartilhamentos de bots.",
-        "avatarRefused": "O Orca Cloud recusou a imagem do bot. Escolha outra imagem e tente novamente.",
+        "unavailable": "O 0tan Cloud ainda não aceita compartilhamentos de bots.",
+        "avatarRefused": "O 0tan Cloud recusou a imagem do bot. Escolha outra imagem e tente novamente.",
         "tooLarge": "Este bot é grande demais para compartilhar. Deixe de fora parte da memória ou das skills e tente novamente."
       },
-      "reconnect": "Entre no Orca de novo para compartilhar.",
+      "reconnect": "Entre no 0tan de novo para compartilhar.",
       "flag": {
         "secret": "Segredo",
         "pipeToShell": "Executa um script baixado",
@@ -9338,7 +9338,7 @@
       "takesOverList": "Assume {{names}}. Os agentes deles continuam em execução.",
       "runsOn": "Executado em",
       "cantReach": "Não foi possível acessar {{host}}. Escolha outro computador.",
-      "otherAccount": "{{host}} usa a própria conta do Orca ({{email}}). Os bots dele publicam e se conectam com essa conta.",
+      "otherAccount": "{{host}} usa a própria conta do 0tan ({{email}}). Os bots dele publicam e se conectam com essa conta.",
       "agent": "Agente",
       "computer": "Computador",
       "computerMessage": "Onde o bot é executado.",
@@ -9346,7 +9346,7 @@
       "noAgent": "Nenhum",
       "noChatAgents": "Nenhum agente de chat disponível em {{host}}.",
       "botsOffOn": "Os bots estão desativados em {{host}}",
-      "updateDesktopFirst": "Primeiro, atualize o Orca em {{host}}",
+      "updateDesktopFirst": "Primeiro, atualize o 0tan em {{host}}",
       "checking": "Verificando…",
       "longerPurposeNeedsNewerOrca": "Para que serve passa de 200 caracteres. Encurte ou atualize para textos mais longos.",
       "agentAsked": "{{bot}} pediu {{agent}}.",
@@ -9400,10 +9400,10 @@
     },
     "host": {
       "errors": {
-        "signedOut": "Faça login no Orca Cloud em {{host}} para conectar {{service}}.",
-        "accountChanged": "O login do Orca de {{host}} mudou. Comece de novo.",
-        "notRouted": "A página do {{service}} precisa abrir no navegador do Orca para {{host}}. Reconecte {{host}} e comece de novo.",
-        "updateMobile": "Atualize o Orca Mobile para conectar {{service}} a partir deste telefone."
+        "signedOut": "Faça login no 0tan Cloud em {{host}} para conectar {{service}}.",
+        "accountChanged": "O login do 0tan de {{host}} mudou. Comece de novo.",
+        "notRouted": "A página do {{service}} precisa abrir no navegador do 0tan para {{host}}. Reconecte {{host}} e comece de novo.",
+        "updateMobile": "Atualize o 0tan Mobile para conectar {{service}} a partir deste telefone."
       }
     },
     "slack": {
@@ -9414,10 +9414,10 @@
         "slackUnavailable": "O Slack não respondeu. Tente novamente.",
         "slackRefused": "O Slack se recusou a configurar o app.",
         "slackRefusedReason": "O Slack se recusou a configurar o app: {{reason}}",
-        "unknownBot": "O Orca Cloud ainda não viu este bot. Tente novamente em um minuto.",
+        "unknownBot": "O 0tan Cloud ainda não viu este bot. Tente novamente em um minuto.",
         "wrongWorkspace": "O app deste bot no Slack está em outro workspace. Remova-o do Slack primeiro.",
         "notInstalled": "Adicione este bot ao Slack primeiro.",
-        "unreachable": "Não é possível acessar o Orca Cloud. Verifique sua conexão e tente novamente."
+        "unreachable": "Não é possível acessar o 0tan Cloud. Verifique sua conexão e tente novamente."
       },
       "setup": {
         "checking": "Verificando o Slack…",
@@ -9436,7 +9436,7 @@
         "approve": "Aprovar no Slack",
         "waiting": "Aguardando o Slack…",
         "newLink": "Gerar link novo",
-        "uncertain": "O Slack pode ter criado um app chamado {{name}} que o Orca não consegue usar. Exclua-o nas configurações de apps do Slack se ele estiver lá e configure de novo.",
+        "uncertain": "O Slack pode ter criado um app chamado {{name}} que o 0tan não consegue usar. Exclua-o nas configurações de apps do Slack se ele estiver lá e configure de novo.",
         "uncertainChecked": "Verifiquei o Slack: não existe esse app, ou eu o excluí",
         "again": "Configurar de novo",
         "tryIt": "Experimente em qualquer canal ou DM",
@@ -9466,10 +9466,10 @@
       "postAs": {
         "title": "Publicar como",
         "changeOn": "Altere em {{host}}",
-        "orcaUser": "Usuário do Orca",
-        "viaOrca": "{{name}} (via Orca)",
+        "orcaUser": "Usuário do 0tan",
+        "viaOrca": "{{name}} (via 0tan)",
         "sample": "Pode publicar depois disso",
-        "linePlain": "Quando você responde a uma thread do Slack pelo Orca, a resposta é publicada como {{name}}.",
+        "linePlain": "Quando você responde a uma thread do Slack pelo 0tan, a resposta é publicada como {{name}}.",
         "approve": "Aprovar no Slack",
         "waitingOn": "Mudar para {{name}} exige que {{installer}} aprove no Slack.",
         "waiting": "Mudar para {{name}} exige aprovação no Slack."
@@ -9482,7 +9482,7 @@
         "label": "Refresh token de configuração",
         "paste": "Colar",
         "accessPasted": "Esse é o Access Token. Copie o Refresh Token, o que fica ao lado.",
-        "kept": "O Orca Cloud mantém este token criptografado para que seus próximos bots neste workspace possam reutilizá-lo.",
+        "kept": "O 0tan Cloud mantém este token criptografado para que seus próximos bots neste workspace possam reutilizá-lo.",
         "step2Title": "Escolher o workspace",
         "step3Title": "Colar o Refresh Token"
       },
@@ -9496,7 +9496,7 @@
         "workspace": "Workspace"
       },
       "reconnect": {
-        "whyNeeded": "O Orca não tem um token do Slack válido para este workspace.",
+        "whyNeeded": "O 0tan não tem um token do Slack válido para este workspace.",
         "continue": "Continuar",
         "stopped": "O Slack deixou de aceitar o token que {{host}} usa."
       }
@@ -9616,7 +9616,7 @@
       "search": "Buscar projetos",
       "noMatch": "Nenhum projeto corresponde à sua busca.",
       "remoteShort": "Em outro host",
-      "missingShort": "Não está mais no Orca",
+      "missingShort": "Não está mais no 0tan",
       "remove": "Remover",
       "removeProject": "Remover {{project}}"
     },
@@ -9628,23 +9628,23 @@
       "errors": {
         "off": "O Linear chega em breve.",
         "replaced": "O Linear não concluiu. Uma conexão mais recente com o Linear ou o GitHub pode ter substituído esta. Comece de novo.",
-        "wrongAccount": "Este login foi iniciado em outra conta do Orca. Conecte o Linear novamente a partir desta.",
-        "alreadyLinked": "Esta conta do Orca está vinculada a outro usuário do Linear nesse workspace. Desvincule-a pelo ⋯ na página do Linear primeiro.",
+        "wrongAccount": "Este login foi iniciado em outra conta do 0tan. Conecte o Linear novamente a partir desta.",
+        "alreadyLinked": "Esta conta do 0tan está vinculada a outro usuário do Linear nesse workspace. Desvincule-a pelo ⋯ na página do Linear primeiro.",
         "notAMember": "Apenas membros plenos do workspace do Linear podem escolher pessoas dele.",
         "rateLimited": "Muitas tentativas. Aguarde um minuto e tente novamente.",
         "unavailable": "O Linear não respondeu. Tente novamente."
       },
       "connection": {
-        "removeNote": "As pessoas em {{workspace}} não podem mais passar issues para ele, e a lista de pessoas do Linear dele é limpa. O Orca continua instalado lá.",
+        "removeNote": "As pessoas em {{workspace}} não podem mais passar issues para ele, e a lista de pessoas do Linear dele é limpa. O 0tan continua instalado lá.",
         "removeConfirm": "Remover",
         "finishSetup": "Concluir configuração"
       },
-      "howToAskPlain": "Mencione @Orca {{handle}} em uma issue ou adicione o rótulo bot:{{handle}}.",
+      "howToAskPlain": "Mencione @0tan {{handle}} em uma issue ou adicione o rótulo bot:{{handle}}.",
       "setup": {
         "isOn": "{{name}} está no Linear",
         "checking": "Verificando o Linear…",
         "retry": "Tentar novamente",
-        "install": "O Orca ainda não está instalado em {{workspace}}. Um administrador do Linear o instala uma vez para todos.",
+        "install": "O 0tan ainda não está instalado em {{workspace}}. Um administrador do Linear o instala uma vez para todos.",
         "copyForAdmin": "Copiar link para o administrador",
         "installing": "Aguardando a instalação…",
         "copied": "Link copiado.",
@@ -9655,7 +9655,7 @@
       },
       "connect": {
         "another": "Usar outro workspace",
-        "stuck": "Travou em uma página do Linear que diz “Could not find OAuth client”? O app do Orca no Linear ainda não está liberado para este workspace. Um administrador do workspace dono do app precisa torná-lo público.",
+        "stuck": "Travou em uma página do Linear que diz “Could not find OAuth client”? O app do 0tan no Linear ainda não está liberado para este workspace. Um administrador do workspace dono do app precisa torná-lo público.",
         "pick": "Escolha um workspace do Linear.",
         "handoffPick": "Escolha o workspace e depois Authorize.",
         "signIn": "Entrar no Linear",
@@ -9679,8 +9679,8 @@
       "errors": {
         "off": "O GitHub chega em breve.",
         "replaced": "O GitHub não concluiu. Uma conexão mais recente com o Linear ou o GitHub pode ter substituído esta. Comece de novo.",
-        "wrongAccount": "Este login foi iniciado em outra conta do Orca. Entre com o GitHub novamente nesta conta.",
-        "alreadyLinked": "Esta conta do Orca está vinculada a outro usuário do GitHub. Desvincule-a pelo ⋯ na página do GitHub primeiro.",
+        "wrongAccount": "Este login foi iniciado em outra conta do 0tan. Entre com o GitHub novamente nesta conta.",
+        "alreadyLinked": "Esta conta do 0tan está vinculada a outro usuário do GitHub. Desvincule-a pelo ⋯ na página do GitHub primeiro.",
         "unavailable": "O GitHub não respondeu. Tente novamente."
       },
       "setup": {
@@ -9689,7 +9689,7 @@
         "checking": "Verificando o GitHub…",
         "retry": "Tentar novamente",
         "installing": "Aguardando a instalação ou a aprovação de um proprietário da organização…",
-        "install": "Instalar o app Orca",
+        "install": "Instalar o app 0tan",
         "finish": "Concluído",
         "connectTitle": "Conectar GitHub",
         "close": "Fechar",
@@ -9700,7 +9700,7 @@
         "pushesOnHost": "{{name}} faz push de código a partir de {{host}} com o login git de lá."
       },
       "connection": {
-        "removeNote": "As pessoas não podem mais pedir nada a ele no GitHub, e a lista de pessoas do GitHub dele é limpa. O app Orca continua instalado.",
+        "removeNote": "As pessoas não podem mais pedir nada a ele no GitHub, e a lista de pessoas do GitHub dele é limpa. O app 0tan continua instalado.",
         "removeConfirm": "Remover",
         "finishSetup": "Concluir configuração",
         "refresh": "Atualizar",
@@ -9715,13 +9715,13 @@
       "addMore": "Adicionar repositórios ou uma organização",
       "checkingInstalls": "Verificando alterações no GitHub…",
       "connect": {
-        "readsOnly": "O Orca lê apenas seu nome de usuário e ID do GitHub.",
-        "requested": "Foi solicitado a um proprietário da organização que aprove o app Orca.",
-        "notInstalled": "O app Orca ainda não está em nenhum dos seus repositórios.",
+        "readsOnly": "O 0tan lê apenas seu nome de usuário e ID do GitHub.",
+        "requested": "Foi solicitado a um proprietário da organização que aprove o app 0tan.",
+        "notInstalled": "O app 0tan ainda não está em nenhum dos seus repositórios.",
         "handoffPick": "Entre e escolha os repositórios.",
         "signIn": "Entrar no GitHub",
         "pickSubtitle": "Escolha os repositórios em que ele pode trabalhar",
-        "ipAllowList": "A lista de IPs permitidos da sua organização bloqueia o Orca. Nas configurações da sua organização no GitHub, em IP allow list, ative \"Enable IP allow list configuration for installed GitHub Apps\"."
+        "ipAllowList": "A lista de IPs permitidos da sua organização bloqueia o 0tan. Nas configurações da sua organização no GitHub, em IP allow list, ative \"Enable IP allow list configuration for installed GitHub Apps\"."
       },
       "allRepositoriesShort": "todos os repositórios",
       "ghSignedOut": {
@@ -9730,13 +9730,13 @@
       }
     },
     "connect": {
-      "finishOnHost": "Termine de conectar o {{service}} no Orca em {{host}}.",
+      "finishOnHost": "Termine de conectar o {{service}} no 0tan em {{host}}.",
       "otherComputer": "Um bot em outro computador",
       "askEachTime": "Perguntar qual bot",
       "account": "Conta",
       "linkedAs": "Vinculada como",
       "defaultBot": "Bot padrão para meus pedidos",
-      "opensOnHost": "Abre no navegador do Orca em {{host}}.",
+      "opensOnHost": "Abre no navegador do 0tan em {{host}}.",
       "signedInAs": "Conectado como {{who}}",
       "continueOn": "Continuar em {{host}}",
       "openSignInPage": "Abrir página de login",
@@ -9764,7 +9764,7 @@
         "description": "Escolha como {{bot}} entra no seu Gmail, Agenda e Drive.",
         "self": "Auto-hospedado",
         "selfNote": "Seu próprio app do Google.",
-        "orca": "Hospedado pelo Orca",
+        "orca": "Hospedado pelo 0tan",
         "orcaNote": "Entre com o Google.",
         "soon": "Em breve"
       },
@@ -9813,7 +9813,7 @@
       },
       "disconnect": {
         "title": "Desconectar {{email}}?",
-        "revokeNote": "Os bots param de usar esta conta aqui, e o Google cancela o acesso do Orca em todo lugar onde foi permitido.",
+        "revokeNote": "Os bots param de usar esta conta aqui, e o Google cancela o acesso do 0tan em todo lugar onde foi permitido.",
         "removeOneNote": "Os bots param de usar esta conta aqui.",
         "removeNote": "Os bots param de usar esta conta aqui. As configurações do bot permanecem, então é só usar Conectar Google para reativar.",
         "promotes": "{{email}} passa a ser a padrão.",
@@ -9829,7 +9829,7 @@
       "addAccount": "Adicionar outra conta",
       "signIn": "Entrar no Google",
       "handoff": "Escolha sua conta e depois Permitir.",
-      "signInWarning": "O Google vai mostrar um aviso porque este app é seu e acabou de ser criado. Escolha Avançado, depois Acessar Orca, e marque todas as caixas na próxima tela.",
+      "signInWarning": "O Google vai mostrar um aviso porque este app é seu e acabou de ser criado. Escolha Avançado, depois Acessar 0tan, e marque todas as caixas na próxima tela.",
       "signInRun": {
         "failed": "O login do Google falhou. Tente novamente."
       }
@@ -9841,13 +9841,13 @@
       "tidyUp": "Arrumação"
     },
     "list": {
-      "updateOrcaOn": "Atualize o Orca em {{host}}",
+      "updateOrcaOn": "Atualize o 0tan em {{host}}",
       "cantReach": "Não foi possível acessar {{host}}. Os bots dele aparecem quando ele voltar.",
       "noBotsYet": "Nenhum bot ainda.",
       "offline": "Offline",
       "offEnd": "Os bots estão desativados em {{host}}.",
       "readFailed": "Não foi possível carregar os bots em {{host}}.",
-      "updateToSee": "Atualize o Orca em {{host}} para ver os bots dele.",
+      "updateToSee": "Atualize o 0tan em {{host}} para ver os bots dele.",
       "showMore": "Mostrar mais {{count}}",
       "showMoreBots_one": "Mostrar mais {{count}} bot",
       "showMoreBots_many": "Mostrar mais {{count}} bots",
@@ -9890,7 +9890,7 @@
   },
   "hostMutation": {
     "renameOffline": "{{host}} está offline. Seu texto fica aqui até que você possa salvar.",
-    "renameUnconfirmed": "Ainda não confirmado. O Orca verifica o nome quando {{host}} voltar.",
+    "renameUnconfirmed": "Ainda não confirmado. O 0tan verifica o nome quando {{host}} voltar.",
     "saving": "Salvando",
     "serverUnreachable": "Não foi possível acessar o servidor."
   },
@@ -9979,8 +9979,8 @@
     "signIn": "Entrar",
     "projectsOnly": "Somente {{projects}}",
     "moreFor": "Mais para {{name}}",
-    "moveToOrca": "Mover para o Orca",
-    "copyToOrca": "Copiar para o Orca",
+    "moveToOrca": "Mover para o 0tan",
+    "copyToOrca": "Copiar para o 0tan",
     "signInAgain": "Entrar novamente",
     "signOut": "Sair",
     "workspaces": "Espaços de trabalho",
@@ -10014,14 +10014,14 @@
     "restartAction": "Reiniciar",
     "restarted": "Sessões reiniciadas: {{count}}",
     "agentFileTitle": "Ativar {{server}} para {{agent}}?",
-    "agentFileMessage": "O Orca vai manter seus servidores MCP no arquivo de configurações do {{agent}} ({{file}}). Suas próprias entradas continuam como estão.",
-    "agentFilesMessage": "O Orca vai manter seus servidores MCP nos arquivos de configurações deles. Suas próprias entradas continuam como estão.",
+    "agentFileMessage": "O 0tan vai manter seus servidores MCP no arquivo de configurações do {{agent}} ({{file}}). Suas próprias entradas continuam como estão.",
+    "agentFilesMessage": "O 0tan vai manter seus servidores MCP nos arquivos de configurações deles. Suas próprias entradas continuam como estão.",
     "allow": "Permitir",
     "removeTitle": "Remover {{name}}?",
     "removeMessageSavedData": "As sessões que o usam podem perder o acesso agora. Isso pode excluir cabeçalhos, variáveis de ambiente ou login salvos dele. Nesse caso, talvez seja preciso inseri-los novamente ou entrar de novo para recuperar esse acesso.",
     "remove": "Remover",
-    "moveTitle": "Mover {{name}} para o Orca?",
-    "moveMessage": "O Orca usa uma entrada nova ou existente na lista de servidores MCP deste host. Ele tenta remover as cópias elegíveis das configurações de {{agents}}. Antes de remover entradas de um arquivo de configurações, o Orca faz backup desse arquivo.",
+    "moveTitle": "Mover {{name}} para o 0tan?",
+    "moveMessage": "O 0tan usa uma entrada nova ou existente na lista de servidores MCP deste host. Ele tenta remover as cópias elegíveis das configurações de {{agents}}. Antes de remover entradas de um arquivo de configurações, o 0tan faz backup desse arquivo.",
     "move": "Mover",
     "workspacesCount": "{{count}} espaços de trabalho",
     "workspacesAllButCount": "Todos, exceto {{count}}",
@@ -10130,41 +10130,41 @@
   },
   "hostCopy": {
     "transcriptUnavailable": "Transcrição indisponível",
-    "mcpServerRemoved": "O Orca removeu este servidor. Sua próxima mensagem reiniciará o chat sem ele.",
+    "mcpServerRemoved": "O 0tan removeu este servidor. Sua próxima mensagem reiniciará o chat sem ele.",
     "antigravitySigningInSelectLater": "O Antigravity está fazendo login. Selecione uma conta quando terminar.",
     "antigravityIdentifyUnreachable": "Não foi possível contatar o Google para identificar a conta do Antigravity; nada foi salvo.",
     "antigravityKeychainUnanswered": "O chaveiro não respondeu. Desbloqueie-o e tente novamente.",
-    "antigravityKeychainDenied": "O acesso do Orca ao login do agy no chaveiro foi negado. Permita quando solicitado para mostrar ou trocar de conta.",
+    "antigravityKeychainDenied": "O acesso do 0tan ao login do agy no chaveiro foi negado. Permita quando solicitado para mostrar ou trocar de conta.",
     "antigravityMultipleSignInRequests": "O Antigravity iniciou mais de uma solicitação de login do Google.",
     "orcaAccountOrgPolicyInvalid": "Este dispositivo tem uma política de organização inválida ({{error}}). Entre em contato com seu administrador de TI.",
     "orcaAccountOrgNotApproved": "Este dispositivo é gerenciado pela sua organização. Entre com uma conta pertencente a uma organização aprovada.",
     "gitAmInProgress": "Conclua ou aborte o git am em andamento antes de fazer commit.",
     "noMergeInProgress": "Não há nenhum merge em andamento.",
-    "googleSignInNetwork": "O Orca não conseguiu contatar o Google a partir deste computador. Verifique sua VPN, proxy ou inspeção HTTPS e tente novamente.",
-    "googleSignInInvalidClient": "O Google rejeitou o segredo do cliente deste app. Baixe o arquivo do cliente novamente e importe-o no Orca.",
-    "googleSignInInvalidGrant": "O Google informa que este login já foi usado ou expirou. Comece novamente no Orca.",
-    "googleSignInRefused": "O Google não concluiu o login. Comece novamente no Orca.",
+    "googleSignInNetwork": "O 0tan não conseguiu contatar o Google a partir deste computador. Verifique sua VPN, proxy ou inspeção HTTPS e tente novamente.",
+    "googleSignInInvalidClient": "O Google rejeitou o segredo do cliente deste app. Baixe o arquivo do cliente novamente e importe-o no 0tan.",
+    "googleSignInInvalidGrant": "O Google informa que este login já foi usado ou expirou. Comece novamente no 0tan.",
+    "googleSignInRefused": "O Google não concluiu o login. Comece novamente no 0tan.",
     "googleSignInNoAccount": "O Google não informou qual conta fez login. Tente novamente.",
     "googleSignInNoRefreshToken": "O Google não retornou um login duradouro. Tente novamente.",
-    "googleSignInSaveFailed": "O Orca não conseguiu salvar a conta do Google neste computador. Tente novamente.",
-    "googleSignInExpired": "O login do Google expirou. Comece novamente no Orca.",
+    "googleSignInSaveFailed": "O 0tan não conseguiu salvar a conta do Google neste computador. Tente novamente.",
+    "googleSignInExpired": "O login do Google expirou. Comece novamente no 0tan.",
     "googleSignInCancelled": "O login do Google foi cancelado.",
-    "googleSignInPortUnavailable": "O Orca não conseguiu abrir uma porta local para o retorno do Google.",
-    "googleSignInFailed": "Falha no login do Google. Comece novamente no Orca.",
+    "googleSignInPortUnavailable": "O 0tan não conseguiu abrir uma porta local para o retorno do Google.",
+    "googleSignInFailed": "Falha no login do Google. Comece novamente no 0tan.",
     "googleSignInNotStarted": "O login do Google não foi iniciado.",
     "desktopClientSteps": "No Google Cloud Console, abra Credenciais ({{page}}), escolha Criar credenciais › ID do cliente OAuth › App para computador e clique em Fazer download do JSON na caixa de diálogo \"Cliente OAuth criado\".",
     "googleClientFileTooLarge": "Este arquivo é grande demais para ser um arquivo de cliente do Google. {{steps}}",
     "googleClientFileNotJson": "Este não é um arquivo de cliente do Google (não é JSON). {{steps}}",
     "googleClientFileNotClient": "Este não é um arquivo de cliente do Google. {{steps}}",
     "googleClientFileServiceAccount": "Esta é uma chave de conta de serviço, que não pode conectar uma pessoa. Escolha um cliente de app para computador. {{steps}}",
-    "googleClientFileSavedSignIn": "Este é um login do Google salvo, não um arquivo de cliente. Não o compartilhe; o próprio Orca conecta você. {{steps}}",
+    "googleClientFileSavedSignIn": "Este é um login do Google salvo, não um arquivo de cliente. Não o compartilhe; o próprio 0tan conecta você. {{steps}}",
     "googleClientFileWebClient": "Este é um cliente de app da Web. Escolha um cliente de app para computador. {{steps}}",
     "googleClientFileNotOAuth": "Este não é um arquivo de cliente OAuth do Google. {{steps}}",
     "googleClientFileNoSecret": "Este arquivo de cliente de app para computador não tem segredo do cliente. O Google o inclui apenas no arquivo baixado logo após criar um cliente. {{steps}}",
     "googleClientFileDamaged": "Este arquivo de cliente de app para computador está danificado. {{steps}}",
     "googleReadinessUnreachable": "Não foi possível contatar o Google.",
-    "claudeUnrenderableContent": "O Claude enviou conteúdo que o Orca ainda não consegue exibir",
+    "claudeUnrenderableContent": "O Claude enviou conteúdo que o 0tan ainda não consegue exibir",
     "commandNotStarted": "O comando ainda não começou.",
-    "piDialogTooLarge": "O Pi solicitou uma caixa de diálogo grande demais ou que excedeu o limite de diálogos abertos, então o Orca a cancelou."
+    "piDialogTooLarge": "O Pi solicitou uma caixa de diálogo grande demais ou que excedeu o limite de diálogos abertos, então o 0tan a cancelou."
   }
 }

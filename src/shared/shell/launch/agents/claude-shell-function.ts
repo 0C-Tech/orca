@@ -8,7 +8,7 @@ import {
 } from '../../../agent-hook-listener/providers/claude/claude-hook-plugin'
 
 /**
- * Re-read account selection on every launch in Orca-routed panes with a real claude binary.
+ * Re-read account selection on every launch in 0tan-routed panes with a real claude binary.
  * Missing/empty pointer restores the user's config; another pane override wins.
  * Create account homes without a login silently and unset CLAUDE_CODE_OAUTH_TOKEN on managed
  * profiles (via `env -u`, which clears readonly exports too) while preserving non-OAuth Anthropic
@@ -16,11 +16,11 @@ import {
  *
  * Shell invariants kept out of the emitted script to preserve worker bundle budget:
  * - `typeset -f`: a user's own claude function wins; `command -v` prints bare names (`-x` checks cwd).
- * - Hook plugin: only attach when the config folder has no Orca hooks yet; Windows paths split on `;`.
+ * - Hook plugin: only attach when the config folder has no 0tan hooks yet; Windows paths split on `;`.
  * - WSL pointers start with `~/`, resolved against guest `$HOME`.
  * - `exec` + `unset -f`: keeps Claude leading the foreground group in bash (where `exec` only runs external binaries, not `command`) and avoids zsh function recursion or hijacking (`claude` or a user `env` such as grc).
  * - MSYS/Cygwin: exec Claude directly since exec of MSYS `env` orphans it from the pane tree; `command` (zsh: `posix_builtins`) turns a readonly error into the `env` fallback.
- * - `mkdir -p -m 700`: matches Orca's private credentials folder mode.
+ * - `mkdir -p -m 700`: matches 0tan's private credentials folder mode.
  */
 export function getPosixClaudeShellFunction(): string {
   return `__orca_claude_binary="$(unalias claude 2>/dev/null || :; command -v claude 2>/dev/null || :)"
@@ -134,7 +134,7 @@ set -e __orca_claude_type
 
 /**
  * PowerShell wrapper: normalizes Windows path separators when comparing user config dir,
- * preserves pane-local overrides, attaches Orca's hook plugin when absent, and restores env via
+ * preserves pane-local overrides, attaches 0tan's hook plugin when absent, and restores env via
  * `Remove-Item` (on .NET 9+, setting `$null` writes `""` instead of deleting the env var).
  */
 export function getPowerShellClaudeShellFunction(): string {

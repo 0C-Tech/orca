@@ -26,11 +26,11 @@ describe('resolvePackagedWindowsCompatibilityCommand', () => {
 
   it('accepts mixed-case Windows executable basenames', () => {
     vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
-    vi.stubEnv('ORCA_CLI_COMMAND', 'C:\\Program Files\\Orca\\resources\\bin\\Orca.exe')
+    vi.stubEnv('ORCA_CLI_COMMAND', 'C:\\Program Files\\0tan\\resources\\bin\\0tan.exe')
     expect(resolvePackagedWindowsCompatibilityCommand()).toBe('orca')
   })
 
-  it('still refuses anything that is not the Orca launcher', () => {
+  it('still refuses anything that is not the 0tan launcher', () => {
     vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
     vi.stubEnv('ORCA_CLI_COMMAND', 'C:\\Tools\\orca-dev.exe')
     expect(() => resolvePackagedWindowsCompatibilityCommand()).toThrow(

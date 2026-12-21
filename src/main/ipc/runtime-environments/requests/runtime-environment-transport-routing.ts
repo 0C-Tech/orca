@@ -54,7 +54,7 @@ export type CallOptions = {
   /** A poll, not the user: it is no use of an idle host. */
   background?: boolean
   onDispatched?: () => void
-  /** The user asked for it: it may wake a WSL host Orca stopped idle (#46567). */
+  /** The user asked for it: it may wake a WSL host 0tan stopped idle (#46567). */
   wake?: boolean
 }
 

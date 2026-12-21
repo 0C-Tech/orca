@@ -120,7 +120,7 @@ const NATIVE_CHAT_AGENT_PROFILES: Record<NativeChatAgent, NativeChatAgentProfile
   },
   // Goose reports its skills as commands, at rest too.
   goose: null,
-  // Orca knows no skill folders of theirs; their sessions report what they load as commands.
+  // 0tan knows no skill folders of theirs; their sessions report what they load as commands.
   kilo: null,
   'mimo-code': null,
   // OMP expands `/skill:<name>` from its own roots, `.agents/skills`, and project folders of
@@ -162,7 +162,7 @@ const NATIVE_CHAT_AGENT_PROFILES: Record<NativeChatAgent, NativeChatAgentProfile
     keepsScannedSkills: true,
     expandsSlashCommandsFromText: true
   },
-  // Orca knows no Qoder CN skill folders yet; live sessions report their own commands.
+  // 0tan knows no Qoder CN skill folders yet; live sessions report their own commands.
   'qoder-cn': null
 }
 

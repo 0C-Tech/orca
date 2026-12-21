@@ -12,10 +12,10 @@ import { isStructuredAgentId } from '../../../../../shared/agent-session/lifecyc
 
 export type NativeChatComposerDraftImage = {
   id: string
-  /** Empty for an image Orca could not keep. */
+  /** Empty for an image 0tan could not keep. */
   path: string
   connectionId?: string
-  /** Set on an image Orca could not keep: the file name the user must attach again. */
+  /** Set on an image 0tan could not keep: the file name the user must attach again. */
   unavailableName?: string
 }
 

@@ -103,7 +103,7 @@ export function installMainWindowShortcutRouting(args: {
     }
 
     if (isMacAppPasteInput(input)) {
-      // Chat/terminal panes are not native editable controls; route Cmd+V through Orca paste ownership.
+      // Chat/terminal panes are not native editable controls; route Cmd+V through 0tan paste ownership.
       event.preventDefault()
       sendAppMenuPasteRequest(mainWindow.webContents)
       return

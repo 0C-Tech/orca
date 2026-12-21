@@ -209,7 +209,7 @@ export function useMobileTasksProjectLoadingActions(model: TaskPaginationActions
           throw new Error(
             translate(
               'tasks.githubProjectPickers.unsupportedLayout',
-              "Orca doesn't support this GitHub Project layout yet."
+              "0tan doesn't support this GitHub Project layout yet."
             )
           )
         }

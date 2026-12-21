@@ -53,7 +53,7 @@ export function offlineGitEnv(
   return next
 }
 
-/** An inherited pathspec mode would reinterpret every pathspec Orca writes; GIT_LITERAL_PATHSPECS=1 makes `:(literal)` match nothing. */
+/** An inherited pathspec mode would reinterpret every pathspec 0tan writes; GIT_LITERAL_PATHSPECS=1 makes `:(literal)` match nothing. */
 export const PATHSPEC_MODE_RESET_GIT_ENV = {
   GIT_LITERAL_PATHSPECS: '0',
   GIT_GLOB_PATHSPECS: '0',

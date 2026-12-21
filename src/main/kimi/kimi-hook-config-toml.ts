@@ -1,4 +1,4 @@
-// Preserve user TOML while managing marker blocks and positively recognized Orca hook tables.
+// Preserve user TOML while managing marker blocks and positively recognized 0tan hook tables.
 
 import { parseTomlSingleLineStringValue } from '../codex/configuration/toml/config-toml-line-scan'
 import { MANAGED_HOOK_TIMEOUT_SECONDS } from '../agent-hooks/installation/configuration/hook-config-schema'
@@ -25,7 +25,7 @@ export const KIMI_HOOK_EVENTS = [
 ] as const
 
 const MARKERS: ManagedTomlMarkers = {
-  startMarker: '# >>> orca-managed-kimi-hooks (managed by Orca; do not edit) >>>',
+  startMarker: '# >>> orca-managed-kimi-hooks (managed by 0tan; do not edit) >>>',
   endMarker: '# <<< orca-managed-kimi-hooks <<<'
 }
 const HOOK_TABLE_HEADER = '[[hooks]]'
@@ -145,8 +145,8 @@ function detectEol(configText: string): string {
 }
 
 /**
- * Text to write, or null to leave the file alone. installed is false when Orca's [[hooks]] would make
- * Kimi reject the file (e.g. beside an inline `hooks = [...]`); the text then only drops Orca's own regions.
+ * Text to write, or null to leave the file alone. installed is false when 0tan's [[hooks]] would make
+ * Kimi reject the file (e.g. beside an inline `hooks = [...]`); the text then only drops 0tan's own regions.
  */
 export function applyManagedKimiHooks(
   configText: string,

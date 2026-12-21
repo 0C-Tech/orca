@@ -58,7 +58,7 @@ function dshInstallDirectories(input: {
   return [join(homePath, '.local', 'bin'), '/usr/local/bin']
 }
 
-/** Keeps a listing or tool-free session's files in its own Orca run folder, out of user history. */
+/** Keeps a listing or tool-free session's files in its own 0tan run folder, out of user history. */
 async function dshSessionFolderArgs(folder: string, args: string[]): Promise<string[]> {
   const sessionsRoot = join(folder, 'sessions')
   await mkdir(sessionsRoot, { recursive: true, mode: 0o700 })
@@ -73,7 +73,7 @@ async function dshSessionFolderArgs(folder: string, args: string[]): Promise<str
 
 const DSH_PERMISSION_MODE_ENV = 'DSH_PERMISSION_MODE'
 
-// DSH reads this for its sandbox and approval policy; Chat permissions come from Orca.
+// DSH reads this for its sandbox and approval policy; Chat permissions come from 0tan.
 export function scrubDshAcpEnvironment(
   env: Record<string, string>,
   inherited: NodeJS.ProcessEnv,

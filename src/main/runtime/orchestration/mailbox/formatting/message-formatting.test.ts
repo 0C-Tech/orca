@@ -48,7 +48,7 @@ describe('mail reply guidance', () => {
   }
   const replyAction = /^\[Reply:\s+\S+\s+orchestration reply --id msg_item_reply_fixture\b/m
 
-  it('omits the banner reply action for Orca item mail only', () => {
+  it('omits the banner reply action for 0tan item mail only', () => {
     expect(formatMessageBanner(botItemMail)).toMatch(replyAction)
     expect(formatMessageBanner(orcaItemMail)).not.toMatch(replyAction)
   })
@@ -62,7 +62,7 @@ const linkedPeer = (row: MessageRow): MessageFormattingOptions => ({
 })
 
 describe('the mail header', () => {
-  it("names this Orca's own sender by its handle, as before", () => {
+  it("names this 0tan's own sender by its handle, as before", () => {
     expect(header(message())).toBe('──── From: TERM_ABC (term_abc) (handoff) ────')
   })
 
@@ -90,7 +90,7 @@ describe('the mail header', () => {
     )
   })
 
-  it('names an older paired Orca that sent no sender by the computer its label gives', () => {
+  it('names an older paired 0tan that sent no sender by the computer its label gives', () => {
     const older = message({ from_handle: PAIRED_LABEL })
     expect(header(older, linkedPeer(older))).toBe(
       '──── From: an agent on MacBook Pro (7) (handoff) ────'

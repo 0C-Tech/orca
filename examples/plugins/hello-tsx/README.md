@@ -1,6 +1,6 @@
 # Hello TSX
 
-A components panel written in TSX with no build step and no `dist/` folder. Orca transpiles
+A components panel written in TSX with no build step and no `dist/` folder. 0tan transpiles
 `src/*.tsx` and `src/*.ts` when the panel loads (types stripped, JSX compiled for `orca`, relative
 imports such as `./todos` resolved to their files).
 

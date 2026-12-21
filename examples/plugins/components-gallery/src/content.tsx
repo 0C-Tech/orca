@@ -22,7 +22,7 @@ const loadedAt = Date.now()
 
 const README = `## Components Gallery
 
-Everything here is drawn by Orca from plain data. Links such as
+Everything here is drawn by 0tan from plain data. Links such as
 [the components guide](https://github.com/stablyai/orca) open in your browser.
 
 - **Tables** page and sort
@@ -49,7 +49,7 @@ export function ContentTab() {
         <IconButton icon="settings" label="Settings" tooltip="Gallery settings" />
       </Toolbar>
       <Callout tone="accent" title="Catalog 2">
-        <Text>These components need Orca 1.4.247 or newer (ui.catalog {ui.catalog}).</Text>
+        <Text>These components need 0tan 1.4.247 or newer (ui.catalog {ui.catalog}).</Text>
         <Text muted size="xs">
           Opened <RelativeTime at={loadedAt} format="long" />
         </Text>

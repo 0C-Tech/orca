@@ -123,7 +123,7 @@ function ActiveMobileNotice(): React.JSX.Element | null {
   return readyDistros.length > 0 ? <ReadyDistrosNotice distros={readyDistros} /> : null
 }
 
-/** Settings → Mobile warning for ready managed WSL hosts that are signed out of Orca Relay. */
+/** Settings → Mobile warning for ready managed WSL hosts that are signed out of 0tan Relay. */
 export function WslHostsSignedOutMobileNotice({
   visible
 }: {

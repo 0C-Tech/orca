@@ -66,7 +66,7 @@ function warnedApproval(method: string, params: unknown): AcpRequestPresentation
 }
 
 // Normalize the server's command-field variants to command/cwd and stdout/exitCode, and its
-// capitalised argument keys to the spellings Orca's rows read.
+// capitalised argument keys to the spellings 0tan's rows read.
 const optionalText = lazyZodSchema(() => z.string().optional())
 const commandFieldsSchema = lazyZodSchema(() =>
   z.looseObject({
@@ -158,7 +158,7 @@ function promptErrorDetail(error: AcpAgentError): string | undefined {
 const RETRY_NOTICE = /^\s*\u26a0 (Model produced invalid output\.)\s*$/
 
 // Single-line executor notices (including agy 1.5.5 without a leading newline) and non-warning
-// failure notices from agy or Orca's server: rejected key, missing gcloud credentials, or an agent
+// failure notices from agy or 0tan's server: rejected key, missing gcloud credentials, or an agent
 // it could not rebuild (whose reason may span lines).
 const TURN_FAILURE_NOTICE =
   /^(?:\u26a0 (?:agent executor error|failed to construct executor): [^\n]*|API key not valid\. Please pass a valid API key\.|Agent execution error: failed to create Gemini client: [^\n]*|Agent connection was lost and could not be re-established: Failed to rebuild agent: [\s\S]*)$/
@@ -339,12 +339,12 @@ export const ANTIGRAVITY_ACP_DIALECT: AcpDialect = {
   switchedEffort: antigravitySwitchedEffort
 }
 
-// agy answers "Authentication required" alone; on Orca's home it couldn't use the saved method
+// agy answers "Authentication required" alone; on 0tan's home it couldn't use the saved method
 // (a key, gcloud, or agy's Google login for Enterprise), so the notice points where that is set.
 const ORCA_HOME_SIGN_IN =
   "agy couldn't sign in with this chat's sign-in method. Check it under Settings → Accounts → Antigravity."
 
-/** agy running on Orca's home (any method but a Google account): Sign in opens Settings. */
+/** agy running on 0tan's home (any method but a Google account): Sign in opens Settings. */
 export const ANTIGRAVITY_AGY_ORCA_HOME_DIALECT: AcpDialect = {
   ...ANTIGRAVITY_ACP_DIALECT,
   signInAccount: 'managed',

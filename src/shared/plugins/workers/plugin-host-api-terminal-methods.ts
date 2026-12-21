@@ -37,7 +37,7 @@ const terminalTargetParams = lazyZodSchema(() =>
 )
 const terminalFocusResult = lazyZodSchema(() =>
   z.object({
-    /** False when Orca's window did not move to the terminal: a newer focus request won, or the
+    /** False when 0tan's window did not move to the terminal: a newer focus request won, or the
      *  window could not show it. */
     focused: z.boolean()
   })

@@ -29,7 +29,7 @@ function askUserQuestionPresentation(params: unknown): AcpRequestPresentation {
   return acpFormElicitationPresentation(params, { writeIns: true })
 }
 
-// Its mode commands would switch modes behind the permission picker; sign-in belongs to Orca's setup.
+// Its mode commands would switch modes behind the permission picker; sign-in belongs to 0tan's setup.
 export const DEVIN_ACP_DIALECT: AcpDialect = {
   // Devin reports thought_level only for the running model; probe the others when picked.
   probesModelEfforts: 'on-demand',

@@ -14,7 +14,7 @@ import {
 } from '../profile-storage/browser-extension-profile-state-store'
 
 /**
- * chrome.privacy as types.ChromeSetting objects. Orca has no built-in password manager or
+ * chrome.privacy as types.ChromeSetting objects. 0tan has no built-in password manager or
  * autofill, so the `services` values are bookkeeping that password managers read back; the
  * network and websites settings report Chrome's defaults and are not controllable here.
  */
@@ -34,7 +34,7 @@ const FIXED_DEFAULTS: Record<string, unknown> = {
   'websites.referrersEnabled': true,
   'websites.doNotTrackEnabled': false,
   'websites.protectedContentEnabled': true,
-  // Off in Orca: no Google error-page suggestions, and Electron ships no Privacy Sandbox APIs.
+  // Off in 0tan: no Google error-page suggestions, and Electron ships no Privacy Sandbox APIs.
   'services.alternateErrorPagesEnabled': false,
   'websites.topicsEnabled': false,
   'websites.fledgeEnabled': false,
@@ -95,7 +95,7 @@ function changeSetting(
   value: { value: unknown } | null
 ): void {
   if (!(setting in CONTROLLABLE_DEFAULTS)) {
-    throw new BrowserExtensionApiError(`${setting} cannot be changed in Orca`)
+    throw new BrowserExtensionApiError(`${setting} cannot be changed in 0tan`)
   }
   const before = readProfile(caller)
   getBrowserExtensionProfileStateStore().update(

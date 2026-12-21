@@ -23,7 +23,7 @@ const workspaceCreateParams = lazyZodSchema(() =>
       projectId: z.string().min(1).max(PLUGIN_HOST_ID_MAX_LENGTH),
       /** The project's host, as `project.list` gives it; needed only when two hosts have it. */
       hostId: z.string().min(1).max(PLUGIN_HOST_ID_MAX_LENGTH).optional(),
-      /** The workspace's name, which its branch takes too; Orca picks one when absent. */
+      /** The workspace's name, which its branch takes too; 0tan picks one when absent. */
       name: pluginLabelNameSchema.optional(),
       /** The branch or ref to start from; the project's default when absent. */
       baseBranch: z
@@ -42,7 +42,7 @@ const workspaceCreateParams = lazyZodSchema(() =>
       /** `skip`: create it without the project's setup script. Absent: setup runs as the project's
        *  settings say, and a project set to ask is refused. */
       setup: z.literal('skip').optional(),
-      /** Shows the new workspace in Orca's window; default false. */
+      /** Shows the new workspace in 0tan's window; default false. */
       open: z.boolean().optional()
     })
     .refine((params) => params.prompt === undefined || params.agent !== undefined, {
@@ -75,7 +75,7 @@ const agentResumeResult = lazyZodSchema(() =>
   z.object({
     /** The terminal the session runs in, as `terminal.read` and `terminal.sendText` take it. */
     terminalId: pluginTerminalIdSchema,
-    /** False when an Orca terminal already ran this session; `terminalId` is that terminal. */
+    /** False when a 0tan terminal already ran this session; `terminalId` is that terminal. */
     started: z.boolean()
   })
 )
@@ -83,7 +83,7 @@ const agentResumeResult = lazyZodSchema(() =>
 export const PLUGIN_WORKSPACE_CREATE_API = {
   'workspace.create': spec({
     summary:
-      "Creates a workspace (a new branch and worktree) in a Git project, local or SSH, and returns its id; with `agent`, starts that agent there once setup has run, in the background unless `open`; if the agent fails after the workspace exists, the error names its id. Orca's workspace-create and agent hooks run as for any create.",
+      "Creates a workspace (a new branch and worktree) in a Git project, local or SSH, and returns its id; with `agent`, starts that agent there once setup has run, in the background unless `open`; if the agent fails after the workspace exists, the error names its id. 0tan's workspace-create and agent hooks run as for any create.",
     since: 8,
     scope: 'any-workspace',
     capability: 'workspace:create',
@@ -95,7 +95,7 @@ export const PLUGIN_WORKSPACE_CREATE_API = {
   }),
   'agent.resume': spec({
     summary:
-      "Resumes an agent's earlier session by its `sessionId` in a new terminal of a workspace, in the background; `started` is false when an Orca terminal already runs it. From host API 1.9, a session no Orca pane runs that Agent Session History lists on this computer (among the workspace's own sessions and the 200 newest) is prepared and started as Orca's own Resume does, in the agent account Orca would pick; only `agent:launch` is needed, since the plugin must already know the id. Other sessions, and workspaces on another host, resume by id. In WSL it uses the distro's default agent account, as `agent.launch` does.",
+      "Resumes an agent's earlier session by its `sessionId` in a new terminal of a workspace, in the background; `started` is false when a 0tan terminal already runs it. From host API 1.9, a session no 0tan pane runs that Agent Session History lists on this computer (among the workspace's own sessions and the 200 newest) is prepared and started as 0tan's own Resume does, in the agent account 0tan would pick; only `agent:launch` is needed, since the plugin must already know the id. Other sessions, and workspaces on another host, resume by id. In WSL it uses the distro's default agent account, as `agent.launch` does.",
     since: 8,
     scope: 'any-workspace',
     capability: 'agent:launch',

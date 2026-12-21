@@ -1,15 +1,15 @@
 import { quotePosixShellDoubleQuotedApostrophe } from '../../../shared/shell/launch/shell-argument-quoting'
 import { quotePowerShellLiteral } from '../../../shared/shell/launch/powershell-native-argument'
 
-const MANAGED_MARKER = '# Orca managed WSL CLI launcher'
-const BRIDGE_MANAGED_MARKER = '# Orca managed WSL CLI PowerShell bridge'
+const MANAGED_MARKER = '# 0tan managed WSL CLI launcher'
+const BRIDGE_MANAGED_MARKER = '# 0tan managed WSL CLI PowerShell bridge'
 
 const FIND_INTEROP_POWERSHELL = `if command -v powershell.exe >/dev/null 2>&1; then
   ORCA_POWERSHELL=powershell.exe
 elif [ -x /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe ]; then
   ORCA_POWERSHELL=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
 else
-  echo "Orca WSL CLI requires Windows interop and could not find powershell.exe." >&2
+  echo "0tan WSL CLI requires Windows interop and could not find powershell.exe." >&2
   exit 1
 fi`
 
@@ -58,7 +58,7 @@ export function buildColocatedWslLauncher(
     '"$(dirname -- "$0")/orca-wsl-bridge.ps1"',
     `ORCA_POWERSHELL=$(wslpath -u ${quotePosixShellDoubleQuotedApostrophe(windowsPowerShellPath)})
 if [ ! -x "$ORCA_POWERSHELL" ]; then
-  echo "Orca WSL CLI requires Windows interop and access to $ORCA_POWERSHELL." >&2
+  echo "0tan WSL CLI requires Windows interop and access to $ORCA_POWERSHELL." >&2
   exit 1
 fi`
   )
@@ -93,7 +93,7 @@ exec "$ORCA_POWERSHELL" -NoProfile -ExecutionPolicy Bypass -File "$ORCA_BRIDGE_P
 `
 }
 
-/** `app` pins the bridge to one Orca instance; the guest-registered bridge omits it. */
+/** `app` pins the bridge to one 0tan instance; the guest-registered bridge omits it. */
 export function buildWslBridgeScript(app?: {
   userDataPath: string
   cliEntryPath?: string
@@ -141,7 +141,7 @@ $exitCode = 0
 try {
   # Why: a param block prefix-binds forwarded flags such as --for in PowerShell 5.1.
   if ($args.Count -lt 1) {
-    throw 'Invalid Orca WSL CLI bridge invocation.'
+    throw 'Invalid 0tan WSL CLI bridge invocation.'
   }
   [string]$OrcaLauncher = $args[0]
   [string]$WslCwd = ''
@@ -149,14 +149,14 @@ try {
   [int]$ForwardArgStart = 1
   if ($args.Count -ge 2 -and $args[1] -eq '-WslCwd') {
     if ($args.Count -lt 3) {
-      throw 'Invalid Orca WSL CLI bridge invocation.'
+      throw 'Invalid 0tan WSL CLI bridge invocation.'
     }
     $WslCwd = $args[2]
     $ForwardArgStart = 3
   }
   if ($ForwardArgStart -eq 3 -and $args.Count -ge 4 -and $args[3] -eq '-WslDistro') {
     if ($args.Count -lt 5) {
-      throw 'Invalid Orca WSL CLI bridge invocation.'
+      throw 'Invalid 0tan WSL CLI bridge invocation.'
     }
     $WslDistro = $args[4]
     $ForwardArgStart = 5
@@ -194,7 +194,7 @@ ${bridgeLines(setAppEnv)}  $StartInfo.Arguments = (($ForwardArgs | ForEach-Objec
   $StartInfo.WorkingDirectory = $LauncherDirectory
   $Process = [System.Diagnostics.Process]::Start($StartInfo)
   if ($null -eq $Process) {
-    throw 'Unable to start the Orca Windows CLI launcher.'
+    throw 'Unable to start the 0tan Windows CLI launcher.'
   }
   $Process.WaitForExit()
   $exitCode = $Process.ExitCode
@@ -244,7 +244,7 @@ export function buildSafeReplaceGuard(path: string, managedMarker: string): stri
 
 export function buildRegistrationLockPrelude(commandPath: string): string {
   const lockDir = getPosixDirname(getBridgePathFromCommandPath(commandPath))
-  // flock serializes separate Orca installs; the per-distro queue covers only this process.
+  // flock serializes separate 0tan installs; the per-distro queue covers only this process.
   return [
     `if command -v flock >/dev/null 2>&1 && mkdir -p ${quotePosixShellDoubleQuotedApostrophe(lockDir)} 2>/dev/null; then`,
     `  exec 9>${quotePosixShellDoubleQuotedApostrophe(`${lockDir}/.orca-wsl-cli.lock`)}`,

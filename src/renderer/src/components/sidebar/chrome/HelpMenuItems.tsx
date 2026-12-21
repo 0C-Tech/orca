@@ -84,7 +84,7 @@ export function MilestonesMenuItemContent({
         src={logo}
         alt=""
         aria-hidden="true"
-        className="size-3.5 object-contain invert opacity-55 dark:invert-0"
+        className="size-3.5 object-contain opacity-70"
       />
       {t('auto.components.sidebar.SidebarSettingsHelpMenu.f8a2c91d4e', 'Milestones')}
       {progress === 'badge' ? (
@@ -220,7 +220,7 @@ export function HelpMenuItems({
       {innerSeparator}
       <DropdownMenuItem onSelect={onRestartOrca} disabled={isRestartingOrca}>
         <RotateCw className="size-3.5" />
-        {t('auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1', 'Restart Orca')}
+        {t('auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1', 'Restart 0tan')}
       </DropdownMenuItem>
     </>
   )

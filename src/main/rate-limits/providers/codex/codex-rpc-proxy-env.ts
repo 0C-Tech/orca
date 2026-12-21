@@ -135,7 +135,7 @@ export async function runCodexRpcAttempts(
 
 /**
  * Resolves proxy env for host `codex app-server` probes (#11538):
- * - Explicit Orca Settings proxy keeps exact `buildConfiguredProxyEnv` precedence (beats shell env, supports SOCKS).
+ * - Explicit 0tan Settings proxy keeps exact `buildConfiguredProxyEnv` precedence (beats shell env, supports SOCKS).
  * - Shell ALL_PROXY is respected (reqwest honors it, unlike Go's net/http).
  * - Otherwise forwards OS system proxy (e.g. Clash system-proxy mode), ranking permitted PAC candidates by failure history before capping attempts.
  */

@@ -69,13 +69,13 @@ export function evaluatePtyDeliveryHold(args: {
     args.providerHasDraft === true
   const typedAt = facts.readLastDrivingInputAt(ptyId)
   const heldNoticeAt = facts.readHeldMailNoticeAt(ptyId)
-  // A held mailbox notice is a draft Orca typed: no later notice is typed over it.
+  // A held mailbox notice is a draft 0tan typed: no later notice is typed over it.
   const drivingInputAt =
     typedAt === null || heldNoticeAt === null
       ? (typedAt ?? heldNoticeAt)
       : Math.max(typedAt, heldNoticeAt)
   const unattributed = drivingInputAt === null && facts.readProcessStartedAt(ptyId) === null
-  // Why: main saw every input to a process it started, so with no typing there the draft is Orca's
+  // Why: main saw every input to a process it started, so with no typing there the draft is 0tan's
   // launch text; a process it attached to, as after a restart, may hold one typed before, which a
   // screen still restoring cannot rule out yet.
   const restoring = !state && args.hydrationPending

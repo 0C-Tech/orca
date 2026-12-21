@@ -319,7 +319,7 @@ describe('main-cjs-entry-shim compile cache banner', () => {
 })
 
 describe('pruneStaleMacMainCompileCaches', () => {
-  it('prunes only expired versions, preserves concurrent active versions, and never deletes outside Orca cache root', async () => {
+  it('prunes only expired versions, preserves concurrent active versions, and never deletes outside 0tan cache root', async () => {
     const root = mkdtempSync(join(tmpdir(), 'orca-mac-compile-cache-'))
     tempDirs.push(root)
     const homeDir = join(root, 'home')
@@ -370,7 +370,7 @@ describe('pruneStaleMacMainCompileCaches', () => {
     })
     expect(existsSync(join(cacheRoot, '1.4.288', 'cafebabe'))).toBe(true)
 
-    // Refuses to follow a symlinked cache root pointing outside Orca's cache folder.
+    // Refuses to follow a symlinked cache root pointing outside 0tan's cache folder.
     if (process.platform !== 'win32') {
       const symlinkHome = join(root, 'symlink-home')
       const symlinkAppDir = join(symlinkHome, 'Library', 'Caches', 'com.stablyai.orca')

@@ -131,7 +131,7 @@ export function createAntigravityAccountUsageRecorder(): AntigravityAccountUsage
         return { accounts: [], login: null }
       }
       const resolved = await resolveVaultTarget(target)
-      // A direct agy login has no Orca vault. Verify it around the live read, never on roster sync.
+      // A direct agy login has no 0tan vault. Verify it around the live read, never on roster sync.
       if (
         signal?.aborted ||
         !resolved ||

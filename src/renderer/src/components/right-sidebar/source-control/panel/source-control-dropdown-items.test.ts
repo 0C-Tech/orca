@@ -106,11 +106,11 @@ describe('resolveDropdownItems owner-approved differences from main', () => {
     expect(menuRows(STATES.dirty)).toContain('rebase_base ↓299')
   })
 
-  it('hides Pull, Sync, Fast-forward and Push after Orca rebased, keeping Force Push', () => {
+  it('hides Pull, Sync, Fast-forward and Push after 0tan rebased, keeping Force Push', () => {
     expect(menuRows(CHANGED_STATES.orcaRebased)).toEqual(['force_push Replaces ↓2', 'fetch'])
   })
 
-  it('hides Commit & Sync after Orca rebased, even with staged changes', () => {
+  it('hides Commit & Sync after 0tan rebased, even with staged changes', () => {
     const staged = { ...CHANGED_STATES.orcaRebased, stagedCount: 3, hasMessage: true }
     expect(menuRows(staged)).toContain('commit_push')
     expect(menuRows(staged)).not.toContain('commit_sync')
@@ -133,7 +133,7 @@ describe('resolveDropdownItems owner-approved differences from main', () => {
     expect(menuRows(dirty)).toEqual(expect.arrayContaining(['commit_sync Pull first', 'pull ↓1']))
   })
 
-  it('keeps Pull but not Force Push in the menu once Force Push is primary after Orca rebased', () => {
+  it('keeps Pull but not Force Push in the menu once Force Push is primary after 0tan rebased', () => {
     expect(menuRows(CHANGED_STATES.twinsAfterOrcaRebase)).toEqual(['pull ↓1', '---', 'fetch'])
   })
 

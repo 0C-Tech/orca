@@ -260,7 +260,7 @@ async function readPluginGitCommitOnce<T>(
   }
 }
 
-/** A server refusing a partial-clone filter; Git's English wording, like Orca's other Git classifiers. */
+/** A server refusing a partial-clone filter; Git's English wording, like 0tan's other Git classifiers. */
 const FILTER_REFUSAL = /filter '[^']*' not supported|did not send all necessary objects/
 
 /** A server refusing a blob fetch by id or by size: wants by blob id are refused like unadvertised refs. */

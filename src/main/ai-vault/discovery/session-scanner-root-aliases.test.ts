@@ -80,7 +80,7 @@ describe('discoverAiVaultSessionSources — Codex root aliases', () => {
       'rollout-2026-05-01T10-00-00-0199a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a51.jsonl'
     )
     await writeJsonlFile(rollout, [{ type: 'session_meta', payload: { cwd: '/Users/ada/repo' } }])
-    // A nested Orca can inherit a managed CODEX_HOME, which then comes first.
+    // A nested 0tan can inherit a managed CODEX_HOME, which then comes first.
     const accountDirs = ['a', 'b'].map((id) => join(root, 'codex-accounts', id, 'home', 'sessions'))
     for (const dir of accountDirs) {
       await mkdir(dirname(dir), { recursive: true })

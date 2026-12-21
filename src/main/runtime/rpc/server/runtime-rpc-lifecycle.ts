@@ -103,7 +103,7 @@ export class RuntimeRpcLifecycle extends RuntimeRpcWebSocketDispatch {
         this.queueRelayPhonesChanged()
         // A connector that said hello before this (orca serve) says it again, now with hostKey.
         this.runtime.notifyBotShareHostKeyReady()
-        // Phone credential removals a quit left queued go to Orca Cloud again.
+        // Phone credential removals a quit left queued go to 0tan Cloud again.
         void this.phoneCredentialOutbox.drain()
         this.hostDescriptor = await loadHostDescriptor(this.userDataPath)
         publishHostDescriptor(this.runtime.getRuntimeId(), this.hostDescriptor)

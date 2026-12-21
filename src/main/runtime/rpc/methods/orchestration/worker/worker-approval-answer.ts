@@ -29,9 +29,9 @@ export type WorkerApprovalAnswerReceipt = {
   approvalId: string
   dispatchId: string
   decision: 'allow' | 'deny'
-  /** The worker's own label for the option Orca picked. */
+  /** The worker's own label for the option 0tan picked. */
   option: string
-  /** The agent's answer could not carry the reason, so Orca queued it on the original dispatch. */
+  /** The agent's answer could not carry the reason, so 0tan queued it on the original dispatch. */
   reasonMessageId: string | null
 }
 
@@ -56,7 +56,7 @@ type ApprovalAnswerRuntime = Pick<
   'getOrchestrationDb' | 'notifyMessageArrived' | 'terminalWorkerApprovals'
 >
 
-/** Answers a worker's open approval as Orca, and closes the card at once when the prompt is already
+/** Answers a worker's open approval as 0tan, and closes the card at once when the prompt is already
  *  gone; the access check decided who may answer and with what reason. */
 export async function answerWorkerApproval(
   params: z.infer<typeof ApprovalAnswerParams>,
@@ -79,11 +79,11 @@ export async function answerWorkerApproval(
   }
   const notify = (handle: string, type: string): void => runtime.notifyMessageArrived(handle, type)
   const custody = structuredMailboxCustody(`dispatch:${dispatch.id}`, db)
-  // Orca can't tell whether this is a chat worker: answering or closing either way could be wrong.
+  // 0tan can't tell whether this is a chat worker: answering or closing either way could be wrong.
   if (custody === 'unverifiable' && !runtime.terminalWorkerApprovals.isHeld(params.prompt)) {
     throw new OrchestrationError(
       'approval_refused',
-      `Orca could not read the worker's chat, so ${params.prompt} was not answered. Try again.`,
+      `0tan could not read the worker's chat, so ${params.prompt} was not answered. Try again.`,
       { effectsApplied: false }
     )
   }
@@ -97,7 +97,7 @@ export async function answerWorkerApproval(
       message: access.reason ?? 'Denied by the owner.'
     })
     if (!answered.ok) {
-      // A prompt Orca no longer holds (a restart, an ended hook) can never close on its own.
+      // A prompt 0tan no longer holds (a restart, an ended hook) can never close on its own.
       if (
         answered.code === 'approval_not_open' &&
         !runtime.terminalWorkerApprovals.isHeld(params.prompt)

@@ -167,8 +167,8 @@ export function collectInnerSigningCacheKeys({ inputDir, arches = ['x64', 'arm64
       throw new Error(`Missing staged inner binaries directory for ${arch} at ${stageDir}`)
     }
     const listedRelPaths = readSigningList(listPath).map(toPosixPath)
-    if (!listedRelPaths.includes('Orca.exe')) {
-      throw new Error(`Missing Orca.exe in ${arch} inner signing list`)
+    if (!listedRelPaths.includes('0tan.exe')) {
+      throw new Error(`Missing 0tan.exe in ${arch} inner signing list`)
     }
     for (const relPath of [...listedRelPaths, UNINSTALLER_REL_PATH]) {
       assertSafeRelativePosixPath(relPath)
@@ -225,8 +225,8 @@ export function combineInnerSigningBatch({
     }
 
     const listedRelPaths = readSigningList(listPath).map(toPosixPath)
-    if (!listedRelPaths.includes('Orca.exe')) {
-      throw new Error(`Missing Orca.exe in ${arch} inner signing list`)
+    if (!listedRelPaths.includes('0tan.exe')) {
+      throw new Error(`Missing 0tan.exe in ${arch} inner signing list`)
     }
     const allRelPaths = [...listedRelPaths, UNINSTALLER_REL_PATH]
     const archEntries = {}
@@ -311,7 +311,7 @@ export function combineInnerSigningBatch({
       cachedFiles -= 1
       cachedBytes -= size
     }
-    // **/*.exe min-matches="1": promote the smallest cached .exe (never 250 MB Orca.exe if a smaller helper exists).
+    // **/*.exe min-matches="1": promote the smallest cached .exe (never 250 MB 0tan.exe if a smaller helper exists).
     if (stagedExeFiles === 0 && smallestCachedExe !== null) {
       const { arch, relPath, sourcePath, cacheFile, size } = smallestCachedExe
       const stagedPath = `${arch}/${relPath}`

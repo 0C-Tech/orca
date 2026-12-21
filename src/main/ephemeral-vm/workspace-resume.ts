@@ -47,7 +47,7 @@ export async function resumeEphemeralVmWorkspace(
   if (!runtime) {
     return null
   }
-  // A VM recorded as up whose host Orca gave up reaching may have been stopped or reclaimed by its
+  // A VM recorded as up whose host 0tan gave up reaching may have been stopped or reclaimed by its
   // provider (#34089): its recipe's resume brings it back. A failure there keeps the record as it
   // was, so a VM that was only out of reach is still reconnected as before.
   const lostContact =
@@ -65,7 +65,7 @@ export async function resumeEphemeralVmWorkspace(
       updateEphemeralVmRuntimeStatus(userDataPath, runtime.id, { status: runtime.status })
     }
   }
-  // After the recipe marked the VM running, an SSH host Orca cannot reach again is still a failed
+  // After the recipe marked the VM running, an SSH host 0tan cannot reach again is still a failed
   // resume, saved with its reason so the row can explain it after a restart.
   const failAfterResume = (error: unknown): void => {
     if (lostContact) {
@@ -121,7 +121,7 @@ export async function resumeEphemeralVmWorkspace(
     // A pairing failure leaves the VM running: retrying the recipe's resume on it would fail.
     const pairingCode = getEphemeralVmRecipeResultPairingCode(result.runtime.recipeResult)
     if (!pairingCode) {
-      throw new Error('Resume result did not include an Orca Server pairing code.')
+      throw new Error('Resume result did not include a 0tan Server pairing code.')
     }
     const { environment } = await applyResumedRuntimePairing({
       userDataPath,
@@ -179,10 +179,10 @@ export async function resumeEphemeralVmWorkspace(
 }
 
 export const RECIPE_VM_UNREACHABLE_WITHOUT_RESUME_MESSAGE =
-  "Orca hasn't reached this workspace's VM for several minutes, and its recipe has no resume " +
+  "0tan hasn't reached this workspace's VM for several minutes, and its recipe has no resume " +
   'step to restart it. If the VM is gone, delete this workspace and create it again.'
 
-/** A paired VM server Orca could not reach for minutes, that is not ready now and that the user
+/** A paired VM server 0tan could not reach for minutes, that is not ready now and that the user
  *  did not disconnect. */
 function isPairedServerContactLost(environmentId: string): boolean {
   return (

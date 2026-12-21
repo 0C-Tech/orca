@@ -26,7 +26,7 @@ was removed in the test-suite reduction; the probe above is the remaining manual
 On 2026-11-16, m4air (macOS 27.2, 26B123, arm64), accessed through `orca --environment
 m4air`, reproduced the report's `NSMenu performKeyEquivalent: + 80` exception
 before the fix. The guarded probe passed, including Command+C and a numeric-pad
-shortcut. A hidden Orca Electron 43.8.7 dev instance also passed the native menu
+shortcut. A hidden 0tan Electron 43.8.7 dev instance also passed the native menu
 event and subsequent native text delivery to its search field. Physical ABNT2
 composition and the reported signal-handler spin were not reproduced; an
 isolated Electron exception probe terminated instead of spinning.

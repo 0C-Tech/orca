@@ -27,7 +27,7 @@ function attemptsFor(startupCommand: string) {
 }
 
 describe('Windows PowerShell spawn chain startup command', () => {
-  it('re-quotes an Orca-built PowerShell launch line for the cmd.exe fallback only', () => {
+  it('re-quotes a 0tan-built PowerShell launch line for the cmd.exe fallback only', () => {
     const plan = buildAgentStartupPlan({
       agent: 'claude',
       prompt: `fix 100% of "it" & <x> | y ^ z 'q'`,

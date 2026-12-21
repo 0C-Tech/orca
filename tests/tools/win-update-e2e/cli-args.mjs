@@ -28,7 +28,7 @@ Required:
 Options:
   --install-dir <path>     Isolated-install mode: install the test build into
                            <path> instead of the default per-user location.
-                           Refused while a per-user Orca install is registered
+                           Refused while a per-user 0tan install is registered
                            elsewhere: the installer would uninstall it first.
                            The path must be absolute and contain NO SPACES (the
                            NSIS /D override cannot be quoted), must not be the
@@ -38,12 +38,12 @@ Options:
                            shared per-user registry keys + shortcuts at teardown
                            so no registration is left pointing at the test
                            directory. See README "Isolated install mode".
-  --allow-existing-install Proceed even if an Orca install already exists. The
+  --allow-existing-install Proceed even if a 0tan install already exists. The
                            run overwrites it with the --from/--to versions and
                            leaves the --to version installed (your prior build
                            is NOT restored). Without this flag the harness
                            refuses to run when an install exists, to protect a
-                           developer's real Orca. Clean machines (CI/VM) never
+                           developer's real 0tan. Clean machines (CI/VM) never
                            need it. In --install-dir mode it only allows
                            overwriting a prior harness install in that dir.
   --keep-install           Skip teardown/uninstall (leaves the app installed)
@@ -53,7 +53,7 @@ Options:
                            (--updated /S) instead of as a manual /S install
   --daemon-fallback        Launch the app with a LOCALAPPDATA too deep for the
                            relocated daemon host, so the terminal daemon runs
-                           from the install folder's Orca.exe
+                           from the install folder's 0tan.exe
   -h, --help               Show this help
 `
 
@@ -84,11 +84,11 @@ export function parseArgs(argv) {
   return { ...opts, errors }
 }
 
-/** Default per-user oneClick install location: %LOCALAPPDATA%\Programs\Orca. */
+/** Default per-user oneClick install location: %LOCALAPPDATA%\Programs\0tan. */
 function defaultInstallDir() {
   const localAppData =
     process.env.LOCALAPPDATA ?? path.join(process.env.USERPROFILE ?? '', 'AppData', 'Local')
-  return path.join(localAppData, 'Programs', 'Orca')
+  return path.join(localAppData, 'Programs', '0tan')
 }
 
 /** True if `child` is equal to, inside, or an ancestor of `parent` (case-insensitive). */
@@ -109,7 +109,7 @@ function pathsOverlap(a, b) {
 
 /** A prior harness install directory carries both the app exe and its uninstaller. */
 function looksLikeHarnessInstall(dir) {
-  return existsSync(path.join(dir, 'Orca.exe')) && existsSync(path.join(dir, 'Uninstall Orca.exe'))
+  return existsSync(path.join(dir, '0tan.exe')) && existsSync(path.join(dir, 'Uninstall 0tan.exe'))
 }
 
 // Isolated /D must be last/unquoted, spaces-free, disjoint from the real install and not an unrelated nonempty directory.
@@ -147,7 +147,7 @@ export function validateInstallDir(installDir) {
     if (entries.length > 0 && !looksLikeHarnessInstall(installDir)) {
       errors.push(
         `--install-dir "${installDir}" is a non-empty directory that does not look like a ` +
-          `prior harness install (no Orca.exe + "Uninstall Orca.exe"). Refusing to overwrite ` +
+          `prior harness install (no 0tan.exe + "Uninstall 0tan.exe"). Refusing to overwrite ` +
           `unrelated files. Point at an empty or non-existent directory.`
       )
     }

@@ -4,7 +4,7 @@ Pod::Spec.new do |s|
   s.summary = 'WebView shell that serves one generation directory from a private origin'
   s.description = s.summary
   s.license = { :type => 'MIT' }
-  s.author = 'Orca'
+  s.author = '0tan'
   s.homepage = 'https://orca.dev'
   s.source = { :git => 'https://github.com/stablyai/orca.git' }
   s.platforms = { :ios => '16.4' }

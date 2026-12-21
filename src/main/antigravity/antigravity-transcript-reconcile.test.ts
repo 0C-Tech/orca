@@ -74,7 +74,7 @@ it('reconciles a rewound cancelled turn and post-rewind turns while preserving e
   const sessionId = 'session-57551-rewind-continue'
   const harness = await setupHarness(sessionId)
 
-  // Step 1-2: Native Orca chat had a completed turn with a tool call, then a cancelled prompt.
+  // Step 1-2: Native 0tan chat had a completed turn with a tool call, then a cancelled prompt.
   const live = await harness.openForWrite()
   const turn1 = await seedCompletedNativeTurn(live, {
     sessionId,
@@ -444,7 +444,7 @@ it('never deletes native turns from an empty, malformed, or compact-only transcr
   )
 })
 
-it('skips reconciliation while a pending Orca submission exists and protects pre-clear history', async () => {
+it('skips reconciliation while a pending 0tan submission exists and protects pre-clear history', async () => {
   const sessionId = 'session-57551-guards'
   const harness = await setupHarness(sessionId)
 
@@ -497,12 +497,12 @@ it('skips reconciliation while a pending Orca submission exists and protects pre
     'assistant:External reply'
   ])
 
-  // With a pending Orca submission in the journal, external transcript changes must not mutate it.
+  // With a pending 0tan submission in the journal, external transcript changes must not mutate it.
   await reopened.journal.appendSubmission({
     clientMessageId: 'msg-pending',
     fence: 1,
     origin: 'client',
-    body: { kind: 'message', role: 'user', blocks: [{ type: 'text', text: 'Pending in Orca' }] },
+    body: { kind: 'message', role: 'user', blocks: [{ type: 'text', text: 'Pending in 0tan' }] },
     payloadFingerprint: 'fp-pending-1'
   })
   await harness.writeTranscript(
@@ -518,7 +518,7 @@ it('skips reconciliation while a pending Orca submission exists and protects pre
   await harness.refreshAtRest(reopened)
   expect(reopened.journal.cursor()).toEqual(cursorWithPending)
   expect(summarizeConversation(await harness.readItems(reopened.journal))).toContain(
-    'user:Pending in Orca'
+    'user:Pending in 0tan'
   )
 })
 
@@ -592,7 +592,7 @@ it('protects prior-provider history across a harness switch when reconciling Ant
   ])
 })
 
-it('ignores rejected Orca submissions and detects negated prompt suffixes as a rewind', async () => {
+it('ignores rejected 0tan submissions and detects negated prompt suffixes as a rewind', async () => {
   const sessionId = 'session-57551-rejected-and-suffix'
   const harness = await setupHarness(sessionId)
 

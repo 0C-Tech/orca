@@ -57,13 +57,13 @@ export function withSendDispatchQuestion(
       const warning: SendRecipientWarning = {
         code: 'question_link_failed',
         recipient: `dispatch:${dispatchId}`,
-        message: `Message was sent, but Orca could not link Dispatch ${dispatchId} to question ${forQuestion}.`
+        message: `Message was sent, but 0tan could not link Dispatch ${dispatchId} to question ${forQuestion}.`
       }
       return withQuestionLink(
         {
           question: forQuestion,
           linked: false,
-          why: `Orca could not link Dispatch ${dispatchId} to question ${forQuestion}`
+          why: `0tan could not link Dispatch ${dispatchId} to question ${forQuestion}`
         },
         { ...wrapped, warnings: [...(wrapped.warnings ?? []), warning] }
       )

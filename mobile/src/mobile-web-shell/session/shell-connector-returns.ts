@@ -1,4 +1,4 @@
-// Native-side ownership table for mounted MobileWebShellScreen documents: an "Open Orca"
+// Native-side ownership table for mounted MobileWebShellScreen documents: an "Open 0tan"
 // connector return link routes strictly to the newest live document that claimed that source.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import type {

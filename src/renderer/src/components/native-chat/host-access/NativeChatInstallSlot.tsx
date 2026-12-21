@@ -86,7 +86,7 @@ export function useNativeChatInstallSlot(
   }
 }
 
-/** An agent Orca downloads needs an install until the host reports one. */
+/** An agent 0tan downloads needs an install until the host reports one. */
 export function nativeChatInstallSlotState(
   observation: ManagedRuntimeInstallObservation,
   layout: ManagedRuntimeInstallLayout

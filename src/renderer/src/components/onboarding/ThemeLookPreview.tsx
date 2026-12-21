@@ -3,7 +3,7 @@ import type { ThemeLookPalette } from './onboarding-theme-looks'
 
 // Why inline colors throughout: each preview paints another theme's palette, not the live tokens.
 
-/** A tiny Orca window in one look: quiet sidebar, tab strip, and subtle color bars. */
+/** A tiny 0tan window in one look: quiet sidebar, tab strip, and subtle color bars. */
 export function ThemeLookCardPreview({
   palette
 }: {

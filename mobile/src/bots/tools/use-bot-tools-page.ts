@@ -136,7 +136,7 @@ export function useBotToolsPage(
         )
         .then((response) => botToolProblemsRead.interpret(response).problems)
         .catch(() =>
-          // Orca's own sign-ins and missing keys aren't checked, so they never read as unconfirmed.
+          // 0tan's own sign-ins and missing keys aren't checked, so they never read as unconfirmed.
           Object.fromEntries(
             checked
               .filter((tool) => !tool.signIn && !tool.keyMissing)

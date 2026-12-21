@@ -20,7 +20,7 @@ declare module 'orca/host' {
   } from 'orca'
   export type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue }
   export type Disposable = { dispose(): void }
-  /** `orca.api`: check `minor` (or `host.has`) before calling a method newer than your oldest Orca. */
+  /** `orca.api`: check `minor` (or `host.has`) before calling a method newer than your oldest 0tan. */
   export type HostApiVersion = { readonly major: number; readonly minor: number }
   /** Open set: treat a code you do not know as `action_failed`. */
   export type HostErrorCode = "invalid_request" | "invalid_params" | "unknown_method" | "capability_denied" | "consent_required" | "not_permitted" | "rate_limited" | "unavailable" | "action_failed" | "cancelled" | "timeout" | "conflict" | "too_large"
@@ -112,13 +112,13 @@ declare module 'orca/host' {
       result: { ok: true }
       surfaces: "worker" | "panel" | "editor"
     }
-    /** Opens an http:, https: or mailto: URL in the default browser. Needs a click or key press in the frame; desktop app only. Orca asks the person before an http(s) host the plugin was not allowed; `opened` is false if they cancel. Since host API 1.1. */
+    /** Opens an http:, https: or mailto: URL in the default browser. Needs a click or key press in the frame; desktop app only. 0tan asks the person before an http(s) host the plugin was not allowed; `opened` is false if they cancel. Since host API 1.1. */
     "shell.openExternal": {
       params: { url: string }
       result: { opened: boolean; reason?: "cancelled" | "consent-unavailable" }
       surfaces: "panel" | "editor"
     }
-    /** Offers data (a string or ArrayBuffer, up to 64 MiB) in Orca's save dialog; the plugin never learns the path. Needs a click or key press in the frame; desktop app only. Since host API 1.1. */
+    /** Offers data (a string or ArrayBuffer, up to 64 MiB) in 0tan's save dialog; the plugin never learns the path. Needs a click or key press in the frame; desktop app only. Since host API 1.1. */
     "files.saveAs": {
       params: { suggestedName?: string; mimeType?: string; data: string | ArrayBuffer }
       result: { status: "saved" | "cancelled" }
@@ -142,7 +142,7 @@ declare module 'orca/host' {
       result: { ok: true }
       surfaces: "panel" | "editor"
     }
-    /** Changes one of the plugin's `contributes.statusBarItems` (named by `id`): fields given replace their current value, `visible: false` hides it. Desktop app only; lasts until Orca restarts, and is hidden while the plugin is disabled. A plugin with `main` and status bar items has its worker started when it is enabled and kept running while it stays enabled, so a worker can poll and update its items without an event or a hook. Since host API 1.2. */
+    /** Changes one of the plugin's `contributes.statusBarItems` (named by `id`): fields given replace their current value, `visible: false` hides it. Desktop app only; lasts until 0tan restarts, and is hidden while the plugin is disabled. A plugin with `main` and status bar items has its worker started when it is enabled and kept running while it stays enabled, so a worker can poll and update its items without an event or a hook. Since host API 1.2. */
     "statusBar.update": {
       params: { id: string; text?: string; icon?: "activity" | "bar-chart-3" | "bell" | "blocks" | "book" | "bot" | "bug" | "calendar" | "cloud" | "code" | "database" | "file-text" | "flag" | "folder" | "gauge" | "globe" | "hammer" | "layers" | "lightbulb" | "package" | "plug" | "puzzle" | "rocket" | "star" | "terminal" | "wrench" | "zap" | "add" | "remove" | "delete" | "edit" | "refresh" | "search" | "settings" | "check" | "close" | "info" | "warning" | "error" | "open-external" | "copy" | "download" | "upload" | "play" | "pause" | "stop" | "more" | "expand" | "collapse" | "next" | "filter" | "branch" | "file" | "agent" | "link"; tone?: "neutral" | "accent" | "success" | "warning" | "danger"; tooltip?: string; visible?: boolean }
       result: { ok: true }
@@ -160,7 +160,7 @@ declare module 'orca/host' {
       result: { revision: string; themeId: string; mode: "dark" | "light"; delivery: "published" }
       surfaces: "worker"
     }
-    /** Lists every workspace, Git worktrees and folders, on every host Orca reaches; `includeStatus` (host API 1.7) adds each one's agent status. `hostId` is the host a row records (`local`, `ssh:…`, `runtime:…`), or null when it records none, as for a project-group folder on this machine. Since host API 1.3. */
+    /** Lists every workspace, Git worktrees and folders, on every host 0tan reaches; `includeStatus` (host API 1.7) adds each one's agent status. `hostId` is the host a row records (`local`, `ssh:…`, `runtime:…`), or null when it records none, as for a project-group folder on this machine. Since host API 1.3. */
     "workspace.list": {
       params: { includeStatus?: boolean } | undefined
       result: { workspaces: { id: string; kind: "worktree" | "folder"; name: string; project?: string | null; projectId?: string | null; path: string; branch: string | null; hostId: string | null; status?: { state: "working" | "permission" | "done" | "active" | "inactive"; unread: boolean; terminalCount: number; lastActivityAt: number | null } }[]; truncated: boolean; statusTruncated?: boolean }
@@ -172,13 +172,13 @@ declare module 'orca/host' {
       result: { projects: { id: string; name: string; kind: "git" | "folder"; hostId: string | null; path: string; hidden?: boolean }[]; truncated: boolean }
       surfaces: "worker"
     }
-    /** Shows a workspace in Orca, as clicking it in the sidebar does; a folder workspace needs the desktop app. Since host API 1.3. */
+    /** Shows a workspace in 0tan, as clicking it in the sidebar does; a folder workspace needs the desktop app. Since host API 1.3. */
     "workspace.open": {
       params: { workspaceId: string }
       result: { opened: true }
       surfaces: "worker"
     }
-    /** Renames a workspace in Orca's sidebar, as renaming it by hand does; the name stays until it is renamed again. Since host API 1.5. */
+    /** Renames a workspace in 0tan's sidebar, as renaming it by hand does; the name stays until it is renamed again. Since host API 1.5. */
     "workspace.rename": {
       params: { workspaceId: string; name: string }
       result: { name: string }
@@ -202,19 +202,19 @@ declare module 'orca/host' {
       result: { terminalId: string }
       surfaces: "worker"
     }
-    /** Opens a file of a workspace in an editor tab of Orca's window; desktop app only. `workspace.open` shows the workspace. Since host API 1.3. */
+    /** Opens a file of a workspace in an editor tab of 0tan's window; desktop app only. `workspace.open` shows the workspace. Since host API 1.3. */
     "editor.open": {
       params: { workspaceId: string; path: string }
       result: { opened: true }
       surfaces: "worker"
     }
-    /** Runs one of Orca's built-in actions in its window, never a plugin's replacement of it; desktop app only. Since host API 1.3. */
+    /** Runs one of 0tan's built-in actions in its window, never a plugin's replacement of it; desktop app only. Since host API 1.3. */
     "commands.run": {
       params: { action: "worktree.history.back" | "worktree.history.forward" | "sidebar.left.toggle" | "sidebar.sleepingWorkspaces.toggle" | "floatingWorkspace.maximize" | "tab.rename" | "workspace.rename" | "workspace.openBoard" | "view.tasks" | "sidebar.right.toggle" | "sidebar.explorer.toggle" | "sidebar.search.toggle" | "sidebar.sourceControl.toggle" | "sidebar.checks.toggle" | "sidebar.ports.toggle" }
       result: { ran: true }
       surfaces: "worker"
     }
-    /** Hides a project from Orca's sidebar, or shows it again, as Hide Project in its menu does. View-only: its workspaces, terminals, agents and automations keep running, `workspace.list` still lists its workspaces, `project.list` marks it `hidden`, and Orca's Hidden projects list can show it again. It changes one host's copy of the project; on a paired Orca server it hides the project for everyone connected. Since host API 1.9. */
+    /** Hides a project from 0tan's sidebar, or shows it again, as Hide Project in its menu does. View-only: its workspaces, terminals, agents and automations keep running, `workspace.list` still lists its workspaces, `project.list` marks it `hidden`, and 0tan's Hidden projects list can show it again. It changes one host's copy of the project; on a paired 0tan server it hides the project for everyone connected. Since host API 1.9. */
     "project.setHidden": {
       params: { projectId: string; hostId?: string; hidden: boolean }
       result: { hostId: string; hidden: boolean }
@@ -238,49 +238,49 @@ declare module 'orca/host' {
       result: { closed: true }
       surfaces: "worker"
     }
-    /** Creates a workspace (a new branch and worktree) in a Git project, local or SSH, and returns its id; with `agent`, starts that agent there once setup has run, in the background unless `open`; if the agent fails after the workspace exists, the error names its id. Orca's workspace-create and agent hooks run as for any create. Since host API 1.8. */
+    /** Creates a workspace (a new branch and worktree) in a Git project, local or SSH, and returns its id; with `agent`, starts that agent there once setup has run, in the background unless `open`; if the agent fails after the workspace exists, the error names its id. 0tan's workspace-create and agent hooks run as for any create. Since host API 1.8. */
     "workspace.create": {
       params: { projectId: string; hostId?: string; name?: string; baseBranch?: string; agent?: string; prompt?: string; setup?: "skip"; open?: boolean }
       result: { workspaceId: string; terminalId?: string }
       surfaces: "worker"
     }
-    /** Resumes an agent's earlier session by its `sessionId` in a new terminal of a workspace, in the background; `started` is false when an Orca terminal already runs it. From host API 1.9, a session no Orca pane runs that Agent Session History lists on this computer (among the workspace's own sessions and the 200 newest) is prepared and started as Orca's own Resume does, in the agent account Orca would pick; only `agent:launch` is needed, since the plugin must already know the id. Other sessions, and workspaces on another host, resume by id. In WSL it uses the distro's default agent account, as `agent.launch` does. Since host API 1.8. */
+    /** Resumes an agent's earlier session by its `sessionId` in a new terminal of a workspace, in the background; `started` is false when a 0tan terminal already runs it. From host API 1.9, a session no 0tan pane runs that Agent Session History lists on this computer (among the workspace's own sessions and the 200 newest) is prepared and started as 0tan's own Resume does, in the agent account 0tan would pick; only `agent:launch` is needed, since the plugin must already know the id. Other sessions, and workspaces on another host, resume by id. In WSL it uses the distro's default agent account, as `agent.launch` does. Since host API 1.8. */
     "agent.resume": {
       params: { workspaceId: string; agent: "claude" | "codebuddy" | "codex" | "qoder" | "qoder-cn" | "qwen-code" | "gemini" | "antigravity" | "opencode" | "opencode2" | "pi" | "mimo-code" | "droid" | "grok" | "devin" | "omp" | "prime-agent" | "copilot" | "cursor" | "kimi" | "muse" | "zcode" | "dsh" | "jcode" | "kiro" | "hermes"; sessionId: string }
       result: { terminalId: string; started: boolean }
       surfaces: "worker"
     }
-    /** Lists the automations this Orca schedules, at most 200, with each one's prompt cut to 4096 characters. Since host API 1.8. */
+    /** Lists the automations this 0tan schedules, at most 200, with each one's prompt cut to 4096 characters. Since host API 1.8. */
     "automation.list": {
       params: Record<string, never> | undefined
       result: { automations: { id: string; name: string; agent: string; prompt: string; promptTruncated: boolean; projectId: string | null; hostId: string | null; workspaceId: string | null; workspaceMode: "existing" | "new-per-run"; schedule: string | null; timezone: string; enabled: boolean; nextRunAt: number | null; lastRunAt: number | null; createdByThisPlugin: boolean }[]; truncated: boolean }
       surfaces: "worker"
     }
-    /** Creates an automation that starts `agent` with `prompt` on `schedule`, even when the plugin is not running, with the person's settings for that agent; Orca's Automations page shows it as created by the plugin. Since host API 1.8. */
+    /** Creates an automation that starts `agent` with `prompt` on `schedule`, even when the plugin is not running, with the person's settings for that agent; 0tan's Automations page shows it as created by the plugin. Since host API 1.8. */
     "automation.create": {
       params: { name: string; prompt: string; agent: string; projectId?: string; hostId?: string; workspaceId?: string; schedule: string; timezone?: string; enabled?: boolean; creationKey?: string }
       result: { automationId: string }
       surfaces: "worker"
     }
-    /** Changes an automation's name, prompt, schedule, time zone or whether it is enabled. Orca first asks the person about an automation this plugin did not create (or created before it was removed or disabled); if they decline or cannot be asked, or it changes while they are asked, nothing changes and `reason` says why. Orca also asks before a new prompt or schedule, or resuming, for any automation whose runs use extra agent settings the person chose. Since host API 1.8. */
+    /** Changes an automation's name, prompt, schedule, time zone or whether it is enabled. 0tan first asks the person about an automation this plugin did not create (or created before it was removed or disabled); if they decline or cannot be asked, or it changes while they are asked, nothing changes and `reason` says why. 0tan also asks before a new prompt or schedule, or resuming, for any automation whose runs use extra agent settings the person chose. Since host API 1.8. */
     "automation.update": {
       params: { automationId: string; name?: string; prompt?: string; schedule?: string; timezone?: string; enabled?: boolean }
       result: { updated: boolean; reason?: "cancelled" | "consent-unavailable" | "changed" }
       surfaces: "worker"
     }
-    /** Deletes an automation. Orca first asks the person about an automation this plugin did not create (or created before it was removed or disabled); if they decline or cannot be asked, or it changes while they are asked, nothing changes and `reason` says why. Since host API 1.8. */
+    /** Deletes an automation. 0tan first asks the person about an automation this plugin did not create (or created before it was removed or disabled); if they decline or cannot be asked, or it changes while they are asked, nothing changes and `reason` says why. Since host API 1.8. */
     "automation.delete": {
       params: { automationId: string }
       result: { deleted: boolean; reason?: "cancelled" | "consent-unavailable" | "changed" }
       surfaces: "worker"
     }
-    /** Past agent sessions in Orca's Agent Session History on this computer (WSL distributions included on Windows), newest first: title, agent, workspace, branch, times, message and token counts, and whether an Orca terminal here runs it. Leaves out Antigravity IDE conversations and subagent transcripts, and never gives the conversation or file paths, though a title can be the start of its first message. `agent.resume` resumes one by its `sessionId`, for agents that resume by id. Since host API 1.9. */
+    /** Past agent sessions in 0tan's Agent Session History on this computer (WSL distributions included on Windows), newest first: title, agent, workspace, branch, times, message and token counts, and whether a 0tan terminal here runs it. Leaves out Antigravity IDE conversations and subagent transcripts, and never gives the conversation or file paths, though a title can be the start of its first message. `agent.resume` resumes one by its `sessionId`, for agents that resume by id. Since host API 1.9. */
     "agent.listSessions": {
       params: { workspaceId?: string; limit?: number } | undefined
       result: { sessions: { sessionId: string; agent: string; title: string; workspaceId: string | null; hostId: string; branch: string | null; createdAt: number | null; updatedAt: number; messageCount: number; totalTokens: number; running: boolean }[]; truncated: boolean }
       surfaces: "worker"
     }
-    /** The font family, size, weight, line height, ligatures, word wrap and minimap Orca's file editor uses now, editor zoom included. `editor.typography.changed` reports each change after. Since host API 1.6. */
+    /** The font family, size, weight, line height, ligatures, word wrap and minimap 0tan's file editor uses now, editor zoom included. `editor.typography.changed` reports each change after. Since host API 1.6. */
     "editor.readTypography": {
       params: Record<string, never> | undefined
       result: { fontFamily: string; cssFontFamily: string; fontSize: number; fontWeight: string; lineHeight: number; fontLigatures: boolean; wordWrap: "on" | "off"; minimap: boolean }
@@ -300,7 +300,7 @@ declare module 'orca/host' {
   export type HostApi<S extends HostSurface> = {
     /** Rejects with a {@link HostCallError}. */
     call<M extends HostMethodFor<S>>(method: M, ...args: HostCallArgs<M>): Promise<HostResult<M>>
-    /** Synchronous: whether this Orca offers `method` on this surface. */
+    /** Synchronous: whether this 0tan offers `method` on this surface. */
     has(method: string): boolean
   }
 
@@ -310,32 +310,32 @@ declare module 'orca/host' {
     "workspace.created": { workspaceId: string; workspaceListId?: string; kind: "worktree" | "folder"; path: string; branch: string }
     /** A worktree workspace was removed; `workspaceListId` (host API 1.7) is the id `workspace.list` gave it. */
     "workspace.removed": { workspaceId: string; workspaceListId?: string; kind: "worktree" | "folder"; path: string }
-    /** An agent in a terminal pane changed status; `workspaceId` is null when Orca cannot tie the pane to a workspace, `workspaceListId` (host API 1.7) is the id `workspace.list` gives that workspace, `terminalId` names its terminal when Orca lists it, and `sessionId` (host API 1.8) is what `agent.resume` takes. `blocked` and `waiting` both mean the agent needs a person; which one appears depends on the agent. */
+    /** An agent in a terminal pane changed status; `workspaceId` is null when 0tan cannot tie the pane to a workspace, `workspaceListId` (host API 1.7) is the id `workspace.list` gives that workspace, `terminalId` names its terminal when 0tan lists it, and `sessionId` (host API 1.8) is what `agent.resume` takes. `blocked` and `waiting` both mean the agent needs a person; which one appears depends on the agent. */
     "agent.status.changed": { workspaceId: string | null; workspaceListId?: string; paneKey: string; terminalId?: string; title?: string; state: "working" | "blocked" | "waiting" | "done"; receivedAt: number; mainAgent?: { state: "working" | "blocked" | "waiting" | "done"; outcome?: "success" | "failure" | "cancellation" | "superseded" | "interruption" | "unconfirmed"; stateStartedAt: number }; sessionId?: string }
     /** The focused workspace changed, or its terminals were opened, closed or renamed; `context` is what `workspace.readContext` now answers, its `workspaceId` included. Each new subscriber first gets the current context. */
     "workspace.changed": { context: { workspaceId?: string; branch: string; displayName: string; terminals: { id: string; title?: string }[] } | null }
-    /** What Orca's file editor uses changed (a setting or the editor zoom); the payload is what `editor.readTypography` now answers. Needs no capability. */
+    /** What 0tan's file editor uses changed (a setting or the editor zoom); the payload is what `editor.readTypography` now answers. Needs no capability. */
     "editor.typography.changed": { fontFamily: string; cssFontFamily: string; fontSize: number; fontWeight: string; lineHeight: number; fontLigatures: boolean; wordWrap: "on" | "off"; minimap: boolean }
   }
   export type PluginEventName = keyof PluginEvents
 
   /** Worker `orca.hooks.on(hook, handler)`: the event each hook carries and its stop result. */
   export type PluginHooks = {
-    /** Text Orca, the CLI or a plugin is about to send to a terminal. A person typing (on the desktop, a phone or a paired client) is never hooked, and prompts Orca submits to an agent take `agent.prompt.before` instead. Writes to one terminal stay in order while a hook decides. Rewrite `text` or `enter` with `next`, or return `{ deny }` to refuse the send. */
+    /** Text 0tan, the CLI or a plugin is about to send to a terminal. A person typing (on the desktop, a phone or a paired client) is never hooked, and prompts 0tan submits to an agent take `agent.prompt.before` instead. Writes to one terminal stay in order while a hook decides. Rewrite `text` or `enter` with `next`, or return `{ deny }` to refuse the send. */
     "terminal.send": { event: { terminalId: string; text: string; enter: boolean; inputKind: "driving" | "orchestration" | "launch" }; result: { deny: string } }
     /** A worktree or folder workspace is about to be created. Change `name`, `branch` or `base` with `next`, or return `{ deny }` to refuse it. */
     "workspace.create.before": { event: { kind: "worktree" | "folder"; projectId: string; name: string; branch?: string; base?: string }; result: { deny: string } }
-    /** A worktree or folder workspace was created. Observe only: Orca does not wait for it, and results are ignored. */
+    /** A worktree or folder workspace was created. Observe only: 0tan does not wait for it, and results are ignored. */
     "workspace.create.after": { event: { workspaceId: string; kind: "worktree" | "folder"; path: string; branch: string }; result: never }
-    /** Orca is about to start an agent CLI in a terminal, from any launcher (new tab, workspace create, CLI, automation, orchestration). Change `command` or add `env` with `next`, or return `{ deny }` to refuse the launch. Restores of saved sessions are not hooked. */
+    /** 0tan is about to start an agent CLI in a terminal, from any launcher (new tab, workspace create, CLI, automation, orchestration). Change `command` or add `env` with `next`, or return `{ deny }` to refuse the launch. Restores of saved sessions are not hooked. */
     "agent.launch.before": { event: { agent: string; workspaceId: string | null; workspaceKind: "worktree" | "folder" | null; terminalId?: string; command: string; env: Record<string, string> }; result: { deny: string } }
-    /** Orca is about to submit a prompt to an agent in a terminal: a launch prompt, an orchestration dispatch, an issue or task prompt, or a prompt sent with `orca terminal send`. A prompt a person submits is never hooked, and writes to one terminal stay in order while it decides. Rewrite `prompt` with `next`, or return `{ deny }` to refuse it. */
+    /** 0tan is about to submit a prompt to an agent in a terminal: a launch prompt, an orchestration dispatch, an issue or task prompt, or a prompt sent with `orca terminal send`. A prompt a person submits is never hooked, and writes to one terminal stay in order while it decides. Rewrite `prompt` with `next`, or return `{ deny }` to refuse it. */
     "agent.prompt.before": { event: { agent: string | null; terminalId: string; prompt: string; inputKind: "driving" | "orchestration" | "launch" }; result: { deny: string } }
-    /** An agent in an Orca terminal is about to run a tool. Claude Code waits for the answer: return `{ deny }` to refuse the call (the agent sees the reason) or change `input` with `next`; the person is still asked as usual. Other agents only report the call, so their results are ignored. Agents on SSH or WSL hosts are not hooked yet. */
+    /** An agent in a 0tan terminal is about to run a tool. Claude Code waits for the answer: return `{ deny }` to refuse the call (the agent sees the reason) or change `input` with `next`; the person is still asked as usual. Other agents only report the call, so their results are ignored. Agents on SSH or WSL hosts are not hooked yet. */
     "agent.tool.before": { event: { agent: string; workspaceId: string | null; terminalId?: string; tool: string; input: JsonValue; callId?: string }; result: { deny: string } }
-    /** An agent in an Orca terminal finished a tool call (successfully or not). Observe only: Orca does not wait for it. */
+    /** An agent in a 0tan terminal finished a tool call (successfully or not). Observe only: 0tan does not wait for it. */
     "agent.tool.after": { event: { agent: string; workspaceId: string | null; terminalId?: string; tool: string; input: JsonValue; callId?: string; output?: JsonValue }; result: never }
-    /** The person is about to save a text file from an Orca editor tab (an explicit save, not autosave). Change `text` with `next` (format on save) or return `{ deny }` to refuse the save, which shows your reason. Edits made while the hook ran stay unsaved. */
+    /** The person is about to save a text file from a 0tan editor tab (an explicit save, not autosave). Change `text` with `next` (format on save) or return `{ deny }` to refuse the save, which shows your reason. Edits made while the hook ran stay unsaved. */
     "editor.save.before": { event: { workspaceId: string | null; path: string; languageId?: string; text: string }; result: { deny: string } }
   }
   export type PluginHookName = keyof PluginHooks

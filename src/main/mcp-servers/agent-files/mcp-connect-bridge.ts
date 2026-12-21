@@ -1,5 +1,5 @@
 // `orca mcp connect`'s stdio side: the agent starts it as an MCP server and it becomes the host's
-// server (its HTTP address, through Orca's relay when Orca holds the sign-in, or its command). A
+// server (its HTTP address, through 0tan's relay when 0tan holds the sign-in, or its command). A
 // server that's off for the session answers as one with no tools and stays up, so the agent never
 // shows it failing. Each message is forwarded as it arrives: the agent's stdio may cross WSL interop.
 import type { McpServerConnection } from '../../../shared/mcp-servers/mcp-servers'

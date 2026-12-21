@@ -13,7 +13,7 @@ const getSystemTrayEntryCatalog = createLocalizedCatalog((): SettingsSearchEntry
     ),
     description: translate(
       'auto.components.settings.appearance.search.4d5b9427b5',
-      'When enabled, closing the window keeps Orca running in the system tray instead of quitting. On Linux, if a system tray host cannot be confirmed, the window is minimized instead.'
+      'When enabled, closing the window keeps 0tan running in the system tray instead of quitting. On Linux, if a system tray host cannot be confirmed, the window is minimized instead.'
     ),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.appearance.search.tray.tray', 'tray'),
@@ -44,7 +44,7 @@ const getMenuBarIconEntryCatalog = createLocalizedCatalog((): SettingsSearchEntr
     title: translate('settings.appearance.menuBarIcon.026624e2ec', 'Show menu bar icon'),
     description: translate(
       'settings.appearance.menuBarIcon.description',
-      'Keep an Orca shortcut and activity indicator in the macOS menu bar.'
+      'Keep a 0tan shortcut and activity indicator in the macOS menu bar.'
     ),
     keywords: [
       ...translateSearchKeyword('settings.appearance.menuBarIcon.keyword.menuBar', 'menu bar', {

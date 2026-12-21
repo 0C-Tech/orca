@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Start Orca Mobile server and load it in the iOS emulator.
+ * Start 0tan Mobile server and load it in the iOS emulator.
  * Looks for emulators in the given worktree.
  *
  * Usage:
@@ -536,7 +536,7 @@ async function findReachableMetroUrl(initialUrl) {
 }
 
 async function main() {
-  log(colors.bright + 'Starting Orca Mobile in Emulator\n' + colors.reset)
+  log(colors.bright + 'Starting 0tan Mobile in Emulator\n' + colors.reset)
   let pairingRuntime = null
 
   try {

@@ -1,8 +1,8 @@
-// Tracks host `agy` login changes outside Orca's saved-account selection (external terminal
+// Tracks host `agy` login changes outside 0tan's saved-account selection (external terminal
 // account switches and in-app `agy login` completions), so usage-limited Antigravity chats
 // running on `agy`'s own login release stale quota holds and restart idle `agy acp` processes.
 //
-// Each Orca boot mints a fresh nonce (`bootId`) embedded in direct-login billing IDs so a restart
+// Each 0tan boot mints a fresh nonce (`bootId`) embedded in direct-login billing IDs so a restart
 // never mistakes a persisted cut from a prior boot for a moved account and never collides with
 // prior-boot IDs on subsequent switches.
 
@@ -36,12 +36,12 @@ let verifiedGrantId: string | null | undefined
 const listeners = new Set<DirectLoginListener>()
 const serverRetireListeners = new Set<SharedServerRetireListener>()
 
-/** Per-process nonce identifying direct-login IDs created in this Orca boot. */
+/** Per-process nonce identifying direct-login IDs created in this 0tan boot. */
 export function agyDirectLoginBootId(): string {
   return bootId
 }
 
-/** Monotonic count of host `agy` login changes observed outside Orca's saved-account selection. */
+/** Monotonic count of host `agy` login changes observed outside 0tan's saved-account selection. */
 export function agyDirectLoginRevision(): number {
   return directLoginRevision
 }
@@ -83,7 +83,7 @@ export function onAgySharedServersRetire(listener: SharedServerRetireListener): 
 }
 
 /** Idempotently reconciles an effective-store grant ID against the last verified baseline.
- *  - First observation seeds the baseline without bumping (so switches while Orca is closed are
+ *  - First observation seeds the baseline without bumping (so switches while 0tan is closed are
  *    not tracked across restarts, and restarts never spuriously release persisted holds).
  *  - Logout (`null`) records signed-out without releasing holds; a later login bumps once
  *    (including re-login to the same account, since `cdat` or `refresh_token` rotates).
@@ -143,7 +143,7 @@ export function onAgyDirectLoginChanged(listener: DirectLoginListener): () => vo
   }
 }
 
-/** Test-only reset (optionally simulating a new Orca boot with a fresh nonce). */
+/** Test-only reset (optionally simulating a new 0tan boot with a fresh nonce). */
 export function resetAgyDirectLoginRevisionForTesting(nextBootId?: string): void {
   bootId = nextBootId ?? randomBytes(4).toString('hex')
   directLoginRevision = 0

@@ -8,7 +8,7 @@ const isDaemonSessionProvenLive = vi.hoisted(() => vi.fn(async () => false))
 vi.mock('../../runtime/terminal/stop/terminal-update-admission', () => ({
   isDaemonSessionProvenLive
 }))
-// Counts every process Orca could start (wsl.exe included) and every 9P stat or read.
+// Counts every process 0tan could start (wsl.exe included) and every 9P stat or read.
 const spawned = vi.hoisted(() => vi.fn())
 vi.mock('node:child_process', async (importOriginal) => {
   const actual = await importOriginal<typeof ChildProcess>()

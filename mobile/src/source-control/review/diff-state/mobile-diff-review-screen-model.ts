@@ -29,7 +29,7 @@ export type ReviewScreenState =
       comments: DiffComment[]
       reviewState: MobileDiffReviewState
     }
-  /** `hostUpdate`: the computer's Orca is too old, rather than this phone's. */
+  /** `hostUpdate`: the computer's 0tan is too old, rather than this phone's. */
   | { kind: 'unavailable'; message: string; hostUpdate?: true }
   | { kind: 'error'; message: string }
 

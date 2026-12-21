@@ -36,8 +36,8 @@ function boundedId(value: string | null | undefined): string | undefined {
   return trimmed && trimmed.length <= MAX_STRUCTURED_ID_LENGTH ? trimmed : undefined
 }
 
-/** The card's sender for mail from a paired Orca, kept on the message: its label is the party, named by
- *  what that Orca sent. Display only; the sender's fields grant nothing here. */
+/** The card's sender for mail from a paired 0tan, kept on the message: its label is the party, named by
+ *  what that 0tan sent. Display only; the sender's fields grant nothing here. */
 export function peerMailSenderSnapshot(
   label: string,
   sender: PeerMailSenderSnapshotInput | undefined,

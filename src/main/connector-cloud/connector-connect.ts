@@ -47,7 +47,7 @@ const FLOW_ERRORS = {
 type LoginKey = ReturnType<typeof createConnectLoginKey>
 /** GitHub: the trip adds access, for the org or user login named if any. */
 export type ConnectAddAccess = { workspace?: string }
-/** The asking device signs in in its own browser, whose "Open Orca" link it hands back to redeem. */
+/** The asking device signs in in its own browser, whose "Open 0tan" link it hands back to redeem. */
 export type ConnectReturnTo = 'client'
 // Saves the person's own login a trip handed this computer (Linear), with whom it linked.
 export type KeepConnectLogin = (
@@ -56,11 +56,11 @@ export type KeepConnectLogin = (
 ) => void | Promise<void>
 
 const running = new Map<ConnectorConnectSource, AbortController>()
-// When a trip that ended at "Open Orca" stops accepting its deep link, and the key its login is
+// When a trip that ended at "Open 0tan" stops accepting its deep link, and the key its login is
 // sealed to; only such a trip redeems one.
 const fallbacks = new Map<ConnectorConnectSource, { until: number; loginKey: LoginKey | null }>()
 
-/** Stops a trip still waiting on the browser; its listener closes and its "Open Orca" link is refused. */
+/** Stops a trip still waiting on the browser; its listener closes and its "Open 0tan" link is refused. */
 export function cancelConnectorConnect(source: ConnectorConnectSource): void {
   running.get(source)?.abort()
   fallbacks.delete(source)
@@ -97,7 +97,7 @@ async function keptLogin(
   return { ok: true, value: linked }
 }
 
-/** Redeems an "Open Orca" deep link, but only for a trip this app started without a loopback. */
+/** Redeems an "Open 0tan" deep link, but only for a trip this app started without a loopback. */
 export async function redeemConnectorFallback(
   source: ConnectorConnectSource,
   client: Pick<ConnectClient, 'redeemConnect'>,
@@ -128,7 +128,7 @@ function errorCode(error: unknown): string {
 
 /**
  * One trip: resolves with the linked account, or with null when no port could be opened and the trip
- * ends at "Open Orca" instead (that link is redeemed by `redeemConnect`). A newer trip cancels this one.
+ * ends at "Open 0tan" instead (that link is redeemed by `redeemConnect`). A newer trip cancels this one.
  */
 export async function connectConnector(
   source: ConnectorConnectSource,
@@ -178,7 +178,7 @@ export async function connectConnector(
   }
 
   if (options.returnTo === 'client') {
-    // This computer's port is out of the device's reach: the trip ends at "Open Orca" there.
+    // This computer's port is out of the device's reach: the trip ends at "Open 0tan" there.
     try {
       await start(null)
       return { ok: true, value: null }
@@ -215,7 +215,7 @@ export async function connectConnector(
               kind: 'stray',
               message: translate(
                 'auth.callback.notForThisOrca',
-                'This sign-in is not for this Orca. Return to Orca and try again.'
+                'This sign-in is not for this 0tan. Return to 0tan and try again.'
               )
             }
       },
@@ -230,7 +230,7 @@ export async function connectConnector(
       return { ok: false, error: CONNECT_ACCOUNT_CHANGED }
     }
     if (!listening && !controller.signal.aborted) {
-      // No port on this computer: the trip ends at "Open Orca", whose link comes back as a deep link.
+      // No port on this computer: the trip ends at "Open 0tan", whose link comes back as a deep link.
       try {
         await start(null)
         return { ok: true, value: null }

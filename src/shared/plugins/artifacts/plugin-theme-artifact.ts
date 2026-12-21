@@ -99,7 +99,7 @@ const hasRequiredTokens = (theme: { tokens: Record<string, string> }): boolean =
   PLUGIN_APP_THEME_REQUIRED_TOKENS.every((token) => theme.tokens[token])
 
 /** `validate:plugin` refuses unknown keys; shipped clients skip them, so a token or slot added
- *  later never fails a whole theme on an older Orca. */
+ *  later never fails a whole theme on an older 0tan. */
 export type PluginArtifactStrictness = 'strict' | 'tolerant'
 
 /** Keeps only `known` keys of an object; anything else passes through for the schema to reject. */

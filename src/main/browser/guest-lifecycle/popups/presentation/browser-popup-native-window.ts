@@ -41,7 +41,7 @@ export function allowNativeBrowserPopup(input: {
   opener: WebContents
   options: Electron.BrowserWindowConstructorOptions
   background?: boolean
-  // An agent's input opened it, so it must not bring Orca forward.
+  // An agent's input opened it, so it must not bring 0tan forward.
   showWhenAppActive?: boolean
   // Keep hidden until onCreated decides not to convert the child into an internal tab.
   deferShow?: boolean

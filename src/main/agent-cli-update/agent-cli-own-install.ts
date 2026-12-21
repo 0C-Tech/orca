@@ -1,4 +1,4 @@
-// The user's own agent CLI on this host, as a new chat finds it; never Orca's copy.
+// The user's own agent CLI on this host, as a new chat finds it; never 0tan's copy.
 
 import { readFile, realpath } from 'node:fs/promises'
 import { homedir } from 'node:os'
@@ -88,7 +88,7 @@ export async function findOwnAgentCli(
     return null
   }
   const realPath = await installedFile(program)
-  // Orca's own copies live in its data folder and update without asking.
+  // 0tan's own copies live in its data folder and update without asking.
   if (
     !realPath ||
     isPathInsideOrEqual(join(getProfileUserDataPath(), 'agent-runtimes'), realPath)

@@ -1,5 +1,5 @@
 // Packaged-Windows D7: a terminal the installed desktop app opened (its daemon forked from the
-// relocated %LOCALAPPDATA%\Orca\daemon-host) survives `orca serve` taking the same profile on
+// relocated %LOCALAPPDATA%\0tan\daemon-host) survives `orca serve` taking the same profile on
 // orcad, and the desktop reattaches it afterwards. Also proves the desktop still writes its
 // settings once orcad has applied its data-root ACL. Windows-only; run on a disposable runner.
 //
@@ -158,7 +158,7 @@ async function run(ctx) {
   ctx.daemonPid = before.pid
   check(
     'desktop daemon runs from the relocated daemon-host',
-    /\\Orca\\(?:rust-)?daemon-host(?:-profiles)?\\/i.test(before.commandLine),
+    /\\0tan\\(?:rust-)?daemon-host(?:-profiles)?\\/i.test(before.commandLine),
     before.commandLine.slice(0, 160)
   )
   await closeApp(ctx.session.app, 45_000, { allowForceKill: false })

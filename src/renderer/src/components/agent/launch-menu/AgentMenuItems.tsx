@@ -130,7 +130,7 @@ export function ProjectedAgentMenuItems({
             {needsServerUpdate
               ? t(
                   'auto.components.tab.bar.QuickLaunchButton.terminalListNeedsServerUpdate',
-                  'Update Orca on this server to list terminal agents'
+                  'Update 0tan on this server to list terminal agents'
                 )
               : detectionFailed && hostChecking
                 ? t('auto.components.tab.bar.QuickLaunchButton.hostChecking', 'Checking this host…')

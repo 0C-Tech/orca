@@ -28,7 +28,7 @@ export function extractJiraConnection(result: unknown): MobileJiraConnection {
       ...DISCONNECTED,
       unavailableReason: translate(
         'tasks.jiraConnect.updateHost',
-        'Update Orca on this host to browse Jira on mobile.'
+        'Update 0tan on this host to browse Jira on mobile.'
       )
     }
   }

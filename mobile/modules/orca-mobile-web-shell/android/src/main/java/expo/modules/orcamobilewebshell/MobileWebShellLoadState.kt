@@ -8,7 +8,7 @@ internal enum class MobileWebShellFailureReason(val wireName: String) {
   RENDER_PROCESS_GONE("render-process-gone")
 }
 
-/** Renderer losses also say whether Orca was off screen and whether the renderer crashed or the OS reclaimed it. */
+/** Renderer losses also say whether 0tan was off screen and whether the renderer crashed or the OS reclaimed it. */
 internal data class MobileWebShellLoadEmission(
   val state: String,
   val reason: String?,

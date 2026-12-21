@@ -32,7 +32,7 @@ function agentOptionTokens(
     // forwarded args, and a `--` before them would turn those flags into the prompt.
     return null
   }
-  // Why: a wrapper Orca can't see through (`npx @openai/codex`) still forwards the agentArgs.
+  // Why: a wrapper 0tan can't see through (`npx @openai/codex`) still forwards the agentArgs.
   const parsed = tokenizeStartupCommand(agentArgs?.trim() ?? '', shell)
   return parsed.ok ? parsed.tokens : []
 }

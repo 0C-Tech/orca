@@ -14,7 +14,7 @@ export function switchRecentTabFromShortcut(): void {
 export function registerTabLifecycleIpcBridge(unsubs: (() => void)[]): void {
   unsubs.push(
     // Why: a focused page is its own process, so main hands its tab chords back to run through
-    // the same app shortcut owners a key pressed in Orca's own UI reaches.
+    // the same app shortcut owners a key pressed in 0tan's own UI reaches.
     window.api.ui.onBrowserPageTabShortcut((input) =>
       replayAppKeyDown(
         Object.assign(

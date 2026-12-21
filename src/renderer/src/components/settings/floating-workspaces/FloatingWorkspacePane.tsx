@@ -136,7 +136,7 @@ export function FloatingWorkspacePane({
           )}
           description={t(
             'auto.components.settings.FloatingWorkspacePane.81afb79785',
-            "New floating terminal tabs start here. Markdown notes are saved in Orca's app-owned floating workspace."
+            "New floating terminal tabs start here. Markdown notes are saved in 0tan's app-owned floating workspace."
           )}
           control={
             <div className="flex w-72 max-w-full gap-2">

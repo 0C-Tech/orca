@@ -1,6 +1,6 @@
 # Bundled heic-to notices
 
-Orca converts HEIC/HEIF photos attached to a chat into JPEG with `heic-to` (1.6.7,
+0tan converts HEIC/HEIF photos attached to a chat into JPEG with `heic-to` (1.6.7,
 <https://github.com/hoppergee/heic-to>). Its build compiles libheif
 (<https://github.com/strukturag/libheif>) and libde265
 (<https://github.com/strukturag/libde265>) to JavaScript and WebAssembly.

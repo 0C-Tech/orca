@@ -1,5 +1,5 @@
-// One MCP server entry as an agent's own config (or a pasted config) spells it, read into Orca's
-// server shape. An entry Orca can't carry faithfully reads as null, so it stays in the agent.
+// One MCP server entry as an agent's own config (or a pasted config) spells it, read into 0tan's
+// server shape. An entry 0tan can't carry faithfully reads as null, so it stays in the agent.
 import {
   BOT_TOOL_NAME_PATTERN,
   BotToolServerSchema,
@@ -66,7 +66,7 @@ function stringList(value: unknown): string[] | null {
   return Array.isArray(value) && value.every((item) => typeof item === 'string') ? value : null
 }
 
-/** Orca's server names are narrower than agents' keys (`my.server`, `My Server`). */
+/** 0tan's server names are narrower than agents' keys (`my.server`, `My Server`). */
 export function mcpServerNameFromConfigName(configName: string, fallbackDetail: string): string {
   if (BOT_TOOL_NAME_PATTERN.test(configName)) {
     return configName
@@ -100,7 +100,7 @@ function commandFields(command: unknown, args: unknown, env: unknown): ServerFie
   return { command, args: argList, ...(envMap ? { env: envMap } : {}) }
 }
 
-// Keys each dialect may hold beside the ones read into Orca's shape. Anything else (tool filters,
+// Keys each dialect may hold beside the ones read into 0tan's shape. Anything else (tool filters,
 // OAuth clients, token files, working folders, exposure) changes what the server does, so the
 // entry stays in its agent rather than being moved without it.
 const MCP_JSON_HARMLESS_KEYS = new Set([
@@ -208,7 +208,7 @@ function mcpJsonFields(entry: Record<string, unknown>, dialect: AgentMcpConfigDi
         (dialect === 'gemini' || (entry.url ?? entry.serverUrl) === undefined))
     return readsHttpUrl ? remoteFields(entry.httpUrl, entry.headers) : null
   }
-  // Gemini reads a bare `url` as SSE; Orca's servers speak streamable HTTP only.
+  // Gemini reads a bare `url` as SSE; 0tan's servers speak streamable HTTP only.
   if (dialect === 'gemini' && type !== 'http') {
     return null
   }
@@ -267,7 +267,7 @@ function entryFields(entry: Record<string, unknown>, dialect: AgentMcpConfigDial
   }
 }
 
-/** Whether the agent keeps the entry but doesn't start it, whether or not Orca can carry it. */
+/** Whether the agent keeps the entry but doesn't start it, whether or not 0tan can carry it. */
 export function agentMcpConfigEntryDisabled(
   entry: Record<string, unknown>,
   dialect: AgentMcpConfigDialect
@@ -278,7 +278,7 @@ export function agentMcpConfigEntryDisabled(
 }
 
 /**
- * Null when Orca can't run the entry exactly as its agent does: SSE, a key Orca would drop (tool
+ * Null when 0tan can't run the entry exactly as its agent does: SSE, a key 0tan would drop (tool
  * filters, OAuth client, token file, working folder), a value the agent substitutes, a bad value.
  */
 export function agentMcpConfigEntry(
@@ -327,7 +327,7 @@ export const hasOrcaBridgeWords = (words: readonly string[]): boolean =>
       (words[index + 2] === 'connect' || words[index + 2] === 'exec')
   )
 
-/** Whether the server runs Orca's own `orca mcp connect` / `orca mcp exec` bridge command. */
+/** Whether the server runs 0tan's own `orca mcp connect` / `orca mcp exec` bridge command. */
 export function hasOrcaBridgeCommand(server: BotToolServer): boolean {
   if ('url' in server) {
     return false
@@ -336,8 +336,8 @@ export function hasOrcaBridgeCommand(server: BotToolServer): boolean {
 }
 
 /**
- * An entry Orca keeps in an agent's file itself: the `orca mcp connect` / `orca mcp exec` bridge,
- * possibly behind `cmd /c`, which pins Orca's data folder. Never listed as the agent's own.
+ * An entry 0tan keeps in an agent's file itself: the `orca mcp connect` / `orca mcp exec` bridge,
+ * possibly behind `cmd /c`, which pins 0tan's data folder. Never listed as the agent's own.
  */
 export function isOrcaOwnedAgentMcpServer(server: BotToolServer): boolean {
   if ('url' in server) {

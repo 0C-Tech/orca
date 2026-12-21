@@ -1,5 +1,5 @@
-// The agents shared with this Orca account: found on Orca Cloud, paired over Orca Relay, and reached by
-// the window as hosts of their own. A message to a host that is away is held in Orca Cloud.
+// The agents shared with this 0tan account: found on 0tan Cloud, paired over 0tan Relay, and reached by
+// the window as hosts of their own. A message to a host that is away is held in 0tan Cloud.
 import type { SharedBotHostFailures } from './shared-bot-host-failures'
 import {
   SHARED_HOSTS_HOLD_WHILE_AWAY,
@@ -41,9 +41,9 @@ const SHARES_LIST_WAIT_MS = 5000
 export type SharedBotHostsDeps = Partial<Pick<SharedBotReadPaceDeps, 'invites' | 'random'>> & {
   userDataPath: string
   cloud: () => SharedBotsCloud | null
-  /** The signed-in Orca account the cloud is read as; null signed out. */
+  /** The signed-in 0tan account the cloud is read as; null signed out. */
   account: () => string | null
-  /** Orca Cloud's connector origin, for this computer's phones; null without a cloud. */
+  /** 0tan Cloud's connector origin, for this computer's phones; null without a cloud. */
   connectorOrigin?: () => string | null
   publish: (state: SharedBotHostsState) => void
   failures?: SharedBotHostFailures

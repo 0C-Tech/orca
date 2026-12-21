@@ -27,7 +27,7 @@ import { registerBotDeepLinkIpcBridge } from './bot-deep-link-ipc-bridge'
 
 let uninstallCatalog: (() => void) | null = null
 
-/** Opens one `orca://<source>/link` "Open Orca" fallback through the bridge. */
+/** Opens one `orca://<source>/link` "Open 0tan" fallback through the bridge. */
 async function openConnectorLink(source: string, sharing: boolean | null = true): Promise<void> {
   const pending = [{ kind: 'connector-link', source, token: 't' }]
   vi.stubGlobal('window', {
@@ -58,7 +58,7 @@ afterEach(() => {
   Object.values(mocks).forEach((mock) => mock.mockReset())
 })
 
-describe('the "Open Orca" fallback of Sign in with Slack', () => {
+describe('the "Open 0tan" fallback of Sign in with Slack', () => {
   it('says Slack linked and opens the linked accounts', async () => {
     mocks.redeem.mockResolvedValue({ ok: true, value: {} })
     await openConnectorLink('slack')
@@ -71,7 +71,7 @@ describe('the "Open Orca" fallback of Sign in with Slack', () => {
     mocks.redeem.mockResolvedValue({ ok: false, error: 'wrong_account' })
     await openConnectorLink('slack')
     expect(mocks.error).toHaveBeenCalledWith(
-      'This sign-in was started from another Orca account. Sign in with Slack again from this one.'
+      'This sign-in was started from another 0tan account. Sign in with Slack again from this one.'
     )
   })
 

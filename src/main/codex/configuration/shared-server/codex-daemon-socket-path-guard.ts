@@ -50,7 +50,7 @@ export function codexDaemonSocketPathExceedsLimit(
 
 const unguardableHomesWarned = new Set<string>()
 
-/** Applies (or removes) Orca's daemon override so it tracks the home's current path. */
+/** Applies (or removes) 0tan's daemon override so it tracks the home's current path. */
 export function applyCodexDaemonOverride(
   config: string,
   homePath: string,
@@ -72,7 +72,7 @@ export function applyCodexDaemonOverride(
     // Inline/array features tables block upsert; warn once so an ineffective guard is visible.
     unguardableHomesWarned.add(homePath)
     console.warn(
-      `[codex-config] Could not turn off Codex daemon auto-start in ${homePath}: its config defines features in a form Orca cannot extend. Codex may fail with "path must be shorter than SUN_LEN"; add daemon_auto_start = false to features in ~/.codex/config.toml.`
+      `[codex-config] Could not turn off Codex daemon auto-start in ${homePath}: its config defines features in a form 0tan cannot extend. Codex may fail with "path must be shorter than SUN_LEN"; add daemon_auto_start = false to features in ~/.codex/config.toml.`
     )
   }
   return guarded

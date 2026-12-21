@@ -54,7 +54,7 @@ export function MobileSettingsPane({
             <p>
               {t(
                 'auto.components.settings.MobileSettingsPane.installIntro',
-                'Install Orca Mobile from the'
+                'Install 0tan Mobile from the'
               )}{' '}
               <button
                 type="button"
@@ -81,11 +81,11 @@ export function MobileSettingsPane({
         <SearchableSetting
           title={t(
             'auto.components.settings.MobileSettingsPane.49089c92b3',
-            'Show Orca Mobile button'
+            'Show 0tan Mobile button'
           )}
           description={t(
             'auto.components.settings.MobileSettingsPane.682293cadf',
-            'Show the Orca Mobile button at the top of the left sidebar.'
+            'Show the 0tan Mobile button at the top of the left sidebar.'
           )}
           keywords={getMobileSidebarShortcutSearchEntry().keywords}
         >
@@ -93,11 +93,11 @@ export function MobileSettingsPane({
           <SettingsSwitchRow
             label={t(
               'auto.components.settings.MobileSettingsPane.49089c92b3',
-              'Show Orca Mobile button'
+              'Show 0tan Mobile button'
             )}
             description={t(
               'auto.components.settings.MobileSettingsPane.d4f2b65f30',
-              'Show the Orca Mobile shortcut in the sidebar.'
+              'Show the 0tan Mobile shortcut in the sidebar.'
             )}
             checked={showMobileButton}
             onChange={() => updateSettings({ showMobileButton: !showMobileButton })}

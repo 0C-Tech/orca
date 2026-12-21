@@ -115,7 +115,7 @@ export class EmulatorSessionRegistry {
     return cleared
   }
 
-  /** Drop managed records whose device stopped outside Orca; true while any managed device still runs. */
+  /** Drop managed records whose device stopped outside 0tan; true while any managed device still runs. */
   async pruneGoneManagedSessions(backendForKind: CensusBackendForKind): Promise<boolean> {
     const managed = this.listSessions().filter((session) => session.managed)
     let live = false

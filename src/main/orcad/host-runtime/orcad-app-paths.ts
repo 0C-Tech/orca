@@ -20,7 +20,7 @@ export function resolveUserDataPath(): string {
     return explicit
   }
   const xdg = env('XDG_DATA_HOME')
-  return xdg ? join(xdg, 'Orca') : join(homedir(), '.orca')
+  return xdg ? join(xdg, '0tan') : join(homedir(), '.orca')
 }
 
 function resolveAppDataPath(): string {

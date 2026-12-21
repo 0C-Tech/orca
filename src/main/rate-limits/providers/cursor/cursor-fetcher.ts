@@ -101,7 +101,7 @@ function credentialFailure(readResult: CursorAuthReadResult): ProviderRateLimits
       usageMetadata: { failureKind: readResult.failureKind ?? 'missing-credentials' }
     })
   }
-  // Orca reads tokens only; report expiry (or cached 401 rejection) and let cursor-agent or Cursor IDE refresh.
+  // 0tan reads tokens only; report expiry (or cached 401 rejection) and let cursor-agent or Cursor IDE refresh.
   if (
     isCursorSessionTokenExpired(readResult.session.token) ||
     isCursorTokenRejected(readResult.session.token.raw)

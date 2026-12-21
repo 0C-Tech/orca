@@ -79,7 +79,7 @@ export class AcpAgentTurns {
       : { running: this.tools.running(open), ids: () => this.tools.runningIds(open) }
   }
 
-  /** A normal end with calls still running means the agent backgrounded them; after Orca's own
+  /** A normal end with calls still running means the agent backgrounded them; after 0tan's own
    *  cancel they were stopped, not backgrounded. Non-cancel failures settle in-turn tasks to
    *  unverifiable and preserve remaining open calls as unverifiable so idle eviction does not kill
    *  work still running in the agent; concurrent steers transfer live-dock ownership. */

@@ -4,9 +4,9 @@ import { subagentMessageText, subagentRoleLabel } from './native-chat-subagent-e
 it('drops the whole address of a link whose address contains parentheses', () => {
   expect(
     subagentMessageText(
-      'Updated [page.tsx](app/(marketing)/page.tsx), see [Orca](https://en.wikipedia.org/wiki/Orca_(disambiguation)).'
+      'Updated [page.tsx](app/(marketing)/page.tsx), see [0tan](https://en.wikipedia.org/wiki/Orca_(disambiguation)).'
     )
-  ).toBe('Updated page.tsx, see Orca.')
+  ).toBe('Updated page.tsx, see 0tan.')
 })
 
 it('drops a ~~~ fence line with its info string, like a ``` one', () => {

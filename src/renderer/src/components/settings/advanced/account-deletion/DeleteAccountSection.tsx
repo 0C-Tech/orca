@@ -12,11 +12,11 @@ export function DeleteAccountSection(): React.JSX.Element {
     <>
       <div data-settings-row="" className="flex items-center justify-between gap-4 py-3">
         <div className="min-w-0 space-y-1">
-          <p className="text-sm">{t('settings.deleteAccount.title', 'Delete Orca account')}</p>
+          <p className="text-sm">{t('settings.deleteAccount.title', 'Delete 0tan account')}</p>
           <p className="text-xs text-muted-foreground">
             {t(
               'settings.deleteAccount.description',
-              'Permanently deletes your Orca account and its cloud data.'
+              'Permanently deletes your 0tan account and its cloud data.'
             )}
           </p>
         </div>

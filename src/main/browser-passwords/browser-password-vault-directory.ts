@@ -1,6 +1,6 @@
 let profileDirectory: string | null = null
 
-/** Points vaults at the active Orca profile, beside its browser-session metadata. */
+/** Points vaults at the active 0tan profile, beside its browser-session metadata. */
 export function configureBrowserPasswordVaults(directory: string): void {
   profileDirectory = directory
 }

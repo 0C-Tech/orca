@@ -1,20 +1,20 @@
 import { pluginInstallTrustee, pluginRepositoryOrigin } from '../catalog/plugin-repository-link'
 import { gitUrlPluginPublisher } from './plugin-publisher-derivation'
 
-/** Where a CLI install comes from, as Orca read it; shown so a person can judge the author. */
+/** Where a CLI install comes from, as 0tan read it; shown so a person can judge the author. */
 export type PluginInstallSourceInfo = {
   kind: 'catalog' | 'git' | 'local-path'
-  /** Only Orca's official catalog vouches for an author. */
+  /** Only 0tan's official catalog vouches for an author. */
   official: boolean
-  /** The publisher Orca installs as: the repository owner or the catalog listing, never the manifest. */
+  /** The publisher 0tan installs as: the repository owner or the catalog listing, never the manifest. */
   publisher: string | null
-  /** `host/owner/repo` parsed by Orca from the URL it downloads. */
+  /** `host/owner/repo` parsed by 0tan from the URL it downloads. */
   repository: string | null
   url: string | null
   ref: string | null
   /** The exact commit the files come from; null for a local folder. */
   commit: string | null
-  /** A local folder on the Orca host. */
+  /** A local folder on the 0tan host. */
   path: string | null
   catalog: { id: string; name: string; url: string; official: boolean } | null
 }
@@ -69,7 +69,7 @@ function trustee(source: PluginInstallSourceInfo): string {
 export function pluginInstallSourceLines(source: PluginInstallSourceInfo): string[] {
   const lines: string[] = []
   if (source.kind === 'local-path') {
-    lines.push(`Source: the folder ${source.path ?? '(unknown)'} on the Orca host.`)
+    lines.push(`Source: the folder ${source.path ?? '(unknown)'} on the 0tan host.`)
   } else {
     const at = source.commit ? ` at commit ${source.commit.slice(0, 12)}` : ''
     const ref = source.ref && source.ref !== source.commit ? ` (${source.ref})` : ''
@@ -77,7 +77,7 @@ export function pluginInstallSourceLines(source: PluginInstallSourceInfo): strin
   }
   if (source.catalog) {
     lines.push(
-      `Listed by: ${source.catalog.name || source.catalog.url}${source.catalog.official ? " (Orca's official catalog)" : ''}.`
+      `Listed by: ${source.catalog.name || source.catalog.url}${source.catalog.official ? " (0tan's official catalog)" : ''}.`
     )
   }
   if (source.publisher) {
@@ -88,8 +88,8 @@ export function pluginInstallSourceLines(source: PluginInstallSourceInfo): strin
   }
   lines.push(
     source.kind === 'local-path'
-      ? 'Make sure you trust this folder: Orca has not checked it, so only install it if you trust where it came from.'
-      : `Make sure you trust ${trustee(source)}: this plugin is not from Orca and Orca has not checked this repository, so only install it if you trust ${trustee(source)}.`
+      ? 'Make sure you trust this folder: 0tan has not checked it, so only install it if you trust where it came from.'
+      : `Make sure you trust ${trustee(source)}: this plugin is not from 0tan and 0tan has not checked this repository, so only install it if you trust ${trustee(source)}.`
   )
   return lines
 }

@@ -167,7 +167,7 @@ describe('device-key authentication (host)', () => {
       expect(registry.getDevice(fork.deviceId)?.name).toBe(label)
 
       const before = new DeviceRegistry(dir).getDevice(fork.deviceId)
-      submit(key, 'Orca Mobile')
+      submit(key, '0tan Mobile')
       expect(registry.getDevice(fork.deviceId)?.name).toBe(label)
       expect(onPairedDevicesChanged).not.toHaveBeenCalled()
 

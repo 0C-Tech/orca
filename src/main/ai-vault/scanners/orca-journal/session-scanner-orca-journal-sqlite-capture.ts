@@ -79,7 +79,7 @@ function streamVisibleMessages(
     )
   if (rows.length > OPENCODE_CAPTURE_RECORD_LIMIT) {
     throw new Error(
-      `Orca journal capture exceeded ${OPENCODE_CAPTURE_RECORD_LIMIT} messages; no partial read was published.`
+      `0tan journal capture exceeded ${OPENCODE_CAPTURE_RECORD_LIMIT} messages; no partial read was published.`
     )
   }
   for (const raw of rows) {
@@ -158,7 +158,7 @@ export function captureOrcaJournalSqliteSession(
   if (!existsSync(args.dbPath)) {
     return { ...EMPTY_OUTCOME, messages: [] }
   }
-  const { result, messages } = captureWithTextBudget('Orca journal', (sink) =>
+  const { result, messages } = captureWithTextBudget('0tan journal', (sink) =>
     readOpenCodeDatabase({
       dbPath: args.dbPath,
       read: (db) =>

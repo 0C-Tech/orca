@@ -22,7 +22,7 @@ export type AntigravityAccountAction = 'List' | 'ReadCurrent' | 'AddCurrent' | '
 export type AntigravityAccountError = { message: string; accountId: string | null }
 
 /** agy's Google logins, which agy in the terminal and Google-account chats share: the current
- *  login, then saved accounts. With `signIn`, signing in and adding an account run in Orca. */
+ *  login, then saved accounts. With `signIn`, signing in and adding an account run in 0tan. */
 export function AntigravityAgyAccountRows({
   state,
   view = agyAccountView(state),
@@ -51,7 +51,7 @@ export function AntigravityAgyAccountRows({
   reorder?: (accountIds: string[]) => void
   rename?: AntigravityAccountRename
   pause?: AccountsPanePaused
-  /** This host's in-app agy sign-in; absent where Orca can't run it (a WSL distro). */
+  /** This host's in-app agy sign-in; absent where 0tan can't run it (a WSL distro). */
   signIn?: AntigravityChatSignInControls
   /** Chats sign in another way, so agy's active account serves only the terminal. */
   terminalOnly?: boolean
@@ -60,7 +60,7 @@ export function AntigravityAgyAccountRows({
   const locale = useIntlLocale()
   const signingIn = signIn?.ownFlow === true
   const signInAlert = signIn?.alert ? <ActionError message={signIn.alert} /> : null
-  // Until Orca reads agy's login it can't tell which account holds it, so nothing changed yet.
+  // Until 0tan reads agy's login it can't tell which account holds it, so nothing changed yet.
   const unread = state?.currentAccount?.unread === true
   const { currentExpiredAt, launchesUse, readings } = view
   // agy started with AGY_ADC_AUTH signs in with gcloud; the Google logins below wait unused.
@@ -132,7 +132,7 @@ export function AntigravityAgyAccountRows({
         }
         detail={
           <span className="min-w-0">
-            {/* Chats in Orca's own agy home (Gemini API key, Enterprise) launch without it. */}
+            {/* Chats in 0tan's own agy home (Gemini API key, Enterprise) launch without it. */}
             {state?.chatUsesAgy || state?.chatAgySignedOut
               ? t(
                   'accounts.antigravity.adcAuth',
@@ -350,7 +350,7 @@ export function AntigravityAgyAccountRows({
       </p>
     )
   } else if (showSetup && !signIn && !adc && state?.currentAccount) {
-    // Where Orca can't run agy's sign-in (a WSL distro), adding an account takes these steps.
+    // Where 0tan can't run agy's sign-in (a WSL distro), adding an account takes these steps.
     cards.push(
       <p
         key="add-help"

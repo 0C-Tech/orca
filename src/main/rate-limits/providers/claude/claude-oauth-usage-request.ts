@@ -98,7 +98,7 @@ function oauthRequestInit(
 }
 
 export type ClaudeUsageAccount = {
-  /** The account's Claude folder, whose settings.json proxy Claude uses over the one Orca launches it with. */
+  /** The account's Claude folder, whose settings.json proxy Claude uses over the one 0tan launches it with. */
   configDir: string
   networkProxySettings?: NetworkProxySettings
 }

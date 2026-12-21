@@ -10,7 +10,7 @@ import type { RuntimeClient } from '../runtime/client'
 import { quoteCliCommandArgument } from '../arguments/shell-command-quote'
 import { resolveInvokedCliCommand } from '../orchestration/recovery/runtime-compatibility'
 
-/** Which Orca answered: `local`, a saved environment, or a one-off pairing-code connection (id null). */
+/** Which 0tan answered: `local`, a saved environment, or a one-off pairing-code connection (id null). */
 export type WorkspaceEnvironment = { id: string | null; name: string | null }
 
 /** A copyable route to one workspace; `environment` is the exact `--environment` value. */
@@ -219,7 +219,7 @@ function unavailableAddressText(reason: AddressUnavailableReason): string {
     case 'unverifiable-row':
       return "unavailable (this row's host or identity can't be verified)"
     case 'duplicate-folder-id':
-      return 'unavailable (several folder workspaces share this id; remove one in the Orca app and add its folder again)'
+      return 'unavailable (several folder workspaces share this id; remove one in the 0tan app and add its folder again)'
   }
 }
 

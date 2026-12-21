@@ -121,7 +121,7 @@ const FILES_REPAIR_SQL =
   filesRepairSql('copilot_subagent_files_version', 'copilot') +
   // Droid transcripts indexed before user_only/llm_only messages were skipped.
   filesRepairSql('droid_visibility_files_version', 'droid') +
-  // Antigravity transcripts indexed before leading Orca context blocks were stripped.
+  // Antigravity transcripts indexed before leading 0tan context blocks were stripped.
   filesRepairSql('antigravity_orca_context_files_version', 'antigravity') +
   // Jcode transcripts indexed before injected <system-reminder> messages were skipped.
   filesRepairSql('jcode_system_reminder_files_version', 'jcode') +
@@ -130,13 +130,13 @@ const FILES_REPAIR_SQL =
     'cursor_metadata_title_files_version',
     `sessions.agent = 'cursor' AND sessions.title LIKE '<%'`
   ) +
-  // Orca journal FTS captures before the messageCount fix saved message_count = 0.
+  // 0tan journal FTS captures before the messageCount fix saved message_count = 0.
   sessionFilesRepairSql(
     'orca_journal_message_count_files_version',
     'sessions.message_count = 0',
     '*#orca-journal:*'
   ) +
-  // Orca journal rows indexed before /clear filtering kept pre-clear turns and empty cleared shells.
+  // 0tan journal rows indexed before /clear filtering kept pre-clear turns and empty cleared shells.
   sessionFilesRepairSql('orca_journal_context_clear_files_version', '1 = 1', '*#orca-journal:*') +
   // Codex titles that kept the context Codex puts before the typed request.
   sessionFilesRepairSql(

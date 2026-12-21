@@ -22,7 +22,7 @@ export type AcpStructuredSession = {
   cwd: string
   /** This chat's own inline visuals scratch folder on the agent's host, when visuals are enabled. */
   visualsScratchFolder?: string
-  /** Session modes this launch reports as Orca's permission modes. */
+  /** Session modes this launch reports as 0tan's permission modes. */
   permissionModes: Readonly<Partial<Record<AgentChatPermissionMode, string>>> | undefined
   /** The chat's permission choice this agent applies now; a pick moves it once applied. */
   permission: AgentChatPermissionChoice
@@ -37,7 +37,7 @@ export type AcpStructuredSession = {
   options: AcpStructuredOptions
   turns: AcpStructuredTurns
   closeRequested: boolean
-  /** Why Orca stopped this agent after its own failure (stream loss, a refused journal write). */
+  /** Why 0tan stopped this agent after its own failure (stream loss, a refused journal write). */
   failureClose: string | null
   /** Null while provider events can still reach the journal. */
   journalClosed: string | null

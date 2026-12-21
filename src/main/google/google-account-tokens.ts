@@ -1,4 +1,4 @@
-// Keeps each Google account's access token fresh on this host (Google's last an hour), with no Orca
+// Keeps each Google account's access token fresh on this host (Google's last an hour), with no 0tan
 // Cloud involvement, through the same host login refresh Linear uses. Google's refresh needs the
 // client secret, so each saved account keeps its own. A grant Google ended moves the account to
 // Reconnect instead of failing each call.
@@ -22,7 +22,7 @@ const GRANT_ENDED: Record<string, string> = {
   invalid_client: CLIENT_GONE,
   unauthorized_client: CLIENT_GONE,
   deleted_client: CLIENT_GONE,
-  admin_policy_enforced: "Your Google Workspace admin's policy blocked Orca's access.",
+  admin_policy_enforced: "Your Google Workspace admin's policy blocked 0tan's access.",
   org_internal: "This account isn't in the organization the Google client is limited to."
 }
 
@@ -97,7 +97,7 @@ export async function refreshGoogleAccount(
   const record = await readGoogleAccount(key)
   if (!record) {
     throw new GoogleAccountUnavailableError(
-      `${email} isn't connected on this computer. Connect it in Orca.`
+      `${email} isn't connected on this computer. Connect it in 0tan.`
     )
   }
   if (outcome === 'offline' && (!record.accessToken || record.expiresAt <= deps.now())) {
@@ -116,7 +116,7 @@ export async function googleAccessToken(
   const record = await refreshGoogleAccount(email, deps)
   if (record.status !== 'connected' || !record.accessToken) {
     throw new GoogleAccountUnavailableError(
-      `${record.reason ?? 'Google access ended.'} Reconnect ${record.email} in Orca.`
+      `${record.reason ?? 'Google access ended.'} Reconnect ${record.email} in 0tan.`
     )
   }
   return record.accessToken

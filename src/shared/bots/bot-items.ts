@@ -31,7 +31,7 @@ export const isOpenBotItemStatus = (status: BotItemStatus): boolean =>
   BOT_ITEM_OPEN_STATUSES.includes(status)
 
 /** Refused writes, by code: an item that isn't there, a closed item's fields, a field write from a bot
- *  that doesn't own it, a file a newer Orca changed, and a snooze from a view the bot has since changed. */
+ *  that doesn't own it, a file a newer 0tan changed, and a snooze from a view the bot has since changed. */
 export const BOT_ITEM_ERROR_CODES = [
   'not_found',
   'item_closed',

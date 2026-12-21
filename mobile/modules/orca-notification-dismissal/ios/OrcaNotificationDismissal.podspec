@@ -4,7 +4,7 @@ Pod::Spec.new do |s|
   s.summary = 'Native notification dismissal and sequence fencing'
   s.description = s.summary
   s.license = { :type => 'MIT' }
-  s.author = 'Orca'
+  s.author = '0tan'
   s.homepage = 'https://orca.dev'
   s.source = { :git => 'https://github.com/stablyai/orca.git' }
   s.platforms = { :ios => '16.4' }

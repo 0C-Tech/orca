@@ -1,6 +1,6 @@
 import type { SharedBotHostsState } from '../../shared/bots/shared-bot-hosts'
 
-/** The agents shared with this Orca account, and held messages sent again. */
+/** The agents shared with this 0tan account, and held messages sent again. */
 export type SharedBotHostsApi = {
   list: () => Promise<SharedBotHostsState>
   onChanged: (callback: (state: SharedBotHostsState) => void) => () => void

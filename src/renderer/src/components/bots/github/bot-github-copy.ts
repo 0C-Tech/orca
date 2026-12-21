@@ -25,12 +25,12 @@ export function botGitHubErrorMessage(code: string, hostName: string | null): st
     case 'already_linked':
       return translate(
         'bots.github.errors.alreadyLinked',
-        'This Orca account is linked to another GitHub user. Unlink it in Settings › Bots › GitHub first.'
+        'This 0tan account is linked to another GitHub user. Unlink it in Settings › Bots › GitHub first.'
       )
     case 'wrong_account':
       return translate(
         'bots.github.errors.wrongAccount',
-        'This sign-in was started from another Orca account. Sign in with GitHub again from this one.'
+        'This sign-in was started from another 0tan account. Sign in with GitHub again from this one.'
       )
     case 'rate_limited':
       return translate(
@@ -40,11 +40,11 @@ export function botGitHubErrorMessage(code: string, hostName: string | null): st
     case 'github_unavailable':
       return translate('bots.github.errors.unavailable', 'GitHub did not answer. Try again.')
     case 'signed_out':
-      return translate('bots.github.errors.signedOut', 'Sign in to Orca Cloud to connect GitHub.')
+      return translate('bots.github.errors.signedOut', 'Sign in to 0tan Cloud to connect GitHub.')
     case 'cloud_unreachable':
       return translate(
         'bots.github.errors.unreachable',
-        'Orca Cloud could not be reached. Check your connection and try again.'
+        '0tan Cloud could not be reached. Check your connection and try again.'
       )
     default:
       return translate('bots.errors.generic', 'Something went wrong. Try again.')
@@ -92,7 +92,7 @@ export function gitHubMention(bot: Pick<Bot, 'folder'>): string {
   return `${GITHUB_BOT_MENTION} ${bot.folder}`
 }
 
-/** What the install step says before Orca is installed on a repository. */
+/** What the install step says before 0tan is installed on a repository. */
 export function gitHubInstallMessage(step: {
   requested: boolean
   ipAllowListBlocked: boolean
@@ -103,19 +103,19 @@ export function gitHubInstallMessage(step: {
   return step.requested
     ? translate(
         'bots.github.connect.requested',
-        'An owner of the organization has been asked to approve the Orca app.'
+        'An owner of the organization has been asked to approve the 0tan app.'
       )
     : translate(
         'bots.github.connect.notInstalled',
-        'The Orca app is not on any of your repositories yet.'
+        'The 0tan app is not on any of your repositories yet.'
       )
 }
 
-/** Shown instead of "not installed" when GitHub refuses Orca due to an org IP allow list. */
+/** Shown instead of "not installed" when GitHub refuses 0tan due to an org IP allow list. */
 export function gitHubIpAllowListMessage(): string {
   return translate(
     'bots.github.connect.ipAllowList',
-    'Your organization\'s IP allow list blocks Orca. In your GitHub organization settings, under IP allow list, turn on "Enable IP allow list configuration for installed GitHub Apps".'
+    'Your organization\'s IP allow list blocks 0tan. In your GitHub organization settings, under IP allow list, turn on "Enable IP allow list configuration for installed GitHub Apps".'
   )
 }
 

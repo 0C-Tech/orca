@@ -1,8 +1,8 @@
-/** Edit only Orca's marker-delimited region in the user-owned YAML patch layer. */
+/** Edit only 0tan's marker-delimited region in the user-owned YAML patch layer. */
 
 import { DSH_HOOK_EXECUTOR_PACKAGE } from './dsh-hook-packages'
 
-const START_MARKER = '# >>> orca-managed-dsh-hooks (managed by Orca; do not edit) >>>'
+const START_MARKER = '# >>> orca-managed-dsh-hooks (managed by 0tan; do not edit) >>>'
 const END_MARKER = '# <<< orca-managed-dsh-hooks <<<'
 
 /** DSH targets patch rows by ID, so keep this stable. */

@@ -467,7 +467,7 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
     expect(h.postedReplies()).toEqual([])
   })
 
-  it('7. Home (bot-chat) even with persistedAdopted and Orca-started turns in a Slack chat never post', async () => {
+  it('7. Home (bot-chat) even with persistedAdopted and 0tan-started turns in a Slack chat never post', async () => {
     const home = await createRealHarness({ botKind: 'bot-chat' })
     await home.startBg('home')
     home.setLink({ adoptedTurn: { itemId: 'other-prompt-turn', at: NOW + 1_000 } })
@@ -475,12 +475,12 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
     expect(home.postedReplies()).toEqual([])
 
     const slack = await createRealHarness({ botKind: 'bot' })
-    await slack.startBg('local', { body: localOpenerBody('Local Orca background task') })
+    await slack.startBg('local', { body: localOpenerBody('Local 0tan background task') })
     await slack.wake('wake-local-2', 'bg_local', 'toolu_local', 'Private local result.')
     expect(slack.postedReplies()).toEqual([])
   })
 
-  it('8. local Orca steer into a follow-up turn suppresses posting to Slack (E5)', async () => {
+  it('8. local 0tan steer into a follow-up turn suppresses posting to Slack (E5)', async () => {
     const h = await createRealHarness()
     await h.startBg('steer')
 
@@ -489,7 +489,7 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
     const turn2ItemId = (await h.readTurnRow('wake-steer-2'))!.itemId
     h.admitUserMessage(
       'msg-local-steer',
-      localOpenerBody('Keep this private in Orca'),
+      localOpenerBody('Keep this private in 0tan'),
       NOW + 5_050,
       {
         kind: 'turn',
@@ -522,7 +522,7 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
     expect(h.postedReplies()).toEqual([])
   })
 
-  it('10. backgrounded worker-start stays in Orca (bot launcher and plain orca, live and restart) while echo mentioning worker-start and normal tasks post (B2)', async () => {
+  it('10. backgrounded worker-start stays in 0tan (bot launcher and plain orca, live and restart) while echo mentioning worker-start and normal tasks post (B2)', async () => {
     const h = await createRealHarness()
     const turn1ItemId = await h.startBg('ws', {
       tasks: [
@@ -612,7 +612,7 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
     expect(h.postedReplies()).toEqual([])
   })
 
-  it('11. task_updated(completed) followed 5ms later by task_notification posts for Bash, keeps worker-start in Orca, and stays untagged when busy', async () => {
+  it('11. task_updated(completed) followed 5ms later by task_notification posts for Bash, keeps worker-start in 0tan, and stays untagged when busy', async () => {
     const h = await createRealHarness()
     const turn1ItemId = await h.startBg('updated', {
       tasks: [
@@ -683,7 +683,7 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
     expect(h.postedReplies()).toEqual(posted('Finished after long chat gap.'))
   })
 
-  it('13. mirrored Orca-started follow-up posts while mirroring is on, stops when mirroring is turned off, and Slack-started follow-up still posts with mirroring off', async () => {
+  it('13. mirrored 0tan-started follow-up posts while mirroring is on, stops when mirroring is turned off, and Slack-started follow-up still posts with mirroring off', async () => {
     const h = await createRealHarness()
     const openerId = agentJournalSubmissionKey('msg-mirror')
     h.setLink({
@@ -692,7 +692,7 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
       mirrorPosts: { [openerId]: { state: 'posted', at: NOW } }
     })
     await h.startBg('mirror', {
-      body: localOpenerBody('Mirrored prompt from Orca'),
+      body: localOpenerBody('Mirrored prompt from 0tan'),
       tasks: [
         { toolUseId: 'toolu_m_on', taskId: 'bg_m_on', command: 'pnpm test' },
         { toolUseId: 'toolu_m_off', taskId: 'bg_m_off', command: 'pnpm test' },
@@ -709,14 +709,14 @@ describe('Claude background task follow-up routing (PR 1: shared provenance + Sl
       wakeUuid: 'wake-m-mid',
       taskId: 'bg_m_mid',
       toolUseId: 'toolu_m_mid',
-      text: 'Must stay in Orca after mid-turn mirror off.',
+      text: 'Must stay in 0tan after mid-turn mirror off.',
       at: NOW + 5_000,
       beforeFinish: () => h.onNextWorkersRead(() => h.setLink({ mirror: false }))
     })
     expect(h.postedReplies()).toEqual([])
 
-    // Mirroring already off ("Only in Orca"): follow-up must stay in Orca despite historical mirrorPosts.
-    await h.wake('wake-m-off', 'bg_m_off', 'toolu_m_off', 'Must stay in Orca.', NOW + 6_000)
+    // Mirroring already off ("Only in 0tan"): follow-up must stay in 0tan despite historical mirrorPosts.
+    await h.wake('wake-m-off', 'bg_m_off', 'toolu_m_off', 'Must stay in 0tan.', NOW + 6_000)
     expect(h.postedReplies()).toEqual([])
 
     // A background task opened by a Slack message still replies to Slack even with mirroring off.

@@ -53,7 +53,7 @@ export function useMobileStructuredPromptResponses(args: {
     composer
   } = args
 
-  // Only a newer Orca on this chat's computer takes an answer this long.
+  // Only a newer 0tan on this chat's computer takes an answer this long.
   const hostUpdateLine = useHostUpdateToast().message
   const respondPermission = useCallback(
     async (optionId: string, words?: string): Promise<boolean> => {

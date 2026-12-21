@@ -226,7 +226,7 @@ mod ffi {
 
     /// Process queries through ntdll's NtQueryInformationProcess, resolved at run time as its
     /// documentation advises: a static import that failed to bind would stop the loader before
-    /// the hook could answer its agent, even outside Orca.
+    /// the hook could answer its agent, even outside 0tan.
     pub struct Query(NtQueryInformationProcess);
 
     impl Query {

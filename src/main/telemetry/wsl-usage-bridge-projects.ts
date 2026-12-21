@@ -36,7 +36,7 @@ export function wslUsageBridgeMoveState(
   record: WslMoveOrchestratorRecord | undefined
 ): WslUsageBridgeMoveState {
   const state = record?.state
-  // The prompt answer outlives later states (#60251); a lost-record hold is Orca's guess, not one.
+  // The prompt answer outlives later states (#60251); a lost-record hold is 0tan's guess, not one.
   const answer =
     record && !(state?.kind === 'parked' && state.stateLost)
       ? wslMoveOrchestratorAnswerOf(record)
@@ -59,7 +59,7 @@ export function wslUsageBridgeMoveState(
     case 'distro-replaced':
       return 'failed'
     case 'parked':
-      // A hold Orca set after losing a record is its guess, not the user's decline.
+      // A hold 0tan set after losing a record is its guess, not the user's decline.
       return state.stateLost ? 'parked' : PARKED_AS[state.reason]
   }
 }

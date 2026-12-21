@@ -176,7 +176,7 @@ it.each(['v1', 'v2'] as const)(
 
     const [liveRow, storedRow] = await openHoverRows(container, 2)
     expect(hrefsIn(liveRow)).toContain(bitbucketUrl)
-    // Bitbucket rows have no Open in Orca, so without Unlink the live row has no menu at all.
+    // Bitbucket rows have no Open in 0tan, so without Unlink the live row has no menu at all.
     expect(within(liveRow).queryByRole('button', { name: 'More PR actions' })).toBeNull()
     // The stored link keeps its own removal.
     expect(await findUnlinkItem(storedRow)).toBeTruthy()

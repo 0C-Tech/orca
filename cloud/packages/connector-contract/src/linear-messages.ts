@@ -19,10 +19,10 @@ export const ConnectorLinearLinkPreviewSchema = z.object({
   urlKey: z.string().optional()
 })
 
-// The Linear workspaces the account's user is linked in, whether Orca is installed there, and the
+// The Linear workspaces the account's user is linked in, whether 0tan is installed there, and the
 // bot their requests go to when they name none (one of the account's own; null for none).
 export const ConnectorLinearStateSchema = z.object({
-  // Where a workspace admin installs Orca.
+  // Where a workspace admin installs 0tan.
   installUrl: z.string().url(),
   workspaces: z.array(
     z.object({

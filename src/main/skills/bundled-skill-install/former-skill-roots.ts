@@ -17,7 +17,7 @@ import {
   type BundledSkillTargetRoot
 } from './bundled-skill-targets'
 
-/** Roots Orca once installed into for agents that also read .agents/skills at the same level. */
+/** Roots 0tan once installed into for agents that also read .agents/skills at the same level. */
 const FORMER_SKILL_ROOTS: Record<
   BundledSkillTargetRequest['destination']['scope'],
   readonly (readonly string[])[]
@@ -39,7 +39,7 @@ export function formerSkillRootPaths(
     : []
 }
 
-/** Orca only made a plain folder here; a linked one, or one a target links to, is another root. */
+/** 0tan only made a plain folder here; a linked one, or one a target links to, is another root. */
 async function plainFormerRootRealPath(
   input: BundledSkillPlanInput,
   roots: readonly BundledSkillTargetRoot[],
@@ -77,7 +77,7 @@ async function linkedFromTarget(
   return false
 }
 
-/** Orca's copies or links under any of the skill's names, retired once the shared copy is in place. */
+/** 0tan's copies or links under any of the skill's names, retired once the shared copy is in place. */
 export async function planFormerRootPlacements(
   context: {
     input: BundledSkillPlanInput

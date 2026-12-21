@@ -20,7 +20,7 @@ import type { Bot } from '../../shared/bot-types'
 import { isRootTurnRecord, isRootUserMessage, turnMessages } from './bot-turn-messages'
 import { readTurnWindow } from './bot-turn-window'
 
-/** The conversation a request came in, as Orca Cloud names it. */
+/** The conversation a request came in, as 0tan Cloud names it. */
 export type BotRequestConversation = {
   source: ConnectorSource
   externalId: string
@@ -47,7 +47,7 @@ export type BotActingTurn = {
   /** The turn record that was newest when this was read: the turn running a send, never a later one. */
   turnItemId?: string
   askers: BotRequestAsker[]
-  /** Who asked this turn: its stamped people, or the owner for a message typed in Orca. Labels and
+  /** Who asked this turn: its stamped people, or the owner for a message typed in 0tan. Labels and
    *  answer routes read this; every check reads askers. */
   askedBy: BotRequestAsker[]
   /** The text of the person's message, for the record. */
@@ -61,7 +61,7 @@ export type BotActingTurn = {
   /** The owner typed every message this turn took at the host's own window: it acts for the owner,
    *  whomever its conversation acts for. */
   typedByOwner?: true
-  /** A paired device Orca can't place as the owner typed a message this turn took: it never acts
+  /** A paired device 0tan can't place as the owner typed a message this turn took: it never acts
    *  for the owner, though its conversation does (Home Chat, a chat the owner started). */
   typedByAnother?: true
   /** An automation's run opened it: it acts for the owner, whomever its conversation acts for. */
@@ -79,11 +79,11 @@ export type BotActingTurn = {
 }
 
 export type BotActingTurnLookups = {
-  /** Whether a message is a bot request Orca admitted. */
+  /** Whether a message is a bot request 0tan admitted. */
   isBotRequest: (messageId: string) => boolean
-  /** Whom an admitted bot request acts for, from Orca's record of it; null when unreadable. */
+  /** Whom an admitted bot request acts for, from 0tan's record of it; null when unreadable. */
   botRequestActsFor: (messageId: string) => BotRequestActsFor | null
-  /** Whom the conversation acts for, as Orca recorded it when the conversation started. */
+  /** Whom the conversation acts for, as 0tan recorded it when the conversation started. */
   conversationActsFor: readonly BotRequestAsker[]
   /** The thread, issue or pull request an automation run's event happened on: the run the prompt
    *  records, when it records one. */
@@ -96,7 +96,7 @@ export type BotActingTurnLookups = {
   bot?: Pick<Bot, 'shares'> | null
 }
 
-/** The people Orca recorded on a bot request: whom the chain acts for, who asked at its start, and
+/** The people 0tan recorded on a bot request: whom the chain acts for, who asked at its start, and
  *  the event that started the chain when one did. */
 export type BotRequestActsFor = {
   askers: BotRequestAsker[]
@@ -178,7 +178,7 @@ export function readBotActingTurnWithin(
 }
 
 /** Whether the turn acts for the owner: the owner typed it at the host's window, or everyone it acts
- *  for is the owner and no paired device Orca can't place as the owner typed in it. Every Slack
+ *  for is the owner and no paired device 0tan can't place as the owner typed in it. Every Slack
  *  action's turnFor and the "asked by" line on owner writes read this. */
 export function turnActsForOwner(
   turn: Pick<BotActingTurn, 'askers' | 'typedByOwner' | 'typedByAnother'>

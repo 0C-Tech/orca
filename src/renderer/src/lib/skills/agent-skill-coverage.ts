@@ -20,7 +20,7 @@ export function agentReadsSkill(
 ): boolean {
   const owner = optionCatalogAgent(agent)
   const profile = getNativeChatAgentProfile(owner)
-  // Only agents Orca can install to own-folder roots should fail shared-root coverage checks.
+  // Only agents 0tan can install to own-folder roots should fail shared-root coverage checks.
   const reader =
     profile && (!profile.skipsSharedSkillFolders || isSkillInstallProviderId(owner))
       ? profile
@@ -36,7 +36,7 @@ export function agentReadsSkill(
   )
 }
 
-/** The provider whose folders an install for `agent` targets; undefined when Orca installs none for it. */
+/** The provider whose folders an install for `agent` targets; undefined when 0tan installs none for it. */
 export function skillInstallProviderForAgent(agent: TuiAgent): SkillInstallProviderId | undefined {
   const owner = optionCatalogAgent(agent)
   return isSkillInstallProviderId(owner) ? owner : undefined

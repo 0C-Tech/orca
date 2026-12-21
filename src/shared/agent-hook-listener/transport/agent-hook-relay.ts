@@ -54,20 +54,20 @@ export function isAgentHookSource(value: unknown): value is AgentHookSource {
 /** Remote transport location; excluded from dev/prod mismatch checks. */
 export const REMOTE_AGENT_HOOK_ENV = 'remote' as const
 
-/** Wire envelope for a single hook event flowing relay → Orca. */
+/** Wire envelope for a single hook event flowing relay → 0tan. */
 export type AgentHookRelayEnvelope = {
   source: AgentHookSource
   paneKey: string
   agentPresence?: AgentProcessPresence
   /** The agent's end hook named a user's quit; older relays omit it, leaving the command mark. */
   endedByUser?: true
-  /** Ephemeral Orca launch identity stamped into the PTY env for this process. */
+  /** Ephemeral 0tan launch identity stamped into the PTY env for this process. */
   launchToken?: string
   /** Optional support proof and exact host turn fence for explicit interrupt reconciliation. */
   hostTurnRevision?: string
   tabId?: string
   worktreeId?: string
-  /** Always `null` on the wire — relay does not know Orca's local connectionId. */
+  /** Always `null` on the wire — relay does not know 0tan's local connectionId. */
   connectionId: null
   /** Distinguish same-prompt retries from cached-prompt tool events. */
   hasExplicitPrompt?: boolean
@@ -99,7 +99,7 @@ export type AgentHookRelayEnvelope = {
   providerSessionOnly?: boolean
   /** The relay had no row for this Pi change, so the payload's turn fields are placeholders. */
   restatesClientRow?: true
-  /** True when the relay is replaying its cache after Orca reconnects. */
+  /** True when the relay is replaying its cache after 0tan reconnects. */
   isReplay?: boolean
   /** The relay's turn-end stamp (see AgentHookEventPayload.turnEndedAt); older relays omit it. */
   turnEndedAt?: number

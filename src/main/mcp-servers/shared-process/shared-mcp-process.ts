@@ -1,4 +1,4 @@
-// One command server Orca runs once on the host for every agent session that uses it. Orca is the
+// One command server 0tan runs once on the host for every agent session that uses it. 0tan is the
 // child's only MCP client; each agent's MCP session over the relay gets its own server end that
 // answers initialize from the child's own and passes every other request and notification through.
 import type { IncomingMessage, ServerResponse } from 'node:http'
@@ -60,7 +60,7 @@ export class SharedMcpProcess {
   /** Settles once the child answered initialize; rejects when it couldn't start. */
   readonly ready: Promise<void>
   private readonly client = new McpPeer()
-  /** The child's answer to Orca's initialize, which every agent session is introduced with. */
+  /** The child's answer to 0tan's initialize, which every agent session is introduced with. */
   private child: InitializeResult | null = null
   private readonly sessions = new Map<string, AgentSession>()
   private readonly subscriptions = new SharedMcpResourceSubscriptions((id) => this.sessions.has(id))
@@ -165,7 +165,7 @@ export class SharedMcpProcess {
   private startFailure: { error: unknown } | null = null
   private stopRequested = false
 
-  /** Ends every agent's session and the child; `now` kills it at once (Orca is quitting). */
+  /** Ends every agent's session and the child; `now` kills it at once (0tan is quitting). */
   stop(now = false, requested = true): void {
     if (this.stopped) {
       if (now && this.process) {
@@ -211,7 +211,7 @@ export class SharedMcpProcess {
         console.warn(`[mcp-servers] ${this.name}'s shared process failed to start`, error)
       })
       child.once('exit', (code, signal) => {
-        // Its stdout ending usually stops it just before this; that wasn't Orca's request.
+        // Its stdout ending usually stops it just before this; that wasn't 0tan's request.
         if (!this.stopRequested) {
           const reason = `${this.name}'s shared process exited (${signal ?? code})`
           console.warn(`[mcp-servers] ${reason}`)
@@ -288,7 +288,7 @@ export class SharedMcpProcess {
     return reply.finally(() => signal.removeEventListener('abort', cancelled))
   }
 
-  /** An agent's request, sent on to the child as Orca's own; its progress and cancel go along. */
+  /** An agent's request, sent on to the child as 0tan's own; its progress and cancel go along. */
   private send(
     { method, params }: JSONRPCRequest,
     extra: RequestHandlerExtra<Request, Notification>,

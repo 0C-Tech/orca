@@ -337,7 +337,7 @@ jobs:
             extraMetadata: {
               ...(base.extraMetadata || {}),
               orcaE2eTestBuild: true,
-              description: `Orca Windows Signing E2E Test Build (${ver})`,
+              description: `0tan Windows Signing E2E Test Build (${ver})`,
             },
             win: {
               ...(base.win || {}),
@@ -345,7 +345,7 @@ jobs:
             },
             nsis: {
               ...(base.nsis || {}),
-              uninstallDisplayName: `Orca E2E Test ${ver}`,
+              uninstallDisplayName: `0tan E2E Test ${ver}`,
             },
           };
           '@
@@ -355,8 +355,8 @@ jobs:
 
           pnpm exec electron-builder --config $ebConfig --win --publish never
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if (-not (Test-Path 'dist/win-unpacked/Orca.exe')) {
-            throw 'electron-builder --win did not produce dist/win-unpacked/Orca.exe'
+          if (-not (Test-Path 'dist/win-unpacked/0tan.exe')) {
+            throw 'electron-builder --win did not produce dist/win-unpacked/0tan.exe'
           }
           if (-not (Test-Path -LiteralPath $env:ORCA_WIN_UNINSTALLER_EXPORT_PATH)) {
             throw "The sign hook did not export the NSIS uninstaller to $env:ORCA_WIN_UNINSTALLER_EXPORT_PATH"
@@ -400,8 +400,8 @@ jobs:
               $list.Add($relative)
             }
 
-          if (-not ($list -contains 'Orca.exe')) {
-            throw 'Orca.exe was not staged for signing; unpacked layout changed?'
+          if (-not ($list -contains '0tan.exe')) {
+            throw '0tan.exe was not staged for signing; unpacked layout changed?'
           }
           if (-not ($list | Where-Object { $_ -like '*conpty_console_list.node' })) {
             throw 'node-pty conpty_console_list.node was not staged; this is the file from issue #7785.'
@@ -925,9 +925,9 @@ jobs:
           if (unpackedPkg.version !== builtVersion) {
             throw new Error(`Downloaded unpacked package.json version '${unpackedPkg.version}' !== '${builtVersion}'`);
           }
-          const orcaPeMachine = readPeMachine(path.join(winUnpacked, 'Orca.exe'));
+          const orcaPeMachine = readPeMachine(path.join(winUnpacked, '0tan.exe'));
           if (orcaPeMachine !== 0x8664) {
-            throw new Error(`Downloaded Orca.exe PE machine 0x${orcaPeMachine.toString(16)} !== 0x8664 (x64)`);
+            throw new Error(`Downloaded 0tan.exe PE machine 0x${orcaPeMachine.toString(16)} !== 0x8664 (x64)`);
           }
 
           const appUpdate = parseYaml(fs.readFileSync(path.join(winUnpacked, 'resources', 'app-update.yml'), 'utf8'));
@@ -1005,7 +1005,7 @@ jobs:
           if (innerHashes.size !== expectedInnerSet.size) {
             throw new Error(`Unexpected extra files in inner artifact (inner=${innerHashes.size}, expected=${expectedInnerSet.size})`);
           }
-          for (const req of ['Orca.exe', 'resources/bin/orca.exe', 'resources/bin/orca-agent-hook.exe', 'resources/bin/orca-terminal-host.exe']) {
+          for (const req of ['0tan.exe', 'resources/bin/orca.exe', 'resources/bin/orca-agent-hook.exe', 'resources/bin/orca-terminal-host.exe']) {
             if (!expectedInnerSet.has(req)) throw new Error(`Canonical PE missing from inner inventory: ${req}`);
           }
           if (![...expectedInnerSet].some((p) => p.endsWith('conpty_console_list.node'))) {
@@ -1239,7 +1239,7 @@ jobs:
           } else {
             'unknown'
           }
-          $message = "Orca Windows (x64 rehearsal) ``$($env:TAG)`` inner-binaries signing request (1 of 2) is ready for SignPath approval.`nSource: $commitLink$prText · cut by $cutBy`n<$requestUrl|Open SignPath signing request>`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
+          $message = "0tan Windows (x64 rehearsal) ``$($env:TAG)`` inner-binaries signing request (1 of 2) is ready for SignPath approval.`nSource: $commitLink$prText · cut by $cutBy`n<$requestUrl|Open SignPath signing request>`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
           $payload = @{
             text = $message
             blocks = @(
@@ -1416,7 +1416,7 @@ jobs:
             extraMetadata: {
               ...(base.extraMetadata || {}),
               orcaE2eTestBuild: true,
-              description: `Orca Windows Signing E2E Test Build (${ver})`,
+              description: `0tan Windows Signing E2E Test Build (${ver})`,
             },
             win: {
               ...(base.win || {}),
@@ -1424,7 +1424,7 @@ jobs:
             },
             nsis: {
               ...(base.nsis || {}),
-              uninstallDisplayName: `Orca E2E Test ${ver}`,
+              uninstallDisplayName: `0tan E2E Test ${ver}`,
             },
           };
           '@
@@ -1501,7 +1501,7 @@ jobs:
             const builtVersion = process.env.BUILT_VERSION;
             const expectedProtocol = Number(process.env.EXPECTED_PROTOCOL);
 
-            // Verify PE machine on rebuilt installer (NSIS stub) and extracted Orca.exe (x64 0x8664).
+            // Verify PE machine on rebuilt installer (NSIS stub) and extracted 0tan.exe (x64 0x8664).
             const readPeMachine = (p) => {
               const fd = fs.openSync(p, "r");
               try {
@@ -1521,9 +1521,9 @@ jobs:
             if (installerMachine !== 0x8664 && installerMachine !== 0x014c) {
               throw new Error(`Unexpected NSIS installer PE machine 0x${installerMachine.toString(16)}`);
             }
-            const orcaMachine = readPeMachine(path.join(extractDir, "Orca.exe"));
+            const orcaMachine = readPeMachine(path.join(extractDir, "0tan.exe"));
             if (orcaMachine !== 0x8664) {
-              throw new Error(`Pre-submit extracted Orca.exe PE machine 0x${orcaMachine.toString(16)} !== 0x8664 (x64)`);
+              throw new Error(`Pre-submit extracted 0tan.exe PE machine 0x${orcaMachine.toString(16)} !== 0x8664 (x64)`);
             }
 
             // Verify rebuilt dist/latest.yml matches rebuilt installer bytes and protocol.
@@ -1597,7 +1597,7 @@ jobs:
           $isStandIn = $env:SIGNING_POLICY -eq 'dry-run-standin'
           $requireValid = $env:SIGNING_POLICY -eq 'release-signing'
           $targets = @(Get-Content 'inner-signing-list.txt')
-          foreach ($req in @('Orca.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe')) {
+          foreach ($req in @('0tan.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe')) {
             if ($targets -notcontains $req) { $targets += $req }
           }
           foreach ($rel in $targets) {
@@ -1679,7 +1679,7 @@ jobs:
           } else {
             'unknown'
           }
-          $message = "Orca Windows rehearsal ``$($env:TAG)`` installer signing request (x64, 2 of 2) is ready for SignPath approval.`nSource: $commitLink$prText · cut by $cutBy`n<$requestUrl|Open x64 installer SignPath request>`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
+          $message = "0tan Windows rehearsal ``$($env:TAG)`` installer signing request (x64, 2 of 2) is ready for SignPath approval.`nSource: $commitLink$prText · cut by $cutBy`n<$requestUrl|Open x64 installer SignPath request>`n<$($env:GITHUB_RUN_URL)|Open GitHub Actions run>"
           $payload = @{
             text = $message
             blocks = @(
@@ -1947,7 +1947,7 @@ jobs:
             if ($null -ne $installedUninstaller -and $null -ne $expectedDigest) {
               $shippedDigest = (Get-FileHash -LiteralPath $installedUninstaller.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
               if ($shippedDigest -eq $expectedDigest) {
-                Test-Signature "shipped: Uninstall Orca.exe (via 7-Zip NSIS)" $installedUninstaller.FullName
+                Test-Signature "shipped: Uninstall 0tan.exe (via 7-Zip NSIS)" $installedUninstaller.FullName
               } else {
                 Write-Host "7-Zip NSIS output digest differed ($shippedDigest vs $expectedDigest); deferring ground-truth install check to secretless verify-installed-uninstaller job."
               }
@@ -1955,7 +1955,7 @@ jobs:
           }
 
           $targets = @(Get-Content 'inner-signing-list.txt')
-          foreach ($requiredTarget in @('Orca.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe')) {
+          foreach ($requiredTarget in @('0tan.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe')) {
             if ($targets -notcontains $requiredTarget) { $targets += $requiredTarget }
           }
           foreach ($relative in $targets) {
@@ -2085,7 +2085,7 @@ jobs:
           overwrite: false
 
   # Secretless post-signing verification: silently installs the signed installer on a clean runner
-  # with zero credentials to verify the installed Uninstall Orca.exe digest and signature.
+  # with zero credentials to verify the installed Uninstall 0tan.exe digest and signature.
   verify-installed-uninstaller:
     needs:
       - quota-gate
@@ -2123,7 +2123,7 @@ jobs:
             throw 'Silent install timed out after 5 minutes.'
           }
           for ($i = 0; $i -lt 20; $i++) {
-            $running = @(Get-Process -Name 'Orca' -ErrorAction SilentlyContinue)
+            $running = @(Get-Process -Name '0tan' -ErrorAction SilentlyContinue)
             if ($running.Count -gt 0) {
               $running | Stop-Process -Force -ErrorAction SilentlyContinue
               break
@@ -2133,10 +2133,10 @@ jobs:
           Get-Process -Name 'orca-terminal-daemon' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
           $installedUninstaller = Get-ChildItem -Path "$env:LOCALAPPDATA\Programs" -Recurse -File -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue |
-            Where-Object { $_.FullName -like '*Orca*' } |
+            Where-Object { $_.FullName -like '*0tan*' } |
             Select-Object -First 1
           if ($null -eq $installedUninstaller) {
-            throw 'Installed Uninstall Orca.exe not found after silent install.'
+            throw 'Installed Uninstall 0tan.exe not found after silent install.'
           }
           if ($null -ne $expectedDigest) {
             $actualDigest = (Get-FileHash -LiteralPath $installedUninstaller.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -2192,7 +2192,7 @@ jobs:
           fi
           PAYLOAD="$(node -e '
             const lines = [
-              `Orca Windows signing rehearsal \`${process.env.TAG}\` failed (sign-and-verify=${process.env.SIGN_RESULT}, verify-installed-uninstaller=${process.env.VERIFY_RESULT}).`,
+              `0tan Windows signing rehearsal \`${process.env.TAG}\` failed (sign-and-verify=${process.env.SIGN_RESULT}, verify-installed-uninstaller=${process.env.VERIFY_RESULT}).`,
               `<${process.env.GITHUB_RUN_URL}|Open failed GitHub Actions run>`,
             ];
             if (process.env.INNER_REQUEST_ID) {

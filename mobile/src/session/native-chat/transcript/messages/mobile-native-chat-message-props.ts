@@ -35,7 +35,7 @@ export type MobileNativeChatMessageProps = {
   reasoningExpanded?: boolean
   onToggleReasoning?: (key: string) => void
   unsentNotice?: string
-  /** The unsent notice is one only a newer Orca on the chat's computer fixes: its Update shows. */
+  /** The unsent notice is one only a newer 0tan on the chat's computer fixes: its Update shows. */
   unsentHostUpdate?: boolean
   receipt?: NativeChatResolvedPrompt
   awaiting?: boolean

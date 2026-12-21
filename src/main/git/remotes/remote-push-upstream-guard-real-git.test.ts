@@ -60,7 +60,7 @@ describe('Push target guard for branches tracking upstream/base remotes (real Gi
       }
     }
     cfg({
-      'user.name': 'Orca Test',
+      'user.name': '0tan Test',
       'user.email': 'orca@example.test',
       'commit.gpgSign': 'false',
       'core.hooksPath': '.git/no-hooks'

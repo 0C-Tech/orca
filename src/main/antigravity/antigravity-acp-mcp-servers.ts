@@ -1,4 +1,4 @@
-// Scopes Orca-delivered Antigravity ACP MCP servers to unique names per bot/config so concurrent
+// Scopes 0tan-delivered Antigravity ACP MCP servers to unique names per bot/config so concurrent
 // sessions on the shared `agy acp` process never collide on un-suffixed global names, and wraps
 // direct stdio servers behind `orca mcp stdio-bridge` so Windows `.cmd` and Unix launchers stay safe.
 import { createHash } from 'node:crypto'

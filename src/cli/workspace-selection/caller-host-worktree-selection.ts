@@ -21,7 +21,7 @@ function isFolderRow(row: CatalogRow): boolean {
   return parseWorkspaceKey(row.id)?.type === 'folder'
 }
 
-/** The workspace this Orca terminal belongs to: a repo-backed id or a folder key. */
+/** The workspace this 0tan terminal belongs to: a repo-backed id or a folder key. */
 export function getCallerWorkspaceIds(
   env: Readonly<Record<string, string | undefined>> = process.env
 ): string[] {
@@ -167,7 +167,7 @@ export function selectEnclosingWorktreeSelectionOnHost(
           : '--worktree'
     throw new RuntimeClientError(
       'selector_ambiguous',
-      `${action}More than one Orca workspace matched the current directory. Choose an exact ${purpose === 'parent' ? 'parent workspace' : 'workspace'}.`,
+      `${action}More than one 0tan workspace matched the current directory. Choose an exact ${purpose === 'parent' ? 'parent workspace' : 'workspace'}.`,
       {
         workspaces: owners.map((row, index) => ({
           kind: isFolderRow(row) ? 'folder workspace' : 'worktree',
@@ -181,7 +181,7 @@ export function selectEnclosingWorktreeSelectionOnHost(
           purpose === 'orchestration-caller'
             ? [
                 'This command needs your own caller identity; selecting a target workspace cannot supply it.',
-                'Run the command in your own live Orca terminal with ORCA_TERMINAL_HANDLE preserved.'
+                'Run the command in your own live 0tan terminal with ORCA_TERMINAL_HANDLE preserved.'
               ]
             : [
                 'Inspect a chosen workspace with `orca worktree show --worktree <selector> --json`.',
@@ -230,7 +230,7 @@ export function selectEnclosingRepoOnHost(
       .sort((left, right) => JSON.stringify(left).localeCompare(JSON.stringify(right)))
     throw new RuntimeClientError(
       'selector_ambiguous',
-      `More than one Orca project contains the current directory: ${currentPath}. Choose the project with --repo or --project.`,
+      `More than one 0tan project contains the current directory: ${currentPath}. Choose the project with --repo or --project.`,
       {
         projects,
         nextSteps: [
@@ -281,7 +281,7 @@ export function selectWorktreeIdOnHost(
   return match ? worktreeSelections([match], catalog)[0]!.selector : undefined
 }
 
-/** The workspace this Orca terminal names; native folders and the floating terminal have no catalog row. */
+/** The workspace this 0tan terminal names; native folders and the floating terminal have no catalog row. */
 export function selectCallerTerminalWorkspace(
   catalog: readonly CatalogRow[],
   hostId: ExecutionHostId
@@ -296,7 +296,7 @@ export function selectCallerTerminalWorkspace(
     if (!scoped) {
       throw new RuntimeClientError(
         'selector_not_found',
-        `This terminal's workspace ${worktreeId} is not listed by Orca on this host. Run the command from a workspace directory or pass --worktree <selector> (or all) where the command accepts it.`
+        `This terminal's workspace ${worktreeId} is not listed by 0tan on this host. Run the command from a workspace directory or pass --worktree <selector> (or all) where the command accepts it.`
       )
     }
     return scoped

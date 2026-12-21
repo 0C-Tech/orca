@@ -28,7 +28,7 @@ import { replySubject } from '../../../../../../shared/orchestration/mailbox/rep
 
 const NOTHING_SENT = { effectsApplied: false } as const
 
-/** A reply to mail that came from another Orca goes back over that mail's conversation. */
+/** A reply to mail that came from another 0tan goes back over that mail's conversation. */
 export async function replyOverPeerMail(args: {
   runtime: OrcaRuntimeService
   original: MessageRow
@@ -44,7 +44,7 @@ export async function replyOverPeerMail(args: {
   if (!conversation) {
     throw new OrchestrationError(
       'request_mismatch',
-      `The conversation ${original.id} came on is gone from this Orca. No reply was sent.`,
+      `The conversation ${original.id} came on is gone from this 0tan. No reply was sent.`,
       NOTHING_SENT
     )
   }

@@ -83,7 +83,7 @@ async function homeSources(
     }
     const root = await ownPath(home, ...folder.split('/'))
     if (root === null || root === 'linked') {
-      // Orca links agent folders directly to skills/; pass through only skills not gathered there.
+      // 0tan links agent folders directly to skills/; pass through only skills not gathered there.
       if (
         folder !== BOT_OWN_SKILLS_FOLDER &&
         (await realpath(join(home.path, ...folder.split('/'))).catch(() => null)) === ownSkillsDir

@@ -25,7 +25,7 @@ async function bootDesktopBunAotRuntime(): Promise<void> {
     const childName = process.argv[3] ?? ''
     const remainingArgs = process.argv.slice(4)
     if (!isOrcaInternalChildName(childName)) {
-      process.stderr.write(`Unknown internal Orca child target: ${childName}\n`)
+      process.stderr.write(`Unknown internal 0tan child target: ${childName}\n`)
       process.exit(1)
     }
     if (childName === 'cli') {

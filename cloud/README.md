@@ -1,12 +1,12 @@
-# Orca Relay
+# 0tan Relay
 
-The relay that connects the Orca mobile app to a desktop host. Phones and
+The relay that connects the 0tan mobile app to a desktop host. Phones and
 desktops never talk to each other directly: each opens an outbound WebSocket
 to a relay cell, the relay pairs the two sessions, and it splices frames
 between them. A director assigns hosts to cells and coordinates migrations;
 cells carry the user connections.
 
-This directory is an independent pnpm workspace inside the Orca monorepo. Run
+This directory is an independent pnpm workspace inside the 0tan monorepo. Run
 its commands from `cloud/`, not the repository root. The source is covered by
 the repository's root [MIT license](../LICENSE).
 
@@ -28,15 +28,15 @@ the validation required before rolling out the updated images and host pins.
 - `apps/push` and `packages/push-contract`: the mobile push gateway that holds
   the APNs key and sends to phones through APNs and FCM, and its wire contract.
   Deployment and operations are owned by the private `stablyai/orca-cloud` repository.
-- `packages/connector-contract`: the wire contract between Orca and the
+- `packages/connector-contract`: the wire contract between 0tan and the
   connector service, which receives Slack, Linear and GitHub events for signed-in
-  Orcas. The hosted service is run by Orca and is not in this repository; Orca
+  Orcas. The hosted service is run by 0tan and is not in this repository; 0tan
   talks to it only through this contract.
 
 ## Mobile push gateway
 
 `apps/push` is a separate Cloud Run service from the relay. Phones never hold an
-Orca credential for it: the desktop host authenticates with the same X25519
+0tan credential for it: the desktop host authenticates with the same X25519
 key it uses for the relay, answering an encrypted challenge to mint a 24 hour
 session, then registers each paired phone's native push token and asks the
 gateway to push. The gateway queues each event as its own notification,

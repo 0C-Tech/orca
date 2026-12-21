@@ -153,7 +153,7 @@ export function BunAotRuntimeExperimentalSetting({
             <p className="text-xs text-muted-foreground">
               {t(
                 'settings.experimental.bunAotRuntime.copy',
-                'Downloads a compiled Bun AOT helper runtime on demand (~88 MB) and runs Orca background helpers natively to reduce RAM usage and startup latency. Requires a restart; turn off anytime to revert to the standard Electron runtime.'
+                'Downloads a compiled Bun AOT helper runtime on demand (~88 MB) and runs 0tan background helpers natively to reduce RAM usage and startup latency. Requires a restart; turn off anytime to revert to the standard Electron runtime.'
               )}
             </p>
             {status?.activeInSession ? (
@@ -178,7 +178,7 @@ export function BunAotRuntimeExperimentalSetting({
             <p className="text-xs text-status-warning-text">
               {t(
                 'settings.experimental.bunAotRuntime.restartBanner',
-                'Restart Orca to apply the runtime change.'
+                'Restart 0tan to apply the runtime change.'
               )}
             </p>
             <Button
@@ -238,12 +238,12 @@ export function BunAotRuntimeExperimentalSetting({
               {dialogMode === 'disable'
                 ? t(
                     'settings.experimental.bunAotRuntime.dialog.disableDesc',
-                    'Orca will switch back to the standard Electron helper runtime on restart.'
+                    '0tan will switch back to the standard Electron helper runtime on restart.'
                   )
                 : status?.state === 'ready'
                   ? t(
                       'settings.experimental.bunAotRuntime.dialog.readyDesc',
-                      'Restart Orca to launch background helpers with the compiled Bun AOT runtime.'
+                      'Restart 0tan to launch background helpers with the compiled Bun AOT runtime.'
                     )
                   : t(
                       'settings.experimental.bunAotRuntime.dialog.downloadDesc',

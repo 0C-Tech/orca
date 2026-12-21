@@ -54,7 +54,7 @@ export async function launchInstalledApp({
   // Isolate Codex home separately: relocating userData does not change Node home.
   const requestedIsolatedHome = path.join(userDataDir, 'home')
   mkdirSync(requestedIsolatedHome, { recursive: true })
-  // Canonicalize Windows 8.3 home aliases so Git worktree paths match Orca’s comparisons.
+  // Canonicalize Windows 8.3 home aliases so Git worktree paths match 0tan’s comparisons.
   const isolatedHome = realpathSync.native(requestedIsolatedHome)
   const app = await electron.launch({
     executablePath: exePath,
@@ -250,9 +250,9 @@ const OVERLAY_DISMISS_LABELS = [
 ]
 const FEATURE_TIP_DIALOG_TITLES = [
   'Chat UI is here',
-  'Let agents drive Orca with the Orca CLI',
+  'Let agents drive 0tan with the 0tan CLI',
   'Search every agent session',
-  // The Orca Bots tip auto-advances, and its shown page's title names the dialog.
+  // The 0tan Bots tip auto-advances, and its shown page's title names the dialog.
   'Your AI teammate',
   'Its work, in one list',
   'Bots work together'

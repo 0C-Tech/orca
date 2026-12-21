@@ -8,7 +8,7 @@ import { MobileNativeChatDivider } from './MobileNativeChatDivider'
 import { nativeChatNoticeCopy } from './notices/native-chat-notice-copy'
 import { useThemedStyles } from '../../../theme/themed-styles'
 
-/** Orca's first turn to a bot it just created, which the owner never typed. */
+/** 0tan's first turn to a bot it just created, which the owner never typed. */
 export function MobileNativeChatBotCreatedRow({
   rowId,
   fontScale
@@ -25,7 +25,7 @@ export function MobileNativeChatBotCreatedRow({
   )
 }
 
-/** Orca's turn handing the bot a workspace: a divider naming it; any goal follows as the owner's words. */
+/** 0tan's turn handing the bot a workspace: a divider naming it; any goal follows as the owner's words. */
 export function MobileNativeChatTookOverRow({
   rowId,
   workspace,

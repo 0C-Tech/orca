@@ -200,7 +200,7 @@ it('reads a resting chat’s slash commands without recovering turns in the host
   }
 })
 
-it('lists API-key models without recovering turns in the Orca chat home', async () => {
+it('lists API-key models without recovering turns in the 0tan chat home', async () => {
   const host = fakeHost()
   const home = join(host.root, 'antigravity-agy-chat')
   const store = join(home, 'antigravity-acp', 'conversations')
@@ -311,7 +311,7 @@ it('drops a settings.json model removed since the last listing from the configur
   }
 })
 
-it('reports and stamps the host settings.json model for Enterprise Orca-home listings, not API-key ones', async () => {
+it('reports and stamps the host settings.json model for Enterprise 0tan-home listings, not API-key ones', async () => {
   const host = fakeHost()
   const settings = join(host.home, 'antigravity-cli', 'settings.json')
   const children: CommandDiscoveryChild[] = []
@@ -505,7 +505,7 @@ it('copies ~/.gemini/config/config.json into personal discovery homes only and d
     )
   ).toBe('signedOut')
 
-  // Orca-owned homes do not inherit config/config.json by default, but personal Orca-home discovery opts in.
+  // 0tan-owned homes do not inherit config/config.json by default, but personal 0tan-home discovery opts in.
   const orca = join(host.root, 'antigravity-agy-chat')
   mkdirSync(join(orca, 'config'), { recursive: true })
   writeFileSync(
@@ -567,7 +567,7 @@ it("gives each probe the home's installation_id, seeding a missing one once", as
 
 // Permission bits don't stop Windows or root from writing.
 it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
-  'gives probes an existing installation_id from a home Orca cannot write to',
+  'gives probes an existing installation_id from a home 0tan cannot write to',
   async () => {
     const host = fakeHost()
     const data = join(host.home, 'antigravity-cli')

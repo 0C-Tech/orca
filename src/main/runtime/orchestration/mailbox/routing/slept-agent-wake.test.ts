@@ -213,7 +213,7 @@ describe('Agent-slept window pane wake', () => {
         ) => void
       }
     }
-    // A handle Orca minted for the pane's first process retains that process's incarnation.
+    // A handle 0tan minted for the pane's first process retains that process's incarnation.
     internals.terminalIdentity.setIncarnation(PTY_ID, {
       handle,
       incarnationId: 'mailbox-incarnation',

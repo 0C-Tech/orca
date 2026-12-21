@@ -58,7 +58,7 @@ function setup(): void {
   useAppStore
     .getState()
     .setRuntimeEnvironments([
-      publicRuntimeEnvironment({ id: 'access-example', name: 'Orca Server', pairingRevision: 1 })
+      publicRuntimeEnvironment({ id: 'access-example', name: '0tan Server', pairingRevision: 1 })
     ])
   useAppStore.getState().applyRuntimeHostStatusSnapshot({
     environmentId: 'access-example',

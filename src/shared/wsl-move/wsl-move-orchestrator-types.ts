@@ -67,7 +67,7 @@ export type WslMoveOrchestratorState =
       until?: number
       /** For `declined`: which choice of the user's declined it. */
       cause?: WslMoveOrchestratorDeclineCause
-      /** Held because Orca set aside an unreadable record that may have held the user's decline. */
+      /** Held because 0tan set aside an unreadable record that may have held the user's decline. */
       stateLost?: true
       /** For `path-conflict`: the path the host already lists under another project. */
       conflictPath?: string
@@ -83,7 +83,7 @@ export type WslMoveOrchestratorState =
    * R38: the distro's name is registered under a new GUID (replaced, or restored from a backup).
    * Only the user's Move or Remove settles it; nothing is restored and nothing starts on its own.
    * Older builds' `restore-offered` is read as this. `unreachable`: the user's Move could not
-   * reach the host (the distro is stopped); Orca never starts it, so the user does. `error`: the
+   * reach the host (the distro is stopped); 0tan never starts it, so the user does. `error`: the
    * running distro's host would not connect, and why.
    */
   | {
@@ -135,7 +135,7 @@ export type WslMoveOrchestratorRecord = {
    */
   retakeAutomations?: string[]
   /**
-   * What Orca's own moves (Stage 2) did while the user was away, shown until they dismiss it,
+   * What 0tan's own moves (Stage 2) did while the user was away, shown until they dismiss it,
    * whatever state the distro reaches since.
    */
   notice?: WslMoveOrchestratorNotice
@@ -192,7 +192,7 @@ export type WslMoveNewDistroProject = {
   path: string
   /** 'missing': no folder in the new distro. 'present': there, but its move could not be released. */
   folder: 'missing' | 'present'
-  /** The user removed it from Orca's lists; a later Move to host keeps that. */
+  /** The user removed it from 0tan's lists; a later Move to host keeps that. */
   removed?: true
   /** The user added its folder on the host; a later Move to host keeps that. */
   added?: true
@@ -207,11 +207,11 @@ export type WslMoveOrchestratorUserAction =
   | 'retry'
   | 'not-now'
   | 'decline'
-  /** Removes the projects a replaced distro lacked from Orca's lists. */
+  /** Removes the projects a replaced distro lacked from 0tan's lists. */
   | 'remove-not-found'
   /** The renderer added these present projects' folders on the host (`projects`: kind:id keys). */
   | 'added-on-host'
-  /** The user dismissed the notice of a move Orca made on its own. */
+  /** The user dismissed the notice of a move 0tan made on its own. */
   | 'notice-seen'
 
 export const WSL_MOVE_ORCHESTRATOR_STATUS_CHANNEL = 'wslMoveOrchestrator:status'

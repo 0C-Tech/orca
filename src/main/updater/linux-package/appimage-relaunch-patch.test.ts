@@ -48,7 +48,7 @@ function extractWaitForOldProcessScript(): string {
 // Both suites run POSIX shell scripts that only ever execute on Linux installs.
 describe.skipIf(process.platform === 'win32')('Linux AppImage relaunch helper patch', () => {
   it('relaunches once the old process is gone, including without procfs', () => {
-    // The outer shell plays the old Orca process: it starts the helper with its own pid and exits,
+    // The outer shell plays the old 0tan process: it starts the helper with its own pid and exits,
     // so Linux reparents the helper; macOS has no /proc and must relaunch straight away.
     const output = execFileSync(
       '/bin/sh',
@@ -147,7 +147,7 @@ describe.skipIf(process.platform === 'win32')('Linux AppImage relaunch helper pa
       ])
 
       const logFile = join(root, 'generations.jsonl')
-      const appImage = join(root, 'Orca.AppImage')
+      const appImage = join(root, '0tan.AppImage')
       const updaterModule = resolve(
         REPO_ROOT,
         'node_modules/electron-updater/out/AppImageUpdater.js'
@@ -195,7 +195,7 @@ fs.appendFileSync(logFile, JSON.stringify({
   pathHasOldMount: (process.env.PATH || '').includes('/tmp/.mount_orca_old_')
 }) + '\\n')
 if (gen >= 3) process.exit(0)
-const nextInstaller = path.join(root, 'Orca-next-' + gen + '.AppImage')
+const nextInstaller = path.join(root, '0tan-next-' + gen + '.AppImage')
 fs.copyFileSync(appImage, nextInstaller)
 fs.chmodSync(nextInstaller, 0o755)
 const origLoad = Module._load
@@ -341,7 +341,7 @@ describe.skipIf(process.platform === 'win32')('Linux after-install.sh packaging 
     const root = scratchRoot()
     const outside = join(root, 'outside')
     installTree(outside)
-    symlinkSync(outside, join(root, 'opt', 'Orca'))
+    symlinkSync(outside, join(root, 'opt', '0tan'))
 
     runAfterInstall(root)
 
@@ -353,7 +353,7 @@ describe.skipIf(process.platform === 'win32')('Linux after-install.sh packaging 
     const root = scratchRoot()
     const outside = join(root, 'outside')
     installTree(outside)
-    const install = join(root, 'opt', 'Orca')
+    const install = join(root, 'opt', '0tan')
     mkdirSync(install)
     symlinkSync(join(outside, 'resources'), join(install, 'resources'))
 

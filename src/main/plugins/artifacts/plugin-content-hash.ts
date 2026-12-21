@@ -118,7 +118,7 @@ export async function hashPluginTree(
     for (const file of files) {
       // Normalize separators so the same tree hashes identically on Windows.
       const rel = relative(root, file.path).replaceAll('\\', '/')
-      // Why lowercased: macOS and Windows open `Orca-Plugin.json` for `orca-plugin.json`.
+      // Why lowercased: macOS and Windows open `0tan-Plugin.json` for `orca-plugin.json`.
       if (options.only && !options.only.has(rel.toLowerCase())) {
         continue
       }

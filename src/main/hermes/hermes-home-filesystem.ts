@@ -20,7 +20,7 @@ export function getPluginDir(home = getHermesHome()): string {
   return join(home, 'plugins', HERMES_PLUGIN_NAME)
 }
 
-/** Each root and its named profiles (`hermes -p <name>`) that carry an Orca-managed copy of the
+/** Each root and its named profiles (`hermes -p <name>`) that carry a 0tan-managed copy of the
  *  plugin, plus the existing `wanted` homes while they carry no copy of their own. */
 export function listManagedProfileHomes(
   roots: readonly string[],
@@ -68,7 +68,7 @@ export function writeConfigFile(configPath: string, content: string): void {
 }
 
 export const UNMANAGED_HERMES_PLUGIN_DETAIL =
-  'Hermes orca-status plugin exists but is not Orca-managed'
+  'Hermes orca-status plugin exists but is not 0tan-managed'
 
 function isNoEntryError(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT'

@@ -1,5 +1,5 @@
-// The Orca accounts and invited emails a bot is shared with (Bot.shares). The host owns the list and
-// publishes it in its hello; Orca Cloud mirrors it, resolves invites and relays teammates' accepts.
+// The 0tan accounts and invited emails a bot is shared with (Bot.shares). The host owns the list and
+// publishes it in its hello; 0tan Cloud mirrors it, resolves invites and relays teammates' accepts.
 import * as z from 'zod'
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
 import { BOT_AGENTS } from './bot-agents'
@@ -75,15 +75,15 @@ export function botItemActivityMarksSchema() {
 
 /** A bot's fields for its people beyond the owner. Older hosts drop both. */
 export const BotSharePeopleFields = {
-  /** Each teammate's own `itemsSeen`, by Orca account. */
+  /** Each teammate's own `itemsSeen`, by 0tan account. */
   itemsSeenBy: lazyZodSchema(() =>
     z.record(z.string(), z.number().int().nonnegative()).optional().catch(undefined)
   ),
-  /** Each teammate's own `itemsCleared`, by Orca account. */
+  /** Each teammate's own `itemsCleared`, by 0tan account. */
   itemsClearedBy: lazyZodSchema(() =>
     z.record(z.string(), z.number().int().nonnegative()).optional().catch(undefined)
   ),
-  /** Each teammate's own `itemActivityMarks`, by Orca account. */
+  /** Each teammate's own `itemActivityMarks`, by 0tan account. */
   itemActivityMarksBy: lazyZodSchema(() =>
     z.record(z.string(), botItemActivityMarksSchema()).optional().catch(undefined)
   ),
@@ -121,7 +121,7 @@ export const BotSharePeopleFields = {
 }
 export type BotAccountShare = Extract<BotShare, { kind: 'account' }>
 
-/** Read entry by entry, so one a newer Orca wrote (or a bad one) is dropped, never the whole list. */
+/** Read entry by entry, so one a newer 0tan wrote (or a bad one) is dropped, never the whole list. */
 export const BotSharesSchema = lazyZodSchema(() =>
   z
     .array(z.unknown())
@@ -165,7 +165,7 @@ export function withBotSharesEmailed(
 }
 
 /**
- * An invite signed in as an Orca account, applied to the list as the host has it now: null when
+ * An invite signed in as a 0tan account, applied to the list as the host has it now: null when
  * the share is gone or no longer that email's (removed while the cloud resolved it). An account
  * already on the list keeps its own share, and the invite goes. A repeat for the account share, by
  * its account, gives it the name it carries. The same list back: nothing to write.

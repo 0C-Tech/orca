@@ -253,11 +253,11 @@ const LOADING: BotToolsView = { status: 'loading' }
  */
 export type BotToolsCheck = 'check' | 'apps' | 'finished' | 'none'
 
-/** An app whose state its agent's CLI reports; one Orca signs in to or whose key is missing is known without a check. */
+/** An app whose state its agent's CLI reports; one 0tan signs in to or whose key is missing is known without a check. */
 const checkedApp = (tool: BotOwnTool): boolean =>
   isBotAppTool(tool) && !tool.signIn && !tool.keyMissing
 
-// A tool Orca signs in to or whose key is missing isn't checked: its state is already known, so it is never unconfirmed.
+// A tool 0tan signs in to or whose key is missing isn't checked: its state is already known, so it is never unconfirmed.
 const unconfirmed = (tools: readonly BotOwnTool[], detail?: string): Problems =>
   Object.fromEntries(
     tools

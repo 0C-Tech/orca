@@ -29,7 +29,7 @@ export async function sweepAbandonedRuntimeUploadTempPath(
         timeoutMs: 15_000,
         expectedEnvironmentPairingRevision: args.expectedEnvironmentPairingRevision,
         expectedEnvironmentRuntimeId: args.expectedEnvironmentRuntimeId,
-        // Nobody asked for this cleanup: it must never wake a host Orca stopped idle.
+        // Nobody asked for this cleanup: it must never wake a host 0tan stopped idle.
         background: true
       })
     } catch {

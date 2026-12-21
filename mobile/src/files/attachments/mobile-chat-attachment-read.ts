@@ -34,7 +34,7 @@ type LiveAttachmentReaderClient = AttachmentReaderClient &
 
 /** The host predates text attachment reads from a phone; the preview shows the shared update notice. */
 export const TEXT_ATTACHMENT_HOST_UPDATE_ERROR =
-  'This host cannot open text attachments yet. Update Orca on that host, then retry.'
+  'This host cannot open text attachments yet. Update 0tan on that host, then retry.'
 
 function attachmentReaderEpoch(client: AttachmentReaderClient | null): string {
   if (!client) {

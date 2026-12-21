@@ -5,7 +5,7 @@ export const BRAND_MISTRANSLATIONS = {
     Gemini: ['쌍둥이자리'],
     Claude: ['클로드'],
     Grok: ['그록'],
-    Orca: ['오르카', '범고래'],
+    '0tan': ['오르카', '범고래'],
     Cursor: ['커서'],
     OpenCode: ['오픈코드'],
     OpenClaw: ['오픈클로'],
@@ -43,7 +43,7 @@ export const BRAND_MISTRANSLATIONS = {
     Gemini: ['双子座'],
     Claude: ['克洛德', '克劳德'],
     Grok: ['格罗克'],
-    Orca: ['虎鲸', '逆戟鲸'],
+    '0tan': ['虎鲸', '逆戟鲸'],
     Cursor: ['光标'],
     OpenCode: ['开放代码'],
     OpenClaw: ['开爪'],
@@ -94,7 +94,7 @@ export const BRAND_MISTRANSLATIONS = {
     Gemini: ['双子座'],
     Claude: ['クロード'],
     Grok: ['グロック'],
-    Orca: ['シャチ', '逆戟鲸', 'オルカ'],
+    '0tan': ['シャチ', '逆戟鲸', 'オルカ'],
     Cursor: ['カーソル'],
     OpenCode: ['オープンコード', 'オープン・コード'],
     OpenClaw: ['オープンクロー'],
@@ -137,7 +137,7 @@ export const BRAND_MISTRANSLATIONS = {
     Codex: ['códice', 'Códice'],
     Gemini: ['Géminis'],
     Claude: ['claudia', 'Claudia'],
-    Orca: ['orca', 'Orcas', 'orcas'],
+    '0tan': ['orca', 'Orcas', 'orcas'],
     OpenCode: ['código abierto', 'Código abierto'],
     OpenClaude: ['Openclaude'],
     Antigravity: ['antigravedad', 'Antigravedad'],
@@ -161,7 +161,7 @@ export const BRAND_MISTRANSLATIONS = {
     repos: ['repositorios']
   },
   fr: {
-    Orca: ['Orque'],
+    '0tan': ['Orque'],
     Antigravity: ['antigravité'],
     Linear: ['linéaire']
   }

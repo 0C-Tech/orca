@@ -1,5 +1,5 @@
 // `orca bot create --offer`: shows the owner a card proposing a new bot, which creates nothing until
-// they press Create bot. Creating a bot is the owner's, in Orca.
+// they press Create bot. Creating a bot is the owner's, in 0tan.
 import * as z from 'zod'
 import { readInjectedAgentSessionId } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import { BOT_AGENTS, isBotAgent, type BotAgent } from '../../shared/bot-types'
@@ -99,7 +99,7 @@ function createOffer(
         if (!status.success) {
           throw new RuntimeClientError(
             'invalid_runtime_response',
-            'The Orca host returned an invalid status response.'
+            'The 0tan host returned an invalid status response.'
           )
         }
         if (
@@ -108,7 +108,7 @@ function createOffer(
         ) {
           throw new RuntimeClientError(
             'incompatible_runtime',
-            'The Orca running this chat can’t put a server on a bot offer yet. Update Orca there before using --on.'
+            'The 0tan running this chat can’t put a server on a bot offer yet. Update 0tan there before using --on.'
           )
         }
         if (
@@ -117,7 +117,7 @@ function createOffer(
         ) {
           throw new RuntimeClientError(
             'incompatible_runtime',
-            'This Orca can’t put a model or effort on a card yet. Update Orca, or leave out --model and --effort.'
+            'This 0tan can’t put a model or effort on a card yet. Update 0tan, or leave out --model and --effort.'
           )
         }
         if (
@@ -126,7 +126,7 @@ function createOffer(
         ) {
           throw new RuntimeClientError(
             'incompatible_runtime',
-            'This Orca can’t put an agent on a card yet. Update Orca, or leave out --agent.'
+            'This 0tan can’t put an agent on a card yet. Update 0tan, or leave out --agent.'
           )
         }
         return params
@@ -197,7 +197,7 @@ async function offer({ flags, client, json }: Parameters<CommandHandler>[0]): Pr
 
 export const BOT_CREATE_HANDLERS: Record<string, CommandHandler> = {
   'bot create': async (context) => {
-    // Only the owner creates a bot, in Orca; from the CLI a bot can only propose one.
+    // Only the owner creates a bot, in 0tan; from the CLI a bot can only propose one.
     if (!context.flags.has('offer')) {
       throw new RuntimeClientError(
         'invalid_argument',

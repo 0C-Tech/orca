@@ -348,7 +348,7 @@ it('claims an item answer for the chat it actually mails and replays the same an
     const delivered = mail.getMessageById(botItemMailId(legacy!.id))!
     expect(JSON.parse(delivered.payload!)).toMatchObject({ images: [surviving] })
     expect(delivered.body).toContain(
-      'Use [Orca: image expired]. [Image #1] is the rejected design.'
+      'Use [0tan: image expired]. [Image #1] is the rejected design.'
     )
     expect(delivered.body).toContain('attachments expired before delivery')
     expect(

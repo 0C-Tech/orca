@@ -133,7 +133,7 @@ function parseBrowserGuestLinkChordClick(payload: unknown): BrowserGuestLinkChor
   }
 }
 
-/** Shift+Cmd (Shift+Ctrl off macOS) on a click sends the link to the system browser, as elsewhere in Orca. */
+/** Shift+Cmd (Shift+Ctrl off macOS) on a click sends the link to the system browser, as elsewhere in 0tan. */
 export function isSystemBrowserLinkChord(
   payload: unknown,
   platform: NodeJS.Platform = process.platform

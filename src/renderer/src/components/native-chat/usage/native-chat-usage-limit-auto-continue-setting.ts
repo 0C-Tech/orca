@@ -165,7 +165,7 @@ export function useLocalSwitchableAccountEvidence({
   return ids.length >= 2 && hasSwitchDestination(ids, activeId, pausedIds)
 }
 
-/** Whether Orca will send the continue itself at the reset, as a usage-limit row shows it. */
+/** Whether 0tan will send the continue itself at the reset, as a usage-limit row shows it. */
 export type NativeChatUsageLimitAutoContinueState =
   | { kind: 'off'; resume?: () => void; resumeDisabled?: boolean }
   | {

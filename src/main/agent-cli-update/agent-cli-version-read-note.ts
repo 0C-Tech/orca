@@ -15,19 +15,19 @@ export function agentCliVersionReadNote(
   if (!version) {
     return translate(
       'agentCliUpdate.unreadAfterUpdate',
-      'Orca could not read the version of {{location}} after the update.',
+      '0tan could not read the version of {{location}} after the update.',
       { location }
     )
   }
   return !latest
     ? translate(
         'agentCliUpdate.readsVersion',
-        'Orca reads {{agent}} {{version}} from {{location}}.',
+        '0tan reads {{agent}} {{version}} from {{location}}.',
         { agent: product, version, location }
       )
     : translate(
         'agentCliUpdate.readsBehindLatest',
-        'Orca reads {{agent}} {{version}} from {{location}}; the latest release is {{latest}}.',
+        '0tan reads {{agent}} {{version}} from {{location}}; the latest release is {{latest}}.',
         { agent: product, version, location, latest }
       )
 }

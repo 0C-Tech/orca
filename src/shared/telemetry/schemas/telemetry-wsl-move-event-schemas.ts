@@ -105,7 +105,7 @@ export const WSL_MOVE_ORCHESTRATOR_TRANSITION_VALUES = [
   // Retired with the R38 Restore; kept so older builds' rows still validate.
   'restore_offered',
   'distro_replaced',
-  // Not state changes: Orca's own move waiting for the user (once a day), and its notice.
+  // Not state changes: 0tan's own move waiting for the user (once a day), and its notice.
   'away_wait',
   'notice_shown',
   'notice_seen',
@@ -113,7 +113,7 @@ export const WSL_MOVE_ORCHESTRATOR_TRANSITION_VALUES = [
   'host_unverified'
 ] as const
 
-/** Why Orca's own move waited: input with the window shown, no idle time, or a fresh wake. */
+/** Why 0tan's own move waited: input with the window shown, no idle time, or a fresh wake. */
 export const WSL_MOVE_ORCHESTRATOR_PRESENCE_VALUES = [
   'active',
   'idle_unreadable',
@@ -182,7 +182,7 @@ export const wslMoveUndoSchema = lazyZodSchema(() =>
 )
 
 // A moved distro's host connecting or failing to within 7 days of the move: at most one row of
-// each outcome per move per run, from host status changes Orca already publishes (no polling).
+// each outcome per move per run, from host status changes 0tan already publishes (no polling).
 export const wslMoveHostHealthSchema = lazyZodSchema(() =>
   z
     .object({

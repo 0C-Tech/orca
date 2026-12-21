@@ -60,7 +60,7 @@ async function commitActionDiffRefs(
   return [operationHead]
 }
 
-// git commit's status trailer for an empty commit; Orca pins Git output to English.
+// git commit's status trailer for an empty commit; 0tan pins Git output to English.
 const NOTHING_TO_COMMIT = /^(?:nothing (?:added )?to commit|no changes added to commit)\b/m
 
 // `git ls-files -u` records contain `<mode> <oid> <stage>\t`; unanchored matching ignores WSL login-shell noise even without a trailing newline.

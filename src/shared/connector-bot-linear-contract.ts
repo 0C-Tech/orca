@@ -3,8 +3,8 @@ import * as z from 'zod'
 import { lazyZodSchema } from './schema/lazy-zod-schema'
 import { optionalConnectorAvatarUrl } from './connector-message-asker'
 
-// GET `${linear}/state`: the Linear workspaces this Orca account is linked in, as which Linear user,
-// and whether Orca's Linear app is installed there.
+// GET `${linear}/state`: the Linear workspaces this 0tan account is linked in, as which Linear user,
+// and whether 0tan's Linear app is installed there.
 export const ConnectorLinearState = lazyZodSchema(() =>
   z.object({
     /** Opens Linear's install for a workspace admin; anyone may pass it on. */

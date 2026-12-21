@@ -91,7 +91,7 @@ export const policyInvalid = defineFixture({
         reason: 'policy-invalid',
         source: 'dev-override',
         error:
-          "Could not read ORCA_MANAGED_POLICY_FILE: ENOENT: no such file or directory, open 'C:\\ProgramData\\AcmeCorporation\\DeviceManagement\\Orca\\ManagedPolicy.json'"
+          "Could not read ORCA_MANAGED_POLICY_FILE: ENOENT: no such file or directory, open 'C:\\ProgramData\\AcmeCorporation\\DeviceManagement\\0tan\\ManagedPolicy.json'"
       }
     },
     orcaProfileSignInProgress: null
@@ -100,7 +100,7 @@ export const policyInvalid = defineFixture({
 })
 
 const statusErrorMessage =
-  "EPERM: operation not permitted, open '\\\\fileserver01\\RoamingProfiles\\alexandra.richardson\\AppData\\Roaming\\Orca\\orca-profile-index.json'"
+  "EPERM: operation not permitted, open '\\\\fileserver01\\RoamingProfiles\\alexandra.richardson\\AppData\\Roaming\\0tan\\orca-profile-index.json'"
 
 export const statusErrorLongError = defineFixture({
   width: 720,

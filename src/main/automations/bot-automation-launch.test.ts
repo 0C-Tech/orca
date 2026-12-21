@@ -55,7 +55,7 @@ const aliceShare: BotAccountShare = {
 const bot = makeTestBot({ chatSessionId: 'owner-home', shares: [aliceShare] })
 const personName = (accountId: string) => (accountId === ALICE_ID ? 'Alice' : null)
 
-// Chats of the agent: whom each acts for, as Orca recorded it.
+// Chats of the agent: whom each acts for, as 0tan recorded it.
 const ACTS_FOR: Record<string, BotRequestAsker[]> = {
   'alice-chat': [alice],
   'owner-chat': OWNER
@@ -326,7 +326,7 @@ describe('wait deadline and 7-day expiry prompts', () => {
       run: { trigger: 'scheduled', scheduledFor: expiryAt }
     })
     expect(expired.text).toBe(
-      `Check the build.\n\n[Orca: nothing you were waiting for came within 7 days (expired ${new Date(expiryAt).toISOString()}). This is the wait's only run — wait again, move the item, or close it.]`
+      `Check the build.\n\n[0tan: nothing you were waiting for came within 7 days (expired ${new Date(expiryAt).toISOString()}). This is the wait's only run — wait again, move the item, or close it.]`
     )
     expect(expired.run?.automationRun?.wait).toEqual({ kind: 'deadline', at: expiryAt })
 
@@ -336,7 +336,7 @@ describe('wait deadline and 7-day expiry prompts', () => {
       run: { trigger: 'scheduled', scheduledFor: explicitBy }
     })
     expect(deadline.text).toBe(
-      `Check the build.\n\n[Orca: the deadline ${new Date(explicitBy).toISOString()} came before the event you were waiting for. This is the wait's only run.]`
+      `Check the build.\n\n[0tan: the deadline ${new Date(explicitBy).toISOString()} came before the event you were waiting for. This is the wait's only run.]`
     )
     expect(deadline.run?.automationRun?.wait).toEqual({ kind: 'deadline', at: explicitBy })
   })

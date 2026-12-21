@@ -48,7 +48,7 @@ export function requestBrowserExtensionPopup(
   }
   const browserPageId = browserManager.getTabIdForWebContentsId(tab.id)
   const targetWindow = browserPageId ? resolveOwnerWindowForBrowserPage(browserPageId) : null
-  // Why: only Orca's own tabs have a toolbar; a popout, like Chrome's popup windows, has none.
+  // Why: only 0tan's own tabs have a toolbar; a popout, like Chrome's popup windows, has none.
   if (!browserPageId || !targetWindow) {
     return Promise.reject(new BrowserExtensionApiError('This window has no toolbar for the popup'))
   }

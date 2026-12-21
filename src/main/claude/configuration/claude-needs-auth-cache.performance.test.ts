@@ -1,4 +1,4 @@
-// Guards STA-25020 (#61148): Claude Code starts with Orca MCP servers must not wait on
+// Guards STA-25020 (#61148): Claude Code starts with 0tan MCP servers must not wait on
 // mcp-needs-auth-cache.json I/O, must not spawn a cold WSL home probe, and must coalesce bursts
 // and skip rereading unchanged cache files under one profile.
 import type * as FsPromises from 'node:fs/promises'

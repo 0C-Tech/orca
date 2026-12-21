@@ -42,7 +42,7 @@ export type HostRemoveDialogProps = {
   onOpenChange: (open: boolean) => void
   hostId: ExecutionHostId
   label: string
-  /** `wsl`: a WSL host, removed in place (Settings → Orca servers → WSL hosts). */
+  /** `wsl`: a WSL host, removed in place (Settings → 0tan servers → WSL hosts). */
   target: NonNullable<HostRemovalTarget> | { kind: 'wsl'; environmentId: string }
   /** Opened from a menu item there is no dialog trigger to refocus; the caller names one. */
   onCloseAutoFocus?: (event: Event) => void
@@ -218,23 +218,23 @@ function HostRemoveDialogBody({
     target.kind === 'wsl'
       ? t(
           'auto.components.sidebar.HostRemoveDialog.wslHostEndsTerminalsUnlessShared',
-          'Removes {{value0}} from Orca. Unless another Orca that’s open on this computer is using it, this also ends its open terminals and stops Orca’s server in that distro. Files in the distro are untouched.',
+          'Removes {{value0}} from 0tan. Unless another 0tan that’s open on this computer is using it, this also ends its open terminals and stops 0tan’s server in that distro. Files in the distro are untouched.',
           { value0: label }
         )
       : target.kind === 'runtime'
         ? t(
             'auto.components.sidebar.HostRemoveDialog.4d5e6f7a8b',
-            'This opens the Orca servers settings where you can remove this server.'
+            'This opens the 0tan servers settings where you can remove this server.'
           )
         : hasWorkspaces
           ? t(
               'auto.components.sidebar.HostRemoveDialog.hostKeepsWorkspaces',
-              'Removes {{host}} and its credentials from this computer. Its {{count}} workspaces stay in Orca — remote files are not touched.',
+              'Removes {{host}} and its credentials from this computer. Its {{count}} workspaces stay in 0tan — remote files are not touched.',
               {
                 host: label,
                 count: workspaceCount,
                 defaultValue_one:
-                  'Removes {{host}} and its credentials from this computer. Its {{count}} workspace stays in Orca — remote files are not touched.'
+                  'Removes {{host}} and its credentials from this computer. Its {{count}} workspace stays in 0tan — remote files are not touched.'
               }
             )
           : t(
@@ -244,8 +244,8 @@ function HostRemoveDialogBody({
 
   const deleteOptionLabel = t(
     'auto.components.sidebar.HostRemoveDialog.alsoRemoveWorkspaces',
-    'Also remove these {{count}} workspaces from Orca',
-    { count: workspaceCount, defaultValue_one: 'Also remove this workspace from Orca' }
+    'Also remove these {{count}} workspaces from 0tan',
+    { count: workspaceCount, defaultValue_one: 'Also remove this workspace from 0tan' }
   )
 
   return (
@@ -297,7 +297,7 @@ function HostRemoveDialogBody({
                   <span className="mt-0.5 block text-muted-foreground">
                     {t(
                       'auto.components.sidebar.HostRemoveDialog.alsoForgetLocalHint',
-                      'Clears them from Orca only. Remote files, worktrees, and branches are left untouched.'
+                      'Clears them from 0tan only. Remote files, worktrees, and branches are left untouched.'
                     )}
                   </span>
                 </span>

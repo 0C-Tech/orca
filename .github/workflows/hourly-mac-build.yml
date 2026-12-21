@@ -202,7 +202,7 @@ jobs:
           Built from [\`stablyai/orca@$short_sha\`](https://github.com/stablyai/orca/commit/$SHA).
 
           **Unvetted.** No tests ran. The macOS build is signed and notarized like a
-          release, so it installs through Orca's in-app updater and opens from a manual
+          release, so it installs through 0tan's in-app updater and opens from a manual
           download without a Gatekeeper prompt — but nothing here has been reviewed.
 
           **Windows builds are unsigned.** They install and update normally once you
@@ -294,7 +294,7 @@ jobs:
       - uses: ./.github/actions/install-mobile-dependencies
         if: needs.release-javascript.outputs.supported != 'true'
 
-      # Require cert before expensive build; signing enables installation over existing Orca.
+      # Require cert before expensive build; signing enables installation over existing 0tan.
       - name: Verify macOS signing environment
         run: node config/scripts/desktop-distribution/macos/verify-macos-release-env.mjs
         env:
@@ -423,8 +423,8 @@ jobs:
           set -euo pipefail
           app_dir=dist/mac
           if [[ "$MAC_ARCH" == arm64 ]]; then app_dir=dist/mac-arm64; fi
-          codesign --verify --deep --strict "$app_dir/Orca.app"
-          xcrun stapler validate "$app_dir/Orca.app"
+          codesign --verify --deep --strict "$app_dir/0tan.app"
+          xcrun stapler validate "$app_dir/0tan.app"
 
       - name: Verify this architecture's updater files
         env:

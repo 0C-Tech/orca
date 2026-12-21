@@ -110,7 +110,7 @@ export function shellPathSupportsPtyStartupBarrier(shellPath: string): boolean {
 }
 
 /**
- * A wsl.exe PTY always runs Orca's guest login-shell script, which emits the ready marker through the
+ * A wsl.exe PTY always runs 0tan's guest login-shell script, which emits the ready marker through the
  * guest bash/zsh wrapper or, for a guest shell without one, itself. So the host can hold a startup
  * command behind the barrier even though the host-visible shell is wsl.exe.
  */

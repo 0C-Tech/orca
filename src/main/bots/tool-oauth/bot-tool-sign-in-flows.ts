@@ -1,4 +1,4 @@
-// Connect for a tool Orca signs in to: Orca's own page on 127.0.0.1 waits for the browser, one
+// Connect for a tool 0tan signs in to: 0tan's own page on 127.0.0.1 waits for the browser, one
 // attempt per bot and tool at a time, and says "Signed in" only once the tokens are stored.
 import { resolve } from 'node:path'
 import type {
@@ -89,10 +89,10 @@ function failedLine(failure: BotToolSignInFailure): string {
   if (failure === 'expired') {
     return translate(
       'bots.toolOauth.callback.expired',
-      'This sign-in expired. Start again in Orca.'
+      'This sign-in expired. Start again in 0tan.'
     )
   }
-  return translate('auth.callback.returnAndTryAgain', 'Return to Orca and try again.')
+  return translate('auth.callback.returnAndTryAgain', 'Return to 0tan and try again.')
 }
 
 /**
@@ -133,7 +133,7 @@ function outcomePage(failure: BotToolSignInFailure | null): string {
         heading: translate('bots.toolApp.signedIn', 'Signed in'),
         line: translate(
           'auth.callback.closeTabReturnOrca',
-          'You can close this tab and return to Orca.'
+          'You can close this tab and return to 0tan.'
         )
       })
 }
@@ -216,7 +216,7 @@ export const endedBy = (signal: AbortSignal): BotToolSignInFailure =>
 /**
  * Serves `flow`'s return on this host's 127.0.0.1 and begins its attempt for that address; answers
  * once the page is ready to open. The listener holds its page until `finish` settles, closes at the
- * deadline or when the flow ends, and never reserves its port as Orca's, so a page Orca's browser
+ * deadline or when the flow ends, and never reserves its port as 0tan's, so a page 0tan's browser
  * routes to this host from another device reaches it. Throws `BotToolSignInError`.
  */
 export async function serveFlowSignIn(
@@ -246,7 +246,7 @@ export async function serveFlowSignIn(
             kind: 'stray',
             message: translate(
               'auth.callback.nothingToFinish',
-              'Nothing to finish here. Return to Orca.'
+              'Nothing to finish here. Return to 0tan.'
             )
           }
     },
@@ -303,7 +303,7 @@ export async function connectBotToolSignIn(
   return { attemptId: attempt.id, authorizationOrigin: new URL(attempt.authorizationUrl).origin }
 }
 
-/** How the tool's latest Connect stands; idle when none ran since Orca started. */
+/** How the tool's latest Connect stands; idle when none ran since 0tan started. */
 export function botToolSignInProgress(key: BotToolOAuthKey): BotToolSignInProgress {
   return flows.get(flowKey(key))?.progress ?? { state: 'idle' }
 }

@@ -1,4 +1,4 @@
-// How a bot request named by a card in the chat that sent it has ended, and its answer, from Orca's record.
+// How a bot request named by a card in the chat that sent it has ended, and its answer, from 0tan's record.
 import { BotRequestOutcomeParams } from '../../../../shared/rpc-contract/bots-look-around-params'
 import type { BotRequestCardReading } from '../../../../shared/bots/bot-request-card'
 import { parseOrcaSessionAddress } from '../../../../shared/agent-session/identity/orca-session-address'
@@ -19,7 +19,7 @@ export const BOT_REQUEST_OUTCOME_METHOD = defineMethod({
     }
     // People's paired windows and phones read it as they read that chat; an agent over a device's pairing does not.
     if (context.caller?.kind === 'paired-device' && context.caller.agent) {
-      throw new InvalidArgumentError('Bot requests are read in Orca.')
+      throw new InvalidArgumentError('Bot requests are read in 0tan.')
     }
     const botRequest = db.getBotRequest(messageId)
     if (!botRequest) {

@@ -743,7 +743,7 @@ jobs:
             extraMetadata: {
               ...(base.extraMetadata || {}),
               orcaE2eTestBuild: true,
-              description: `Orca Windows Signing E2E Test Build (${ver})`,
+              description: `0tan Windows Signing E2E Test Build (${ver})`,
             },
             win: {
               ...(base.win || {}),
@@ -751,7 +751,7 @@ jobs:
             },
             nsis: {
               ...(base.nsis || {}),
-              uninstallDisplayName: `Orca E2E Test ${ver}`,
+              uninstallDisplayName: `0tan E2E Test ${ver}`,
             },
           };
           '@ | Set-Content -LiteralPath $wrapperConfig -Encoding utf8
@@ -867,7 +867,7 @@ jobs:
             if (asarPkg.orcaE2eTestBuild !== true) {
               throw new Error(`app.asar package.json missing orcaE2eTestBuild=true test branding`);
             }
-            if (!String(asarPkg.description || '').includes('Orca Windows Signing E2E Test Build')) {
+            if (!String(asarPkg.description || '').includes('0tan Windows Signing E2E Test Build')) {
               throw new Error(`app.asar package.json missing E2E test description: '${asarPkg.description}'`);
             }
 
@@ -890,12 +890,12 @@ jobs:
               throw new Error(`app-update.yml publisherName mismatch (source_sha must include the bridge dual-publisher config): got ${JSON.stringify(appUpdate?.publisherName)}`);
             }
 
-            // 4. Inspect Orca.exe PE machine architecture.
-            const orcaExePath = extractFile('Orca.exe');
+            // 4. Inspect 0tan.exe PE machine architecture.
+            const orcaExePath = extractFile('0tan.exe');
             const machine = readPeMachine(orcaExePath);
             const expectedMachine = expectedArch === 'arm64' ? 0xaa64 : 0x8664;
             if (machine !== expectedMachine) {
-              throw new Error(`Orca.exe PE machine mismatch: got 0x${machine.toString(16)}, expected 0x${expectedMachine.toString(16)}`);
+              throw new Error(`0tan.exe PE machine mismatch: got 0x${machine.toString(16)}, expected 0x${expectedMachine.toString(16)}`);
             }
 
             // 5. Validate emitted updater YAML with real YAML semantics.
@@ -966,14 +966,14 @@ jobs:
             node $auditScript $exePath $emittedManifest $env:TARGET_ARCH $ver $exeName
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-            # Verify Orca.exe PE LegalTrademarks test branding.
-            $orcaUnpacked = if ($env:TARGET_ARCH -eq 'arm64') { 'dist\win-arm64-unpacked\Orca.exe' } else { 'dist\win-unpacked\Orca.exe' }
+            # Verify 0tan.exe PE LegalTrademarks test branding.
+            $orcaUnpacked = if ($env:TARGET_ARCH -eq 'arm64') { 'dist\win-arm64-unpacked\0tan.exe' } else { 'dist\win-unpacked\0tan.exe' }
             if (-not (Test-Path -LiteralPath $orcaUnpacked -PathType Leaf)) {
               throw "Missing unpacked executable $orcaUnpacked"
             }
             $vi = (Get-Item -LiteralPath $orcaUnpacked).VersionInfo
             if ($vi.LegalTrademarks -notlike '*E2E TEST BUILD*') {
-              throw "Expected Orca.exe LegalTrademarks to carry E2E test branding, got '$($vi.LegalTrademarks)'"
+              throw "Expected 0tan.exe LegalTrademarks to carry E2E test branding, got '$($vi.LegalTrademarks)'"
             }
 
             # Copy strictly the fixed allowlist (no .blockmap, no extra files) under runner.temp.
@@ -1475,7 +1475,7 @@ jobs:
 
             const tmpDir = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP, 'pre-sign-'));
             try {
-              for (const inner of ['resources/app.asar', 'resources/app.asar.unpacked/out/package.json', 'resources/app-update.yml', 'Orca.exe']) {
+              for (const inner of ['resources/app.asar', 'resources/app.asar.unpacked/out/package.json', 'resources/app-update.yml', '0tan.exe']) {
                 execFileSync(sevenZip, ['e', '-t7z', '-sccUTF-8', '-y', `-o${tmpDir}`, fullPath, inner], { stdio: 'pipe' });
               }
               const asarPath = path.join(tmpDir, 'app.asar');
@@ -1503,18 +1503,18 @@ jobs:
               ) {
                 throw new Error(`${rel}: app-update.yml mismatch: ${JSON.stringify(appUpdate)}`);
               }
-              const machine = readPeMachine(path.join(tmpDir, 'Orca.exe'));
+              const machine = readPeMachine(path.join(tmpDir, '0tan.exe'));
               const expectedMachine = meta.arch === 'arm64' ? 0xaa64 : 0x8664;
               if (machine !== expectedMachine) {
-                throw new Error(`${rel}: Orca.exe PE arch 0x${machine.toString(16)} !== 0x${expectedMachine.toString(16)}`);
+                throw new Error(`${rel}: 0tan.exe PE arch 0x${machine.toString(16)} !== 0x${expectedMachine.toString(16)}`);
               }
               const trademarks = execFileSync(
                 'powershell.exe',
                 ['-NoProfile', '-NonInteractive', '-Command', '(Get-Item -LiteralPath $env:CHK_ORCA).VersionInfo.LegalTrademarks'],
-                { encoding: 'utf8', env: { ...process.env, PSModulePath: '', CHK_ORCA: path.join(tmpDir, 'Orca.exe') } }
+                { encoding: 'utf8', env: { ...process.env, PSModulePath: '', CHK_ORCA: path.join(tmpDir, '0tan.exe') } }
               ).trim();
               if (!trademarks.includes('E2E TEST BUILD')) {
-                throw new Error(`${rel}: extracted Orca.exe missing E2E TEST BUILD LegalTrademarks (got '${trademarks}')`);
+                throw new Error(`${rel}: extracted 0tan.exe missing E2E TEST BUILD LegalTrademarks (got '${trademarks}')`);
               }
             } finally {
               fs.rmSync(tmpDir, { recursive: true, force: true });

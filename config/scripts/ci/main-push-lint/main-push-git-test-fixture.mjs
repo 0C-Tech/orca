@@ -42,7 +42,7 @@ export function createGitFixture() {
         writeFileSync(join(cwd, file), content)
       }
     }
-    // --force: a test may track a file its own .gitignore matches, as Orca does.
+    // --force: a test may track a file its own .gitignore matches, as 0tan does.
     git(cwd, 'add', '-A', '--force')
     git(cwd, 'commit', '-q', '--allow-empty', '-m', message)
     return git(cwd, 'rev-parse', 'HEAD')

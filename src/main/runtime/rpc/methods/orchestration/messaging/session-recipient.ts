@@ -1,4 +1,4 @@
-/** Address any host-local chat by Orca session id, including /clear ancestors.
+/** Address any host-local chat by 0tan session id, including /clear ancestors.
  * Unbound mail belongs to the root mailbox and points at the live session. Released leases may restart; closed/foreign/unknown chats refuse before storage. */
 
 import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../../shared/agent-session/identity/orca-session-address-prefix'
@@ -100,7 +100,7 @@ export function readSessionRecipient(
       ? { sessionId, address: formatOrcaSessionAddress(sessionId) }
       : {
           code: CODES.unknown,
-          message: `${recipient} does not name an Orca session ID. No message was sent.`
+          message: `${recipient} does not name a 0tan session ID. No message was sent.`
         }
   }
   const sessionId = isOrcaSessionId(recipient) ? recipient : null
@@ -168,7 +168,7 @@ function refuseUnreachableSessionRecipient(
   if (!store) {
     return {
       code: CODES.unknown,
-      message: `Agent session ${sessionId} cannot be verified: this Orca is not running its agent-session host. ${noEffect}`,
+      message: `Agent session ${sessionId} cannot be verified: this 0tan is not running its agent-session host. ${noEffect}`,
       unreachable: 'unverifiable'
     }
   }
@@ -179,7 +179,7 @@ function refuseUnreachableSessionRecipient(
   if (found.kind === 'unknown') {
     return {
       code: CODES.unknown,
-      message: `No Orca agent session ${sessionId} exists on this host. ${noEffect}`,
+      message: `No 0tan agent session ${sessionId} exists on this host. ${noEffect}`,
       unreachable: 'unverifiable'
     }
   }
@@ -217,18 +217,18 @@ function providerIdRefusal(
   store: AgentSessionRecordReader | null,
   noEffect = 'No message was sent.'
 ): SessionRecipientRefusal {
-  // The conversation's Orca session ID, which a `/clear`ed session keeps; not the live session's.
+  // The conversation's 0tan session ID, which a `/clear`ed session keeps; not the live session's.
   const root = isOrcaSessionId(orcaSessionId)
     ? canonicalOrcaSessionId(orcaSessionId, store)
     : orcaSessionId
   const address = `${ORCA_SESSION_ADDRESS_PREFIX}${root}`
   return {
     code: CODES.providerId,
-    message: `${id} is the provider's own session id, which changes on /clear. This session's Orca session ID is ${address}; address it by that instead. ${noEffect}`
+    message: `${id} is the provider's own session id, which changes on /clear. This session's 0tan session ID is ${address}; address it by that instead. ${noEffect}`
   }
 }
 
-/** Terminal agents have Orca ids, but mail reaches them only through their terminal for now. */
+/** Terminal agents have 0tan ids, but mail reaches them only through their terminal for now. */
 function terminalAgentRefusal(
   sessionId: OrcaSessionId,
   terminalRecipient: TerminalAgentRecipient,

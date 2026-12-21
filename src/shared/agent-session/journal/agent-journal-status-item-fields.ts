@@ -27,7 +27,7 @@ export type AgentJournalStatusItemFields = {
   }
   /** Present on thread-goal transitions; absent on rows from older hosts. */
   threadGoal?: AgentJournalThreadGoalState
-  /** On the row about a reply Orca's own stop cut off: why Orca stopped. Its cause is open (a newer
+  /** On the row about a reply 0tan's own stop cut off: why 0tan stopped. Its cause is open (a newer
    *  host may name one this build does not know), so read it with `readAgentSessionOrcaStop`. */
   orcaStop?: { cause: string }
   /** On the derived "Forked from" row: the chat this one was forked from. */
@@ -38,6 +38,6 @@ export type AgentJournalStatusItemFields = {
   compaction?: AgentSessionCompactionTokens
   /** Set on a root `providerRetrying` row when the host also published live retry activity; clients hide it. */
   liveRetryShown?: true
-  /** On a CI result line: when Orca recorded the result, earlier than the row when the line waited for a turn to end. */
+  /** On a CI result line: when 0tan recorded the result, earlier than the row when the line waited for a turn to end. */
   ciResultAt?: number
 }

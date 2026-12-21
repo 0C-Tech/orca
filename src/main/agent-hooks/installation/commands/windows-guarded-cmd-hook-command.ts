@@ -65,7 +65,7 @@ export function wrapWindowsGuardedBatchHookCommand(
   )
 }
 
-/** Recovers the guarded script path only when the entire command is Orca's guarded cmd wrapper. */
+/** Recovers the guarded script path only when the entire command is 0tan's guarded cmd wrapper. */
 export function parseWindowsGuardedCmdHookCommand(command: string): string | null {
   const match = command.trim().match(GUARDED_CMD_PATTERN)
   if (!match) {
@@ -97,7 +97,7 @@ function isSafeEncodedPowerShellGuard(command: string): boolean {
 }
 
 /**
- * True when an already-matched managed Windows command points into Orca's `.orca/agent-hooks`
+ * True when an already-matched managed Windows command points into 0tan's `.orca/agent-hooks`
  * directory and lacks a non-hanging missing-script guard (so startup refresh should repair it
  * even after `~/.orca/agent-hooks` has been removed).
  */

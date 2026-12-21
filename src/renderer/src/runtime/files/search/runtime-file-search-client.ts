@@ -30,7 +30,7 @@ import { translate } from '@/i18n/i18n'
 function quickOpenRemoteUpdateRequiredMessage(): string {
   return translate(
     'auto.runtime.errors.quickOpenUpdateRequired',
-    'Quick Open search requires a newer paired Orca host. Update the remote host and reconnect.'
+    'Quick Open search requires a newer paired 0tan host. Update the remote host and reconnect.'
   )
 }
 

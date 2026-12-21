@@ -17,7 +17,7 @@ import { journalTimelineItemsView } from '../writing/journal-timeline-view'
 import { STOP_DECIDES_FAILURE_MS } from './journal-stop-turn-end'
 
 // The in-memory writer's rows for a turn's end after a Stop, the same rule the persisted writer
-// applies: its window's edges, Orca's own stops, and the same end written again.
+// applies: its window's edges, 0tan's own stops, and the same end written again.
 const NOW = 1_800_000_000_000
 // The Stop's window, written out: the production constant doesn't exist before the fix.
 const WINDOW_MS = 30_000
@@ -85,7 +85,7 @@ describe('the window a person’s Stop decides a failure in', () => {
     })
   })
 
-  it('never applies to Orca’s own stops', () => {
+  it('never applies to 0tan’s own stops', () => {
     for (const reason of ['host-stop', 'evict', 'context-clear'] as const) {
       expect(written(failedAt(NOW + 1_000), { reason })).toMatchObject({ outcome: 'failure' })
     }

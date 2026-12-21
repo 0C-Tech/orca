@@ -32,7 +32,7 @@ export type PaneWslDistroNotFoundExit = {
 }
 
 /**
- * A fresh WSL terminal whose distro was unregistered while Orca ran: wsl.exe prints its refusal and
+ * A fresh WSL terminal whose distro was unregistered while 0tan ran: wsl.exe prints its refusal and
  * exits, because the cached list still named the distro. Once main's registry read confirms it gone
  * (and forgets it), the pane gets the same refusal a known-missing distro does.
  */

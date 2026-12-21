@@ -6,7 +6,7 @@ ORCA terminal wait --terminal <handle> --for tui-idle --timeout-ms 60000 --json
 ORCA orchestration dispatch --task <task_id> --to <handle> --inject
 ```
 
-To give a Task to a terminal or chat Orca did not start:
+To give a Task to a terminal or chat 0tan did not start:
 
 ```text
 ORCA orchestration worker-start --task <task_id> --terminal <handle> --json

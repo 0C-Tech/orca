@@ -55,7 +55,7 @@ export type WslMoveHost = {
    * no update and offers no restart. Absent when the host is not ready.
    */
   serverState?: WslMoveHostServerState
-  /** Read after the connect re-saved the deployment link; absent when no Orca profile is active. */
+  /** Read after the connect re-saved the deployment link; absent when no 0tan profile is active. */
   browserLoginsNotCarried?: WslMoveBrowserCookieFreshPartitionReason
   catalog: OrcadMigrationDestinationCatalog
   /** Commit naming every blob sent, so the host refuses a commit missing one. */
@@ -157,7 +157,7 @@ export type WslMoveDriverDeps = {
   initiator?: WslMoveInitiator
   /**
    * Asked once the move is prepared, right before it pauses any terminal: false ends it as
-   * cancelled, nothing slept. Orca's own move asks whether the user is still away.
+   * cancelled, nothing slept. 0tan's own move asks whether the user is still away.
    */
   mayPause?: () => boolean
 }

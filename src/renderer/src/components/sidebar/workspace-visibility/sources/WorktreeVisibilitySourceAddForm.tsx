@@ -185,7 +185,7 @@ export function WorktreeVisibilitySourceAddForm({
         {inputError ??
           t(
             'auto.components.sidebar.WorktreeVisibilitySourceList.rootHelp',
-            'Orca will recognize worktrees beneath this folder.'
+            '0tan will recognize worktrees beneath this folder.'
           )}
       </p>
     </form>

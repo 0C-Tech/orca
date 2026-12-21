@@ -32,7 +32,7 @@ export type ChecksPanelReviewState = {
   workflowAction: ChecksPanelWorkflowAction
   recovery: ChecksPanelRecoveryAction[]
   openReviewUrl?: string | null
-  /** Drives "Orca will retry at {time}"; only when a future auto-retry exists. */
+  /** Drives "0tan will retry at {time}"; only when a future auto-retry exists. */
   autoRetryAt?: number
   /** Retry button stays disabled while now < retryDisabledUntil. */
   retryDisabledUntil?: number
@@ -67,7 +67,7 @@ export type ChecksPanelReviewStateInput = {
   hasUpstream: boolean | undefined
   hasCurrentBranch: boolean
   requiresForcePushWithLease?: boolean
-  /** Upstream holds another version of a local commit; force_push only after Orca's own rebase. */
+  /** Upstream holds another version of a local commit; force_push only after 0tan's own rebase. */
   divergedTwins?: { action: 'pull' | 'force_push'; upstream: string }
 }
 

@@ -38,7 +38,7 @@ export function decodeAntigravityTranscriptRecord(
     (type === 'USER_INPUT' || type === 'REQUEST')
   ) {
     const raw = extractAntigravityUserRequest(content)
-    // Retain raw text when only Orca context exists so at-rest reconciliation keeps turn alignment;
+    // Retain raw text when only 0tan context exists so at-rest reconciliation keeps turn alignment;
     // display projection hides pure-context imported user items.
     const text = raw ? stripAntigravityOrcaContextPrefix(raw) || raw : ''
     return text

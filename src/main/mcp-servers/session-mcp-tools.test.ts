@@ -10,7 +10,7 @@ const calendar: BotToolServer = {
   credential: 'calendar-credential'
 }
 
-describe('a launch bound to this run of Orca', () => {
+describe('a launch bound to this run of 0tan', () => {
   it('holds only while a relay token reaches the agent, and strips token and NO_PROXY when shadowed', async () => {
     const host = { folder: '/tmp/host-list', servers: [calendar] }
     const codex = await SessionMcpTools.for(relay, { bot: null, agent: 'codex' }, { host })
@@ -65,7 +65,7 @@ describe('a launch bound to this run of Orca', () => {
         transport: 'http',
         headers: { authorization: 'Bearer token' }
       },
-      // Remote HTTP servers without an Orca credential stay direct so agent-managed sign-in works.
+      // Remote HTTP servers without a 0tan credential stay direct so agent-managed sign-in works.
       publicHttp,
       {
         name: 'git',

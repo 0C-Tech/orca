@@ -1,4 +1,4 @@
-// Ownership classification for Orca-written per-chat session files inside agent homes.
+// Ownership classification for 0tan-written per-chat session files inside agent homes.
 
 import { constants } from 'node:fs'
 import { lstat, open } from 'node:fs/promises'

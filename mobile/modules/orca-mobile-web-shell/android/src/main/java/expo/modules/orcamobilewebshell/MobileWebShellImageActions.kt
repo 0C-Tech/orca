@@ -23,18 +23,18 @@ internal fun presentImageShareSheet(activity: Activity, uri: Uri, mime: String) 
   activity.startActivity(Intent.createChooser(send, null))
 }
 
-/** Copies the image into Pictures/Orca. MediaStore needs no permission for this from Android 10; older versions would need storage access Orca does not ask for. */
+/** Copies the image into Pictures/0tan. MediaStore needs no permission for this from Android 10; older versions would need storage access 0tan does not ask for. */
 internal fun saveImageToGallery(context: Context, uri: Uri, mime: String) {
   if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
     throw CodedException("native_verb_failed", "Saving images needs Android 10 or later", null)
   }
   val extension = MimeTypeMap.getSingleton().getExtensionFromMimeType(mime)
-  val name = "Orca ${System.currentTimeMillis()}" + (extension?.let { ".$it" } ?: "")
+  val name = "0tan ${System.currentTimeMillis()}" + (extension?.let { ".$it" } ?: "")
   val resolver = context.contentResolver
   val pending = ContentValues().apply {
     put(MediaStore.MediaColumns.DISPLAY_NAME, name)
     put(MediaStore.MediaColumns.MIME_TYPE, mime)
-    put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Orca")
+    put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/0tan")
     put(MediaStore.MediaColumns.IS_PENDING, 1)
   }
   val target = resolver.insert(

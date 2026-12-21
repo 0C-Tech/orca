@@ -232,7 +232,7 @@ function HostUsage(props: {
       <UsageEmpty
         message={t(
           'home.usage.addAccountsOnComputer',
-          'Add accounts in Orca on your computer, in Settings → Accounts.'
+          'Add accounts in 0tan on your computer, in Settings → Accounts.'
         )}
       />
     )

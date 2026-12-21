@@ -130,7 +130,7 @@ export async function setTerminalScopeHost(
   })
 }
 
-/** Match Orca’s exact wrapper paths so an unrelated user systemd-run is not hidden. */
+/** Match 0tan’s exact wrapper paths so an unrelated user systemd-run is not hidden. */
 export function isTerminalScopeWrapper(processName: string): boolean {
   return (
     active !== null &&
@@ -262,8 +262,8 @@ export async function initializeAppProviderOwnerScope(pidPath: string | null): P
 }
 
 /**
- * Moves a native provider owner (and its agent) out of the Orca app's or daemon's cgroup on Linux,
- * so a heavy agent cannot starve Orca. The daemon reuses its terminal slice (its relayed agents end
+ * Moves a native provider owner (and its agent) out of the 0tan app's or daemon's cgroup on Linux,
+ * so a heavy agent cannot starve 0tan. The daemon reuses its terminal slice (its relayed agents end
  * with it anyway); the app uses an unbound slice, only once the daemon's terminal slice proves this
  * user manager accepts scopes. Terminal limits (TasksMax, memory) are not applied.
  */

@@ -53,7 +53,7 @@ function makeHost(kind: HostKind, state: OrcaUninstallEntryState): OrcaUninstall
 function makePlan(
   state: (part: string) => OrcaUninstallEntryState,
   installKind: OrcaUninstallInstallKind = 'mac-app',
-  otherOrcaBuildName: string | null = 'Orca RC',
+  otherOrcaBuildName: string | null = '0tan RC',
   hosts: readonly HostKind[] = ['connected']
 ): OrcaUninstallPlan {
   return {
@@ -88,7 +88,7 @@ function makePlan(
       detail: state('daemon') === 'error' ? 'Timed out waiting for daemon self-shutdown' : null
     },
     otherOrcaBuildName,
-    appPath: '/Applications/Orca.app',
+    appPath: '/Applications/0tan.app',
     removeAppCommand: installKind === 'mac-homebrew' ? 'brew uninstall --cask orca' : null
   }
 }
@@ -152,7 +152,7 @@ export const expandedHostNotConnected = defineFixture({
   render: () => (
     <Frame
       value={model(
-        makePlan(() => 'present', 'mac-app', 'Orca RC', ['offline']),
+        makePlan(() => 'present', 'mac-app', '0tan RC', ['offline']),
         'idle'
       )}
     />

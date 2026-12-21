@@ -56,7 +56,7 @@ export function MobileMediaPlayback({
         failWith(
           translate(
             'files.fileMediaPreview.updateRequired',
-            'Update Orca Mobile to play media in this workspace'
+            'Update 0tan Mobile to play media in this workspace'
           )
         )
       }

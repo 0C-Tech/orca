@@ -1,6 +1,6 @@
 # `orca-sidecar`
 
-Standalone native Rust filesystem watcher sidecar (`orca-sidecar watch`) that streams coalesced, filtered file-change events to Orca over newline-delimited JSON on `stdin`/`stdout`.
+Standalone native Rust filesystem watcher sidecar (`orca-sidecar watch`) that streams coalesced, filtered file-change events to 0tan over newline-delimited JSON on `stdin`/`stdout`.
 
 ## What It Does
 
@@ -10,7 +10,7 @@ Standalone native Rust filesystem watcher sidecar (`orca-sidecar watch`) that st
   - **Windows**: `ReadDirectoryChangesW` via `notify`, releasing directory handles cleanly on unsubscribe.
 - **Path filtering & shallow `.git` mode (`src/filter.rs`)**: Filters ignored directory names, paths, and regexes purely on path strings (no `stat()` on excluded trees or macOS TCC-protected directories). Supports `mode: "shallow"` with `include` allowlists (e.g. `HEAD`, `index`, `logs/HEAD`, `refs/heads/main`) that automatically watch dynamically created ancestor directories and synthesize files written in the `mkdir`-to-`watch` race window.
 - **Coalescing & bounded backpressure (`src/watcher.rs`, `src/protocol.rs`)**: Coalesces rapid edits over a 50ms window with non-starving flush deadlines, collapses bursts into `overflow` signals when queue caps are hit, drains stale queued events on overflow, and always prioritizes control replies over event batches.
-- **Delivery health canary (`src/canary.rs`)**: Periodically probes OS watcher event delivery and emits `delivery-health` (`healthy` / `stalled` / `unknown`) so Orca can detect and recover from wedged OS watcher streams.
+- **Delivery health canary (`src/canary.rs`)**: Periodically probes OS watcher event delivery and emits `delivery-health` (`healthy` / `stalled` / `unknown`) so 0tan can detect and recover from wedged OS watcher streams.
 
 ## Build & Test
 
@@ -19,6 +19,6 @@ Standalone native Rust filesystem watcher sidecar (`orca-sidecar watch`) that st
 cargo clippy --manifest-path native/orca-sidecar/Cargo.toml --all-targets --locked -- -D warnings
 cargo test --manifest-path native/orca-sidecar/Cargo.toml --locked
 
-# Build release binary for Orca
+# Build release binary for 0tan
 node config/scripts/native-build/build-orca-sidecar.mjs
 ```

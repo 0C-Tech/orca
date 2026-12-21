@@ -16,7 +16,7 @@ export const AUTOMATION_EVENT_SOURCE_NAMES: Record<AutomationRunEvent['source'],
   calendar: 'Google Calendar'
 }
 
-/** The Google account and Orca's ref for the mail or event, so the run reads it as the owner. */
+/** The Google account and 0tan's ref for the mail or event, so the run reads it as the owner. */
 function googleLines(event: AutomationRunEvent): string[] {
   const google = event.google
   if (!google) {
@@ -28,7 +28,7 @@ function googleLines(event: AutomationRunEvent): string[] {
   ]
 }
 
-// Orca's own facts about a webhook call; the call's body is quoted, never here.
+// 0tan's own facts about a webhook call; the call's body is quoted, never here.
 function webhookLines(call: AutomationRunWebhookCall): string[] {
   return [
     ...(call.sample ? ["This is a sample call from the hook's card, not from the sender."] : []),
@@ -87,16 +87,16 @@ export function automationEventAsker(
   return member ? 'member' : 'other'
 }
 
-// Orca's own words, outside the fence: who asked can't be claimed from inside it.
+// 0tan's own words, outside the fence: who asked can't be claimed from inside it.
 const ASKER_LINES: Record<AutomationEventAsker, string> = {
-  owner: '[Orca: this came from your owner.]',
-  member: '[Orca: this came from someone on your Who can ask.]',
+  owner: '[0tan: this came from your owner.]',
+  member: '[0tan: this came from someone on your Who can ask.]',
   other:
-    "[Orca: this came from someone who is not on your Who can ask, or whose access Orca can't tell.]"
+    "[0tan: this came from someone who is not on your Who can ask, or whose access 0tan can't tell.]"
 }
 
 /**
- * The owner's prompt, then the event. Only what Orca itself knows (source, kind, time, and a Slack
+ * The owner's prompt, then the event. Only what 0tan itself knows (source, kind, time, and a Slack
  * event's checked channel id and ts) is outside the fence; everything another person wrote or named
  * is quoted inside it, as information.
  */
@@ -109,7 +109,7 @@ export function automationRunPrompt(
     return prompt
   }
   const header = [
-    `[Orca event: ${AUTOMATION_EVENT_SOURCE_NAMES[event.source]} · ${event.event.replaceAll('_', ' ')} · ${new Date(event.occurredAt).toISOString()}]`,
+    `[0tan event: ${AUTOMATION_EVENT_SOURCE_NAMES[event.source]} · ${event.event.replaceAll('_', ' ')} · ${new Date(event.occurredAt).toISOString()}]`,
     ...(event.source === 'slack' ? slackLines(event) : []),
     ...(event.webhook ? webhookLines(event.webhook) : []),
     ...googleLines(event),
@@ -140,7 +140,7 @@ export function automationRunPrompt(
   ].join('\n')
 }
 
-/** A wait's run at its deadline or 7-day expiry: no event came, and the bot is told so in Orca's words. */
+/** A wait's run at its deadline or 7-day expiry: no event came, and the bot is told so in 0tan's words. */
 export function automationDeadlinePrompt(
   prompt: string,
   by: number,
@@ -148,9 +148,9 @@ export function automationDeadlinePrompt(
   expired = false
 ): string {
   const line = expired
-    ? `[Orca: nothing you were waiting for came within 7 days (expired ${new Date(by).toISOString()}). This is the wait's only run — wait again, move the item, or close it.]`
+    ? `[0tan: nothing you were waiting for came within 7 days (expired ${new Date(by).toISOString()}). This is the wait's only run — wait again, move the item, or close it.]`
     : waitedForEvent
-      ? `[Orca: the deadline ${new Date(by).toISOString()} came before the event you were waiting for. This is the wait's only run.]`
-      : `[Orca: it is ${new Date(by).toISOString()}, the time you were asked to act at. This is the only run.]`
+      ? `[0tan: the deadline ${new Date(by).toISOString()} came before the event you were waiting for. This is the wait's only run.]`
+      : `[0tan: it is ${new Date(by).toISOString()}, the time you were asked to act at. This is the only run.]`
   return [prompt, '', line].join('\n')
 }

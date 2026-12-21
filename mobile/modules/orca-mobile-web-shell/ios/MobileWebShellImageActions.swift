@@ -14,11 +14,11 @@ func presentImageShareSheet(url: URL, from presenter: UIViewController) {
   presenter.present(controller, animated: true)
 }
 
-/// Adds the file to Photos with add-only access, which never shows the user's library to Orca.
+/// Adds the file to Photos with add-only access, which never shows the user's library to 0tan.
 func saveImageToPhotoLibrary(url: URL, promise: Promise) {
   PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
     guard status == .authorized || status == .limited else {
-      promise.reject("native_image_permission_denied", "Orca is not allowed to add to Photos")
+      promise.reject("native_image_permission_denied", "0tan is not allowed to add to Photos")
       return
     }
     PHPhotoLibrary.shared().performChanges({

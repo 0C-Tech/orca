@@ -64,7 +64,7 @@ export async function preflightWorkerLaunchMode(
   return { mode, launch: settled.launch, warning: joinWorkerStartWarnings(settled.warning) }
 }
 
-/** A paired server's not-installed refusal, naming the server as this Orca calls it. */
+/** A paired server's not-installed refusal, naming the server as this 0tan calls it. */
 export function nameRefusingComputer(error: unknown, computer: string): unknown {
   const data =
     error instanceof OrchestrationError &&

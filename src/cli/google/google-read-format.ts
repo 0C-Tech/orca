@@ -1,4 +1,4 @@
-// How `orca gmail|calendar|contacts` print their answers: Orca's own lines plain, everything a
+// How `orca gmail|calendar|contacts` print their answers: 0tan's own lines plain, everything a
 // sender, organizer or author wrote fenced as content, the content capped, and paging lines after it.
 import type {
   CalendarEventSummary,
@@ -100,7 +100,7 @@ export function eventLine(event: CalendarEventSummary, timeZone: string): string
   ].join(' · ')
 }
 
-/** Fenced content, cut at the cap with Orca's note outside the fence. */
+/** Fenced content, cut at the cap with 0tan's note outside the fence. */
 function cappedUntrusted(label: string, text: string, hint: string): string {
   if (text.length <= TOOL_OUTPUT_MAX_CHARS) {
     return untrustedContent(label, text)
@@ -166,7 +166,7 @@ export function formatGmailRead(view: GmailReadView, ref: string, serverFlag?: s
     ]
     const part = message.part
       ? [
-          `[Orca: characters ${message.part.from}–${message.part.to} of ${message.part.of} in this message]`
+          `[0tan: characters ${message.part.from}–${message.part.to} of ${message.part.of} in this message]`
         ]
       : []
     return [
@@ -174,7 +174,7 @@ export function formatGmailRead(view: GmailReadView, ref: string, serverFlag?: s
       ...part,
       ...message.attachments.map(
         (file) =>
-          `[Orca: attachment ${file.ref}: ${inlineUntrusted(file.name, 120)}${file.type ? `, ${file.type}` : ''}${file.size === undefined ? '' : `, ${formatFileSize(file.size)}`}; --download ${file.ref} saves it]`
+          `[0tan: attachment ${file.ref}: ${inlineUntrusted(file.name, 120)}${file.type ? `, ${file.type}` : ''}${file.size === undefined ? '' : `, ${formatFileSize(file.size)}`}; --download ${file.ref} saves it]`
       )
     ].join('\n')
   })
@@ -263,7 +263,7 @@ export function formatCalendars(view: CalendarsView): string {
 export function formatContacts(view: ContactsFindView): string {
   const skipped = view.skipped.map(
     (entry) =>
-      `[Orca: ${SOURCE_NAMES[entry.source]} not searched: ${inlineUntrusted(entry.reason)}]`
+      `[0tan: ${SOURCE_NAMES[entry.source]} not searched: ${inlineUntrusted(entry.reason)}]`
   )
   if (view.people.length === 0) {
     return [`Nobody named ${JSON.stringify(view.query)} for ${view.account}.`, ...skipped].join(

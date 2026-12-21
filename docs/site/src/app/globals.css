@@ -44,7 +44,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Fumadocs consumes Orca's semantic palette for seamless transition with orca.dev. */
+  /* Fumadocs consumes 0tan's semantic palette for seamless transition with orca.dev. */
   --color-fd-background: var(--background);
   --color-fd-foreground: var(--foreground);
   --color-fd-muted: var(--muted);

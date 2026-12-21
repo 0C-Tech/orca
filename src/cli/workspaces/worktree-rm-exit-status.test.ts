@@ -10,7 +10,7 @@ afterEach(() => {
 })
 
 async function runRmAgainstKeptHost(kept: RuntimeWorktreeRemoveResult, json: boolean) {
-  // Run outside any Orca terminal or chat so the caller lookup makes no requests.
+  // Run outside any 0tan terminal or chat so the caller lookup makes no requests.
   vi.stubEnv('ORCA_TERMINAL_HANDLE', '')
   vi.stubEnv('ORCA_PANE_KEY', '')
   vi.stubEnv('ORCA_AGENT_PANE', '')
@@ -50,5 +50,5 @@ it('says why worktree rm kept the workspace when Git could not be checked', asyn
   )
 
   expect(process.exitCode).toBe(1)
-  expect(output).toBe("removed: false\nCouldn't check with Git, so Orca kept the workspace.")
+  expect(output).toBe("removed: false\nCouldn't check with Git, so 0tan kept the workspace.")
 })

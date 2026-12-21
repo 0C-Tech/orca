@@ -109,7 +109,7 @@ export class OpenCodeUsageStore extends UsageProviderStoreLifecycle<
       tokens += row.totalTokens
       estimatedCostUsd = addCost(estimatedCostUsd, row.estimatedCostUsd)
     }
-    // OpenCode records each message's cost itself, so no row is unpriced by Orca.
+    // OpenCode records each message's cost itself, so no row is unpriced by 0tan.
     return { day, tokens, estimatedCostUsd, hasUnpricedModels: false }
   }
 

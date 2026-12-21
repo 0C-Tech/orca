@@ -66,7 +66,7 @@ export function verifyAsarPackageJson(pkg, { expectedVersion, expectedSigningPro
   return pkg
 }
 
-function readPeMachineFromBuffer(buf, label = 'Orca.exe') {
+function readPeMachineFromBuffer(buf, label = '0tan.exe') {
   if (!Buffer.isBuffer(buf) || buf.length < 64) {
     throw new Error(`${label}: file too small to be a PE binary`)
   }
@@ -114,7 +114,7 @@ export function verifyExtractedAzureTwinPayload({
   const pkg = JSON.parse(extractFile(asarPath, 'package.json').toString('utf8'))
   verifyAsarPackageJson(pkg, { expectedVersion, expectedSigningProvider })
 
-  const orcaExePath = join(extractDir, 'Orca.exe')
+  const orcaExePath = join(extractDir, '0tan.exe')
   if (!existsSync(orcaExePath)) {
     throw new Error(`Missing ${orcaExePath} in extracted payload`)
   }
@@ -127,10 +127,10 @@ export function verifyExtractedAzureTwinPayload({
   } finally {
     closeSync(peFd)
   }
-  const machine = readPeMachineFromBuffer(pePrefix, 'Orca.exe')
+  const machine = readPeMachineFromBuffer(pePrefix, '0tan.exe')
   if (machine !== X64_PE_MACHINE) {
     throw new Error(
-      `Orca.exe: PE machine mismatch for x64 (got 0x${machine.toString(16)}, expected 0x${X64_PE_MACHINE.toString(16)})`
+      `0tan.exe: PE machine mismatch for x64 (got 0x${machine.toString(16)}, expected 0x${X64_PE_MACHINE.toString(16)})`
     )
   }
   return { appUpdate, version: pkg.version, signingProvider: pkg.orcaSigningProvider, machine }

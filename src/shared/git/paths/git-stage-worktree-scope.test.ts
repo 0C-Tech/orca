@@ -30,7 +30,7 @@ describe('stageGitWorktreeScope with unresolved conflicts', () => {
   it('stages untracked files but none inside a shared link', async () => {
     repo = mkdtempSync(join(tmpdir(), 'orca-stage-scope-'))
     git(['init', '--quiet', '-b', 'main'])
-    git(['config', 'user.name', 'Orca Test'])
+    git(['config', 'user.name', '0tan Test'])
     git(['config', 'user.email', 'orca@example.test'])
     write('conflicted.txt', 'base\n')
     git(['add', '.'])

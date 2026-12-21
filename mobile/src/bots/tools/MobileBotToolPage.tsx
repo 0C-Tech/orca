@@ -148,7 +148,7 @@ export function MobileBotToolPage(props: {
         ? t('bots.tools.wontStart', 'Won’t start')
         : t('bots.tools.unconfirmed', 'Not confirmed')
     const troubleText = botToolProblemText(trouble, t)
-    // Orca's own sentence is the whole message: show it in full, with nothing to open.
+    // 0tan's own sentence is the whole message: show it in full, with nothing to open.
     const ownWords = botToolProblemOwnWords(trouble) && troubleText !== undefined
     if (trouble && readingProblem) {
       return (

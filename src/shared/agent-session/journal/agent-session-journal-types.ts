@@ -77,12 +77,12 @@ export type AgentJournalMessageItem = {
   sentAs?: AgentJournalMessageSendMode
   /** Present on a conversation command the user sent, such as `/compact`. The text is what the
    *  user typed; this names the command and its instructions so no reader parses it. Open like
-   *  `sentAs`. `idle`: Orca sent it itself to compact an idle chat. */
+   *  `sentAs`. `idle`: 0tan sent it itself to compact an idle chat. */
   command?: { name: string; instructions?: string; idle?: true }
   /** The skills the user picked from the menu for this message, by the file the agent selects
    *  each by. The text still carries each `$name`; agents that select by name ignore this. */
   skills?: AgentJournalSkillRef[]
-  /** Present on a message another agent sent through Orca; absent, the person's. Host-written,
+  /** Present on a message another agent sent through 0tan; absent, the person's. Host-written,
    *  outside every fingerprint, never sent to the provider. */
   from?: AgentMessageSource
   /** Where a sent message was typed, from its transport; host-written like `from`. */
@@ -149,14 +149,14 @@ export type AgentJournalResolution = {
   resolvedAt: number | null
   /** Why a cancelled prompt went unanswered. Absent on rows written before hosts recorded it. */
   cancelCause?: AgentJournalPromptCancelCause
-  /** Orca handed a question's answer to the agent's input. Absent while that is unknown: before the
+  /** 0tan handed a question's answer to the agent's input. Absent while that is unknown: before the
    *  handoff, when it failed, and on rows written before hosts recorded it. A write that fails after
    *  the handoff, in a relay or a later broken pipe, does not clear it. */
   delivered?: true
 }
 
 /** dismissed: the person cancelled the card. aborted: the agent's side ended the request, and
- *  Orca cannot tell whether the agent withdrew it, a Stop ended its turn, or the agent ended.
+ *  0tan cannot tell whether the agent withdrew it, a Stop ended its turn, or the agent ended.
  *  turnEnded / agentEnded: the asking turn or agent run ended first. restarted: a relaunch
  *  swept it from the previous run. superseded: newer prompts pushed it past the pending cap. */
 export type AgentJournalPromptCancelCause =
@@ -373,7 +373,7 @@ export type AgentJournalRenderItem = AgentJournalProducerLinkage & {
 // ─── Submissions ────────────────────────────────────────────────────────────
 
 /** The turn a send was answered into: its record's item id, and how the send joined it. `start`:
- *  the provider answered the send's start request with that turn; `steer`: Orca steered it into
+ *  the provider answered the send's start request with that turn; `steer`: 0tan steered it into
  *  that running turn. Known limit: a start the provider silently folds into a running turn reads
  *  as `start`, including into a turn no user entry opened. A newer host may name another way,
  *  which a reader leaves unclaimed. */
@@ -437,7 +437,7 @@ export type AgentJournalSubmission = {
   /** The queued draft this submission hands off; absent for a direct send. Read this, never
    *  a draft id compared with `clientMessageId`. */
   queuedMessageId?: string
-  /** Host-only: who asked for this turn — a person over the client send RPC, or Orca itself.
+  /** Host-only: who asked for this turn — a person over the client send RPC, or 0tan itself.
    *  A restart or a close keeps only a person's Send cut short as a card. The snapshot still
    *  carries it; no released client reads it. */
   origin?: 'client' | 'host'

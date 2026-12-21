@@ -7,7 +7,7 @@ import { mainProcessState as state } from '../main-process-state'
 import { isMainProcessCloudFenced } from './cloud-lifecycle'
 
 /**
- * The desktop's or Electron `orca serve`'s relay, as this process's own Orca account, so phones
+ * The desktop's or Electron `orca serve`'s relay, as this process's own 0tan account, so phones
  * reach it without a direct path. Register before proxy readiness; the install waits for it.
  */
 export function startMainProcessRelayService(runtimeRpc: OrcaRuntimeRpcServer): void {

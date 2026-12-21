@@ -10,7 +10,7 @@ export function refuseFocusWhile(element: HTMLElement, refusing: () => boolean):
 }
 
 /**
- * Hands focus back to Orca before a frame under `container` is hidden, as a browser guest does
+ * Hands focus back to 0tan before a frame under `container` is hidden, as a browser guest does
  * before it is detached: a focused guest that disappears can let macOS bring another app forward.
  */
 export function moveFocusOutOfPluginFrames(container: HTMLElement): void {

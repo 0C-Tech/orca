@@ -31,7 +31,7 @@ export type BrowserManagerSettings = {
   floatingWorkspaceShortcutsActive?: boolean
 }
 
-/** A link a headless serve page asked to open as an Orca tab beside it. */
+/** A link a headless serve page asked to open as a 0tan tab beside it. */
 export type OffscreenBrowserTabOpenRequest = {
   worktreeId: string
   profileId: string | null
@@ -247,7 +247,7 @@ export abstract class BrowserManagerState extends BrowserManagerViewportScrollSt
     this.certificateTrustController?.removeSessionRequestGuard(session)
   }
 
-  /** Orca's shortcut overrides; extension commands yield to every Orca shortcut. */
+  /** 0tan's shortcut overrides; extension commands yield to every 0tan shortcut. */
   getKeybindingOverrides(): KeybindingOverrides | undefined {
     return this.settingsResolver?.().keybindings
   }

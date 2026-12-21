@@ -20,7 +20,7 @@ export function isRightSidebarAction(action: string): boolean {
   return RIGHT_SIDEBAR_ACTIONS.has(action)
 }
 
-/** Whether Orca's own handler declines this right sidebar action on the current page. */
+/** Whether 0tan's own handler declines this right sidebar action on the current page. */
 export function isRightSidebarActionUnavailable(
   action: string,
   layout: { activeView: AppState['activeView']; creationLayoutActive: boolean }

@@ -161,7 +161,7 @@ export type AcpLaunchSpec = AcpToolFreeStore & {
     cwd: string
     env: Readonly<Record<string, string | undefined>>
   }): Promise<string> | string
-  /** Scrubs inherited Orca plumbing and returns keys to omit entirely; the chat's saved
+  /** Scrubs inherited 0tan plumbing and returns keys to omit entirely; the chat's saved
    *  Antigravity account type keeps the credentials it reads. */
   scrubEnvironment?(
     env: Record<string, string>,
@@ -171,7 +171,7 @@ export type AcpLaunchSpec = AcpToolFreeStore & {
   dialect: AcpDialect
   /** Dialect override when a host-home launch runs under a saved auth method. */
   dialectForAuth?(auth?: AntigravityChatAuthConfig): AcpDialect
-  /** Initialize's fixed identity for an agent that needs one; absent sends Orca's. */
+  /** Initialize's fixed identity for an agent that needs one; absent sends 0tan's. */
   clientInfo?: acpProtocol.Implementation
   loginCommand: readonly string[]
   /** Selects authentication from the execution host's resolved launch inputs. */
@@ -201,8 +201,8 @@ export type AcpLaunchSpec = AcpToolFreeStore & {
       }
   ): void
   classifyAuthError?: AcpAuthErrorClassifier
-  /** Launches read the account type Orca's Chat saves (its key, gcloud project and settings),
-   *  like the managed server's; set for a host program run on Orca's own home for it. */
+  /** Launches read the account type 0tan's Chat saves (its key, gcloud project and settings),
+   *  like the managed server's; set for a host program run on 0tan's own home for it. */
   readsAntigravityChatAuth?: boolean
   account: AcpAccountBinding
   /** Release floors or a family selector, checked before creation and at every launch. */
@@ -214,15 +214,15 @@ export type AcpLaunchSpec = AcpToolFreeStore & {
   /** Installed only on request, then kept at its pin when it `updatesToPin`; takes precedence over
    *  PATH and excludes `minimumVersions`. */
   managedRuntime?: ManagedRuntime
-  /** Agent-enforced modes; Orca does not answer its permission requests. */
+  /** Agent-enforced modes; 0tan does not answer its permission requests. */
   permissionModeConfig?: {
     /** Oldest CLI version whose ACP session advertises this selector; older supported CLIs
-     *  fall back to Orca-answered Ask/Full access and refuse `auto` as too old. */
+     *  fall back to 0tan-answered Ask/Full access and refuse `auto` as too old. */
     minimumVersion?: string
     values: { ask: string } & Partial<Record<AgentChatPermissionMode, string>>
     /** `args` grants full access; its session mode can equal another mode's. */
     fullAccessAtLaunch?: true
-    /** The modes govern only some requests; under full access Orca answers the rest itself. */
+    /** The modes govern only some requests; under full access 0tan answers the rest itself. */
     fullAccessAnswersRequests?: true
     /** A reopen reports the mode the session enforces, so a matching mode is not written again. */
     reopenReportsEnforcedMode?: true
@@ -249,7 +249,7 @@ export type AcpLaunchSpec = AcpToolFreeStore & {
   modelConfigFiles?: discoveryPolicy.AcpModelConfigFiles
   /** Per-model efforts declared in the agent's config files, filling unobserved models without probing. */
   modelConfigEfforts?: discoveryPolicy.AcpModelConfigEfforts
-  /** Loads Orca's visuals skill and linked projects' skills; absent loads none. */
+  /** Loads 0tan's visuals skill and linked projects' skills; absent loads none. */
   skillRoots?: AcpSkillRootsLoader
   /** The agent's own MCP servers to pass at session open (for agents that omit or skip them in ACP). */
   ownMcpServers?: AcpOwnMcpServersLoader
@@ -259,12 +259,12 @@ export type AcpLaunchSpec = AcpToolFreeStore & {
    *  its chats start without them and are told so, and its Tools rows show them off. */
   botToolsOff?: string
   /** The agent rejects a session's stdio MCP server whose `command` is not an absolute path, so
-   *  Orca sends the path it finds and leaves out a server whose command it can't find. */
+   *  0tan sends the path it finds and leaves out a server whose command it can't find. */
   absoluteMcpCommands?: true
   /** How a session's standing instructions reach the agent's system prompt; absent, a session
    *  with any cannot start. */
   instructions?: AcpInstructionsDelivery
-  /** `instructions` leaves a file in the chat's own folder, so Orca never adds any just for visuals. */
+  /** `instructions` leaves a file in the chat's own folder, so 0tan never adds any just for visuals. */
   instructionsInWorkspace?: true
   transcriptImport: StructuredAgentTranscriptImport | null
   sessionHistory: StructuredAgentSessionHistory
@@ -280,7 +280,7 @@ export type AcpLaunchSpec = AcpToolFreeStore & {
       }
   /** Tools run in a process other chats share, which keeps the environment of the chat that
    *  started it, so no chat's process carries caller identity. Each session's tools get theirs from
-   *  `publishSessionEnv`; without it, Orca's CLI there refuses to guess one. */
+   *  `publishSessionEnv`; without it, 0tan's CLI there refuses to guess one. */
   sharedToolProcess?: SharedToolProcessConfig
   /** Isolate processes whose agent temp files collide. */
   privateTempDirectory?: true
@@ -303,12 +303,12 @@ export type AcpLaunchSpec = AcpToolFreeStore & {
   /** Writes sessions it cannot delete into the user's own history, so it runs no naming tasks. */
   keepsEverySession?: true
   /** Lets an agent that keeps every session run naming tasks anyway, each on a home of its own in
-   *  `folder`, which Orca removes with everything the agent kept there once the task's process
+   *  `folder`, which 0tan removes with everything the agent kept there once the task's process
    *  exits. Null runs none for this chat. */
   textTaskHome?(chatHome: AgentSessionAccountHome, folder: string): AcpTextTaskHome | null
   /** A program on the host preferred for new chats; chats whose account home it pins keep it. */
   hostBackend?: AcpHostBackend
-  /** Whether Orca may bring an installed `managedRuntime` up to its pin by itself; absent means it may. */
+  /** Whether 0tan may bring an installed `managedRuntime` up to its pin by itself; absent means it may. */
   managedRuntimeUpdatesAllowed?(settings: ManagedCopySettings): boolean
   /** Observes out-of-band child-session state (such as local transcripts or swarm metadata) and
    *  emits extension notifications into the session lane; absent for protocol-only agents. */
@@ -387,12 +387,12 @@ export type AcpHostBackendInput = {
   env: Record<string, string>
   envToDelete: string[]
   homePath: string
-  /** Orca's data folder on this host, where the agent's own account lives. */
+  /** 0tan's data folder on this host, where the agent's own account lives. */
   stateDirectory: string
   /** The shell environment before the host program's scrub, for a credential that a launch on
    *  another home keeps. */
   shellEnv?: Readonly<Record<string, string>>
-  /** The account type Orca's own Chat signs in with, saved on this host. */
+  /** The account type 0tan's own Chat signs in with, saved on this host. */
   settings: AcpHostBackendSettings
   /** The question comes from someone using the agent, so it may start the program to answer;
    *  otherwise only what is already known (files, earlier answers) decides. */
@@ -422,7 +422,7 @@ export type AcpHostBackend = {
    *  chosen before its first turn applies to it. */
   followsSelectionBeforeFirstTurn?: true
   /** The spec a pinned home launches, when the host program runs differently per home (its own
-   *  home, or one Orca owns); absent or null launches `spec`. */
+   *  home, or one 0tan owns); absent or null launches `spec`. */
   specFor?(home: AgentSessionAccountHome): AcpLaunchSpec | null
   /** Other specs `specFor` may answer, whose model listings the catalog also weighs. */
   otherSpecs?: readonly AcpLaunchSpec[]
@@ -431,7 +431,7 @@ export type AcpHostBackend = {
   select(input: AcpHostBackendInput): Promise<AgentSessionAccountHome | null>
   /** Changes whenever a sign-in that `select` weighs changes, so remembered answers are retired. */
   selectionRevision?(): number
-  /** Tells when a fact `select` weighs changes apart from settings and Orca's installs. */
+  /** Tells when a fact `select` weighs changes apart from settings and 0tan's installs. */
   onSelectionChanged?(listener: () => void): () => void
 }
 

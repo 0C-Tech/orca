@@ -20,8 +20,8 @@ fn main() {
     let (major, minor, patch) = numeric_version_parts(&version);
 
     let mut resource = winresource::WindowsResource::new();
-    resource.set("ProductName", "Orca");
-    resource.set("FileDescription", "Orca Agent Hook");
+    resource.set("ProductName", "0tan");
+    resource.set("FileDescription", "0tan Agent Hook");
     resource.set("CompanyName", "Stably AI");
     resource.set(
         "LegalCopyright",

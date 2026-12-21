@@ -216,7 +216,7 @@ describe('bots.googleSetup.write start with an app already here', () => {
   })
 })
 
-describe('bots.googleSetup.start from Orca with newApp', () => {
+describe('bots.googleSetup.start from 0tan with newApp', () => {
   it('starts a new-app run in the bot chat, and the old key is not its key', async () => {
     const { run } = await start.handler({ botId: BOT.id, from: 'settings', newApp: true }, context)
     expect(run).toMatchObject({ state: 'running', mode: 'unchosen', newApp: true })
@@ -475,7 +475,7 @@ describe('a step handed to the owner that they finished outside its card', () =>
     expect(runs.get(BOT.id)?.steps.connect).toBeUndefined()
   })
 
-  it("takes the bot's done and a late Done card answer once Orca finished the run", async () => {
+  it("takes the bot's done and a late Done card answer once 0tan finished the run", async () => {
     saveStuckRun()
     state.accounts = [account('ready')]
     await read.handler({ botId: BOT.id }, context)
@@ -509,7 +509,7 @@ describe('a step handed to the owner that they finished outside its card', () =>
   })
 
   it("puts the missed key's recovery at the bottom when the bot marks the owner's key step done", async () => {
-    // Guide me in my browser: the key step is the owner's, and this new app's key never reached Orca.
+    // Guide me in my browser: the key step is the owner's, and this new app's key never reached 0tan.
     saveStuckRun(
       {
         publish: { status: 'done', by: 'user', at: 3 },

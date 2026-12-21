@@ -23,7 +23,7 @@ export type UsageLimitFixtureState = {
   window?: AgentSessionUsageLimitWindow
   /** Minutes until the provider's reset; undefined for an unknown reset. */
   resetIn?: number
-  /** Minutes until Orca's own continue, when it differs from the reset. */
+  /** Minutes until 0tan's own continue, when it differs from the reset. */
   autoSwitch?: boolean
   autoIn?: number
   auto?: 'off' | 'scheduled' | 'cancelled'

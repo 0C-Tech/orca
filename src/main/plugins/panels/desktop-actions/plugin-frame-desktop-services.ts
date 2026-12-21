@@ -55,7 +55,7 @@ function callingWindow(scope: PluginHostCallScope): BrowserWindow {
   return window
 }
 
-/** Where a host confirmation shows: the calling frame's window; for workers, Orca's focused
+/** Where a host confirmation shows: the calling frame's window; for workers, 0tan's focused
  *  full window, else the first one the person can see. */
 function confirmationWindow(
   scope: PluginHostCallScope,
@@ -177,7 +177,7 @@ export function installPluginDesktopFrameServices(
       }
       // The prompt may have stayed open while the plugin was disabled or removed.
       scope.assertActive()
-      // Why: only a click on Orca's Link or Markdown link control follows the link setting; a
+      // Why: only a click on 0tan's Link or Markdown link control follows the link setting; a
       // frame's own call (often sign-in) keeps the system browser, with its accounts.
       const { click } = scope
       const parsed = new URL(url)

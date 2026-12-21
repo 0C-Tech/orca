@@ -1,4 +1,4 @@
-// Saving the setup's app key, and importing it by hand when Orca didn't pick it up.
+// Saving the setup's app key, and importing it by hand when 0tan didn't pick it up.
 import type React from 'react'
 import {
   KEPT_PROMPT_VIEWS,
@@ -25,7 +25,7 @@ export async function saveGoogleSetupKey(bot: BotRef, text: string): Promise<voi
 
 const NO_CANDIDATES: readonly GoogleSetupKeyCandidate[] = []
 
-/** For a key Orca didn't pick up (saved elsewhere, or the download went missed): import it by hand. */
+/** For a key 0tan didn't pick up (saved elsewhere, or the download went missed): import it by hand. */
 export function GoogleSetupKeyImport({ bot }: { bot: BotRef }): React.JSX.Element {
   const t = useTranslate()
   // Files on the bot's host that it can't tell apart: the owner picks one. Kept with the chat tab, so a host reply
@@ -52,7 +52,7 @@ export function GoogleSetupKeyImport({ bot }: { bot: BotRef }): React.JSX.Elemen
   })
   return (
     <div className="mt-2 text-xs text-muted-foreground">
-      {t('bots.googleSetup.keyMissed', 'Downloaded the key and Orca didn’t pick it up?')}{' '}
+      {t('bots.googleSetup.keyMissed', 'Downloaded the key and 0tan didn’t pick it up?')}{' '}
       <Button
         variant="link"
         size="inlineText"

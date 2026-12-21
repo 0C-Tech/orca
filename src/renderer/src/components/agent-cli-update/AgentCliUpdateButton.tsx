@@ -9,7 +9,7 @@ import { useAgentCliUpdate } from './use-agent-cli-update'
 import { AgentCliUpdateFailedChip } from './AgentCliUpdateFailedChip'
 import { appStoreActions } from '@/store/actions'
 
-// WSL distros and direct SSH hosts aren't checked; Orca's own server there would run the update.
+// WSL distros and direct SSH hosts aren't checked; 0tan's own server there would run the update.
 function updateHostKey(target: AgentDetectionTarget): string | null {
   return target.kind === 'runtime'
     ? target.environmentId

@@ -107,7 +107,7 @@ const fromWorkerChat = (worker: {
   sessionId: string
 }): DispatchCreator => {
   if (!isOrcaSessionId(worker.sessionId)) {
-    throw new Error('a worker chat is named by its Orca session id')
+    throw new Error('a worker chat is named by its 0tan session id')
   }
   return {
     kind: 'terminal',

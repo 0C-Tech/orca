@@ -137,7 +137,7 @@
       }
     },
     {
-      "name": "a prompt answered in Orca, with what was chosen",
+      "name": "a prompt answered in 0tan, with what was chosen",
       "schema": "event",
       "input": {
         "kind": "prompt",

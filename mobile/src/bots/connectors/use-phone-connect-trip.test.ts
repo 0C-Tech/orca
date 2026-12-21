@@ -1,6 +1,6 @@
-// The phone's connect trip, through its real hook and RPC operations: a page Orca's browser can show (the
+// The phone's connect trip, through its real hook and RPC operations: a page 0tan's browser can show (the
 // host's own, or a paired computer's relayed here) keeps today's trip; only where nothing can, on a host that
-// takes it back, the page moves to this phone's browser and "Open Orca"'s link redeems on that host alone.
+// takes it back, the page moves to this phone's browser and "Open 0tan"'s link redeems on that host alone.
 import { createElement } from 'react'
 import { act, create, type ReactTestRenderer } from 'react-test-renderer'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
@@ -120,7 +120,7 @@ afterEach(() => {
   pasted = null
 })
 
-it("keeps today's trip when Orca's browser shows the page", async () => {
+it("keeps today's trip when 0tan's browser shows the page", async () => {
   const client = await connected([CONNECTOR_SIGN_IN_ON_PHONE_RUNTIME_CAPABILITY])
   await startLinear(client)
   await answer(client, 'browser.tabCreate', { browserPageId: 'p1' })
@@ -140,7 +140,7 @@ it("keeps today's not-routed on a host that can't take the sign-in back", async 
   expect(opened).toEqual([])
 })
 
-it("asks to update Orca Mobile for Linear and GitHub where Open Orca's link can't reach the waiting trip", async () => {
+it("asks to update 0tan Mobile for Linear and GitHub where Open 0tan's link can't reach the waiting trip", async () => {
   const client = await connected([CONNECTOR_SIGN_IN_ON_PHONE_RUNTIME_CAPABILITY])
   await startLinear(client)
   await answer(client, 'browser.tabCreate', null)
@@ -164,7 +164,7 @@ it("asks to update Orca Mobile for Linear and GitHub where Open Orca's link can'
   expect(opened).toEqual([])
 })
 
-it("opens the page in this phone's browser and redeems its own Open Orca link on its host", async () => {
+it("opens the page in this phone's browser and redeems its own Open 0tan link on its host", async () => {
   publishConnectorReturnReach(true)
   const client = await connected([CONNECTOR_SIGN_IN_ON_PHONE_RUNTIME_CAPABILITY])
   await startLinear(client)
@@ -320,7 +320,7 @@ it('drops a replaced fallback start that finishes in flight without opening or c
   expect(client.requests.slice(answered)).toEqual([])
 })
 
-it('routes GitHub Open Orca links strictly to the claiming document, resists stray links, and blocks resume swap through redemption', async () => {
+it('routes GitHub Open 0tan links strictly to the claiming document, resists stray links, and blocks resume swap through redemption', async () => {
   const previousDocument = globalThis.document
   // Minimal idle DOM stub so createPageSwapSafety answers true when no trip is active.
   const idleDoc = {

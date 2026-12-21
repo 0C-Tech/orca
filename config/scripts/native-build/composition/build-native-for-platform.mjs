@@ -26,9 +26,9 @@ if (process.env.ORCA_REUSE_MACOS_NATIVE_HELPERS === '1') {
   const repoRoot = path.resolve(import.meta.dirname, '../../../..')
   const cachedOutputs = [
     'native/computer-use-macos/.build/release/orca-computer-use-macos',
-    'native/computer-use-macos/.build/release/Orca Computer Use.app/Contents/MacOS/orca-computer-use-macos',
+    'native/computer-use-macos/.build/release/0tan Computer Use.app/Contents/MacOS/orca-computer-use-macos',
     'native/keyboard-layout-macos/.build/release/orca-keyboard-layout',
-    'native/menu-bar-macos/.build/release/Orca Menu Bar.app/Contents/MacOS/orca-menu-bar',
+    'native/menu-bar-macos/.build/release/0tan Menu Bar.app/Contents/MacOS/orca-menu-bar',
     'native/notification-status-macos/.build/release/orca-notification-status',
     'native/process-footprint-macos/.build/release/orca-process-footprint',
     'native/socket-owner-macos/.build/release/orca-socket-owner'

@@ -24,7 +24,7 @@ export type MainHttpClient = {
     url: string,
     init?: RequestInit
   ): Promise<Response>
-  /** Desktop only: fetch using an isolated partition with Orca's proxy + proxy-login policy applied. */
+  /** Desktop only: fetch using an isolated partition with 0tan's proxy + proxy-login policy applied. */
   fetchFromPartition?(
     partition: string,
     url: string,
@@ -83,7 +83,7 @@ export function requirePartitionSession(partition: string, providerLabel: string
   const client = getMainHttpClient()
   if (!client.partitionSession) {
     throw new Error(
-      `${providerLabel} usage from a session cookie needs the Orca desktop app and is not available on this server`
+      `${providerLabel} usage from a session cookie needs the 0tan desktop app and is not available on this server`
     )
   }
   return client.partitionSession(partition)

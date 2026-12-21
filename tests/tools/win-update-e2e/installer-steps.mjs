@@ -1,4 +1,4 @@
-// Drive per-user oneClick NSIS /S install/update/uninstall. Discover Orca.exe under Programs with case tolerance; install directory casing varies.
+// Drive per-user oneClick NSIS /S install/update/uninstall. Discover 0tan.exe under Programs with case tolerance; install directory casing varies.
 
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -7,8 +7,8 @@ import { spawnSync } from 'node:child_process'
 import { assertWin32 } from './platform-guard.mjs'
 import { runCommandSync } from './powershell-runner.mjs'
 
-const PRODUCT_NAME = 'Orca'
-const EXE_NAME = 'Orca.exe'
+const PRODUCT_NAME = '0tan'
+const EXE_NAME = '0tan.exe'
 
 /** Programs root that per-user oneClick NSIS installs into. */
 function programsRoot() {
@@ -120,7 +120,7 @@ function waitForInstalledExe(timeoutMs, installDir = null, expectedVersion = nul
   return null
 }
 
-// Use fixed isolated installDir/Orca.exe or case-tolerant per-user Programs discovery.
+// Use fixed isolated installDir/0tan.exe or case-tolerant per-user Programs discovery.
 export function locateInstalledExe(installDir = null) {
   if (installDir) {
     const exe = path.join(installDir, EXE_NAME)
@@ -147,7 +147,7 @@ export function getExeVersion(exePath) {
 
 /**
  * Read the full installed app version from the unpacked CLI package metadata (which carries the
- * exact patch version even when Orca.exe's PE FileVersion/ProductVersion is pinned to major.minor).
+ * exact patch version even when 0tan.exe's PE FileVersion/ProductVersion is pinned to major.minor).
  */
 export function getInstalledAppVersion(exePath) {
   const metadataPath = path.join(
@@ -176,7 +176,7 @@ export function getInstalledAppVersion(exePath) {
  * SAFETY: `installDir` is REQUIRED and must be the exact directory the harness
  * installed into this run — there is deliberately no scan-and-discover fallback,
  * because a `null` default once made this function locate and uninstall the
- * developer's REAL Orca. It additionally refuses to run against the default
+ * developer's REAL 0tan. It additionally refuses to run against the default
  * per-user install location unless `allowDefaultLocation` is explicitly set (only
  * the owns-the-install non-isolated teardown may do so).
  */
@@ -189,7 +189,7 @@ export function silentUninstall(installDir, { allowDefaultLocation = false } = {
   if (!allowDefaultLocation && pathsEqual(resolved, path.join(programsRoot(), PRODUCT_NAME))) {
     throw new Error(
       `Refusing to uninstall the default install location "${resolved}" — this is where a ` +
-        `developer's REAL Orca lives. Isolated mode must target a separate --install-dir.`
+        `developer's REAL 0tan lives. Isolated mode must target a separate --install-dir.`
     )
   }
   const exe = path.join(resolved, EXE_NAME)

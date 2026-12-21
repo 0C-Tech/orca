@@ -1,4 +1,4 @@
-// Which paired computers are taking asks from this Orca's agents right now. A computer listens from
+// Which paired computers are taking asks from this 0tan's agents right now. A computer listens from
 // its first pull in a session until a pull's caller goes away or it leaves; an answered pull keeps it,
 // since it pulls again at once, and a server restart starts with none. A computer seen within the last
 // minute is live: both `orca bot list` and `send --on-client` use the same live-listener rule, so one
@@ -16,12 +16,12 @@ export type ClientAskListener = {
   deviceId: string
   installationId: string
   name: string
-  /** The pairing fingerprint this Orca keys the computer's conversations by. */
+  /** The pairing fingerprint this 0tan keys the computer's conversations by. */
   fingerprint: string
   session: string
   /** A teammate's computer pulls once per agent shared with it: the agent this pull's share is of. */
   sharedBotId?: string
-  /** Its agents it said a person always lets this Orca's agents ask, as of its latest pull. */
+  /** Its agents it said a person always lets this 0tan's agents ask, as of its latest pull. */
   bots: { id: string; name: string }[]
   /** It allows more than it could name. */
   moreBots?: true
@@ -233,7 +233,7 @@ function resolveLiveClients(
 const PLAIN_ID = /^[\w-]{1,100}$/
 
 /** Every live computer reachable by the asking agent, as `orca bot list` names it: by its
- *  installation id (`--on-client`), with the agents there it lets this Orca ask without a card.
+ *  installation id (`--on-client`), with the agents there it lets this 0tan ask without a card.
  *  Uses the exact same resolution rule as `requireListeningClient` so listed entries and sends agree. */
 export function connectedClientRosters(
   owner: ClientAskListenerOwner,
@@ -267,7 +267,7 @@ export function connectedClientRosters(
   return clients
 }
 
-/** The name a computer last pulled with since this Orca started; null for one it hasn't seen. */
+/** The name a computer last pulled with since this 0tan started; null for one it hasn't seen. */
 export function lastClientAskName(owner: ClientAskListenerOwner, selector: string): string | null {
   const names = namesByOwner.get(owner)
   if (!names) {

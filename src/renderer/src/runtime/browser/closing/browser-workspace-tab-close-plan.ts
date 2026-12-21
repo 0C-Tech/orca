@@ -73,7 +73,7 @@ export function planBrowserWorkspaceTabClose({
     focusedEnvironmentId
   )
   if (ownerEnvironmentIds.length > 0) {
-    // A server Orca no longer knows can never answer the close, so it must not hold the tab open.
+    // A server 0tan no longer knows can never answer the close, so it must not hold the tab open.
     const activeEnvironmentIds = ownerEnvironmentIds.filter(
       (environmentId) =>
         isEnvironmentActive(environmentId) && isKnownEnvironment(state, environmentId)

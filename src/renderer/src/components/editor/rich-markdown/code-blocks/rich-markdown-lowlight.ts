@@ -235,7 +235,7 @@ export const RichMarkdownCodeBlockLowlight = CodeBlock.extend<RichMarkdownCodeBl
     }
   },
   addKeyboardShortcuts() {
-    // Why: Tiptap's Mod-Alt-c conflicts with Orca keybindings (editor.copyContext, fileExplorer.copyPath) and AltGr+C.
+    // Why: Tiptap's Mod-Alt-c conflicts with 0tan keybindings (editor.copyContext, fileExplorer.copyPath) and AltGr+C.
     const addBaseShortcuts = getExtensionField<
       NonNullable<typeof CodeBlock.config.addKeyboardShortcuts>
     >(CodeBlock, 'addKeyboardShortcuts', this)

@@ -100,7 +100,7 @@ export async function serveAgentSession(
   normalizeForAntigravity = false
 ): Promise<void> {
   if (cut(res)) {
-    // Its agent hung up, or its token was revoked, before Orca got to it.
+    // Its agent hung up, or its token was revoked, before 0tan got to it.
     expireSessionWhenIdle(session, stopped)
     return
   }

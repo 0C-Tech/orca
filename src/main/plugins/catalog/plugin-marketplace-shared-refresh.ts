@@ -97,9 +97,9 @@ export function sharedSourceRefresh(refresh: SourceRefresh): SharedSourceRefresh
 
 /**
  * Re-fetches the catalog an installed plugin updates from, before its update preview, unless the
- * cached catalog already offers a newer release this Orca can install. Why: checking a plugin whose
+ * cached catalog already offers a newer release this 0tan can install. Why: checking a plugin whose
  * cache offers nothing newer must see a release published since the last fetch. A failed or slow
- * fetch keeps the cached catalog, so offline or slow links still preview what Orca knows.
+ * fetch keeps the cached catalog, so offline or slow links still preview what 0tan knows.
  */
 export async function refreshInstalledPluginCatalog(
   services: {

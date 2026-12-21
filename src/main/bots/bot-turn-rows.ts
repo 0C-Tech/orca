@@ -21,7 +21,7 @@ import {
 import type { Bot } from '../../shared/bot-types'
 import { typedByKnownOther } from './bot-typed-in-orca'
 
-/** The ended turn was opened by the owner's words or card click: not Orca's kickoff, a connector's
+/** The ended turn was opened by the owner's words or card click: not 0tan's kickoff, a connector's
  *  message, an automation run's prompt, another agent's mail or a teammate's words. A turn id can repeat; the last is it. */
 export function ownerOpened(
   journal: AgentJournalTurnOpenerRows,
@@ -116,7 +116,7 @@ export function ownerOnlyTurns(
 /** A bot's conversations as a turn end reads them, never more of a chat than the end needs. */
 export type BotChatJournal = {
   /** Where the chat's person messages after `after` came from; all of them when null (a chat's
-   *  first end since Orca started can't tell where its last end read through). Never its rows. */
+   *  first end since 0tan started can't tell where its last end read through). Never its rows. */
   sourcesAfter: (sessionId: string, after: number | null) => Promise<BotMemorySources>
   /** Whether any of the chat's turns ran at some point since `opened` (any, when that is unknown). */
   turnRanSince: (sessionId: string, opened: number | null) => Promise<boolean>

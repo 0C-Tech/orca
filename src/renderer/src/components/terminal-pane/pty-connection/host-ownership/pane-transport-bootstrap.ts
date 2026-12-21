@@ -13,7 +13,7 @@ import type { ConnectPanePtySession } from '../connect-pane-pty-session'
 import { installPanePredictiveEcho } from '../predictive-echo/pane-predictive-echo-controller'
 import type { PtyTransport } from '../../pty-transport/pty-transport-types'
 
-/** COMPAT(legacy-relay-bridge, revisit 2027-01-15): a pane an older Orca's relay still runs. */
+/** COMPAT(legacy-relay-bridge, revisit 2027-01-15): a pane an older 0tan's relay still runs. */
 function withLegacyRelayBridge(session: ConnectPanePtySession, inner: PtyTransport): PtyTransport {
   const leafId = session.deps.restoredLeafId ?? session.pane.leafId
   const ptyId = legacyRelayBridgePtyIdForPane({

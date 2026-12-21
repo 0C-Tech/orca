@@ -295,7 +295,7 @@ export function registerWslMoveOrchestrator(
     (created) => {
       // The constructor adopts the sidecar without publishing; parked or failed records show now.
       publish(created.list(), created.choicesLoaded)
-      // A distro replaced while Orca was closed is offered now, from the registry alone.
+      // A distro replaced while 0tan was closed is offered now, from the registry alone.
       void created
         .recheckMovedDistros()
         .catch((error: unknown) => console.warn('[wsl-move] Could not check moved distros', error))

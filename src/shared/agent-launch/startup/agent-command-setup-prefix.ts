@@ -1,4 +1,4 @@
-// Unwraps Orca's known subfolder-resume prefixes (`cd ... &&`, `Set-Location ...;`, env setup)
+// Unwraps 0tan's known subfolder-resume prefixes (`cd ... &&`, `Set-Location ...;`, env setup)
 // and trailing draft-cleanup suffixes around an agent invocation, tracking any `cd` directories.
 import {
   isPosixStartupShell,
@@ -187,7 +187,7 @@ export type UnwrappedAgentCommandSlice = {
 }
 
 /**
- * The `[start, end)` span of the agent invocation inside Orca's known subfolder-resume prefixes
+ * The `[start, end)` span of the agent invocation inside 0tan's known subfolder-resume prefixes
  * (`cd ... &&`, `Set-Location ...;`, env setup) and trailing draft-cleanup suffixes.
  */
 export function unwrapAgentCommandSlice(

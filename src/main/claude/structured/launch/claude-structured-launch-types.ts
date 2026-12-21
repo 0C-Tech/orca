@@ -27,7 +27,7 @@ export type ClaudeStructuredSdkOptions = Pick<
   >
 
 export type ClaudeStructuredLaunch = {
-  /** Always Orca's resolved user CLI: the SDK's bundled binaries are excluded from the install. */
+  /** Always 0tan's resolved user CLI: the SDK's bundled binaries are excluded from the install. */
   pathToClaudeCodeExecutable: string
   prefixArgs?: readonly string[]
   /** The launch carries grants this run issued; it keeps today's launch and is never relayed. */

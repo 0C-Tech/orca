@@ -4,12 +4,12 @@ import type { ConnectorReplyJournal } from './connector-reply-outbox'
 import type { ConnectorWakeSocketFactory } from './connector-wake-socket'
 import type { InviteWakeSignIn } from './connector-invite-wake'
 
-/** What a host's link to the Orca Cloud connector is built from. */
+/** What a host's link to the 0tan Cloud connector is built from. */
 export type ConnectorCloudOptions = {
   userDataPath: string
   origin: string
   machine: ConnectorMachine
-  /** The signed-in Orca account, or null while signed out. */
+  /** The signed-in 0tan account, or null while signed out. */
   account: () => string | null
   /** Quitting or relaunching into another profile: nothing new starts, as for the relay. */
   isFenced: () => boolean

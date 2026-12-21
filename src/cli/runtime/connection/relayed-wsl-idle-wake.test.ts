@@ -1,5 +1,5 @@
 // The relay judges each link by the request that opens it (wsl-host-phone-reach.ts): a status read
-// may wake a host Orca stopped idle only once per interval, a person's call always may. An explicit
+// may wake a host 0tan stopped idle only once per interval, a person's call always may. An explicit
 // CLI call must still wake the host after a status-only wake used up that allowance.
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
@@ -116,7 +116,7 @@ vi.mock('../../../shared/remote-runtime/host-store/runtime-environment-store', (
   listEnvironments: async () => [{ id: 'windows', name: 'Windows' }]
 }))
 
-describe('a CLI command naming a relayed WSL host Orca stopped idle', () => {
+describe('a CLI command naming a relayed WSL host 0tan stopped idle', () => {
   it('wakes it after a status-only wake used up that allowance, while `orca status` never does', async () => {
     const [{ phoneWakeFor, WslHostPhoneGate }, idle] = await loadDesktop()
     const { isWslHostIdleStopped, noteWslHostIdleStop, wakeWslHostAfterIdleStop } = idle

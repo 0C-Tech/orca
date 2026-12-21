@@ -2,7 +2,7 @@ import { atom, derived, read, set, update } from 'orca'
 
 export type Todo = { id: number; title: string; done: boolean }
 
-// Keyed and persisted: the list survives closing the panel and restarting Orca.
+// Keyed and persisted: the list survives closing the panel and restarting 0tan.
 export const todos = atom<Todo[]>(
   'todos',
   [

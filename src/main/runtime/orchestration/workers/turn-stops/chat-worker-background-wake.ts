@@ -6,7 +6,7 @@ import type { DispatchContextRow } from '../../db/orchestration-records'
 import type { WorkerTurnStopReportDeps } from './worker-turn-stop-report'
 import { BACKGROUND_WAKE_SENDER } from '../../../../../shared/orchestration/mailbox/background-wake-sender'
 
-/** How long Orca waits for a best-effort self-waking agent to start its own turn after a
+/** How long 0tan waits for a best-effort self-waking agent to start its own turn after a
  *  background exit before falling back to waking it through its Dispatch mailbox. */
 export const SELF_WAKE_FALLBACK_MS = 30_000
 
@@ -55,7 +55,7 @@ export function wakeChatWorkerAfterBackgroundExit(
     from: BACKGROUND_WAKE_SENDER,
     to,
     subject: 'Your background task finished',
-    body: `Orca: the background task you left running has ended.${commands}\n\nRead its output and continue your task; if the output can't be read any more, say so rather than guess what it printed. This is not coordinator mail; don't reply to it.`,
+    body: `0tan: the background task you left running has ended.${commands}\n\nRead its output and continue your task; if the output can't be read any more, say so rather than guess what it printed. This is not coordinator mail; don't reply to it.`,
     runId: dispatch.run_id
   })
   deps.notify(message.to_handle, message.type)

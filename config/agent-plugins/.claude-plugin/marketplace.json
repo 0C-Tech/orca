@@ -1,7 +1,7 @@
 {
   "name": "orca-agent-plugins",
-  "owner": { "name": "Orca" },
-  "description": "Repository-local plugins for coding agents working in Orca",
+  "owner": { "name": "0tan" },
+  "description": "Repository-local plugins for coding agents working in 0tan",
   "plugins": [
     {
       "name": "orca-typescript",

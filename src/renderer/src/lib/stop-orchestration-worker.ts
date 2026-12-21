@@ -46,7 +46,7 @@ export async function stopOrchestrationWorker(
     response = await requestWorkerStop(dispatchId, target)
   } catch (error) {
     // Unknown means unconfirmed: a stop that failed may still have reached the host and stopped the
-    // worker, so Orca never says it didn't. The error's own words say what went wrong.
+    // worker, so 0tan never says it didn't. The error's own words say what went wrong.
     notStopped(error instanceof Error ? error.message : String(error))
     return
   }
@@ -103,7 +103,7 @@ async function requestWorkerStop(
 function helperTitle(name: string | undefined): string {
   return translate(
     'components.native-chat.workers.stopHelperUnconfirmed',
-    'Orca couldn’t confirm a helper of {{agent}} stopped.',
+    '0tan couldn’t confirm a helper of {{agent}} stopped.',
     { agent: name || translate('auto.lib.activateAiVaultStructuredSession.theAgent', 'the agent') }
   )
 }
@@ -112,7 +112,7 @@ function notStopped(
   reason: string | null,
   title = translate(
     'components.native-chat.workers.stopUnconfirmed',
-    'Orca couldn’t confirm the worker stopped.'
+    '0tan couldn’t confirm the worker stopped.'
   )
 ): void {
   toast.error(title, reason ? { description: reason } : undefined)

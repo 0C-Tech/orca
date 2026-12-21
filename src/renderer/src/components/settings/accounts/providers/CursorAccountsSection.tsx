@@ -128,7 +128,7 @@ export function CursorAccountsSection(): React.JSX.Element {
       }
       description={t(
         'auto.components.settings.CursorAccountsSection.subtitle',
-        'Shows your Cursor plan usage from the sign-in already on this computer. Orca only reads it — it never changes your Cursor login.'
+        'Shows your Cursor plan usage from the sign-in already on this computer. 0tan only reads it — it never changes your Cursor login.'
       )}
       action={
         <a
@@ -167,16 +167,16 @@ export function CursorAccountsSection(): React.JSX.Element {
                   ? sourceLabel
                     ? t(
                         'auto.components.settings.CursorAccountsSection.signedInFrom',
-                        'Signed in. Orca reads the session stored in {{source}}.',
+                        'Signed in. 0tan reads the session stored in {{source}}.',
                         { source: sourceLabel }
                       )
                     : t(
                         'auto.components.settings.CursorAccountsSection.signedInGeneric',
-                        'Signed in. Orca reads the Cursor session stored on this computer.'
+                        'Signed in. 0tan reads the Cursor session stored on this computer.'
                       )
                   : t(
                       'auto.components.settings.CursorAccountsSection.expired',
-                      'Sign-in expired — run cursor-agent login on the computer running Orca, then click Refresh usage.'
+                      'Sign-in expired — run cursor-agent login on the computer running 0tan, then click Refresh usage.'
                     )}
               </p>
             </>

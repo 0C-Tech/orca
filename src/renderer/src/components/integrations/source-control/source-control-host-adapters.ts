@@ -79,7 +79,7 @@ export const BITBUCKET_ADAPTER: HostIntegrationAdapter<
   updateHostToChange: (t, host) =>
     t(
       'components.integrations.bitbucket.updateHostToChange',
-      'Update Orca on {{host}} to change its Bitbucket credentials from here.',
+      'Update 0tan on {{host}} to change its Bitbucket credentials from here.',
       { host }
     ),
   hostUnreachable: (t, host) =>

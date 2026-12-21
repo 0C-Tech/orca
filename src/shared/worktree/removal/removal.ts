@@ -14,13 +14,13 @@ export class CheckoutIdentityRefusal extends Error {}
 
 export function differentCheckoutAtPathError(worktreePath: string): Error {
   return new CheckoutIdentityRefusal(
-    `A different checkout is now at ${worktreePath}; Orca left it in place. Delete it again to remove it.`
+    `A different checkout is now at ${worktreePath}; 0tan left it in place. Delete it again to remove it.`
   )
 }
 
 export function unconfirmedCheckoutAtPathError(worktreePath: string): Error {
   return new CheckoutIdentityRefusal(
-    `Orca cannot confirm the checkout at ${worktreePath}, so it left the folder in place. Inspect the folder before removing it.`
+    `0tan cannot confirm the checkout at ${worktreePath}, so it left the folder in place. Inspect the folder before removing it.`
   )
 }
 
@@ -42,7 +42,7 @@ export type WorktreeForceDeleteReason =
   | 'running-agent-session-live'
   | 'submodules'
 
-// Only text after this boundary is Orca’s verdict; the worktree ID is a user-chosen path.
+// Only text after this boundary is 0tan’s verdict; the worktree ID is a user-chosen path.
 export const UNSTOPPED_PTY_DETAIL_SEPARATOR = ' — '
 
 // Keep proven-live and unverifiable stops distinct in delete toasts. Both PTY and structured-session sweeps re-observe after stopping.
@@ -53,7 +53,7 @@ export const WORKTREE_TEARDOWN_TIMEOUT_PREFIX = 'Timed out waiting for physical 
 
 // Removing a folder workspace purges its session, the only copy of its unsaved editor text.
 export const UNSAVED_DRAFTS_REMOVAL_REFUSAL =
-  'Unsaved editor changes. Save or close them in Orca, then delete again.'
+  'Unsaved editor changes. Save or close them in 0tan, then delete again.'
 
 // Older clients classify this prefix; newer ones take the session reason only from the refusal's data.
 export const RUNNING_AGENT_SESSION_REMOVAL_PREFIX =

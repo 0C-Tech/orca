@@ -35,5 +35,5 @@ export function hostManualUpdateSteps(
       "This server is on an older version that doesn't support cross-machine updates. Update it once on the server itself, then you can update it from here."
     )
   }
-  return t('host.edit.updateStepsServer', 'Update Orca on the server, then restart it.')
+  return t('host.edit.updateStepsServer', 'Update 0tan on the server, then restart it.')
 }

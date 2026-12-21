@@ -1,5 +1,5 @@
 // Per-publish held file naming and crash recovery for agent config edits, ensuring concurrent
-// Orca processes never clobber each other's in-flight hold.
+// 0tan processes never clobber each other's in-flight hold.
 import { createHash, randomUUID } from 'node:crypto'
 import { readdir, readFile, rm } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
@@ -9,7 +9,7 @@ import { linkWithoutReplacing } from '../../filesystem/link-without-replacing'
 
 const HELD_MARKER = '.orca-publishing'
 
-/** Per-publish held path so concurrent Orca processes never clobber each other's in-flight hold. */
+/** Per-publish held path so concurrent 0tan processes never clobber each other's in-flight hold. */
 export const newHeldPathOf = (target: string): string =>
   `${target}${HELD_MARKER}.${process.pid}.${randomUUID()}`
 
@@ -55,8 +55,8 @@ export async function restoreHeldAgentConfigAt(held: string, target: string): Pr
 }
 
 /**
- * Restores held configs left behind by a crashed Orca publish without touching another live
- * Orca's in-flight hold. Caller must hold `oneAtATime(target)`.
+ * Restores held configs left behind by a crashed 0tan publish without touching another live
+ * 0tan's in-flight hold. Caller must hold `oneAtATime(target)`.
  */
 export async function recoverStaleHeldConfigs(
   target: string

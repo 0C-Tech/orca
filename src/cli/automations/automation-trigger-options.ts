@@ -26,7 +26,7 @@ import { WEBHOOK_TRIGGER_OPTIONS } from '../webhooks/webhook-trigger-spec'
 import { GOOGLE_TRIGGER_OPTIONS } from '../google/google-event-trigger-spec'
 import { GOOGLE_EVENT_SOURCES } from '../../shared/automation-google-triggers'
 
-// Offered only for a bot whose host's Orca Cloud takes webhooks.
+// Offered only for a bot whose host's 0tan Cloud takes webhooks.
 const ALL_SOURCES: readonly AutomationEventSource[] = [
   'slack',
   'github',
@@ -67,7 +67,7 @@ export function formatAutomationTriggerOptions(
       const name = CONNECTOR_SOURCE_NAMES[source]
       return `${source}: none of these start ${bot.name}, which has no ${name} connector (\`orca bot connectors --offer ${source}\` shows its owner a Connect card): ${AUTOMATION_EVENT_KINDS[source].map((event) => `${source}.${event}`).join(', ')}`
     }
-    // GitHub's newer events and label=, and finished workflow runs, only where this bot's Orca Cloud
+    // GitHub's newer events and label=, and finished workflow runs, only where this bot's 0tan Cloud
     // sends them.
     const older = source === 'github' && bot !== undefined && bot.githubEvents2 !== true
     const workflows = source === 'github' && (bot === undefined || bot.githubWorkflows === true)
@@ -100,7 +100,7 @@ export function formatAutomationTriggerOptions(
       ...(workflows ? [`  ${WORKFLOW_WAIT_RECIPE}`] : []),
       ...(older
         ? [
-            `  ${bot?.name ?? 'This bot'}'s Orca Cloud doesn't send ${GITHUB2_EVENT_KINDS.map((event) => `github.${event}`).join(', ')} or label= yet: to follow a pull request, wait on github.ci_failed, pr_merged, review, review_comment and comment until it updates.`
+            `  ${bot?.name ?? 'This bot'}'s 0tan Cloud doesn't send ${GITHUB2_EVENT_KINDS.map((event) => `github.${event}`).join(', ')} or label= yet: to follow a pull request, wait on github.ci_failed, pr_merged, review, review_comment and comment until it updates.`
           ]
         : [])
     ].join('\n')
@@ -115,7 +115,7 @@ export function formatAutomationTriggerOptions(
       : []),
     ...(bot?.cloudSignedOut ? [signedOutTriggerOptionsNote(bot)] : []),
     ...sources,
-    'Besides these, only a time starts one: `--trigger` for a schedule, or `--once --by <ISO time>` alone for a one-time reminder ("in 10 minutes"). For an event that isn\'t listed, tell your owner instead of polling for it on a schedule. This list grows as connectors and Orca update: run this again before saying an event can\'t start one.',
+    'Besides these, only a time starts one: `--trigger` for a schedule, or `--once --by <ISO time>` alone for a one-time reminder ("in 10 minutes"). For an event that isn\'t listed, tell your owner instead of polling for it on a schedule. This list grows as connectors and 0tan update: run this again before saying an event can\'t start one.',
     "A run gets your prompt, then the event: its source, kind and time; for Slack, the channel id and message ts (and thread ts in a thread); then, quoted, who did it, where, a link and the text. With --results-to thread (the default when only these events start it), the run answers in the event's thread: `orca bot reply` posts there, and so does its final message. `orca skills get orca-cli --reference automations` has each source's fields."
   ].join('\n\n')
 }

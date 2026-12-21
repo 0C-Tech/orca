@@ -73,7 +73,7 @@ describe('resolveUnlaunchedIntent', () => {
       )
     }
 
-    it("passes while Orca's launch of the agent is still starting", async () => {
+    it("passes while 0tan's launch of the agent is still starting", async () => {
       await expect(resolveReuse(true)).resolves.toMatchObject({
         intent: { reuseTerminal: { handle: 'term-1' } }
       })

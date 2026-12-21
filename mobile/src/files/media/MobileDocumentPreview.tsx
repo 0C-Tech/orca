@@ -33,7 +33,7 @@ function useDocumentCopy(kind: DocumentKind): Copy {
   const t = useMobileTranslation()
   return kind === 'pdf'
     ? {
-        updateRequired: t('files.pdfPreview.updateRequired', 'Update Orca Mobile to open PDFs'),
+        updateRequired: t('files.pdfPreview.updateRequired', 'Update 0tan Mobile to open PDFs'),
         needsNewerOrca: t('files.pdfPreview.needsNewerOrca', 'Opening PDFs needs a newer version.'),
         opening: t('files.pdfPreview.opening', 'Opening PDF...'),
         open: t('files.pdfPreview.open', 'Open PDF')
@@ -41,7 +41,7 @@ function useDocumentCopy(kind: DocumentKind): Copy {
     : {
         updateRequired: t(
           'files.documentPreview.updateRequired',
-          'Update Orca Mobile to open Office documents'
+          'Update 0tan Mobile to open Office documents'
         ),
         needsNewerOrca: t(
           'files.documentPreview.needsNewerOrca',

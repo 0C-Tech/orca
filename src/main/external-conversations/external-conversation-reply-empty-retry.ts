@@ -129,7 +129,7 @@ export function emptyTurnRetry(deps: {
             text: acknowledgement || directed ? ACKNOWLEDGEMENT_PROMPT : RETRY_PROMPT
           }
         ],
-        // Orca's own ask in the conversation the turn answered, naming no one.
+        // 0tan's own ask in the conversation the turn answered, naming no one.
         ...turn.askedBy,
         connectorClaim: {
           cutTurnId: cut.turnId,

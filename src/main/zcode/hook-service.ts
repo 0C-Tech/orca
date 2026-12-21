@@ -145,11 +145,11 @@ function combineHookFilePair(
     ...incomplete,
     state: 'partial',
     managedHooksPresent: true,
-    detail: incomplete.detail ?? 'Orca hooks are missing from this file'
+    detail: incomplete.detail ?? '0tan hooks are missing from this file'
   }
 }
 
-// Lists every file Orca edits so status and the uninstall plan disclose setting.json too.
+// Lists every file 0tan edits so status and the uninstall plan disclose setting.json too.
 function combineHookFileStatuses(statuses: AgentHookInstallStatus[]): AgentHookInstallStatus {
   const combined = statuses.reduce(combineHookFilePair)
   const additionalConfigPaths = statuses

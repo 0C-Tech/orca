@@ -1,6 +1,6 @@
 // The agents shared with the accounts of the computers this phone is paired to. The phone reaches each
-// agent's host on its own, over Orca Relay with its own key, so they keep working while the computer is
-// off; a message to a host that is away is held in Orca Cloud with the phone's share credential.
+// agent's host on its own, over 0tan Relay with its own key, so they keep working while the computer is
+// off; a message to a host that is away is held in 0tan Cloud with the phone's share credential.
 import nacl from 'tweetnacl'
 import {
   SHARED_BOT_UNSHARED_MESSAGE,
@@ -86,7 +86,7 @@ export class PhoneSharedAgents {
     return this.store.hasLoaded()
   }
 
-  /** Reads Orca Cloud's states for the agents with a message waiting, and again while one waits. */
+  /** Reads 0tan Cloud's states for the agents with a message waiting, and again while one waits. */
   refreshHeld(entries?: readonly PhoneSharedAgent[]): Promise<void> {
     return this.heldPoll.refresh(entries)
   }

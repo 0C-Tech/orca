@@ -11,7 +11,7 @@ import { ownerOnly } from './bots-caller-gates'
 
 // Requests to be let onto a bot's Who can ask list.
 export const BOT_ACCESS_METHODS = [
-  // Answered as this host's Orca account; any paired client may, behind its own confirm (decision D3).
+  // Answered as this host's 0tan account; any paired client may, behind its own confirm (decision D3).
   defineMethod({
     name: 'bots.access.list',
     permission: 'workspace',
@@ -29,7 +29,7 @@ export const BOT_ACCESS_METHODS = [
     share: 'not-shared',
     params: BotAccessDecide,
     handler: async (params, context) => {
-      ownerOnly(context, 'Only your owner answers access requests, in Orca.')
+      ownerOnly(context, 'Only your owner answers access requests, in 0tan.')
       const { runtime, pairedDeviceId } = context
       const result = await decideHostAccessRequest(
         accessHost(runtime),

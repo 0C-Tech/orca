@@ -345,13 +345,13 @@ jobs:
               fi
             fi
             if [ ! -s "$notes_file" ]; then
-              printf 'Orca Mobile Android %s\n' "$tag" > "$notes_file"
+              printf '0tan Mobile Android %s\n' "$tag" > "$notes_file"
             fi
             write_notes_with_verification
 
             gh release create "$tag" \
               --repo "$GITHUB_REPOSITORY" \
-              --title "Orca Mobile Android $tag" \
+              --title "0tan Mobile Android $tag" \
               --prerelease \
               --latest=false \
               --notes-file "$notes_file" \

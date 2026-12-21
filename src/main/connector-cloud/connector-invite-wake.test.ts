@@ -296,7 +296,7 @@ async function upAndRead() {
 }
 
 describe('the invite socket closing', () => {
-  it('closes when Orca quits, and never redials', async () => {
+  it('closes when 0tan quits, and never redials', async () => {
     const { connector, hosts, quit } = await upAndRead()
     quit.fenced = true
     connector.fence()

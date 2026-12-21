@@ -2,7 +2,7 @@ import type { WebContents } from 'electron'
 import { mainWindowWebContents, senderIs, windowOfSender } from '../../window/app-window-registry'
 import { isFullTrustRendererSender } from './main-renderer-sender-trust'
 
-/** Orca's own app windows; webviews, guests and other windows never qualify. */
+/** 0tan's own app windows; webviews, guests and other windows never qualify. */
 export function isOrcaAppWindowRenderer(sender: WebContents): boolean {
   if (sender.isDestroyed() || sender.getType() !== 'window') {
     return false

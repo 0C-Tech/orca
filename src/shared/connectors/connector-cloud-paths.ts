@@ -1,4 +1,4 @@
-// The connector's routes on Orca Cloud (mirror of cloud/packages/connector-contract).
+// The connector's routes on 0tan Cloud (mirror of cloud/packages/connector-contract).
 // Every route is POST except hello (PUT), a bot's Slack state and members (GET) and the DELETEs, and
 // takes `Authorization: Bearer <connector token>`.
 export const CONNECTOR_PATHS = {
@@ -11,7 +11,7 @@ export const CONNECTOR_PATHS = {
   itemAsks: '/v1/connector/item-asks',
   // DELETE `${slackGrants}/<team id>` forgets one.
   slackGrants: '/v1/connector/slack/grants',
-  // `${bots}/<bot id>/slack`: GET its state, DELETE its install; POST `…/apps`; GET `…/members?q=` (`&includeBots=1` adds other Orca bots).
+  // `${bots}/<bot id>/slack`: GET its state, DELETE its install; POST `…/apps`; GET `…/members?q=` (`&includeBots=1` adds other 0tan bots).
   // POST `${bots}/<bot id>/posts` posts as the bot; POST `…/linear/comments` comments on an issue.
   // `${bots}/<bot id>/shares/<share id>`: PUT `…/offer`; PUT and DELETE `…/devices/<device id>`.
   bots: '/v1/connector/bots',

@@ -1,7 +1,7 @@
 // Whether a bot's running turn may leave its Slack thread (`orca bot reply --leave-thread`): read
-// from Orca's own record of that turn, never the model's say-so. Only the turn now running counts,
+// from 0tan's own record of that turn, never the model's say-so. Only the turn now running counts,
 // never an earlier one a worker's report would read back to, and every message it took must be a
-// person who can ask the bot in this thread, the owner typing in Orca, or one of the bot's own
+// person who can ask the bot in this thread, the owner typing in 0tan, or one of the bot's own
 // automations, whose prompt is its owner's instruction for the thread its run answers.
 import type {
   AgentJournalRenderItem,
@@ -16,7 +16,7 @@ import type { SlackConversationLike } from '../../shared/connectors/slack-mirror
 
 /** stale: no turn is running, or it took no message. mixed: it took a message that isn't from a
  *  person who can ask the bot here or its own automation (another app, a bot, agent mail, someone
- *  Orca can't name, or a batch with any of these). */
+ *  0tan can't name, or a batch with any of these). */
 export type LeaveThreadRefusal = 'leave_refused_stale' | 'leave_refused_mixed'
 
 type Conversation = SlackConversationLike
@@ -37,7 +37,7 @@ function eligible(
   if (body.origin === undefined) {
     return typedInOrcaByPerson(item, sends)
   }
-  // Orca marks a run's prompt itself; the event's quoted words never make one.
+  // 0tan marks a run's prompt itself; the event's quoted words never make one.
   if (body.origin === 'automation-run') {
     return readAutomationRunMessage(body.automationRun) !== undefined
   }
@@ -48,7 +48,7 @@ function eligible(
     askedInThread(body.asker, conversation) &&
     body.connectorConversation?.source === conversation.source &&
     body.connectorConversation.externalId === conversation.externalId &&
-    // Every message of its batch was such a person's too, as Orca found when it delivered it.
+    // Every message of its batch was such a person's too, as 0tan found when it delivered it.
     body.leaveEligible === true
   )
 }

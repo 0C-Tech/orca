@@ -42,7 +42,7 @@ export function GoogleSetupConnectCard({
 }: {
   bot: GoogleAccountChoiceBot
   run: GoogleSetupRun
-  /** Orca writes this card again at the bottom when sign-in waits; an older copy only points there. */
+  /** 0tan writes this card again at the bottom when sign-in waits; an older copy only points there. */
   newest: boolean
 }): React.JSX.Element {
   const t = useTranslate()
@@ -98,7 +98,7 @@ export function GoogleSetupConnectCard({
               <p className="mt-1 text-xs text-muted-foreground">
                 {t(
                   'bots.googleSetup.connect.warning',
-                  'Google will show a warning because this app is yours and brand new. Choose Advanced, then Go to Orca, and tick every box on the next screen.'
+                  'Google will show a warning because this app is yours and brand new. Choose Advanced, then Go to 0tan, and tick every box on the next screen.'
                 )}
               </p>
             ) : null}

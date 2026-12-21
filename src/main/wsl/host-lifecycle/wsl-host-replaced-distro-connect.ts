@@ -83,7 +83,7 @@ export async function connectReplacedWslDistro(
       error instanceof WslHostAccountChangedError || error instanceof OrcadManagedIdentityError
     const found =
       mismatch && !record.linuxUser ? await findPairedWslAccount(userDataPath, record) : null
-    // As an Add would: a server another Orca reaches over SSH is never taken over as a WSL host.
+    // As an Add would: a server another 0tan reaches over SSH is never taken over as a WSL host.
     const sharing = found
       ? null
       : await wslHostSshManagedRefusal(record.distro, userDataPath, (distro) =>
@@ -104,7 +104,7 @@ export async function connectReplacedWslDistro(
   const saved = await findWslHostDeployment(userDataPath, environmentId)
   if (!key || saved?.pairingPublicKeyB64 !== key) {
     throw new Error(
-      `Orca connected to ${record.distro} but couldn't save its pairing, so nothing was changed. ` +
+      `0tan connected to ${record.distro} but couldn't save its pairing, so nothing was changed. ` +
         'Try again.'
     )
   }

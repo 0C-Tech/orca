@@ -88,7 +88,7 @@ export function botStructuredSessionWiring(
     pairedBotRosters?: (servers: ReadonlySet<string>) => Promise<readonly KnownPairedBotRoster[]>
     /** A paired computer's name while it is connected; null otherwise. */
     clientName?: (installationId: string) => string | null
-    /** Moves saved values an older Orca left behind out of reach; a launch waits for it. */
+    /** Moves saved values an older 0tan left behind out of reach; a launch waits for it. */
     scrubToolSecrets?: (bot: Bot, agent?: BotAgent) => Promise<void>
   }
 ): Required<

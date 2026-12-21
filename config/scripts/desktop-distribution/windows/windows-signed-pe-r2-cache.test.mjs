@@ -130,7 +130,7 @@ describe('windows-signed-pe-r2-cache', () => {
       prefix: 'signpath-signed-pe-v1'
     })
 
-    // Large binaries (e.g. 250 MiB Orca.exe) get scaled deadlines instead of a fixed 180s cutoff.
+    // Large binaries (e.g. 250 MiB 0tan.exe) get scaled deadlines instead of a fixed 180s cutoff.
     expect(computeAttemptDeadlineMs(180_000, 1024)).toBe(180_000)
     expect(computeAttemptDeadlineMs(180_000, 250 * 1024 * 1024)).toBe(1_000_000)
 
@@ -182,12 +182,12 @@ describe('windows-signed-pe-r2-cache', () => {
     const orcaKey = `${sha256(orcaUnsigned)}.exe`
     const uninstallerKey = `${sha256(uninstallerUnsigned)}.exe`
 
-    writeFileSync(join(inputDir, 'x64', 'signing-stage', 'Orca.exe'), orcaUnsigned)
+    writeFileSync(join(inputDir, 'x64', 'signing-stage', '0tan.exe'), orcaUnsigned)
     writeFileSync(
       join(inputDir, 'x64', 'signing-stage', 'uninstaller', 'orca-uninstaller.exe'),
       uninstallerUnsigned
     )
-    writeFileSync(join(inputDir, 'x64', 'inner-signing-list.txt'), 'Orca.exe\n')
+    writeFileSync(join(inputDir, 'x64', 'inner-signing-list.txt'), '0tan.exe\n')
 
     const store = new Map([
       [`/orca-signpath-pe-cache/signpath-signed-pe-v1/${orcaKey}`, orcaSigned]
@@ -304,12 +304,12 @@ describe('windows-signed-pe-r2-cache', () => {
     const inputDir = join(rootDir, 'inner-in')
     const cacheDir = join(rootDir, 'pe-cache')
     mkdirSync(join(inputDir, 'x64', 'signing-stage', 'uninstaller'), { recursive: true })
-    writeFileSync(join(inputDir, 'x64', 'signing-stage', 'Orca.exe'), 'orca')
+    writeFileSync(join(inputDir, 'x64', 'signing-stage', '0tan.exe'), 'orca')
     writeFileSync(
       join(inputDir, 'x64', 'signing-stage', 'uninstaller', 'orca-uninstaller.exe'),
       'u'
     )
-    writeFileSync(join(inputDir, 'x64', 'inner-signing-list.txt'), 'Orca.exe\n')
+    writeFileSync(join(inputDir, 'x64', 'inner-signing-list.txt'), '0tan.exe\n')
 
     // Unwritable cacheDir (existing file) returns skipped fallback without throwing.
     const blockingFile = join(rootDir, 'not-a-dir')

@@ -9,7 +9,7 @@ import {
 } from '../../shared/connectors/external-conversation-link'
 import { parseSlackPlace, SLACK_ID, SLACK_TS } from '../../shared/connectors/slack-mirror-state'
 
-// A terminal pane's link from an older Orca has no session and is skipped.
+// A terminal pane's link from an older 0tan has no session and is skipped.
 const ExternalConversationLinkSchema = lazyZodSchema(() =>
   z.object({
     source: z.enum(CONNECTOR_SOURCES),

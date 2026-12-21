@@ -224,7 +224,7 @@ export function registerHostedReviewHandlers(
       ...getLocalProjectGhExecOptions(store, repo),
       admissionTier: 'interactive' as const
     }
-    // Exclude Orca-owned symlinks from local dirty checks; remote paths must never read or cache unrelated local orca.yaml files (#10451).
+    // Exclude 0tan-owned symlinks from local dirty checks; remote paths must never read or cache unrelated local orca.yaml files (#10451).
     const sharedLinkPaths = getRepoSshConnectionId(repo)
       ? []
       : await getWorktreeSharedLinkPathsAsync(repo)

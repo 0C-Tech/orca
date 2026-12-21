@@ -1,8 +1,8 @@
 ---
 name: orca-emulator-android
 description: >-
-  Android device and emulator control from inside Orca over adb, with the live
-  device view in Orca's emulator pane. Use when driving an adb-connected emulator
+  Android device and emulator control from inside 0tan over adb, with the live
+  device view in 0tan's emulator pane. Use when driving an adb-connected emulator
   or phone on Windows, Linux, or macOS: booting AVDs, taps, swipes, typing,
   hardware buttons, rotation, app install and launch, runtime permissions, the
   accessibility tree, and logcat. For an iOS simulator use the iOS emulator
@@ -10,7 +10,7 @@ description: >-
 license: Apache-2.0
 ---
 
-# Orca Emulator (Android)
+# 0tan Emulator (Android)
 
 `ORCA` is a placeholder for the executable you resolved in the stub; substitute it before running.
 
@@ -30,7 +30,7 @@ device with `emulator_unsupported`. `tap`, `type`, `gesture`, `button`, `rotate`
 tree on Android, a serve-sim node tree on iOS.
 
 Camera and sensor injection are not wrapped; Android virtual-scene is out of scope. Commands
-drive the SDK and devices on the host that runs the Orca runtime, including a headless
+drive the SDK and devices on the host that runs the 0tan runtime, including a headless
 `orca serve` or SSH host.
 
 ## Prerequisites
@@ -46,7 +46,7 @@ drive the SDK and devices on the host that runs the Orca runtime, including a he
   listed with `state: shutdown` and must be started first, by `ORCA emulator attach`,
   Android Studio, or `emulator @<avd>`.
 
-Orca returns a clear message when the SDK is missing
+0tan returns a clear message when the SDK is missing
 (`Android SDK not found. Install Android Studio and set ANDROID_HOME.`).
 
 ## Operations
@@ -91,7 +91,7 @@ commands target it. Pass a selector only to override that or reach a second devi
 
 ## Constraints
 
-- All coordinates are normalized 0..1 with a top-left origin, never pixels. Orca scales them
+- All coordinates are normalized 0..1 with a top-left origin, never pixels. 0tan scales them
   to the device's live resolution.
 - Prefer `tap` over `gesture` for a single tap.
 - `type` goes over the attached emulator's stream: US keyboard text is typed as keys, and any
@@ -102,9 +102,9 @@ commands target it. Pass a selector only to override that or reach a second devi
 - `gesture` takes a JSON array of 2 to 64 touch points, or `{"points":[...]}`; one point
   object alone is rejected. Each point is `{"type":"begin","x":0.5,"y":0.8}` with `type`
   `begin`, `move`, or `end`: send `begin`, then any `move` points, then `end`. There is no
-  delay or duration field. With a stream Orca follows every point; without one, adb swipes
+  delay or duration field. With a stream 0tan follows every point; without one, adb swipes
   straight from the first point to the last. Either way it is one finger, not multi-touch.
-- Run `kill` when you are done. A helper left running holds the device until Orca quits.
+- Run `kill` when you are done. A helper left running holds the device until 0tan quits.
 
 ## Examples
 

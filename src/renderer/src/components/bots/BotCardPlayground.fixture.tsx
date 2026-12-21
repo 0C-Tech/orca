@@ -60,7 +60,7 @@ const localBot: Bot = {
 
 const SOULS = {
   [releaseBot.id]:
-    '# Bot-Release-Manager\n\nHelp Orca ship daily releases by identifying blockers, coordinating release cuts, scanning for regressions.\n'
+    '# Bot-Release-Manager\n\nHelp 0tan ship daily releases by identifying blockers, coordinating release cuts, scanning for regressions.\n'
 }
 
 // The bot's home lists locally here, so its workers nest under it the simple way; the bot itself is m4's.

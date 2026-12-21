@@ -23,7 +23,7 @@ export type AgentCliUpdateRun =
       phase: 'failed'
       /** Capped by the host, so the failure view can show all of it. */
       output: string
-      /** What Orca ran; absent when nothing ran. */
+      /** What 0tan ran; absent when nothing ran. */
       command?: string
       finishedAt: number
     }

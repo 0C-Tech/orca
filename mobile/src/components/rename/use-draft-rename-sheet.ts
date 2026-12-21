@@ -57,7 +57,7 @@ export function useDraftRenameSheet({
         icon: ClockFading,
         text: t(
           'hostMutation.renameUnconfirmed',
-          'Not confirmed yet. Orca checks the name when {{host}} is back.',
+          'Not confirmed yet. 0tan checks the name when {{host}} is back.',
           { host: hostName }
         )
       }

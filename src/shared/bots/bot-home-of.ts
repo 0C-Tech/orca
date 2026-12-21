@@ -18,7 +18,7 @@ export type BotHomePointer = { sessionId: string; agent: BotAgent }
 
 type HomeBot = Pick<Bot, 'chatSessionId' | 'shares'> & Partial<Pick<Bot, 'shareViewer'>>
 
-/** The home chat title Orca gives an agent's Chat; the owner's Home keeps it. */
+/** The home chat title 0tan gives an agent's Chat; the owner's Home keeps it. */
 export const BOT_HOME_NAME = 'Home'
 
 function usableAccountShare(bot: Pick<Bot, 'shares'>, accountId: string): BotAccountShare | null {
@@ -271,7 +271,7 @@ export function personHomeName(person: string): string {
   return `${person}’s ${BOT_HOME_NAME}`
 }
 
-/** The owner's name to a teammate: their Orca account's, else this (a signed-out host). */
+/** The owner's name to a teammate: their 0tan account's, else this (a signed-out host). */
 export const BOT_OWNER_FALLBACK_NAME = 'Owner'
 
 /** The owner's Home as a teammate reads it. */

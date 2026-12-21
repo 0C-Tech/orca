@@ -2,7 +2,7 @@ import type { KeybindingOverrides, TerminalShortcutPolicy } from './types'
 
 export type KeybindingGlobalSettings = {
   editorKeybindings?: 'default' | 'vim'
-  /** Orca-first keeps app shortcuts from TUIs; terminal-first is opt-in to let shell/TUI bindings win. */
+  /** 0tan-first keeps app shortcuts from TUIs; terminal-first is opt-in to let shell/TUI bindings win. */
   terminalShortcutPolicy?: TerminalShortcutPolicy
   /** Legacy shortcut overrides; new writes go to ~/.orca/keybindings.json. */
   keybindings?: KeybindingOverrides

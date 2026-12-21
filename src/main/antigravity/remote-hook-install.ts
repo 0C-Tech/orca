@@ -63,7 +63,7 @@ export async function installAntigravityHooksRemote(
     }
     return remoteErrorStatus(
       remoteConfigPath,
-      `${remoteConfigPath} kept changing while Orca updated it`
+      `${remoteConfigPath} kept changing while 0tan updated it`
     )
   } catch (err) {
     return remoteErrorStatus(remoteConfigPath, err instanceof Error ? err.message : String(err))

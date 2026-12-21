@@ -17,7 +17,7 @@ file of at most 16 KiB, or 64 KiB for an icon theme.
 
 - `schemaVersion` is optional for app themes and must be `1` when present.
 - `base` (`light` or `dark`) picks the slot the theme fills: users choose a Light theme and a
-  Dark theme separately, and Orca paints the one for its current mode (following the OS under
+  Dark theme separately, and 0tan paints the one for its current mode (following the OS under
   System). Contribute one theme of each base to ship a pair; installing it fills both slots.
 - `--background` and `--foreground` are required. Every other public token is optional; an
   omitted token is derived from the ones you set (cards from `--background`, sidebars lifted a
@@ -30,15 +30,15 @@ file of at most 16 KiB, or 64 KiB for an icon theme.
   name, written the way CSS defines it. `transparent` (except for `--chat-inline-code-border`,
   where it removes the border), `currentColor`, CSS-wide keywords, lengths, `calc()`, `var()`,
   `url()`, incomplete functions like `rgb()` or `rgb(1)` and bare words like `srgb` are refused.
-- Values must also look the same wherever Orca paints them. CSS system colors (`Canvas`,
+- Values must also look the same wherever 0tan paints them. CSS system colors (`Canvas`,
   `CanvasText`, `Field`, `Highlight`, `AccentColor`, legacy ones like `WindowText`, …),
   `light-dark()`, relative colors (`rgb(from …)`), escapes and comments are refused:
-  `orca plugin validate` reports them, and an installed theme that uses one keeps Orca's
+  `orca plugin validate` reports them, and an installed theme that uses one keeps 0tan's
   built-in color for that token (and for tokens derived from it) while the rest of the theme
   still paints.
 - Each text/surface pair (for example `--background`/`--foreground`,
   `--primary`/`--primary-foreground`) must be opaque with at least 4.5:1 contrast; a pair that
-  fails is dropped and keeps Orca's built-in colors. A pair you set only half of is checked
+  fails is dropped and keeps 0tan's built-in colors. A pair you set only half of is checked
   against what the other half falls back to. Some checks drop only your token: `--text-link`
   needs 4.5:1 on `--editor-surface`, `--editor-selection` 4.5:1 under `--foreground`, each
   `--git-decoration-*` 3:1 on `--sidebar`, `--chat-bold-foreground` 4.5:1 on the chat
@@ -48,15 +48,15 @@ file of at most 16 KiB, or 64 KiB for an icon theme.
   color), `--chat-code-block` and the diff line and character tints 4.5:1 with the text drawn on
   them. Those surfaces, `--chat-inline-code`, `--chat-selection`, `--editor-selection` and
   `--host-badge` may be translucent; they are checked as painted over the surface beneath.
-- An omitted surface token paints exactly what Orca paints without a theme. The code editor's
+- An omitted surface token paints exactly what 0tan paints without a theme. The code editor's
   diff view and links keep Monaco's own colors unless the theme sets a diff token or
   `--text-link`. Setting only `--diff-added` and `--diff-removed` is enough; the line, gutter and
   changed-character tints follow them.
 - When the user picks **Match terminal** or **Tinted** for the left sidebar, it ignores the
   theme's current-row colors (and, for Match terminal, its host badge colors); a chat set to
   match the terminal ignores the theme's chat and diff colors.
-- Trust and approval dialogs always use Orca's own colors, whatever theme is active.
-- `pnpm validate:plugin` refuses unknown keys, tokens and slots in every theme file. Orca itself
+- Trust and approval dialogs always use 0tan's own colors, whatever theme is active.
+- `pnpm validate:plugin` refuses unknown keys, tokens and slots in every theme file. 0tan itself
   skips them, so a theme that sets a token added in a newer release still loads on older ones.
 
 ### Code colors
@@ -66,9 +66,9 @@ selection follow the theme's tokens. Users can also pick any app theme, of eithe
 their editor theme (Settings → Appearance → Light/Dark editor theme); the editor then takes its
 colors from `--editor-surface` (else `--background`), `--foreground`, `--muted-foreground`,
 `--accent`, `--ring`, `--editor-selection`, `--popover`, `--border` and `tokenColors`, while the
-rest of Orca keeps the app theme. Keep `--editor-selection` translucent so find matches and
+rest of 0tan keeps the app theme. Keep `--editor-selection` translucent so find matches and
 highlighted words show through it; without it the selection is `--ring` at 30%. If those tokens can't make a legible editor, it uses Monaco's default colors. To
-color code itself, add `tokenColors` (Orca 1.4.245 and later) in the same shape as a VS Code theme's, so most VS Code theme lists paste in unchanged (`validate:plugin` flags entries without a `scope` and any setting other than these two):
+color code itself, add `tokenColors` (0tan 1.4.245 and later) in the same shape as a VS Code theme's, so most VS Code theme lists paste in unchanged (`validate:plugin` flags entries without a `scope` and any setting other than these two):
 
 ```json
 {
@@ -93,7 +93,7 @@ color code itself, add `tokenColors` (Orca 1.4.245 and later) in the same shape 
   (`keyword` covers `keyword.control.flow`); the longest match wins, then the later rule.
 - `settings.foreground` is a hex color; `settings.fontStyle` is `italic`, `bold`, `underline`,
   `strikethrough`, a space-separated combination, or `""` for none. `name` is allowed and ignored.
-- Orca applies them to its built-in languages and to plugin syntaxes alike. Selectors with
+- 0tan applies them to its built-in languages and to plugin syntaxes alike. Selectors with
   spaces (descendant scopes) and `semanticTokenColors` are not read.
 - A color under 3:1 contrast with the editor background is dropped, and anything a theme leaves
   out keeps the built-in light or dark code colors.
@@ -117,11 +117,11 @@ An app theme may add one image painted behind the window's translucent surfaces:
 ```
 
 - `path` is a file inside the plugin: PNG, JPEG or WebP, static, 640×360 to 4096×4096, at most
-  2 MB. Orca serves it only through its own image scheme and checks the bytes each time; an image
+  2 MB. 0tan serves it only through its own image scheme and checks the bytes each time; an image
   that does not pass is not shown and the theme still applies. `validate:plugin` reports a
   missing file.
-- `videoPath` (optional, Orca 1.4.254 and later) is a looping video played over `path`. It
-  never shows controls. Orca checks it from the file's headers, without
+- `videoPath` (optional, 0tan 1.4.254 and later) is a looping video played over `path`. It
+  never shows controls. 0tan checks it from the file's headers, without
   decoding it. Limits:
   - MP4 or WebM, with one video track and no audio track (encode with `-an`)
   - H.264, VP9 or AV1
@@ -137,7 +137,7 @@ An app theme may add one image painted behind the window's translucent surfaces:
 
   Each frame is a full-window composite, so 20 fps or less keeps the cost low.
 
-  `path` stays required. Orca shows only the still image:
+  `path` stays required. 0tan shows only the still image:
   - while the video loads
   - if the video cannot play
   - when the system asks to reduce motion
@@ -157,7 +157,7 @@ An app theme may add one image painted behind the window's translucent surfaces:
   Chat text sits on the chat canvas at that opacity (at least 0.8); message bubbles, code blocks,
   approval and question cards, the composer and menus stay opaque. A chat split beside terminals
   in one tab stays opaque.
-- Orca releases without background images ignore the field (`validate:plugin` on them reports it).
+- 0tan releases without background images ignore the field (`validate:plugin` on them reports it).
 
 ## Terminal themes
 
@@ -170,7 +170,7 @@ An app theme may add one image painted behind the window's translucent surfaces:
 ```
 
 Colors are hex. A palette needs `background`, `foreground` and at least one ANSI color. When a
-user selects it, Orca saves a copy of the palette in settings so hosts, headless servers and
+user selects it, 0tan saves a copy of the palette in settings so hosts, headless servers and
 relays answer terminal color queries without the plugin loaded.
 
 ## Icon themes
@@ -178,7 +178,7 @@ relays answer terminal color queries without the plugin loaded.
 `contributes.iconThemes` points at a JSON file that maps files and folders to SVG icons. Paths
 are relative to the plugin root. The map names match the common JSON file icon theme format.
 To port such a theme, keep the keys you want and replace each value: those themes map a key
-to an icon definition ID, while Orca needs the SVG file's path, which is that definition's
+to an icon definition ID, while 0tan needs the SVG file's path, which is that definition's
 `iconPath`. Large themes have far more entries than the 512-mapping limit, so pick the most
 common names.
 
@@ -201,14 +201,14 @@ common names.
 ```
 
 - `icons` holds the generic `file`, `folder` and `folder-open` icons.
-- For a file, Orca checks `fileNames`, then the longest matching `fileExtensions` key (so
+- For a file, 0tan checks `fileNames`, then the longest matching `fileExtensions` key (so
   `d.ts` beats `ts`), then `icons.file`.
-- For a folder, Orca matches the folder's own name, not its path. A closed folder checks
+- For a folder, 0tan matches the folder's own name, not its path. A closed folder checks
   `folderNames`, then `icons.folder`. An open folder checks `folderNamesExpanded`, then
   `icons["folder-open"]`, then falls back like a closed folder. If you set `folder-open`, give
   each named folder an expanded icon too, or it shows the generic open folder when expanded.
-  Orca releases up to 1.4.245 ignore `folderNames` and `folderNamesExpanded`. They show only
-  the generic icons, and an open folder without `folder-open` gets Orca's built-in icon.
+  0tan releases up to 1.4.245 ignore `folderNames` and `folderNamesExpanded`. They show only
+  the generic icons, and an open folder without `folder-open` gets 0tan's built-in icon.
 - Keys are case-insensitive. Two keys that differ only in case are refused. Name keys can't
   contain `/` or `\`, so keys qualified by a parent folder (`src/components`) are not
   supported.
@@ -219,5 +219,5 @@ common names.
   most 4 MiB. An SVG painted only with `currentColor` takes the row's text color. Any other SVG
   keeps its own colors.
 - `rootFolder`, `rootFolderNames`, `languageIds` and font icons aren't supported.
-  Orca's explorer has no workspace-root row for a root icon. `pnpm validate:plugin` flags these
-  keys, and Orca skips them at runtime.
+  0tan's explorer has no workspace-root row for a root icon. `pnpm validate:plugin` flags these
+  keys, and 0tan skips them at runtime.

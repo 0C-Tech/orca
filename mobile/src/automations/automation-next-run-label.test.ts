@@ -6,7 +6,7 @@ import { automationScheduleText } from './automation-schedule-label'
 const t = (key: string, _fallback: string, options?: object) =>
   options ? `${key} ${JSON.stringify(options)}` : key
 
-// The host stores a wait or an events-only automation with a schedule no Orca reaches.
+// The host stores a wait or an events-only automation with a schedule no 0tan reaches.
 const unscheduled = {
   ...EVENT_ONLY_SCHEDULE,
   nextRunAt: EVENT_ONLY_SCHEDULE.dtstart,

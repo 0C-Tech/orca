@@ -302,7 +302,7 @@ function isManagedWindowsCmdCommand(command: string, scriptNames: ReadonlySet<st
   return directMatch !== null && isManagedScriptPathValue(directMatch[1], scriptNames)
 }
 
-/** True only when Orca owns the entire command string, never for composite user commands. */
+/** True only when 0tan owns the entire command string, never for composite user commands. */
 export function isOwnedManagedHookCommand(
   command: string,
   scriptNames: ReadonlySet<string>,

@@ -32,7 +32,7 @@ export type AppApi = {
   restartAsAdministrator: () => Promise<void>
   /** Append filenames to this base: Vite /@fs in dev, file:// resources when packaged. */
   getFeatureWallAssetBaseUrl: () => Promise<string>
-  /** Read per call: the OS may rename this machine while Orca runs. Empty in the web client. */
+  /** Read per call: the OS may rename this machine while 0tan runs. Empty in the web client. */
   getLocalHostname: () => Promise<string>
   /** Drops macOS vibrancy while an opaque theme image covers it; no-op otherwise. */
   setWindowMaterialSuppressed: (suppressed: boolean) => Promise<void>

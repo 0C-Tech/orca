@@ -13,7 +13,7 @@ export function getFnmPathSeedDirectories(platform: NodeJS.Platform, homePath: s
   return baseDirs.map((baseDir) => join(baseDir, 'aliases', 'default'))
 }
 
-// fnm's XDG lookup ignores relative values; a relative FNM_DIR would resolve against Orca's cwd, not the user's shell.
+// fnm's XDG lookup ignores relative values; a relative FNM_DIR would resolve against 0tan's cwd, not the user's shell.
 function absoluteEnvDir(name: string): string | undefined {
   const value = process.env[name]
   return value && posix.isAbsolute(value) ? value : undefined

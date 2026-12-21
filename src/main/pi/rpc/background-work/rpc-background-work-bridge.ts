@@ -11,7 +11,7 @@ import {
 
 export type PiBackgroundWorkLaunch = {
   extension: string
-  /** This child's private request folder, named for the Orca process that owns it; the child creates it. */
+  /** This child's private request folder, named for the 0tan process that owns it; the child creates it. */
   directory: string
 }
 

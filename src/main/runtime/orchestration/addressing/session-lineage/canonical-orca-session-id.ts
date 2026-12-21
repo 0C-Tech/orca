@@ -21,7 +21,7 @@ export function canonicalOrcaSessionId(
   return createCanonicalOrcaSessionResolver(store)(orcaSessionId)
 }
 
-/** A chat row's Orca session ID: its conversation's /clear root, from one lineage index. */
+/** A chat row's 0tan session ID: its conversation's /clear root, from one lineage index. */
 export function createChatOrcaSessionIdResolver(
   store: ClearLineageReader | null = readAgentSessionRecordStore()
 ): (sessionId: string) => string {
@@ -88,6 +88,6 @@ function canonicalOrcaSessionFromPredecessor(
     root = prior
     prior = predecessor(root)
   }
-  // Record ids are minted as Orca session ids; one that is not cannot name the conversation.
+  // Record ids are minted as 0tan session ids; one that is not cannot name the conversation.
   return isOrcaSessionId(root) ? root : orcaSessionId
 }

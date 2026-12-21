@@ -130,7 +130,7 @@ function CodexAccounts({
               {codexConfigSyncWarning === 'managed-home-unavailable'
                 ? t(
                     'auto.components.settings.AccountsPane.codexConfigSyncManagedHomeUnavailable',
-                    'Orca could not read this account’s Codex files just now, so settings may not be syncing. This usually clears on its own — antivirus or a backup tool briefly locks them.'
+                    '0tan could not read this account’s Codex files just now, so settings may not be syncing. This usually clears on its own — antivirus or a backup tool briefly locks them.'
                   )
                 : codexConfigSyncWarning === 'missing-source'
                   ? t(
@@ -177,7 +177,7 @@ function CodexAccounts({
                       )
                     : t(
                         'auto.components.settings.AccountsPane.b4c9450319',
-                        "No managed Codex accounts for {{value0}}. Orca will use that environment's system default Codex login until you add one here.",
+                        "No managed Codex accounts for {{value0}}. 0tan will use that environment's system default Codex login until you add one here.",
                         { value0: accountRuntimeSentenceLabel }
                       )}
                 </AccountCardPlaceholder>

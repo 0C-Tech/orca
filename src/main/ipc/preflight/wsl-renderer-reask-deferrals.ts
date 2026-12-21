@@ -17,7 +17,7 @@ export const RENDERER_REASK_DEFERRAL_PREFIX = 'renderer-reask:'
 /**
  * After this long the poll stops serving a re-ask. A repeat refusal from the same distro and
  * reader is a no-op and does not revive it; the wait still drains on any list that sees the distro
- * run: window focus (at most once a minute), another Orca read, or the user's Retry.
+ * run: window focus (at most once a minute), another 0tan read, or the user's Retry.
  */
 export const RENDERER_REASK_POLL_LIFETIME_MS = 30 * 60_000
 
@@ -148,7 +148,7 @@ export function broadcastWhenWslDistroRunning(
     broadcastWslDistroRunning(distro)
   })
   reasks.set(id, { distro, registeredAt: Date.now(), cancel, inUse: options.inUse })
-  // A distro started outside Orca is seen by no Orca probe; look again while renderers wait.
+  // A distro started outside 0tan is seen by no 0tan probe; look again while renderers wait.
   armWslDeferredRunningRecheck(rendererReaskRecheck, distro)
 }
 

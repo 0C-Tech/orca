@@ -13,7 +13,7 @@ export type SessionListingDaemon = {
 }
 
 /**
- * Whether any daemon sharing the history dir may still run the session. A daemon Orca holds no
+ * Whether any daemon sharing the history dir may still run the session. A daemon 0tan holds no
  * adapter for (held for a newer protocol, or an older one whose socket failed) cannot answer, and
  * silence is never absence.
  */
@@ -40,7 +40,7 @@ export type UnaskedDaemonScanPolicy = {
 
 /**
  * Whether a daemon outside `asked` may still run sessions: one held for a newer protocol, or an older one
- * whose process may be alive. Their sessions are in no inventory Orca can read, so absence proves nothing.
+ * whose process may be alive. Their sessions are in no inventory 0tan can read, so absence proves nothing.
  * Only canonical `daemon-vN.pid` records count; a live daemon whose record is gone is not seen.
  */
 export async function mayUnaskedDaemonRunSessions(

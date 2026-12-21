@@ -17,7 +17,7 @@ export async function assessWslMoveScopeTerminals(
 ): Promise<WslMoveGateVerdict> {
   // After a relaunch the window restores panes before main attaches them; the census records the
   // daemon's sessions so a busy one is judged like any other, and an idle one is slept with its
-  // history by the pause. A census past its deadline defers this attempt as one terminal Orca
+  // history by the pause. A census past its deadline defers this attempt as one terminal 0tan
   // cannot check: guessing would let the pause end a restored pane's work unseen.
   // A missing census port is a failed census, never a pass.
   const refreshed = await Promise.resolve()

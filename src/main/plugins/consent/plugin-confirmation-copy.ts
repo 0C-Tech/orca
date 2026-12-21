@@ -64,7 +64,7 @@ function fieldList(fields: readonly AutomationField[]): string {
     .join(translateMain('plugins.actionConfirmation.fieldListSeparator', ', '))
 }
 
-/** The question Orca shows for a plugin's request. */
+/** The question 0tan shows for a plugin's request. */
 export function pluginConfirmationCopy(
   pluginName: string,
   subject: PluginConfirmationSubject

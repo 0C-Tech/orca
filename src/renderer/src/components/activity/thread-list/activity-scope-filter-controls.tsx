@@ -69,7 +69,7 @@ export function ActivityScopeFilterMenuItems(): React.JSX.Element {
           onSelect={(event) => event.preventDefault()}
           aria-label={t(
             'auto.components.activity.ActivityScopeFilterControls.hideOtherClientsAria',
-            'Hide agents in workspaces created from other Orca clients on shared remote servers'
+            'Hide agents in workspaces created from other 0tan clients on shared remote servers'
           )}
         >
           {t(

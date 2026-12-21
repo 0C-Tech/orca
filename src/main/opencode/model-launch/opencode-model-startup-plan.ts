@@ -69,7 +69,7 @@ export async function resolveOpenCodeModelLaunchRoute(
   }
   let launch = await resolveLaunch()
   if (!launch.executablePath && executable && !hasPathSeparatorToken(executable)) {
-    // Orca's PATH can lag the terminal's: a pending or failed startup probe, or a CLI installed since.
+    // 0tan's PATH can lag the terminal's: a pending or failed startup probe, or a CLI installed since.
     await refreshAgentCommandSearchPath('if-idle')
     launch = await resolveLaunch()
   }

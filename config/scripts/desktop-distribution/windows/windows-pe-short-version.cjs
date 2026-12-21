@@ -1,4 +1,4 @@
-// Pin Windows PE FileVersion/ProductVersion to major.minor so Orca.exe and the NSIS uninstaller stay
+// Pin Windows PE FileVersion/ProductVersion to major.minor so 0tan.exe and the NSIS uninstaller stay
 // byte-identical across patch releases (and hit the SignPath signed PE cache), while app.asar,
 // latest.yml, the outer installer, and Add/Remove Programs DisplayVersion keep the full version.
 

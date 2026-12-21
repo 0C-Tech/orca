@@ -87,7 +87,7 @@ describe('settings search all-words fallback', () => {
 
     expect(scoreEntry('credits', { title: 'Crédits IA' })).toBe(650)
     expect(scoreEntry('configuracion', { title: 'Configuración' })).toBe(700)
-    expect(scoreEntry('uber', { title: 'Über Orca' })).toBe(650)
+    expect(scoreEntry('uber', { title: 'Über 0tan' })).toBe(650)
     expect(scoreEntry('acoes', { title: 'Ações rápidas' })).toBe(650)
     expect(scoreEntry('еще', { title: 'Показать ещё' })).toBe(600)
 

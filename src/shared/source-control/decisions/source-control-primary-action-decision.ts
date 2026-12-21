@@ -142,7 +142,7 @@ export function resolveSourceControlPrimaryActionDecision(
     return unpublishedAction
   }
 
-  // After an Orca rebase the remote holds old copies; Sync or Pull would merge them back.
+  // After a 0tan rebase the remote holds old copies; Sync or Pull would merge them back.
   const pullSuppressed = inputs.suppressPullAfterRebase === true
   if (upstreamStatus.ahead > 0 && upstreamStatus.behind > 0) {
     if (shouldForcePushWithLeaseForUpstream(upstreamStatus)) {
@@ -156,7 +156,7 @@ export function resolveSourceControlPrimaryActionDecision(
         requiresForceWithLease: true
       }
     }
-    // Sync stops on whitespace twins: Pull merges both; Force Push only after Orca's own rebase.
+    // Sync stops on whitespace twins: Pull merges both; Force Push only after 0tan's own rebase.
     if (inputs.divergedTwinsNextStep === 'force_push') {
       return {
         kind: 'push',

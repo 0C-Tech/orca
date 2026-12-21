@@ -60,11 +60,11 @@ private final class MenuBar: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
   func accept(_ command: Command) {
     if command.type == "ping", let id = command.id, id > 0 {
-      // Orca's event-driven liveness probe: answered on the UI thread, even while a menu tracks.
+      // 0tan's event-driven liveness probe: answered on the UI thread, even while a menu tracks.
       RunLoop.main.perform(inModes: [.common]) { emit(["type": "pong", "id": id]) }
       CFRunLoopWakeUp(CFRunLoopGetMain())
     } else if command.type == "state", command.id != nil, command.snapshot != nil {
-      // Common modes: an open menu still acknowledges (deferred) so Orca doesn't kill a healthy helper.
+      // Common modes: an open menu still acknowledges (deferred) so 0tan doesn't kill a healthy helper.
       RunLoop.main.perform(inModes: [.common]) {
         self.pending = command
         self.applyPending()
@@ -127,7 +127,7 @@ private final class MenuBar: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
   @objc private func selected(_ item: NSMenuItem) {
     guard item.isEnabled, let action = item.representedObject as? String, actions.contains(action) else { return }
-    // The click went to the helper, so it hands activation to Orca (macOS 14 cooperative activation),
+    // The click went to the helper, so it hands activation to 0tan (macOS 14 cooperative activation),
     // including Quit, whose unsaved-work or running-terminal prompt must not open behind the front app.
     // QA-hook invocations carry no user click and must not take focus.
     if !invokingForQA,
@@ -146,7 +146,7 @@ private final class MenuBar: NSObject, NSApplicationDelegate, NSMenuDelegate {
   func menuWillOpen(_ menu: NSMenu) { tracking = true }
   func menuDidClose(_ menu: NSMenu) {
     tracking = false
-    // Orca stops watching a deferred update; this re-arms its deadline before the status-item write.
+    // 0tan stops watching a deferred update; this re-arms its deadline before the status-item write.
     if let id = pending?.id, id > 0 { emit(["type": "applying", "id": id]) }
     RunLoop.main.perform(inModes: [.default]) { self.applyPending() }
   }

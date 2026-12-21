@@ -1,10 +1,10 @@
-// @protected-copy: a plugin replacing Orca's own viewer.
+// @protected-copy: a plugin replacing 0tan's own viewer.
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { filePreviewForPath } from '../../../../../shared/file-preview/file-preview-kind'
 import { fileList } from './plugin-contribution-file-list'
 
-/** Says when an editor opens files Orca would otherwise show in its own image, PDF or media viewer. */
+/** Says when an editor opens files 0tan would otherwise show in its own image, PDF or media viewer. */
 export function customEditorTakeover(
   editor: {
     extensions: readonly string[]
@@ -25,12 +25,12 @@ export function customEditorTakeover(
   return editor.priority === 'default'
     ? t(
         'auto.components.settings.pluginContributions.editorReplacesViewer',
-        'Opens {{value0}} instead of Orca’s viewer',
+        'Opens {{value0}} instead of 0tan’s viewer',
         { value0 }
       )
     : t(
         'auto.components.settings.pluginContributions.editorMayReplaceViewer',
-        'May open {{value0}} instead of Orca’s viewer',
+        'May open {{value0}} instead of 0tan’s viewer',
         { value0 }
       )
 }

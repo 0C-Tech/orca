@@ -59,7 +59,7 @@ async function runSkill(run: SkillRun): Promise<BundledSkillOutcome> {
 }
 
 /**
- * Lets other Orca builds on this host recognise these bytes as Orca's, not a user edit.
+ * Lets other 0tan builds on this host recognise these bytes as 0tan's, not a user edit.
  * Execution only: preview stays read-only.
  */
 function recordOrcaCopy(input: BundledSkillPlanInput, entry: BundledSkillPlanEntry) {

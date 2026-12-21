@@ -243,7 +243,7 @@ export function BrowserSessionCookiesSection({
           <p className="text-xs text-muted-foreground">
             {t(
               'browser.googleCookieClear.explanationUpdated',
-              'Orca imports Google session cookies and skips device-bound integrity cookies. If Google is stuck on the wrong account or keeps signing you out, clear Google cookies from the active profile, then sign in again. Other sites stay signed in.'
+              '0tan imports Google session cookies and skips device-bound integrity cookies. If Google is stuck on the wrong account or keeps signing you out, clear Google cookies from the active profile, then sign in again. Other sites stay signed in.'
             )}
           </p>
           {googleCookieClear.available === false ? (

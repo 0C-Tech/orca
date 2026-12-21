@@ -15,7 +15,7 @@ const { postConnectorAction, journal } = vi.hoisted(() => {
 vi.mock('../../../bots/bot-session-tabs', () => ({
   botOfSession: () => ({ id: 'bot-1', name: 'Scout' })
 }))
-// The chat's journal as Orca stored it; whom the turn acts for is read from it by the real reader.
+// The chat's journal as 0tan stored it; whom the turn acts for is read from it by the real reader.
 vi.mock('../../../bots/bot-chat-session', () => ({
   requireStructuredHost: async () => ({
     journalReads: async () => ({
@@ -156,13 +156,13 @@ describe('connector.act read on a chat a teammate started', () => {
     postConnectorAction.mockResolvedValue({ ok: true, value: { ok: true, result: {} } })
   })
 
-  it('reads as the owner on a turn the owner typed in Orca', async () => {
+  it('reads as the owner on a turn the owner typed in 0tan', async () => {
     runningTurn(typed, true)
     expect(await readSends(CHAT)).toBe('owner')
     expect(await sends('post', CHAT)).toBe('owner')
   })
 
-  it('trusts no caller Orca didn’t verify as the chat itself', async () => {
+  it('trusts no caller 0tan didn’t verify as the chat itself', async () => {
     runningTurn(typed, true)
     // No verified session (a paired client, or no evidence): a read says nothing, a post none.
     expect(await readSends()).toBeUndefined()
@@ -199,7 +199,7 @@ describe('connector.act read on the owner’s chat', () => {
     postConnectorAction.mockResolvedValue({ ok: true, value: { ok: true, result: {} } })
   })
 
-  it('says owner only when no device Orca can’t place as the owner typed the turn', async () => {
+  it('says owner only when no device 0tan can’t place as the owner typed the turn', async () => {
     runningTurn({ ...message, typedBy: { by: 'device', deviceId: 'd1', own: true } }, true)
     journal.actsFor = [{ kind: 'owner' }]
     expect(await readSends(CHAT)).toBe('owner')

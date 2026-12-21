@@ -87,11 +87,11 @@ describe('serve update handoff', () => {
   })
 
   it.runIf(process.platform === 'linux').each([
-    { relaunch: '/opt/apps/Orca.AppImage', appImage: '/opt/apps/Orca.AppImage', supervised: true },
-    { relaunch: '', appImage: '/opt/apps/Orca.AppImage', supervised: false },
+    { relaunch: '/opt/apps/0tan.AppImage', appImage: '/opt/apps/0tan.AppImage', supervised: true },
+    { relaunch: '', appImage: '/opt/apps/0tan.AppImage', supervised: false },
     // The updater would replace a file the supervisor does not watch.
-    { relaunch: '/opt/apps/Orca.AppImage', appImage: '/home/me/Orca.AppImage', supervised: false },
-    { relaunch: '/opt/apps/Orca.AppImage', appImage: undefined, supervised: false }
+    { relaunch: '/opt/apps/0tan.AppImage', appImage: '/home/me/0tan.AppImage', supervised: false },
+    { relaunch: '/opt/apps/0tan.AppImage', appImage: undefined, supervised: false }
   ])(
     'treats a Linux serve as supervised only when the updater replaces the watched AppImage (%o)',
     async ({ relaunch, appImage, supervised }) => {
@@ -123,7 +123,7 @@ describe('serve update handoff', () => {
   it.runIf(process.platform === 'darwin')(
     "accepts the service's other casing of the same profile directory (#34382)",
     async (context) => {
-      const profile = join(root, 'Orca')
+      const profile = join(root, '0tan')
       mkdirSync(profile)
       // Case-sensitive volumes have no second spelling to accept.
       if (!existsSync(join(root, 'orca'))) {

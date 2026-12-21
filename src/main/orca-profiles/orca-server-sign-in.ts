@@ -23,7 +23,7 @@ export type { OrcaServerSignInDeps } from './orca-server-sign-in-run'
 const DAILY_REFRESH_MS = 24 * 60 * 60 * 1000
 const MAX_ERROR_CHARS = 600
 
-/** Lets a client that can run commands on this host sign its Orca account in or out.
+/** Lets a client that can run commands on this host sign its 0tan account in or out.
  * The host makes and keeps the PKCE verifier; the client only relays the one-time code. */
 export class OrcaServerSignIn {
   private readonly flows: CallerOwnedSignInFlows<
@@ -41,7 +41,7 @@ export class OrcaServerSignIn {
       (provider, channel) => runServerSignIn(this.deps, provider, channel, () => this.publish()),
       {
         acceptsPrompt: () => true,
-        // An approve-in-browser flow finishes from Orca Cloud; nothing is pasted into it.
+        // An approve-in-browser flow finishes from 0tan Cloud; nothing is pasted into it.
         acceptsCode: (prompt) => prompt !== undefined && !isOrcaAccountApprovalPrompt(prompt),
         describeFailure: (message) => ({ error: ellipsizeCodeUnits(message, MAX_ERROR_CHARS) }),
         busyMessage: 'Another device is signing this server in. Finish or cancel it there first.',

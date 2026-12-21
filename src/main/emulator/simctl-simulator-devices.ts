@@ -131,7 +131,7 @@ export async function resolveSimulatorUdid(
   return deviceOrName
 }
 
-/** False only when the simulator was already Booted; any other state counts as booted by Orca. */
+/** False only when the simulator was already Booted; any other state counts as booted by 0tan. */
 export async function ensureSimulatorBooted(udid: string): Promise<boolean> {
   if (platform() !== 'darwin') {
     throw new EmulatorError('emulator_not_macos', emulatorFailureText('requiresMacosXcode'))

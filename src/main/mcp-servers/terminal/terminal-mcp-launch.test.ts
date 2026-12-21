@@ -405,7 +405,7 @@ describe('the host list in an agent terminal', () => {
     }
   })
 
-  it('clears stale Claude needs-auth cache only for Orca-delivered servers, keeping shadowed and unrelated ones', async () => {
+  it('clears stale Claude needs-auth cache only for 0tan-delivered servers, keeping shadowed and unrelated ones', async () => {
     const hostFolder = await hostList()
     const claudeDir = tempDir('claude-cache-')
     writeFileSync(

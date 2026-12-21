@@ -37,7 +37,7 @@ export function visibleHostRouteNotice(
 
 /** The shared update notice's toast line for a server the computer updates, so it has no phone action. */
 export function serverUpdateNeededNotice(serverLabel: string): string {
-  return translate('host.updateNotice.toast', 'Needs a newer Orca on {{host}}', {
+  return translate('host.updateNotice.toast', 'Needs a newer 0tan on {{host}}', {
     host: toastHostName(serverLabel)
   })
 }

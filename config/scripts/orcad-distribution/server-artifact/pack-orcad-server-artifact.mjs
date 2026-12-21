@@ -164,7 +164,7 @@ function stageSlot(templateDir, target, slotDir, expectedRuntime = null) {
 // `serve` at a desktop app this install does not have.
 function launcherScript(nodeRelativePath) {
   return `#!/bin/sh
-# Orca server-only launcher: runs the bundled Orca CLI under the bundled Node.
+# 0tan server-only launcher: runs the bundled 0tan CLI under the bundled Node.
 set -e
 self=$0
 if command -v readlink >/dev/null 2>&1 && resolved=$(readlink -f -- "$self" 2>/dev/null); then
@@ -181,7 +181,7 @@ exec "$node" "$root/${SLOT_DIR}/${ORCAD_CLI_ENTRY_FILENAME}" "$@"
 
 function standaloneLauncherScript() {
   return `#!/bin/sh
-# Orca server-only launcher: dispatches compiled-in CLI for AOT slots, or BUN_BE_BUN for legacy non-AOT slots.
+# 0tan server-only launcher: dispatches compiled-in CLI for AOT slots, or BUN_BE_BUN for legacy non-AOT slots.
 set -e
 self=$0
 if command -v readlink >/dev/null 2>&1 && resolved=$(readlink -f -- "$self" 2>/dev/null); then
@@ -219,7 +219,7 @@ try {
   const version = readFileSync(join(slot, ${JSON.stringify(ORCAD_VERSION_FILENAME)}), 'utf8').trim()
   selection = ${selectionExpr}
 } catch (error) {
-  process.stderr.write('This Orca server install is incomplete; extract the release archive again.\\n')
+  process.stderr.write('This 0tan server install is incomplete; extract the release archive again.\\n')
   process.exit(1)
 }
 process.stdout.write('ORCA_SERVE_RUNTIME ' + JSON.stringify(selection) + '\\n')

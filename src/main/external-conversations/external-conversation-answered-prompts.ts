@@ -55,7 +55,7 @@ function answeredWith(item: AgentJournalRenderItem | null): string | undefined {
   return sliceAtCodeUnitLimit(labels.join(', '), 80) || undefined
 }
 
-/** Prompts told to the cloud, by pane, until the agent works past one: someone answered it in Orca.
+/** Prompts told to the cloud, by pane, until the agent works past one: someone answered it in 0tan.
  *  A conversation is shown its chat's first pending prompt, then the next once that is answered. */
 export class AnsweredPrompts {
   private readonly shown = new Map<string, ShownPrompt>()
@@ -82,7 +82,7 @@ export class AnsweredPrompts {
 
   /**
    * The chat's news, passed on. Prompt news names the prompt whose attention hold ended: told only
-   * when that prompt is the first pending, and never before an answer given in Orca is.
+   * when that prompt is the first pending, and never before an answer given in 0tan is.
    */
   tell(news: ChatNews): void {
     const paneKey = chatPaneKey(news.sessionId)
@@ -113,7 +113,7 @@ export class AnsweredPrompts {
   }
 
   /** A connector's own answer, which the cloud already knows of, so it is never told as answered in
-   *  Orca. Returns how to keep it again if the answer didn't land. */
+   *  0tan. Returns how to keep it again if the answer didn't land. */
   answering(paneKey: string, promptId: string): () => void {
     const shown = this.shown.get(paneKey)
     if (shown?.prompt.promptId !== promptId) {
@@ -138,7 +138,7 @@ export class AnsweredPrompts {
       this.next(paneKey)
       return
     }
-    // Working again, or on to another prompt (they leave the list only answered): answered in Orca.
+    // Working again, or on to another prompt (they leave the list only answered): answered in 0tan.
     if (this.working(paneKey) || (first !== undefined && first !== shown.prompt.promptId)) {
       this.shown.delete(paneKey)
       this.settling.add(paneKey)

@@ -192,7 +192,7 @@ export async function sendQueuedStructuredAgentMessage(
               refusal: refuse(
                 'execution_owner_reconciling',
                 { reason: 'mailOwnerUnconfirmed' },
-                "Orca can't confirm this queued mail is still owed to this chat."
+                "0tan can't confirm this queued mail is still owed to this chat."
               )
             }
           }

@@ -148,7 +148,7 @@ function ensureSession(frameKey: string): Promise<Session> {
 const readDeclarativeRuntime = (): Promise<Uint8Array> =>
   readFile(join(app.getAppPath(), 'resources', 'plugins', 'declarative', 'orca-runtime.mjs'))
 
-/** The URL a contribution's guest loads: its HTML entry, or Orca's host page for a module. */
+/** The URL a contribution's guest loads: its HTML entry, or 0tan's host page for a module. */
 function contributionUrl(
   plugin: ValidDiscoveredPlugin,
   frameKey: string,

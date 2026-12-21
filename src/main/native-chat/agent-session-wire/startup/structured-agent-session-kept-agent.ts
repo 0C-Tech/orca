@@ -12,7 +12,7 @@ import { providerRelayPlacementLogFields } from '../../../provider-relay/provide
 /** `gone`: the kept agent ended before it could be reattached, so the chat was cut after all. */
 export type KeptAgentRebind = 'attached' | 'unresolved' | 'gone'
 
-/** Reattaches the agent the terminal host kept running for this chat while Orca was closed. */
+/** Reattaches the agent the terminal host kept running for this chat while 0tan was closed. */
 export async function rebindKeptStructuredAgentSessionAgent(
   open: (sessionId: string) => Promise<unknown>,
   context: StructuredAgentSessionAttachContext,

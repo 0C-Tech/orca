@@ -16,15 +16,15 @@ const FONT_FAMILY_MAX = 8 * 1024
 export const pluginEditorTypographySchema = lazyZodSchema(() =>
   z
     .object({
-      /** The font family Orca gives its file editor, as configured (the terminal font when unset). */
+      /** The font family 0tan gives its file editor, as configured (the terminal font when unset). */
       fontFamily: z.string().min(1).max(FONT_FAMILY_MAX),
-      /** The same family as a full CSS `font-family` stack, with Orca's monospace fallbacks. */
+      /** The same family as a full CSS `font-family` stack, with 0tan's monospace fallbacks. */
       cssFontFamily: z.string().min(1).max(FONT_FAMILY_MAX),
       /** Pixels, with the editor zoom applied. */
       fontSize: z.number().finite().positive(),
       /** A CSS `font-weight`: `normal`, or `100` to `900`. */
       fontWeight: z.string().min(1).max(16),
-      /** Pixels; 0 when Orca leaves line spacing automatic. */
+      /** Pixels; 0 when 0tan leaves line spacing automatic. */
       lineHeight: z.number().finite().nonnegative(),
       fontLigatures: z.boolean(),
       wordWrap: z.enum(['on', 'off']),
@@ -35,7 +35,7 @@ export const pluginEditorTypographySchema = lazyZodSchema(() =>
 
 export type PluginEditorTypography = z.infer<typeof pluginEditorTypographySchema>
 
-/** The values Orca's own file editor resolves from these settings and its editor zoom. */
+/** The values 0tan's own file editor resolves from these settings and its editor zoom. */
 export function resolvePluginEditorTypography(
   settings: Partial<GlobalSettings> | null | undefined,
   editorFontZoomLevel: number | undefined
@@ -63,7 +63,7 @@ export function resolvePluginEditorTypography(
 export const PLUGIN_EDITOR_TYPOGRAPHY_API = {
   'editor.readTypography': spec({
     summary:
-      "The font family, size, weight, line height, ligatures, word wrap and minimap Orca's file editor uses now, editor zoom included. `editor.typography.changed` reports each change after.",
+      "The font family, size, weight, line height, ligatures, word wrap and minimap 0tan's file editor uses now, editor zoom included. `editor.typography.changed` reports each change after.",
     since: 6,
     scope: 'desktop',
     capability: null,

@@ -62,7 +62,7 @@ afterEach(() => {
   resetAppWindowRegistryForTests()
 })
 
-it('accepts only Orca app windows, never guest content', () => {
+it('accepts only 0tan app windows, never guest content', () => {
   expect(isOrcaAppWindowRenderer(main.contents)).toBe(true)
   expect(isOrcaAppWindowRenderer(space.contents)).toBe(true)
   expect(isOrcaAppWindowRenderer(popout.contents)).toBe(true)

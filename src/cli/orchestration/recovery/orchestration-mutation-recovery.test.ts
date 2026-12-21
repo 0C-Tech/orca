@@ -231,7 +231,7 @@ describe('orchestration mutation recovery', () => {
       )
     ).toBe('orca orchestration worker-show --dispatch d1 --json')
     expect(
-      renderCommand(['C:\\Orca\\orca.cmd', '1e5', '-Dmaven.test=1', 'two words'], 'win32', {})
-    ).toBe("& 'C:\\Orca\\orca.cmd' '1e5' '-Dmaven.test=1' 'two words'")
+      renderCommand(['C:\\0tan\\orca.cmd', '1e5', '-Dmaven.test=1', 'two words'], 'win32', {})
+    ).toBe("& 'C:\\0tan\\orca.cmd' '1e5' '-Dmaven.test=1' 'two words'")
   })
 })

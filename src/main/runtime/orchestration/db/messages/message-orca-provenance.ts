@@ -6,7 +6,7 @@ export const BOT_SIDE_CHAT_NOTICE_SENDER = 'orca:side-chat'
 
 export type OrcaAuthoredMail = 'item-mail' | 'bot-request' | 'side-chat-notice'
 
-/** The sender and payload of mail some caller wrote: it may not pose as Orca's own item mail or
+/** The sender and payload of mail some caller wrote: it may not pose as 0tan's own item mail or
  *  carry a bot request's field, which make a receiver admit the payload's image paths. */
 export function callerMailProvenance(msg: {
   from: string
@@ -20,7 +20,7 @@ export function callerMailProvenance(msg: {
     orcaAuthored !== 'side-chat-notice' &&
     (from === BOT_ITEM_MAIL_SENDER || from === BOT_SIDE_CHAT_NOTICE_SENDER)
   ) {
-    throw new OrchestrationError('invalid_argument', `${from} is Orca's own sender.`)
+    throw new OrchestrationError('invalid_argument', `${from} is 0tan's own sender.`)
   }
   if (!payload) {
     return payload

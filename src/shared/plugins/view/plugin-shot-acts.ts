@@ -138,7 +138,7 @@ function issueOf(index: number, value: unknown): string {
   return `${where} (${verb})${path}: ${first?.message ?? 'invalid'}`
 }
 
-/** `--act`'s JSON: a list (or one act) checked here, so a typo fails before Orca opens anything. */
+/** `--act`'s JSON: a list (or one act) checked here, so a typo fails before 0tan opens anything. */
 export function parsePluginShotActs(
   json: string
 ): { ok: true; acts: PluginShotAct[] } | { ok: false; error: string } {

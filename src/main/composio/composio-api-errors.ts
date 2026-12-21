@@ -1,4 +1,4 @@
-// What Composio's answers can mean to Orca, each as its own error so callers can tell them apart.
+// What Composio's answers can mean to 0tan, each as its own error so callers can tell them apart.
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 import { BotFailureError } from '../../shared/bots/bot-failure-copy'
@@ -64,7 +64,7 @@ export class ComposioLimitError extends ComposioUnavailableError {
   }
 }
 
-// Longest Retry-After Orca waits out in place before calling once more.
+// Longest Retry-After 0tan waits out in place before calling once more.
 export const COMPOSIO_RETRY_WAIT_MAX_MS = 10_000
 
 /** Milliseconds from a Retry-After header (seconds or an HTTP date), or null. */

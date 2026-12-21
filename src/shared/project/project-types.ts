@@ -52,7 +52,7 @@ export type Project = {
   members?: ProjectMember[]
   /** Portable project-level configuration overrides (never holds raw secret values). */
   config?: ProjectConfig
-  /** Optional Orca Cloud execution target configuration (replaces standalone Cloud environments/projects). */
+  /** Optional 0tan Cloud execution target configuration (replaces standalone Cloud environments/projects). */
   cloudTarget?: ProjectCloudTarget
   /** Monotonic timestamp of the latest portable config/member edit for field-wise cross-host merge. */
   configUpdatedAt?: number

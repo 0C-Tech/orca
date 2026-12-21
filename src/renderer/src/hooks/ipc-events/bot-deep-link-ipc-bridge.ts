@@ -64,7 +64,7 @@ function openBotLink(outcome: BotDeepLinkOutcome): void {
   } else if (outcome.kind === 'access-request') {
     void openAccessRequestLink(outcome.token)
   } else if (outcome.kind === 'connector-link') {
-    // The "Open Orca" fallback of a connect trip: redeemed at once; an open setup dialog carries on.
+    // The "Open 0tan" fallback of a connect trip: redeemed at once; an open setup dialog carries on.
     const { source, token } = outcome
     if (source === 'slack' && !readTeamSharingOffered()) {
       return
@@ -98,7 +98,7 @@ function pullBotLink(): void {
     .catch((error: unknown) => console.error('Failed to open the bot link:', error))
 }
 
-/** "Open in Orca" on a bot's thread: main holds the link until this window can show its tab. */
+/** "Open in 0tan" on a bot's thread: main holds the link until this window can show its tab. */
 export function registerBotDeepLinkIpcBridge(unsubs: (() => void)[]): void {
   // Startup restoration replaces tabs; keep the link in main until it finishes.
   if (!useAppStore.getState().workspaceSessionReady) {

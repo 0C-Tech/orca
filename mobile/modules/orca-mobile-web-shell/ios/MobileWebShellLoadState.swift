@@ -11,7 +11,7 @@ enum MobileWebShellFailureReason: String {
 struct MobileWebShellLoadEmission: Equatable {
   let state: String
   let reason: String?
-  /// Renderer losses only: Orca was off screen, so the OS reclaimed the process rather than the page failing.
+  /// Renderer losses only: 0tan was off screen, so the OS reclaimed the process rather than the page failing.
   var background: Bool? = nil
 
   var payload: [String: Any] {

@@ -177,7 +177,7 @@ describe('chat-file-cleanup', () => {
     expect(existsSync(join(claudeScratch, 'chart.html'))).toBe(true)
   })
 
-  it('removes all Orca-owned per-chat files and checkpoints when a chat is forgotten', async () => {
+  it('removes all 0tan-owned per-chat files and checkpoints when a chat is forgotten', async () => {
     const stateDir = makeTempDir('orca-cleanup-forget-')
     const canonicalDir = makeTempDir('orca-cleanup-canon-')
     const deleted = makeRecord('chat-delete', 'antigravity')

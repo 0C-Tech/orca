@@ -29,7 +29,7 @@ export type AiVaultScanOptions = {
   geminiSessionsDir?: string
   antigravityBrainDir?: string
   antigravityAppHome?: string
-  /** Orca's managed Antigravity chat transcripts; resolved by the host process. */
+  /** 0tan's managed Antigravity chat transcripts; resolved by the host process. */
   antigravityChatBrainDir?: string
   /** Per-chat Antigravity session slot parents (`agy-sessions`, plus cross-drive fallback). */
   antigravitySessionSlotsDirs?: readonly string[]
@@ -69,7 +69,7 @@ export type AiVaultScanOptions = {
   kiroSessionsDir?: string
   kiroV3SessionsDir?: string
   dshSessionsDir?: string
-  /** Orca's chat journal database (`agent-session-domain.db`) for embedded sessions lacking native files. */
+  /** 0tan's chat journal database (`agent-session-domain.db`) for embedded sessions lacking native files. */
   orcaJournalDbPath?: string
   /** Folder workspace id -> directory path for journal records without a pinned launchDirectory. */
   folderWorkspacePathsById?: Readonly<Record<string, string>>
@@ -143,7 +143,7 @@ export function physicalSessionCandidates(
 export type SessionFileDiscovery = {
   agent: AiVaultAgent
   rootDir: string
-  /** Synthetic candidates read from Orca's own chat journal database. */
+  /** Synthetic candidates read from 0tan's own chat journal database. */
   orcaJournal?: boolean
   files: FileWithMtime[]
   sqliteContainer?: { path: string; fullyEnumerated: boolean }

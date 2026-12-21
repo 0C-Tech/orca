@@ -8,7 +8,7 @@ function installMainProbe({ app, ipcMain, webContents }) {
   const crypto = process.getBuiltinModule('node:crypto')
   const fs = process.getBuiltinModule('node:fs')
   const perfHooks = process.getBuiltinModule('node:perf_hooks')
-  const BACKEND_SERVICE_NAME = 'Orca backend'
+  const BACKEND_SERVICE_NAME = '0tan backend'
   const isBackendMetric = (metric) =>
     metric.type === 'Utility' &&
     (metric.serviceName === BACKEND_SERVICE_NAME || metric.name === BACKEND_SERVICE_NAME)

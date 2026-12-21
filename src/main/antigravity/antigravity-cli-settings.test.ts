@@ -92,7 +92,7 @@ describe('Antigravity CLI settings and ACP user launch args', () => {
     })
   })
 
-  it('allowlists agy acp flags, drops unknown/TUI/Orca-owned flags, expands ~, and reports missing values', () => {
+  it('allowlists agy acp flags, drops unknown/TUI/0tan-owned flags, expands ~, and reports missing values', () => {
     const home = '/Users/tester'
     const mixed = [
       '--mode',
@@ -244,7 +244,7 @@ describe('Antigravity CLI settings and ACP user launch args', () => {
     expect(hostAsk.fullAccess).toBe(false)
     expect(hostAsk.args).toEqual(['acp', '--add-dir', '/extra'])
 
-    // Orca-owned home (API key / Enterprise / Agent Platform) also honors host toolPermission and --add-dir.
+    // 0tan-owned home (API key / Enterprise / Agent Platform) also honors host toolPermission and --add-dir.
     const orcaOwn = await resolveLaunch(
       antigravityAgyOrcaAccountHome(stateDir),
       ['--add-dir', '/extra'],

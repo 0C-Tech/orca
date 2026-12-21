@@ -139,7 +139,7 @@ beforeEach(() => {
   hostApp.version = '9.9.9'
   installHostApp()
   setProcessProp('platform', 'win32')
-  setProcessProp('execPath', join(installDir, 'Orca.exe'))
+  setProcessProp('execPath', join(installDir, '0tan.exe'))
   setProcessProp('resourcesPath', join(installDir, 'resources'))
 })
 
@@ -421,7 +421,7 @@ describe('daemon-host copy with the production manifest', () => {
     const daemonChunks = [chunkAPath, chunkBPath]
     const sources = {
       appDir: installDir,
-      execPath: join(installDir, 'Orca.exe'),
+      execPath: join(installDir, '0tan.exe'),
       resourcesPath: join(installDir, 'resources'),
       entrySourcePath,
       entryRelPath: toPosixRelative(installDir, entrySourcePath),
@@ -853,7 +853,7 @@ describe('collectPinnedDaemonVersions', () => {
       JSON.stringify({
         pid: process.pid,
         binaryPath:
-          'C:\\Users\\user\\AppData\\Local\\Orca\\daemon-host-profiles\\0123456789abcdef\\1.4.307\\build-abc\\resources\\bin\\orca-terminal-host.exe'
+          'C:\\Users\\user\\AppData\\Local\\0tan\\daemon-host-profiles\\0123456789abcdef\\1.4.307\\build-abc\\resources\\bin\\orca-terminal-host.exe'
       })
     )
     expect(collectPinnedDaemonVersions(runtimeDir)).toEqual({
@@ -865,7 +865,7 @@ describe('collectPinnedDaemonVersions', () => {
       JSON.stringify({
         pid: process.pid,
         binaryPath:
-          'C:\\Users\\user\\AppData\\Local\\Orca\\daemon-host\\1.4.306\\build-def\\resources\\bin\\orca-terminal-host.exe'
+          'C:\\Users\\user\\AppData\\Local\\0tan\\daemon-host\\1.4.306\\build-def\\resources\\bin\\orca-terminal-host.exe'
       })
     )
     expect(collectPinnedDaemonVersions(runtimeDir)).toEqual({

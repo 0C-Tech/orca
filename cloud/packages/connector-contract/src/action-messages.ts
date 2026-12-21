@@ -351,11 +351,11 @@ export type ConnectorIssueFacts = z.infer<typeof ConnectorIssueFactsSchema>
 export const ConnectorActionResultSchema = z.looseObject({
   // The place or message acted on, or made (post).
   target: ConnectorRefViewSchema.optional(),
-  // A post Orca Cloud took and sends shortly; target is then its place, not the message.
+  // A post 0tan Cloud took and sends shortly; target is then its place, not the message.
   queued: z.literal(true).optional(),
   // A post that has gone: the message's web link, where the source has one.
   url: z.string().url().optional(),
-  // A post's: why it can't wake an Orca bot it mentions.
+  // A post's: why it can't wake a 0tan bot it mentions.
   notices: ConnectorPostNoticesSchema.optional(),
   // A post that made a new issue; target is the issue.
   created: z.literal(true).optional(),
@@ -367,7 +367,7 @@ export const ConnectorActionResultSchema = z.looseObject({
   messages: z.array(ConnectorReadMessageSchema).optional(),
   // The ref to pass as --before for the next older page; absent on the last.
   before: z.string().optional(),
-  // What a read left out, in words (a thread past what Orca reads at once).
+  // What a read left out, in words (a thread past what 0tan reads at once).
   note: z.string().optional(),
   // A file read with --download: its bytes as base64 for a machine before `files.direct`; for one
   // that asked to stream, where to GET them, with the ticket as its bearer credential. The answer

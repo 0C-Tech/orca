@@ -52,7 +52,7 @@ test('Escape restores focus to the remounted tooltip trigger for a truncated tit
   await renameByDoubleClick(page, 'main', name)
   // Leave the terminal: it reclaims focus on the title click, so Escape would rightly return there.
   await page.getByText('README.md', { exact: true }).first().dblclick()
-  await expect(page.getByRole('heading', { name: 'Orca E2E Test Repo' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '0tan E2E Test Repo' })).toBeVisible()
 
   const sidebar = page.getByRole('listbox', { name: 'Worktrees' })
   const title = sidebar

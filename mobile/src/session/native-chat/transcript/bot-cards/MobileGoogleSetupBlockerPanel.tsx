@@ -102,7 +102,7 @@ export function MobileGoogleSetupBlockerPanel({
         <MobileGoogleSetupOnComputer
           text={t(
             'chat.botCards.google.action.onComputer',
-            'For “{{action}}”, use Orca on your computer.',
+            'For “{{action}}”, use 0tan on your computer.',
             {
               action: googleSetupActionText(t, locale, elsewhere)
             }

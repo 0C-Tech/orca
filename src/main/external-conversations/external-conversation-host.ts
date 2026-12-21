@@ -47,11 +47,11 @@ export type ExternalConversationSeamDeps = {
   onLinked?: () => void
   /** Reads the native-chat host so admitted connector switches sync durably across restarts. */
   chatHost?: () => ConversationChat | null
-  /** A Slack channel's name through Orca Cloud, for a bot conversation's place. */
+  /** A Slack channel's name through 0tan Cloud, for a bot conversation's place. */
   nameChannel?: ConversationPlaceNamer
   /** The images a bot's request carries, fetched so its turn sees them; absent, the turn gets words. */
   askerImages?: AskerImages
-  /** Whom a bot chat acts for, as its cloud thread keeps it; undefined while Orca hasn't recorded it. */
+  /** Whom a bot chat acts for, as its cloud thread keeps it; undefined while 0tan hasn't recorded it. */
   actsForOf?: (sessionId: string) => ConnectorActsFor | undefined
   freesGoneChats?: () => boolean
   /** Whether the cloud routes a bot's prompts by who raised them, so it may see prompts of turns

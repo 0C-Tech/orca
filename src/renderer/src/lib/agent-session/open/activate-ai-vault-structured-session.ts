@@ -259,7 +259,7 @@ function presentDesktopStructuredSession(
           : result.failure.workspaceKind === 'project'
             ? translate(
                 'auto.lib.activateAiVaultStructuredSession.projectRemoved',
-                'The project was removed from Orca.'
+                'The project was removed from 0tan.'
               )
             : translate(
                 'auto.lib.activateAiVaultStructuredSession.worktreeDeleted',

@@ -8,7 +8,7 @@ import { browserChromeShortcutOwnsEvent } from '../describe-page/browser-overlay
 import type { BrowserChromeShortcutScope } from '../describe-page/browser-page-types'
 import { appStoreActions } from '@/store/actions'
 
-/** Cmd+Y (Ctrl+H on Linux/Windows) opens the history view, from the page or from Orca's chrome. */
+/** Cmd+Y (Ctrl+H on Linux/Windows) opens the history view, from the page or from 0tan's chrome. */
 export function useBrowserHistoryShortcut({
   browserTabId,
   workspaceId,

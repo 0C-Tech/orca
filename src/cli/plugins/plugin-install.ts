@@ -68,7 +68,7 @@ function looksLikePath(value: string): boolean {
   )
 }
 
-/** Sorts what the caller typed into a catalog id, a Git source or a folder on the Orca host. */
+/** Sorts what the caller typed into a catalog id, a Git source or a folder on the 0tan host. */
 export function classifyPluginInstallSource(ctx: HandlerContext, value: string): InstallSpec {
   const ref = getPresentNonBlankStringFlag(ctx.flags, 'ref')
   const catalog = getPresentNonBlankStringFlag(ctx.flags, 'catalog')
@@ -79,7 +79,7 @@ export function classifyPluginInstallSource(ctx: HandlerContext, value: string):
     if (ref || catalog) {
       throw new RuntimeClientError(
         'invalid_argument',
-        `--${ref ? 'ref' : 'catalog'} does not apply to the plugin folder ${path}; Orca installs the folder as it is.`
+        `--${ref ? 'ref' : 'catalog'} does not apply to the plugin folder ${path}; 0tan installs the folder as it is.`
       )
     }
     return { kind: 'local-path', path }

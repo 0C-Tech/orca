@@ -10,7 +10,7 @@ import {
   type SessionCallerHarness
 } from '../../../../orchestration/callers/session.test-fixture'
 
-// This Orca is computer B, where the bot lives. It placed the worker on computer C, an older paired
+// This 0tan is computer B, where the bot lives. It placed the worker on computer C, an older paired
 // server, so it keeps the worker as a federated Dispatch. The owner presses Stop on a desktop paired
 // with B. Only C is faked.
 let harness: SessionCallerHarness
@@ -143,7 +143,7 @@ it('passes back a helper under that worker whose stop C could not confirm', asyn
   })
 })
 
-// C runs an Orca too old to stop helpers: the worker's stop still counts, and the receipt says the
+// C runs a 0tan too old to stop helpers: the worker's stop still counts, and the receipt says the
 // helpers stay running in its own field, never in the warning a context-only stop also uses.
 it("keeps an older C's helpers-still-running words apart from the stop's proof", async () => {
   cStops({}, [ORCHESTRATION_WORKER_STOP_VERDICT_RUNTIME_CAPABILITY])
@@ -152,7 +152,7 @@ it("keeps an older C's helpers-still-running words apart from the stop's proof",
     result: {
       state: 'stopped',
       helperWarning:
-        'C runs an older Orca that leaves helpers this worker started there running; update it to stop them with the worker.'
+        'C runs an older 0tan that leaves helpers this worker started there running; update it to stop them with the worker.'
     }
   })
   expect(reply).not.toHaveProperty('result.warning')

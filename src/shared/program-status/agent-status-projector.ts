@@ -25,7 +25,7 @@ import { isTurnScopedProgramStatusKind } from './protocol'
 import { ProgramStatusRecordSet, type ProgramStatusRecord } from './records'
 import { sameProjectedPayload } from './program-status-payload-equality'
 
-/** OSC 7501 `app` ids whose Orca agent id differs. Other apps pass through verbatim. */
+/** OSC 7501 `app` ids whose 0tan agent id differs. Other apps pass through verbatim. */
 const APP_TO_AGENT_TYPE: Readonly<Record<string, string>> = {
   'claude-code': 'claude',
   'dsh-tui': 'dsh',
@@ -59,7 +59,7 @@ function boundedChildId(id: string): string {
 }
 
 function blockedState(record: ProgramStatusRecord): 'waiting' | 'blocked' {
-  // Why: Orca's hooks report approvals and questions as `waiting`.
+  // Why: 0tan's hooks report approvals and questions as `waiting`.
   return isTurnScopedProgramStatusKind(record.kind) ? 'waiting' : 'blocked'
 }
 

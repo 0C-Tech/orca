@@ -37,7 +37,7 @@ type AddRepoHostSelectorProps = {
   onAddWslHost?: () => void
   /** Serve-only: why "Add WSL distro" is missing from the add-host menu. */
   wslHostsPausedNote?: string
-  /** Opens Remote Orca servers → WSL distros as hosts, for a WSL host listed while that is off. */
+  /** Opens Remote 0tan servers → WSL distros as hosts, for a WSL host listed while that is off. */
   onOpenWslHostsSetting?: () => void
   onManageHosts?: () => void
 }
@@ -135,7 +135,7 @@ export function AddRepoHostSelector({
                   <Popover open={addHostOpen} onOpenChange={setAddHostOpen}>
                     <PopoverTrigger asChild>
                       <CommandItem
-                        value="Add remote host SSH host Orca server"
+                        value="Add remote host SSH host 0tan server"
                         density="flush"
                         onSelect={() => setAddHostOpen(true)}
                       >
@@ -144,11 +144,11 @@ export function AddRepoHostSelector({
                             onAddWslHost
                               ? t(
                                   'auto.components.sidebar.AddRepoHostSelector.addRemoteHostDetailWithWsl',
-                                  'SSH host, Orca server, or WSL distro'
+                                  'SSH host, 0tan server, or WSL distro'
                                 )
                               : t(
                                   'auto.components.sidebar.AddRepoHostSelector.addRemoteHostDetail',
-                                  'SSH host or Orca server'
+                                  'SSH host or 0tan server'
                                 )
                           }
                         >
@@ -198,7 +198,7 @@ export function AddRepoHostSelector({
                         <FilePathCursorTooltip
                           path={t(
                             'auto.components.sidebar.AddRepoHostSelector.addRemoteServerDetail',
-                            'Orca on another computer, no SSH needed.'
+                            '0tan on another computer, no SSH needed.'
                           )}
                         >
                           <button
@@ -231,7 +231,7 @@ export function AddRepoHostSelector({
                         <FilePathCursorTooltip
                           path={t(
                             'auto.components.sidebar.AddRepoHostSelector.addWslHostDetailNative',
-                            'Run an Orca server inside a WSL 2 distro.'
+                            'Run a 0tan server inside a WSL 2 distro.'
                           )}
                         >
                           <button

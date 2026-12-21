@@ -40,7 +40,7 @@ export function createAgentModelCatalogService(
   const unbindRefresh = onAgentsRefreshedOnHost((userInitiated) =>
     deps.store.refreshInputs(userInitiated)
   )
-  // Retire bound scopes when Orca's installed copy changes, and clear missing-CLI failures on any settle.
+  // Retire bound scopes when 0tan's installed copy changes, and clear missing-CLI failures on any settle.
   const unbindReleases = onManagedRuntimeReleasesChanged((agent, releaseChanged) => {
     if (releaseChanged) {
       deps.store.expireLaunchScopes((catalogAgent) => catalogAgent === agent)

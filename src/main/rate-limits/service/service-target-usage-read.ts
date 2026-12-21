@@ -165,7 +165,7 @@ export abstract class RateLimitServiceTargetUsageRead extends RateLimitServiceAc
         }
         throw error
       }
-      // Why null: Copilot has no Orca-managed accounts, so its reading is the target's System default.
+      // Why null: Copilot has no 0tan-managed accounts, so its reading is the target's System default.
       return { reading: isBlocked() ? null : reading, readingAccountId: null }
     }
     return provider === 'claude'

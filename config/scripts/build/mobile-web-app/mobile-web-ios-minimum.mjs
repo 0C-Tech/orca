@@ -29,11 +29,11 @@ export function readMobileIosMinimum(path = appJson) {
   return minimum
 }
 
-// Orca Mobile 0.0.65, the last build before Expo SDK 58, installs on iOS 15.1 and still loads this page.
+// 0tan Mobile 0.0.65, the last build before Expo SDK 58, installs on iOS 15.1 and still loads this page.
 // The scripts that run before any route must work there too, so those phones hear they need a newer iOS.
 const OLDEST_INSTALLED_IOS = '15.1'
 
-/** What the scripts that run before any route are held to: the oldest iOS still running Orca. */
+/** What the scripts that run before any route are held to: the oldest iOS still running 0tan. */
 export function entryIosMinimum(minimum) {
   return compareIosVersions(minimum, OLDEST_INSTALLED_IOS) < 0 ? minimum : OLDEST_INSTALLED_IOS
 }

@@ -169,7 +169,7 @@ export type MobileWebShellSessionEvent =
   | {
       readonly type: 'shell-failed'
       readonly reason: MobileWebShellReportedFailure
-      // The OS took the renderer while Orca was off screen or for memory; the page is not at fault.
+      // The OS took the renderer while 0tan was off screen or for memory; the page is not at fault.
       readonly reclaimed?: boolean
       // Short, path-masked diagnostic detail (for example a page fault error summary).
       readonly detail?: string

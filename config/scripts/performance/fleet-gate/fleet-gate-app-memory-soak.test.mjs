@@ -79,7 +79,7 @@ describe('LinuxOrcaCensus', () => {
   })
 
   it('counts a packaged build whose provider runs from resources/bin, outside the app folder', () => {
-    const packaged = '/opt/Orca/resources/bin/orca-provider-exec'
+    const packaged = '/opt/0tan/resources/bin/orca-provider-exec'
     const proc = fakeProc()
     proc.table.set(30, { ppid: 20, exe: packaged, home: HOME, mb: 5 })
     proc.table.set(50, { ppid: 40, exe: packaged, home: HOME, mb: 5 })

@@ -117,7 +117,7 @@ export function AdvancedPane({ settings, updateSettings }: AdvancedPaneProps): R
                 <p className="text-xs text-muted-foreground">
                   {t(
                     'auto.components.settings.AdvancedPane.87a2cb2ac8',
-                    'Orca applies this networking mode at startup.'
+                    '0tan applies this networking mode at startup.'
                   )}
                 </p>
               </div>
@@ -166,7 +166,7 @@ export function AdvancedPane({ settings, updateSettings }: AdvancedPaneProps): R
       {showAccountDeletion ? (
         <SettingsGroup
           id="advanced-orca-account"
-          title={t('settings.deleteAccount.groupTitle', 'Orca account')}
+          title={t('settings.deleteAccount.groupTitle', '0tan account')}
           className={
             matchesSettingsSearch(searchQuery, [getAdvancedSearchEntry().deleteAccount])
               ? undefined

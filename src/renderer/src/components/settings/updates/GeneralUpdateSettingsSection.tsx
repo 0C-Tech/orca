@@ -133,7 +133,7 @@ export function GeneralUpdateSettingsSection({
   return (
     <SettingsGroup
       key="updates"
-      title={t('settings.general.about.title', 'Orca Updates')}
+      title={t('settings.general.about.title', '0tan Updates')}
       action={
         // The header sits 4px in; this lines a ghost action's text up with the rows' 20px right edge.
         headerAction ? <div className="pe-2">{headerAction}</div> : undefined
@@ -153,7 +153,7 @@ export function GeneralUpdateSettingsSection({
         )}
         description={t(
           'auto.components.settings.GeneralUpdateSettingsSection.ceb579abaf',
-          'Check for app updates and install a newer Orca version.'
+          'Check for app updates and install a newer 0tan version.'
         )}
         keywords={getCheckForUpdatesSearchEntry().keywords}
         forceVisible={showAllRows}

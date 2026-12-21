@@ -189,8 +189,8 @@ function parseBaseline(text: string): Baseline | null {
 }
 
 /**
- * Whether `runtime/release` existed before Orca recorded release users and the machine hasn't
- * restarted since: processes an older Orca started recorded nothing, so they may still run it.
+ * Whether `runtime/release` existed before 0tan recorded release users and the machine hasn't
+ * restarted since: processes an older 0tan started recorded nothing, so they may still run it.
  */
 export async function preRecordingRelease(
   runtimesRoot: string

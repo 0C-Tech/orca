@@ -423,7 +423,7 @@ describe('linkBotOwnSkills', () => {
         expect(await realpath(join(home, folder))).toBe(realSkills)
       }
 
-      // Writing a new skill mid-chat appears under .claude/skills and .agents/skills with no Orca call.
+      // Writing a new skill mid-chat appears under .claude/skills and .agents/skills with no 0tan call.
       await writeText(home, 'skills/mid-chat/SKILL.md', skillDoc('mid-chat', 'Added live.'))
       expect(await readFile(join(home, '.claude/skills/mid-chat/SKILL.md'), 'utf8')).toContain(
         'Added live.'
@@ -506,7 +506,7 @@ describe('linkBotOwnSkills', () => {
       expect(await readFile(join(home, 'skills/alpha/SKILL.md'), 'utf8')).toContain('Skill alpha')
       expect(await readFile(join(home, 'skills/beta/SKILL.md'), 'utf8')).toContain('Skill beta')
 
-      // Mid-chat addition after migration appears immediately with no Orca call.
+      // Mid-chat addition after migration appears immediately with no 0tan call.
       await writeText(home, 'skills/gamma/SKILL.md', skillDoc('gamma'))
       expect(await readFile(join(home, '.claude/skills/gamma/SKILL.md'), 'utf8')).toContain(
         'Skill gamma'

@@ -17,7 +17,7 @@ keywords:
 
 import { Callout, ImagePlaceholder } from '@/components/docs/prose'
 
-Each walk-through below is a job a bot can do today, built on a template or a connector Orca ships. Every one follows the same shape: you ask (in Slack, Linear, GitHub, its chat or on a schedule), the bot works on your computer, it reports where you asked, and it waits for you where a person should decide.
+Each walk-through below is a job a bot can do today, built on a template or a connector 0tan ships. Every one follows the same shape: you ask (in Slack, Linear, GitHub, its chat or on a schedule), the bot works on your computer, it reports where you asked, and it waits for you where a person should decide.
 
 The examples use a demo bot called Scout, a demo repo `acme/web` and a Slack channel `#eng`. Swap in your own.
 
@@ -37,7 +37,7 @@ Jump to a job:
   src="/docs/bots/use-cases-hero.webp"
   width={1600}
   height={1002}
-  alt="Orca window with the demo bot Scout. The chat shows a new Linear bug, two workers it started, and a pull request it linked. The right panel shows the bug as item 41 under Needs you, asking whether to ship the fix behind a flag or to everyone."
+  alt="0tan window with the demo bot Scout. The chat shows a new Linear bug, two workers it started, and a pull request it linked. The right panel shows the bug as item 41 under Needs you, asking whether to ship the fix behind a flag or to everyone."
   caption="Scout picked up a Linear bug, reproduced it, had a worker fix it in its own worktree, and now asks how to ship. Demo data."
 />
 
@@ -54,17 +54,17 @@ Jump to a job:
 - **The ask.** In `#eng`, Maya writes: "@scout checkout breaks on Safari, can you look?"
 - **What the bot does.** It starts a worker in a new git worktree that reproduces the bug and writes down the steps, then finds where it starts. It asks before it writes a fix. Once you agree, a worker fixes it, runs the tests and opens a pull request with your git login.
 - **What comes back.** A reply in the Slack thread: the cause, the test result and the pull request.
-- **Where you step in.** The "Start a fix?" question waits under **Needs you**. When the pull request is up, review it as you would any other. To look closer, open the worker from under the bot in Orca's sidebar: you land in its worktree with the editor, terminal and browser.
+- **Where you step in.** The "Start a fix?" question waits under **Needs you**. When the pull request is up, review it as you would any other. To look closer, open the worker from under the bot in 0tan's sidebar: you land in its worktree with the editor, terminal and browser.
 
 <ImagePlaceholder
   src="/docs/bots/open-in-orca.webp"
   width={1960}
   height={562}
-  alt="Left: Scout's Home chat with three workers, each on its own branch, two done and one running. Right: a Slack thread in #eng where Maya asks Scout about a Safari checkout bug and Scout replies that the fix is in acme/web#1287, followed by an Open this thread in Orca link."
-  caption="Workers run in their own worktrees. The Slack thread links back to the same conversation in Orca. Demo data."
+  alt="Left: Scout's Home chat with three workers, each on its own branch, two done and one running. Right: a Slack thread in #eng where Maya asks Scout about a Safari checkout bug and Scout replies that the fix is in acme/web#1287, followed by an Open this thread in 0tan link."
+  caption="Workers run in their own worktrees. The Slack thread links back to the same conversation in 0tan. Demo data."
 />
 
-In Slack, look for the **Open this thread in Orca** link in the thread. It opens the same conversation in Orca.
+In Slack, look for the **Open this thread in 0tan** link in the thread. It opens the same conversation in 0tan.
 
 ## Triage new Linear issues
 
@@ -73,7 +73,7 @@ In Slack, look for the **Open this thread in Orca** link in the thread. It opens
 - **The ask.** In the bot's chat: "When a new issue is filed for the ENG team in Linear, check it has steps to reproduce, look for duplicates, and suggest a label and an owner. Ask me before you close anything."
 - **What the bot does.** It sets up an automation that starts on Linear's new-issue event. For each new issue it reads the description, searches for likely duplicates, and makes the changes you said it may make, as you.
 - **What comes back.** A short line per issue in the bot's chat: what it found and what it changed.
-- **Where you step in.** Anything you said it should ask about, such as closing a duplicate, waits under **Needs you**. People can also hand it a single issue. In Linear the mention goes through the Orca app, so they write `@Orca scout` (not `@scout`) on the issue, or add the label `bot:scout`.
+- **Where you step in.** Anything you said it should ask about, such as closing a duplicate, waits under **Needs you**. People can also hand it a single issue. In Linear the mention goes through the 0tan app, so they write `@0tan scout` (not `@scout`) on the issue, or add the label `bot:scout`.
 
 ## Watch CI and fix a failing check
 
@@ -102,7 +102,7 @@ A schedule runs only while the bot's computer is awake. See [Put it on a schedul
 - **The ask.** Set up by the template: when someone requests your review on a pull request in the repos you pick.
 - **What the bot does.** It reviews the pull request and lists risky changes and missing tests, with file and line.
 - **What comes back.** The findings in the bot's chat, for example: "#4121: the retry counter is never reset, so a second outage stops retries."
-- **Where you step in.** It doesn't comment on GitHub until you say it can. Tell it which findings to post, and it posts them as you. Its rules say approve, request changes or merge only when you ask; see [what Orca enforces](/docs/bots/security#what-orca-enforces-and-what-the-bot-is-told).
+- **Where you step in.** It doesn't comment on GitHub until you say it can. Tell it which findings to post, and it posts them as you. Its rules say approve, request changes or merge only when you ask; see [what 0tan enforces](/docs/bots/security#what-orca-enforces-and-what-the-bot-is-told).
 
 ## Draft release notes
 
@@ -127,19 +127,19 @@ A schedule runs only while the bot's computer is awake. See [Put it on a schedul
 **Start from:** the **Deploy watch** template, with GitHub connected so it can read the pull requests each deploy shipped. Any tool that can send a web request can start a bot the same way.
 
 - **The ask.** In the bot's chat: "Set up a webhook for our deploys." Copy the address with **Copy URL** on the automation's card and paste it into your deploy tool. Add a signing secret if the tool supports one.
-- **What the bot does.** Each time the tool calls, it summarizes the deploy from the pull requests it shipped and flags a deploy that failed. Orca hands it what the call carries as information, not as instructions.
+- **What the bot does.** Each time the tool calls, it summarizes the deploy from the pull requests it shipped and flags a deploy that failed. 0tan hands it what the call carries as information, not as instructions.
 - **What comes back.** A summary in the bot's chat after each deploy.
 - **Where you step in.** Ask about anything that looks wrong. If the URL leaks, use **Rotate key…** on the webhook. See [Webhooks](/docs/bots/connectors#webhooks).
 
 <Callout title="It reports first, then acts">
   Most templates report what they found and ask before they change anything. You can widen what a
-  bot does on its own in chat. Its asks wait under **Needs you** until you answer. To see what Orca
+  bot does on its own in chat. Its asks wait under **Needs you** until you answer. To see what 0tan
   enforces and what a bot is only told, read [Security](/docs/bots/security).
 </Callout>
 
 ## More templates
 
-Orca ships 24 templates. The ones above, plus:
+0tan ships 24 templates. The ones above, plus:
 
 | Template              | What it does                                                                                                 | When it reports                                 |
 | --------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |

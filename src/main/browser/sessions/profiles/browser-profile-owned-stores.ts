@@ -4,7 +4,7 @@ import { forgetBrowserSitePermissions } from '../../site-settings/permissions/br
 import { forgetBrowserSessionCookies } from '../../cookies/session-restore/browser-session-cookie-route-restore'
 import { forgetBrowserSignInImportMemory } from '../../cookies/sign-in-import/browser-sign-in-import-memory'
 
-/** Drops everything Orca stores per browser profile outside its Chromium partition. */
+/** Drops everything 0tan stores per browser profile outside its Chromium partition. */
 export function forgetBrowserProfileOwnedStores(profileId: string): boolean {
   // Why the vault first, and false keeps the profile: once the profile is gone nothing could retry it.
   if (!forgetBrowserPasswordVault(profileId)) {

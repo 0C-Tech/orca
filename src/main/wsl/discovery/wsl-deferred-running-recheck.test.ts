@@ -80,7 +80,7 @@ describe('the running recheck while refused work waits', () => {
     const start = Date.now()
     // A new wait on the same distro every minute (a different reader, or one pruned and back).
     for (let minute = 0; minute < 12; minute++) {
-      armWslDeferredRunningRecheck(recheck, minute % 2 ? 'Orca-QA-A' : 'orca-qa-a')
+      armWslDeferredRunningRecheck(recheck, minute % 2 ? '0tan-QA-A' : 'orca-qa-a')
       await vi.advanceTimersByTimeAsync(60_000)
     }
     // One list per backoff step: 30 s, then 60 s, then every 120 s.

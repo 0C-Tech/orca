@@ -318,7 +318,7 @@ export function getWorkspaceCleanupAutomationRunReasons(
     : []
 }
 
-/** Newest activity stamp Orca itself persisted; 0 when it never observed the workspace. */
+/** Newest activity stamp 0tan itself persisted; 0 when it never observed the workspace. */
 export function getPersistedWorkspaceCleanupActivityAt(workspace: {
   createdAt?: number
   lastActivityAt: number

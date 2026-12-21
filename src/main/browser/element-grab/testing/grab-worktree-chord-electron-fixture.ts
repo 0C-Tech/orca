@@ -1,6 +1,6 @@
 import type { WebContents } from 'electron'
 
-/** The default worktree chord is select-to-start in a field, so Orca takes it only off fields. */
+/** The default worktree chord is select-to-start in a field, so 0tan takes it only off fields. */
 export async function verifyGrabWorktreeChord(
   page: WebContents,
   forwarded: string[],

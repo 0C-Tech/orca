@@ -27,7 +27,7 @@ import { getPosixManagedCommand as getCopilotPosixManagedCommand } from '../../.
 import { quotePosixShell } from '../../../../shared/shell/launch/shell-argument-quoting'
 import { quoteStartupArg } from '../../../../shared/agent-launch/startup/tui-agent-startup-shell'
 
-describe('createManagedCommandMatcher ownership across Orca hook builders', () => {
+describe('createManagedCommandMatcher ownership across 0tan hook builders', () => {
   it('matches Codex POSIX and Windows hook commands and keeps real-home planning idempotent', () => {
     const matchesCodex = createManagedCommandMatcher('codex-hook.sh')
     const posixCommand = buildCodexHookCommand(
@@ -201,7 +201,7 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
     ).toBe(true)
   })
 
-  it('rejects composite or user-modified commands referencing Orca hook scripts', () => {
+  it('rejects composite or user-modified commands referencing 0tan hook scripts', () => {
     const matchesCodex = createManagedCommandMatcher('codex-hook.sh')
     const matchesCursor = createManagedCommandMatcher('cursor-hook.sh')
     const matchesCopilot = createManagedCommandMatcher('copilot-hook.sh')

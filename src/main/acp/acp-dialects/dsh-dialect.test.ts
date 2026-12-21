@@ -54,7 +54,7 @@ describe('DSH_ACP_DIALECT', () => {
     expect(DSH_ACP_DIALECT.clientCapabilities?.elicitation?.form).toBeDefined()
   })
 
-  it('reversibly maps empty wire reasoning_effort to a nonempty Orca choice and disambiguates duplicate grouped models', () => {
+  it('reversibly maps empty wire reasoning_effort to a nonempty 0tan choice and disambiguates duplicate grouped models', () => {
     const options = new AcpStructuredOptions(DSH_ACP_DIALECT)
     options.adoptSession(
       { configOptions: [GROUPED_MODEL_OPTION, EFFORT_OPTION_WITH_EMPTY_DEFAULT] },

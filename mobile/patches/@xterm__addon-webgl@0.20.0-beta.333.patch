@@ -75,7 +75,7 @@ index bad0be5dade246bc3b0003265e18e8991eb58e9e..fd41fc6100f1954e2289b02b2225424e
    private _pageLayoutVersion = 0;
    public get pageLayoutVersion(): number { return this._pageLayoutVersion; }
  
-+  // Orca diagnostics: read by terminal-render-desync-weight-probe.ts to tell a real
++  // 0tan diagnostics: read by terminal-render-desync-weight-probe.ts to tell a real
 +  // bold-collapse from a repaint problem. Canvas silently keeps its previous font when an
 +  // assignment fails to parse, which rasterizes glyphs at a stale weight.
 +  public fontProbeMismatchCount = 0;
@@ -89,7 +89,7 @@ index bad0be5dade246bc3b0003265e18e8991eb58e9e..fd41fc6100f1954e2289b02b2225424e
    }
  
 +  /**
-+   * Orca diagnostic. Canvas ignores a font assignment it cannot parse and silently keeps the
++   * 0tan diagnostic. Canvas ignores a font assignment it cannot parse and silently keeps the
 +   * previous value, so a bad family or weight rasterizes every glyph at a stale weight. Record
 +   * the mismatch rather than correcting it: the goal is to tell that failure apart from a
 +   * repaint bug when a terminal renders bold-collapsed.

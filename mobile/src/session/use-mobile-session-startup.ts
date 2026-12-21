@@ -153,7 +153,7 @@ export function useMobileSessionStartup(scope: MobileSessionKeyboardStateModel) 
           showToast(
             translate(
               'session.useStartup.wakeAgents',
-              'Open Orca on the host to wake sleeping agents.'
+              'Open 0tan on the host to wake sleeping agents.'
             ),
             3000
           )

@@ -10,7 +10,7 @@ import { TUI_AGENT_CONFIG } from '../catalog/tui-agent-config'
 import type { TuiAgent } from '../catalog/tui-agent'
 
 const CLAUDE_BYPASS_FLAG = YOLO_TUI_AGENT_ARGS.claude
-// Claude lets bypass run as root inside a declared sandbox; Orca never sets these itself.
+// Claude lets bypass run as root inside a declared sandbox; 0tan never sets these itself.
 const CLAUDE_ROOT_SANDBOX_ENV = ['IS_SANDBOX', 'CLAUDE_CODE_BUBBLEWRAP'] as const
 
 function declaresSandboxPrefix(token: string): boolean {
@@ -20,7 +20,7 @@ function declaresSandboxPrefix(token: string): boolean {
 }
 
 export const CLAUDE_ROOT_BYPASS_NOTICE =
-  `\r\n[orca] Claude won't use Full access while it runs as root, so Orca started it without ${CLAUDE_BYPASS_FLAG}, under Claude's own permission default. ` +
+  `\r\n[orca] Claude won't use Full access while it runs as root, so 0tan started it without ${CLAUDE_BYPASS_FLAG}, under Claude's own permission default. ` +
   "To stop this notice, choose another permission for Claude in this host's Settings > Agents.\r\n"
 
 /** First argv index Claude itself parses, after `claude` or Agent Teams' `orca claude-teams`; -1 when absent. */
@@ -43,7 +43,7 @@ function claudeArgsStart(
   return index >= 0 && tokens[index + 1] === 'claude-teams' ? index + 2 : -1
 }
 
-/** Bypass requests besides Orca's switch; Claude refuses any of them as root, so removal alone can't help. */
+/** Bypass requests besides 0tan's switch; Claude refuses any of them as root, so removal alone can't help. */
 function asksBypassOtherwise(tokens: readonly string[]): boolean {
   return tokens.some(
     (token, index) =>

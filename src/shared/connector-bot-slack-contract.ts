@@ -8,7 +8,7 @@ import type { BotMascotId } from './bot-avatar'
 export const SLACK_CONFIG_REFRESH_TOKEN_PREFIX = 'xoxe-'
 export const SLACK_CONFIG_REFRESH_TOKEN_MAX_LENGTH = 2048
 
-// Slack shows two tokens side by side; the access token is the one Orca can't keep using.
+// Slack shows two tokens side by side; the access token is the one 0tan can't keep using.
 const SLACK_CONFIG_ACCESS_TOKEN_PREFIX = 'xoxe.xoxp-'
 const TOKEN_SHAPE = /^[\w.-]+$/
 
@@ -46,7 +46,7 @@ export const ConnectorBotSlackAppResponse = lazyZodSchema(() =>
 )
 export type ConnectorBotSlackAppResponse = z.infer<typeof ConnectorBotSlackAppResponse>
 
-// A paired computer's one-time code that lets another signed-in Orca account create its bot's app.
+// A paired computer's one-time code that lets another signed-in 0tan account create its bot's app.
 export const ConnectorBotSlackHandOffResponse = lazyZodSchema(() =>
   z.object({
     code: z.string().min(1),
@@ -55,7 +55,7 @@ export const ConnectorBotSlackHandOffResponse = lazyZodSchema(() =>
 )
 export type ConnectorBotSlackHandOffResponse = z.infer<typeof ConnectorBotSlackHandOffResponse>
 
-// created: waits for its Install click or an admin's approval. uncertain: Slack may hold an app Orca
+// created: waits for its Install click or an admin's approval. uncertain: Slack may hold an app 0tan
 // has no secrets for; setting up again finishes it or makes a new one. grant_expired: as uncertain,
 // with no grant left to continue.
 export const ConnectorBotSlackState = lazyZodSchema(() =>
@@ -90,7 +90,7 @@ export const ConnectorBotSlackState = lazyZodSchema(() =>
       postAs: z.enum(['person', 'computer']).optional(),
       postAsPending: z.enum(['person', 'computer']).optional(),
       // What each choice shows as: the bot's account's Slack name and picture (left out without its
-      // Slack link) and the computer's name as Orca shows it.
+      // Slack link) and the computer's name as 0tan shows it.
       poster: z.object({ name: z.string(), avatarUrl: optionalConnectorAvatarUrl }).optional(),
       computerName: z.string().optional()
     })
@@ -137,7 +137,7 @@ export const ConnectorBotSlackPostAsResponse = lazyZodSchema(() =>
 )
 export type ConnectorBotSlackPostAsResponse = z.infer<typeof ConnectorBotSlackPostAsResponse>
 
-// GET `…/slack/members` with this also lists the workspace's other Orca bots (never this one) as app
+// GET `…/slack/members` with this also lists the workspace's other 0tan bots (never this one) as app
 // entries; the cloud ignores it before it knew the flag. Who can ask pickers leave it off.
 export const slackMembersIncludeBots = (on?: boolean): string => (on ? '&includeBots=1' : '')
 
@@ -150,7 +150,7 @@ export const ConnectorBotSlackMembersResponse = lazyZodSchema(() =>
         name: z.string(),
         // Left out when they have none, or by a cloud that predates it.
         avatarUrl: optionalConnectorAvatarUrl,
-        // Another Slack app's bot user, not a person; its name already says "(app)". Another Orca bot
+        // Another Slack app's bot user, not a person; its name already says "(app)". Another 0tan bot
         // only with includeBots.
         app: z.literal(true).optional().catch(undefined)
       })

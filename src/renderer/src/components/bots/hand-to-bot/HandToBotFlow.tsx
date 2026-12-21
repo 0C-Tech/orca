@@ -353,7 +353,7 @@ export function HandToBotFlow({
   )
 }
 
-/** What Orca tells the bot about the workspace: where it is and who works there. */
+/** What 0tan tells the bot about the workspace: where it is and who works there. */
 function useTakeOver(worktree: Worktree, agentTypes: readonly string[]): BotTakeOver {
   const project = useAppStoreKey(
     'repos',

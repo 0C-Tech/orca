@@ -137,7 +137,7 @@ export function promoteCodexRuntimeSettingsToSystem(
 
 const PUBLISH_ATTEMPTS = 3
 
-/** Null when the user saved the source config after Orca read it; the caller redoes the pass. */
+/** Null when the user saved the source config after 0tan read it; the caller redoes the pass. */
 function promoteCodexRuntimeSettingsToSystemUnsafe(
   homes: CodexSettingsPromotionHomes
 ): CodexSettingsPromotionPlan | null {

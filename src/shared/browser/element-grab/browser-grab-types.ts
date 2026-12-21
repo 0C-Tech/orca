@@ -161,7 +161,7 @@ export type BrowserSetGrabModeResult =
   | { ok: false; reason: BrowserGrabRejectReason }
 
 /**
- * Where Orca's annotate palette and its hint cover a page, in Orca's pixels relative to the page frame's top-left,
+ * Where 0tan's annotate palette and its hint cover a page, in 0tan's pixels relative to the page frame's top-left,
  * with the frame's size so the page can convert to its own (zoomed) pixels. The picker keeps its label clear of it.
  */
 export type BrowserGrabLabelAvoidArea = {

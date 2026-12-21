@@ -198,7 +198,7 @@ it('deletes a tabless chat without loading the tab index, and never takes a tab 
   expect(count(stale, "agent_session_tabs WHERE session_id='kept-chat'")).toBe(1)
 })
 
-it('takes the revision a chat awaiting its older-Orca compare waited on, so no copy brings it back', () => {
+it('takes the revision a chat awaiting its older-0tan compare waited on, so no copy brings it back', () => {
   const db = journal()
   db.prepare(
     `DELETE FROM agent_session_store_meta WHERE key='journal.legacy-revision:gone-chat'`
@@ -246,7 +246,7 @@ const refusals: {
     gone: { lease: { ...RELEASED_LEASE, claimStatus: 'reserved', reservedSpawnToken: 'spawn' } }
   },
   {
-    name: 'Orca has not reconciled it since launch',
+    name: '0tan has not reconciled it since launch',
     gone: { lease: { ...RELEASED_LEASE, unreconciled: true } }
   },
   { name: 'it was created since the cutoff', gone: { createdAt: 20_000 } },

@@ -137,7 +137,7 @@ async function refreshPlan(force: boolean): Promise<void> {
       publishSnapshot({
         ...IDLE,
         targetKey,
-        error: readIpcErrorDetail(cause) ?? 'Could not inspect Orca skills.'
+        error: readIpcErrorDetail(cause) ?? 'Could not inspect 0tan skills.'
       })
     }
   }
@@ -232,7 +232,7 @@ function refreshSkillFreshnessAfterReenable(): Promise<void> {
   return pendingReenableRefresh
 }
 
-/** Plans `target`'s Orca skills; null (host unknown or not plannable) plans nothing. */
+/** Plans `target`'s 0tan skills; null (host unknown or not plannable) plans nothing. */
 export function useSkillFreshness(target: BundledSkillTarget | null): SkillFreshnessState {
   const targetKey = target ? bundledSkillTargetKey(target) : null
   const previousKeyRef = useRef(targetKey)

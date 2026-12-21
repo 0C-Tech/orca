@@ -53,7 +53,7 @@ describe('resolveActiveOrcaProfileAccountEmail', () => {
 })
 
 describe('defaultBrowserImportSourceOption', () => {
-  it('selects the browser profile matching the active Orca profile account (case-insensitive and trimmed)', () => {
+  it('selects the browser profile matching the active 0tan profile account (case-insensitive and trimmed)', () => {
     const browsers = [CHROME_MULTI_PROFILE]
     const options = buildBrowserImportSourceOptions(browsers)
 

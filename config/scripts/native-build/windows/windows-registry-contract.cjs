@@ -11,7 +11,7 @@ const FAIL_CLOSED_ERROR_MARKER = Buffer.from(FAIL_CLOSED_ERROR_MARKER_TEXT)
 const CONTRACT_VERSION_EXPORT_MARKER_TEXT = 'contractVersion'
 const CONTRACT_VERSION_EXPORT_MARKER = Buffer.from(CONTRACT_VERSION_EXPORT_MARKER_TEXT)
 
-// electron-builder's Arch enum values for the Windows slices Orca packages.
+// electron-builder's Arch enum values for the Windows slices 0tan packages.
 const ARCH_BY_ELECTRON_BUILDER_ENUM = { 1: 'x64', 3: 'arm64' }
 
 function windowsRegistryAddonPath(packageDir) {

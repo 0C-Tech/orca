@@ -1,4 +1,4 @@
-// The body of a message Orca sends a bot's session, and the run fields an automation run adds to it.
+// The body of a message 0tan sends a bot's session, and the run fields an automation run adds to it.
 import type { AutomationTriggeredBy } from '../../shared/bots/bot-acts-for'
 import type { AutomationRunMessage } from '../../shared/automations/automation-run-message'
 import type { BotRunSend } from './bot-run-turn-watch'
@@ -6,7 +6,7 @@ import { agentSessionSendBodyFingerprint } from '../../shared/agent-session/requ
 import type { AgentJournalMessageItem } from '../../shared/agent-session/journal/agent-session-journal-types'
 import type { StructuredAgentSessionFirstMessage } from '../../shared/agent-session/lifecycle/operations/structured-agent-session-create'
 
-/** What Orca writes on an automation run's message: where what the bot learns came from, who did
+/** What 0tan writes on an automation run's message: where what the bot learns came from, who did
  *  the event, and the run itself for the chat's row. */
 export type BotRunFields = {
   memorySource?: string
@@ -27,7 +27,7 @@ export type BotRunFields = {
 /** Every send of a run's prompt asks this last: a withdrawn run (it already failed) sends nothing. */
 export function assertBotRunWanted(run: Pick<BotRunFields, 'beforeDelivery'> | undefined): void {
   if (run?.beforeDelivery?.() === false) {
-    throw Object.assign(new Error('This run had already failed to start, so Orca withdrew it.'), {
+    throw Object.assign(new Error('This run had already failed to start, so 0tan withdrew it.'), {
       name: 'AbortError'
     })
   }
@@ -64,7 +64,7 @@ export function botMessageBody(
   { memorySource, triggeredBy, automationRun, images = [], quoted = [] }: BotRunFields = {}
 ): StructuredAgentSessionFirstMessage['body'] {
   const imageBlocks = images.map(({ path }) => ({ type: 'image-ref' as const, path }))
-  // A run's text is its owner's prompt, then Orca's words on the event and what others wrote.
+  // A run's text is its owner's prompt, then 0tan's words on the event and what others wrote.
   const spans =
     automationRun && automationRun.instructionsLength < text.length
       ? [...quoted, [automationRun.instructionsLength, text.length] as const]

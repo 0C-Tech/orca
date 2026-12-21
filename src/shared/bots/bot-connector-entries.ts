@@ -92,7 +92,7 @@ export type BotConnectorFacts<Connection extends ComposioSignIn, Tool extends Ap
   telegramNeedsOwner?: (tg: BotTelegramLink) => boolean
   larkNeedsOwner?: (app: BotLarkApp) => boolean
   github: {
-    /** The orgs Orca is installed in where the host is linked; none until read. */
+    /** The orgs 0tan is installed in where the host is linked; none until read. */
     installations: readonly ConnectorGitHubInstallation[]
     /** GitHub as a whole needs the owner (shown while no org is). */ needsOwner: boolean
   }
@@ -132,7 +132,7 @@ export function isBotAppTool(tool: AppTool): boolean {
   return isBotUrlTool(tool) && !COMPOSIO_SESSION_MCP_URL.test(tool.detail)
 }
 
-/** Saved values go through Orca's relay, so neither Orca nor its agent's CLI signs in. */
+/** Saved values go through 0tan's relay, so neither 0tan nor its agent's CLI signs in. */
 export function botToolAppSignsIn({
   tool,
   app

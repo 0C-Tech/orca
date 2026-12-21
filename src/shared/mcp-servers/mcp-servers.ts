@@ -51,7 +51,7 @@ export type McpServerWorkspaces = z.infer<typeof McpServerWorkspacesSchema>
 
 export const ALL_MCP_SERVER_WORKSPACES: McpServerWorkspaces = { later: true, on: [], off: [] }
 
-/** The agents Orca delivers MCP servers to, in the order Settings lists them. */
+/** The agents 0tan delivers MCP servers to, in the order Settings lists them. */
 export const MCP_SERVER_AGENTS = [
   'claude',
   'codex',
@@ -71,10 +71,10 @@ export function normalizeMcpAgentId(agent: string): string {
   return agent === 'opencode2' ? 'opencode' : agent
 }
 
-/** The agents whose terminal CLI reads only its own MCP file, so Orca keeps its servers there. */
+/** The agents whose terminal CLI reads only its own MCP file, so 0tan keeps its servers there. */
 export const MCP_FILE_AGENTS = ['grok', 'cursor', 'droid', 'antigravity'] as const
 export type McpFileAgent = (typeof MCP_FILE_AGENTS)[number]
-/** Per agent, whether the user let Orca keep its servers in that agent's file. */
+/** Per agent, whether the user let 0tan keep its servers in that agent's file. */
 export type McpAgentFiles = Record<McpFileAgent, boolean>
 
 /** Every file agent's answer from `allowed`. */
@@ -87,7 +87,7 @@ export function mcpAgentFilesFrom(allowed: (agent: McpFileAgent) => boolean): Mc
   }
 }
 
-/** Why no server from Orca reaches an agent's sessions, whichever server it is. */
+/** Why no server from 0tan reaches an agent's sessions, whichever server it is. */
 export type McpAgentProblem = {
   /** `blocked`: the agent's own (organization) settings refuse them; `terminal-off`: its terminal
    *  sessions can't take them. */
@@ -113,9 +113,9 @@ export type McpServer = {
   /** The URL, or the command line that starts it. */
   detail: string
   transport: 'http' | 'command'
-  /** An HTTP server whose agents' own CLIs sign in to it: no saved headers and no Orca sign-in. */
+  /** An HTTP server whose agents' own CLIs sign in to it: no saved headers and no 0tan sign-in. */
   remote: boolean
-  /** Present only on a server Orca signs in to itself. */
+  /** Present only on a server 0tan signs in to itself. */
   signIn?: BotToolSignInStatus
   /**
    * Its saved key is missing or doesn't open on this computer, and its server offers no sign-in.
@@ -126,7 +126,7 @@ export type McpServer = {
   /** Agents it's off for; on for every other agent. */
   agentsOff: string[]
   workspaces: McpServerWorkspaces
-  /** A command server Orca runs once for every agent instead of once per session. */
+  /** A command server 0tan runs once for every agent instead of once per session. */
   sharedProcess: boolean
   /** Present on a server a plugin adds: its settings are the plugin's, and it goes with the plugin. */
   plugin?: { key: string; name: string }
@@ -134,7 +134,7 @@ export type McpServer = {
 
 /**
  * What `orca mcp connect` bridges an agent's stdio to: nothing (off for that agent, workspace or
- * caller), an HTTP address with the headers to send (Orca's relay and its token when Orca holds the
+ * caller), an HTTP address with the headers to send (0tan's relay and its token when 0tan holds the
  * sign-in), or the command that starts it. It carries a token and secret env, so it's never logged.
  */
 export type McpServerConnection =
@@ -151,7 +151,7 @@ export type DiscoveredMcpServer = {
   transport: 'http' | 'command'
   agents: string[]
   /**
-   * The agents Move takes it out of: those whose sessions on the host get Orca's list. The others
+   * The agents Move takes it out of: those whose sessions on the host get 0tan's list. The others
    * keep their copy. Absent from older hosts, which take it out of every agent.
    */
   removesFrom?: string[]

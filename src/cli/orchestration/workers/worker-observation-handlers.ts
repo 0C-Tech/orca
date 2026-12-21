@@ -42,7 +42,7 @@ export const ORCHESTRATION_WORKER_OBSERVATION_HANDLERS: Record<string, CommandHa
       if (progress) {
         lines.push(`Progress: ${progress}`)
       }
-      // This Orca's record of a worker on a server that did not answer.
+      // This 0tan's record of a worker on a server that did not answer.
       if (value.server) {
         lines.push(
           `Server: ${value.server.name} (record as of ${value.server.asOf})`,

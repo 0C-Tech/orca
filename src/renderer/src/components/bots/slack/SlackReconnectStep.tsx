@@ -13,7 +13,7 @@ import { SlackConfigTokenForm } from './SlackConfigTokenForm'
 import { useDeviceSignInLabel } from './slack-hand-off-parts'
 import type { SlackHandOffOffer } from './use-slack-hand-off-offer'
 
-/** This desktop's own Orca account, offered for the one workspace whose token lapsed on the host. */
+/** This desktop's own 0tan account, offered for the one workspace whose token lapsed on the host. */
 export type SlackReconnectOffer = { email: string; teamId: string }
 
 /** Offered only for the one workspace whose token lapsed, on a named computer. */
@@ -74,11 +74,11 @@ export function SlackReconnectStep({
   hostName: string | null
   /** Set only with `hostName`: whose token lapsed is named in the line. */
   offer: SlackReconnectOffer | null
-  /** The lapsed token is this desktop's own Orca account's, from a hand-off. */
+  /** The lapsed token is this desktop's own 0tan account's, from a hand-off. */
   mine: boolean
   /** Slack refused, yet no token may ever have been saved for this workspace. */
   unsure?: boolean
-  /** This desktop's own Orca account. */
+  /** This desktop's own 0tan account. */
   ownEmail: string | null
   error: string | null
   onUse: (teamId: string) => void
@@ -96,7 +96,7 @@ export function SlackReconnectStep({
           { email: ownEmail }
         )
       : unsure
-        ? t('bots.slack.reconnect.whyNeeded', 'Orca has no working Slack token for this workspace.')
+        ? t('bots.slack.reconnect.whyNeeded', '0tan has no working Slack token for this workspace.')
         : hostName
           ? t(
               'bots.slack.reconnect.whyHost',
@@ -177,7 +177,7 @@ export function SlackReconnectStep({
   }, [offered, pasting])
   const kept = t(
     'bots.slack.reconnect.kept',
-    'Orca Cloud keeps the new token encrypted so your next bots here can reuse it.'
+    '0tan Cloud keeps the new token encrypted so your next bots here can reuse it.'
   )
 
   // One form at one place in the tree for both versions: an offer that arrives or goes while the

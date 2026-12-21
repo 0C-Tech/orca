@@ -17,7 +17,7 @@ describe('readTextOrFileFlag --body-file from a WSL shell', () => {
   it('reads a typed Linux absolute path inside the caller distro', async () => {
     // The Windows CLI runs for a WSL caller whose typed paths are Linux; stub so every OS covers it.
     Object.defineProperty(process, 'platform', { value: 'win32' })
-    vi.stubEnv('ORCA_CLI_WSL_DISTRO', 'Orca-Test-Distro')
+    vi.stubEnv('ORCA_CLI_WSL_DISTRO', '0tan-Test-Distro')
     const flags = new Map([['body-file', '/home/me/../me/orca-missing-reply.md']])
 
     const message = await readTextOrFileFlag(flags, 'C:\\src\\app', 'body', true).then(
@@ -26,7 +26,7 @@ describe('readTextOrFileFlag --body-file from a WSL shell', () => {
     )
 
     expect(message).toMatch(
-      /^Could not read \\\\wsl\.localhost\\Orca-Test-Distro\\home\\me\\orca-missing-reply\.md: /
+      /^Could not read \\\\wsl\.localhost\\0tan-Test-Distro\\home\\me\\orca-missing-reply\.md: /
     )
   })
 })

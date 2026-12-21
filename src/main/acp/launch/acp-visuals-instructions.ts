@@ -1,4 +1,4 @@
-// Agents that cannot load Orca's visuals skill learn of it from their standing instructions.
+// Agents that cannot load 0tan's visuals skill learn of it from their standing instructions.
 
 import type { ReadOnlySessionMode } from '../../bots/bot-look-around-policy'
 import type { StructuredAgentSessionLogger } from '../../native-chat/agent-session-wire/host/structured-agent-session-logger'

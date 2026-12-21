@@ -152,7 +152,7 @@ function removeCompileCacheDir(cacheDir) {
   rmSync(cacheDir, { recursive: true, force: true })
 }
 
-// Wait for exiting Chromium child processes to release Orca.exe on Windows before resEdit rewrites PE resources.
+// Wait for exiting Chromium child processes to release 0tan.exe on Windows before resEdit rewrites PE resources.
 async function waitForExecutableWritable(executablePath, timeoutMs = WIN_UNLOCK_TIMEOUT_MS) {
   const deadline = Date.now() + timeoutMs
   while (true) {

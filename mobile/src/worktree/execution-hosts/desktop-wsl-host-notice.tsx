@@ -11,20 +11,20 @@ function gapLine(gap: DesktopWslHostGap, computer: string, t: Translate): string
   if (gap.reason === 'stopped') {
     return t(
       'worktree.desktopWslHostNotice.stopped',
-      'Projects on {{host}} aren’t available: the distro is stopped. Open Orca on {{computer}} to start it.',
+      'Projects on {{host}} aren’t available: the distro is stopped. Open 0tan on {{computer}} to start it.',
       options
     )
   }
   if (gap.reason === 'update-needed') {
     return t(
       'worktree.desktopWslHostNotice.updateNeeded',
-      'Projects on {{host}} aren’t available: its Orca server needs an update. Open Orca on {{computer}} to update it.',
+      'Projects on {{host}} aren’t available: its 0tan server needs an update. Open 0tan on {{computer}} to update it.',
       options
     )
   }
   return t(
     'worktree.desktopWslHostNotice.notConnected',
-    'Projects on {{host}} aren’t available: {{computer}} isn’t connected to it. Open Orca on {{computer}} to connect it.',
+    'Projects on {{host}} aren’t available: {{computer}} isn’t connected to it. Open 0tan on {{computer}} to connect it.',
     options
   )
 }

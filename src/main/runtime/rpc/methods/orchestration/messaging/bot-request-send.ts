@@ -1,4 +1,4 @@
-/** Stores mail to a bot with Orca's record of the request beside it, after the checks pass. */
+/** Stores mail to a bot with 0tan's record of the request beside it, after the checks pass. */
 
 import { isBotGroupMemberSession } from '../../../../../../shared/bots/bot-group'
 import { runtimeBotGroups } from '../../../../../bots/bot-group-runtime'
@@ -216,7 +216,7 @@ async function admitBotRequestMail(
   if (blocked) {
     return blockedReceipt(blocked).receipt
   }
-  // The whole payload is Orca's, so the receiving bot never reads the sender's own fields as these.
+  // The whole payload is 0tan's, so the receiving bot never reads the sender's own fields as these.
   const questionLinked =
     record.fromBotId !== null &&
     record.fromBotId === record.toBotId &&

@@ -53,7 +53,7 @@ describe('verify-windows-installer-archive', () => {
       'Attributes = A',
       'Method = ',
       '',
-      'Path = Orca.exe',
+      'Path = 0tan.exe',
       'Size = 250840328',
       'Attributes = A',
       'Method = BCJ2 LZMA2:20 LZMA:20:lc0:lp2 LZMA:20:lc0:lp2',

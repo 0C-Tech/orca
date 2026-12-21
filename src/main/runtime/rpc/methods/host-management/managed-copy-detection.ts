@@ -1,4 +1,4 @@
-// Which of Orca's copies of agent CLIs are installed, for agent detection.
+// Which of 0tan's copies of agent CLIs are installed, for agent detection.
 
 import {
   installedManagedAgentCommand,
@@ -24,7 +24,7 @@ function rememberedManagedAgents(): ManagedAgentCliId[] {
 }
 
 /** An installed copy is an installed agent to menus and Settings. Until launch reclaim has read
- *  Orca's releases, detection looks for them itself, so no reader waits for that read. */
+ *  0tan's releases, detection looks for them itself, so no reader waits for that read. */
 export function provideManagedAgentDetection(): void {
   if (process.platform === 'win32') {
     provideWindowsCodexAppRegistryReader({
@@ -58,13 +58,13 @@ export function provideManagedAgentDetection(): void {
       }
       return found
     } catch (error) {
-      console.warn('[managed-runtime] Orca-installed agents left out of detection:', error)
+      console.warn('[managed-runtime] 0tan-installed agents left out of detection:', error)
       return []
     }
   })
 }
 
-/** Launch reclaim has read Orca's releases: detection answers from them from now on, and a copy the
+/** Launch reclaim has read 0tan's releases: detection answers from them from now on, and a copy the
  *  disk check counted that the read found unusable (damaged, another platform's) is announced. */
 export function noteManagedReleasesRead(): void {
   noteLaunchReleasesRecorded()

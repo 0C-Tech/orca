@@ -30,7 +30,7 @@ export function acpStructuredAgentDefinition(spec: AcpLaunchSpec): StructuredAge
       : {}),
     ...(spec.dialect.steerCommand ? { liveSteerCommand: true as const } : {}),
     capabilities: {
-      // ACP has no stable rewind or goal methods: Orca rewinds into a fresh session.
+      // ACP has no stable rewind or goal methods: 0tan rewinds into a fresh session.
       rewind: true,
       portableRewind: true,
       // Imported tips need native terminal evidence; Grok's importer does not observe it yet.

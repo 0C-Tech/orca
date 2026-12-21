@@ -1,6 +1,6 @@
 # win-update-e2e — packaged NSIS update proof harness
 
-**Windows only.** Given two Orca Windows installers (version N and N+1), this
+**Windows only.** Given two 0tan Windows installers (version N and N+1), this
 harness performs a real silent update and proves, with machine-checkable
 assertions, what happens to the terminal **daemon** and its **sessions** across
 the update — and whether any console/terminal window flashes.
@@ -23,7 +23,7 @@ instruments:
   and returns correct output" but flashes a window is still caught, because the
   window watch runs independently.
 - **The daemon is identified by command-line marker, never by exe name.** With
-  `ELECTRON_RUN_AS_NODE` the daemon image is `Orca.exe`; a relocated
+  `ELECTRON_RUN_AS_NODE` the daemon image is `0tan.exe`; a relocated
   host may be a differently-named copied binary. See `daemon-processes.mjs`.
 - **Each run uses an isolated userData dir** so its daemon's socket/token path
   is unique and never collides with the many other daemons a dev box or CI
@@ -67,11 +67,11 @@ Pick the profile that matches the base/update pair under test (e.g. `--expect su
 This harness installs, overwrites, and can uninstall a real app. These guards
 protect a developer's machine; a clean CI/VM is unaffected by them:
 
-- **Pre-existing app process → hard refusal.** If an Orca _app_ process (not a
+- **Pre-existing app process → hard refusal.** If a 0tan _app_ process (not a
   daemon) is already running, the run aborts and prints the offending PIDs. The
   harness never kills a process it did not start.
 - **Pre-existing install → refusal unless `--allow-existing-install`.** If an
-  Orca install already exists under `%LOCALAPPDATA%\Programs`, the run refuses,
+  0tan install already exists under `%LOCALAPPDATA%\Programs`, the run refuses,
   because installing N then N+1 would silently overwrite that build and leave
   the `--to` version behind. Pass `--allow-existing-install` to proceed anyway.
 - **Registered per-user install + `--install-dir` → hard refusal.** See
@@ -89,12 +89,12 @@ Uninstall behavior at teardown follows ownership:
 ## Isolated install mode
 
 On a clean CI/VM the harness installs into the default per-user location
-(`%LOCALAPPDATA%\Programs\Orca`). **Isolated mode** (`--install-dir <path>`)
+(`%LOCALAPPDATA%\Programs\0tan`). **Isolated mode** (`--install-dir <path>`)
 installs into a separate directory instead.
 
 **It does not protect a real install.** Before installing to `/D`, the oneClick
 installer uninstalls the per-user install registered in HKCU: on a developer's box
-that deletes the real Orca and stops its running app. Preflight therefore refuses
+that deletes the real 0tan and stops its running app. Preflight therefore refuses
 isolated mode while an uninstaller is registered whose target is outside
 `--install-dir` (the same values `uninstallOldVersion` in
 `node_modules/app-builder-lib/templates/nsis/include/installUtil.nsh` acts on), and
@@ -120,7 +120,7 @@ directory (preflight refuses any registration outside `--install-dir`, so what i
 backed up is a prior harness install). So isolated mode, before installing:
 
 1. **Snapshots** the shared state (`registry-shortcut-backup.mjs`): `reg export`s
-   each existing key to `.reg` files, copies the Orca `*.lnk` shortcuts, and records
+   each existing key to `.reg` files, copies the 0tan `*.lnk` shortcuts, and records
    a manifest (which keys/shortcuts existed, the pre-run `InstallLocation`).
 2. Runs the full install → update → assert proof against the isolated directory.
 3. **Always restores** at teardown (a `try/finally` wraps everything after the
@@ -132,7 +132,7 @@ backed up is a prior harness install). So isolated mode, before installing:
    and removes the directory if empty — `--keep-install` is ignored.
 
 **Residual risk.** The backup/restore covers `InstallLocation`, the uninstall entry,
-and the Orca shortcuts — the state that steers a future update and the user-visible
+and the 0tan shortcuts — the state that steers a future update and the user-visible
 launchers. It does **not** attempt to snapshot auto-update state files under the real
 install's `userData` (the harness uses an isolated `userData` throughout, so it never
 writes there), and it cannot restore state if the machine loses power mid-teardown
@@ -157,11 +157,11 @@ node tests/tools/win-update-e2e/registry-shortcut-backup.mjs
 ## What it does
 
 1. **Preflight** — assert win32; warn if elevated; **refuse** to run if a
-   pre-existing Orca _app_ process (not a daemon) is running that the harness
+   pre-existing 0tan _app_ process (not a daemon) is running that the harness
    did not start (it is printed and the run aborts — the harness never kills a
    user's processes); with `--install-dir`, **refuse** if a per-user install is
    registered outside it; snapshot the baseline set of visible top-level windows.
-2. **Install N** silently (`<setup.exe> /S`) and locate `Orca.exe`.
+2. **Install N** silently (`<setup.exe> /S`) and locate `0tan.exe`.
 3. **Launch** the installed app (Playwright `_electron`, isolated userData),
    create ≥2 terminals, start a **marker** in one: a `powershell` loop that sets
    a unique window-title **canary**, records its PID, and heartbeats a file.
@@ -203,7 +203,7 @@ powershell -File tests/tools/win-update-e2e/window-enum.ps1
 | `cli-args.mjs`                 | Argument parsing / validation                                                 |
 | `preflight.mjs`                | win32/elevation checks, pre-existing-app refusal, baseline snapshot           |
 | `installer-steps.mjs`          | Silent install/update/uninstall, exe discovery, gh download                   |
-| `registry-shortcut-backup.mjs` | Isolated mode: snapshot/restore the shared HKCU keys + Orca shortcuts         |
+| `registry-shortcut-backup.mjs` | Isolated mode: snapshot/restore the shared HKCU keys + 0tan shortcuts         |
 | `app-driver.mjs`               | Playwright Electron launch + terminal driving (production-safe DOM selectors) |
 | `interactivity-probes.mjs`     | Sentinel-file echo / heartbeat / Ctrl+C probes                                |
 | `daemon-processes.mjs`         | Daemon PID discovery (command-line marker + pid file), scoped                 |
@@ -233,6 +233,6 @@ it would start the app with the runner's real profile, so each step launches the
 itself). It covers: a transitional update from a release, one leftover install-folder process
 (main's check vs this branch's), a fallback daemon in the install folder (`--daemon-fallback`), the
 relocated daemon surviving (`--updated`), a process the installer cannot end, two updates in a
-row, and a manual install with Orca running (the prompt is answered through
+row, and a manual install with 0tan running (the prompt is answered through
 `installer-dialog.ps1`). `scenarios.mjs` writes `scenarios.md`/`scenarios.json` to `--out`
 (default `artifacts/scenarios`).

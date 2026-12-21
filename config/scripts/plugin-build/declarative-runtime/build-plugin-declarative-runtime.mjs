@@ -1,4 +1,4 @@
-// Bundle the files Orca ships for components panels into resources/plugins/declarative/:
+// Bundle the files 0tan ships for components panels into resources/plugins/declarative/:
 // the guest `orca` module, the `orca/testing` kit, and the Node hooks `orca plugin test` runs with.
 // `--check` fails when a checked-in file is stale instead of rewriting it.
 import { readFileSync, writeFileSync } from 'node:fs'

@@ -46,7 +46,7 @@ export function unwrapIpcErrorMessage(
       if (offlineDistro) {
         return t(
           'wslMove.offline.refusal',
-          'Projects in {{distro}} opened from Windows are offline. Move them to the {{distro}} host, or remove them from Orca.',
+          'Projects in {{distro}} opened from Windows are offline. Move them to the {{distro}} host, or remove them from 0tan.',
           { distro: offlineDistro }
         )
       }

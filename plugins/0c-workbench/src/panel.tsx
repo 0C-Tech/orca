@@ -157,7 +157,7 @@ export default function Panel() {
         <Stack gap="xs">
           <Heading>登录 0C</Heading>
           <Text muted size="sm">
-            登录基础业务平台后，JWT 只保存在这台电脑的 Orca 加密凭据里，有效期 10 天。
+            登录基础业务平台后，JWT 只保存在这台电脑的 0tan 加密凭据里，有效期 10 天。
           </Text>
         </Stack>
         {read(notice) ? <Text tone="warning">{read(notice)}</Text> : null}

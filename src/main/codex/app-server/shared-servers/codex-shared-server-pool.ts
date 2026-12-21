@@ -276,7 +276,7 @@ export class CodexSharedServerPool {
   }
 
   /** Goes back to its daemon with the work Codex reports, which stops it a minute after nothing
-   *  runs. Never stopped here: the read is a snapshot (a helper's start can reach Orca after its
+   *  runs. Never stopped here: the read is a snapshot (a helper's start can reach 0tan after its
    *  parent's idle reply), and only the daemon counts every line after it (acks are held). */
   private async retireRelayed(server: CodexSharedServer): Promise<void> {
     const open = await server.keep.fencedOpenWork()

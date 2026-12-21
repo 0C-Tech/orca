@@ -18,13 +18,13 @@ export const WORKTREE_PROFILE_MARKER_FILE = 'orca-dev-worktree.json'
 export const WORKTREE_PROFILE_NAME_PATTERN = /^[\da-f]{10}$/
 export const DEV_PROFILE_MODES = ['shared', 'worktree']
 
-// Why these ranges: clear of Vite's 5173+ (common in projects opened inside dev Orca),
-// Chrome's 9222, and Orca's production ports (pairing WebSocket 6768).
+// Why these ranges: clear of Vite's 5173+ (common in projects opened inside dev 0tan),
+// Chrome's 9222, and 0tan's production ports (pairing WebSocket 6768).
 export const RENDERER_PORT_RANGE = { base: 15200, spread: 200 }
 export const CDP_PORT_RANGE = { base: 9333, spread: 200 }
 const PORT_SWEEP = 64
 
-// Values the runner derives per worktree; a dev Orca exports them to every terminal it spawns.
+// Values the runner derives per worktree; a dev 0tan exports them to every terminal it spawns.
 const RUNNER_DERIVED_ENV_KEYS = [
   'ORCA_DEV_REPO_ROOT',
   'ORCA_DEV_INSTANCE_KEY',

@@ -47,9 +47,9 @@ vi.mock('../../visual/MobileImageViewerActions', () => ({
 }))
 
 const STORE_IMAGE_1 =
-  '/host/Library/Application Support/Orca/agent-session-attachments/11111111-2222-3333-4444-555555555555/shot.png'
+  '/host/Library/Application Support/0tan/agent-session-attachments/11111111-2222-3333-4444-555555555555/shot.png'
 const STORE_IMAGE_2 =
-  '/host/Library/Application Support/Orca/agent-session-attachments/66666666-7777-8888-9999-aaaaaaaaaaaa/detail.png'
+  '/host/Library/Application Support/0tan/agent-session-attachments/66666666-7777-8888-9999-aaaaaaaaaaaa/detail.png'
 const PNG_BASE64 =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
 

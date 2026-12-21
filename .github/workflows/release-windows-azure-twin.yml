@@ -518,8 +518,8 @@ jobs:
               $list.Add($relative)
             }
 
-          if (-not ($list -contains 'Orca.exe')) {
-            throw 'Orca.exe was not staged for signing; unpacked layout changed?'
+          if (-not ($list -contains '0tan.exe')) {
+            throw '0tan.exe was not staged for signing; unpacked layout changed?'
           }
           if (-not ($list | Where-Object { $_ -like '*conpty_console_list.node' })) {
             throw 'node-pty conpty_console_list.node was not staged.'
@@ -1035,8 +1035,8 @@ jobs:
           $unpacked = 'dist/win-unpacked'
           $installerName = 'orca-windows-setup.exe'
 
-          if (-not (Test-Path -LiteralPath "$unpacked/Orca.exe" -PathType Leaf)) {
-            throw "Missing unpacked Orca.exe at $unpacked/Orca.exe"
+          if (-not (Test-Path -LiteralPath "$unpacked/0tan.exe" -PathType Leaf)) {
+            throw "Missing unpacked 0tan.exe at $unpacked/0tan.exe"
           }
 
           $root = Resolve-Path $unpacked
@@ -1253,7 +1253,7 @@ jobs:
           } else {
             $listFile = Join-Path $env:BATCH_DIR 'lists\inner-signing-list-x64.txt'
             $targets = @(Get-Content -LiteralPath $listFile | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
-            foreach ($req in @('Orca.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe', 'resources\elevate.exe')) {
+            foreach ($req in @('0tan.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe', 'resources\elevate.exe')) {
               if ($targets -notcontains $req) { $targets += $req }
             }
             foreach ($rel in $targets) {
@@ -1745,7 +1745,7 @@ jobs:
             if [ -n "$LATEST_URL" ]; then
               LINK_LINE="${LINK_LINE} · <${LATEST_URL}|latest/azure>"
             fi
-            TEXT="$(printf 'Orca Windows Azure twin (x64) `%s` published (%s Azure signatures).\n%s' "$LABEL" "${SIG_COUNT:-?}" "$LINK_LINE")"
+            TEXT="$(printf '0tan Windows Azure twin (x64) `%s` published (%s Azure signatures).\n%s' "$LABEL" "${SIG_COUNT:-?}" "$LINK_LINE")"
           else
             FAILED=()
             [ "$PREFLIGHT_RESULT" = "failure" ] && FAILED+=("preflight")
@@ -1761,7 +1761,7 @@ jobs:
             fi
             FAILED_LIST="$(printf '%s, ' "${FAILED[@]}")"
             FAILED_LIST="${FAILED_LIST%, }"
-            TEXT="$(printf 'Orca Windows Azure twin (x64) `%s` failed (%s).\n<%s|Open failed GitHub Actions run>' "$LABEL" "$FAILED_LIST" "$RUN_URL")"
+            TEXT="$(printf '0tan Windows Azure twin (x64) `%s` failed (%s).\n<%s|Open failed GitHub Actions run>' "$LABEL" "$FAILED_LIST" "$RUN_URL")"
           fi
 
           jq -n --arg text "$TEXT" '{text: $text}' | curl -fsS -X POST -H 'Content-Type: application/json' --data @- "$SLACK_WEBHOOK_URL" >/dev/null

@@ -192,7 +192,7 @@ function tellRenameOutcome(
     toast.error(translate('components.tab.bar.chatRename.failed', "Couldn't rename this chat"), {
       description: translate(
         'components.tab.bar.chatRename.hostUnreachable',
-        "Orca couldn't confirm this chat's host can save names. Try again once it's connected."
+        "0tan couldn't confirm this chat's host can save names. Try again once it's connected."
       )
     })
   } else if (outcome === 'rename-unsupported' && owner) {
@@ -209,7 +209,7 @@ function tellRenameOutcome(
         {
           description: translate(
             'components.tab.bar.chatRename.windowOnlyUnavailable',
-            "Saving chat names isn't available on this host or the Orca versions are incompatible, so other windows and devices keep the old name."
+            "Saving chat names isn't available on this host or the 0tan versions are incompatible, so other windows and devices keep the old name."
           )
         }
       )
@@ -219,7 +219,7 @@ function tellRenameOutcome(
 
 /**
  * Uploads a tab rename this window saved before names lived on the host. The host takes it only
- * while the chat still has Orca's own name, so a later rename from any window wins; either way the
+ * while the chat still has 0tan's own name, so a later rename from any window wins; either way the
  * host's name is the chat's name from then on and the tab stops carrying its own.
  */
 export async function uploadLegacyStructuredChatRename(

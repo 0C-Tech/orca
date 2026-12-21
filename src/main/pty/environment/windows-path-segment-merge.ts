@@ -73,7 +73,7 @@ export function mergeWindowsPathSegments(
 
   const persisted = dedupeSegments(persistedSegments)
   const persistedKeys = new Set(persisted.map(normalizeSegmentKey))
-  // Why: keep launch-time and Orca-injected entries that have no persisted position.
+  // Why: keep launch-time and 0tan-injected entries that have no persisted position.
   const injected = dedupeSegments(
     currentSegments.filter((segment) => !persistedKeys.has(normalizeSegmentKey(segment)))
   )

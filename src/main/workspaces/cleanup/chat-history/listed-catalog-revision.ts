@@ -15,7 +15,7 @@ const LISTED_DOMAINS: ReadonlySet<string> = new Set([
 const counters = new WeakMap<RuntimeStore, { value: number }>()
 
 /**
- * Bumped by every saved write that can change what Orca lists, so an unchanged value proves the
+ * Bumped by every saved write that can change what 0tan lists, so an unchanged value proves the
  * catalog fingerprint unchanged without rebuilding it. Null when the store can't report its writes.
  */
 export function listedCatalogRevision(store: RuntimeStore): number | null {

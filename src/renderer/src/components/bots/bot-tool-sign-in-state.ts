@@ -18,7 +18,7 @@ export const connecting = new Set<string>()
 export const startedKey = (bot: BotRef, name: string) => `${botRefKey(bot)}\0${name}`
 // How each ended sign-in went, as the host last said: done, failed, or still pending past the watch.
 export const outcomes = new Map<string, string>()
-// Why a sign-in Orca ran itself failed, when the host said; `needs-update`: the host's Orca predates
+// Why a sign-in 0tan ran itself failed, when the host said; `needs-update`: the host's 0tan predates
 // signing in for another device.
 export const failures = new Map<string, BotToolSignInFailure | 'needs-update'>()
 
@@ -27,7 +27,7 @@ export function botToolSignInOutcome(bot: BotRef, name: string): string | undefi
   return outcomes.get(startedKey(bot, name))
 }
 
-/** Why the last sign-in Orca ran for the tool from this window failed; undefined if it didn't. */
+/** Why the last sign-in 0tan ran for the tool from this window failed; undefined if it didn't. */
 export function botToolSignInFailure(
   bot: BotRef,
   name: string
@@ -61,7 +61,7 @@ export type HostAttempt = {
   paste: boolean
   /** The page opened in this device's regular browser (paste or local loopback relay). */
   regularBrowser?: boolean
-  /** Set when the page opened in a local Orca browser tab, so a closing dialog can focus it. */
+  /** Set when the page opened in a local 0tan browser tab, so a closing dialog can focus it. */
   openedPage?: BrowserOpenResult
 }
 export const hostAttempts = new Map<string, HostAttempt>()
@@ -73,7 +73,7 @@ export type BotToolHostSignInView = {
   regularBrowser: boolean
   /** The page, while it can be opened again. */
   url: string | null
-  /** Set when the page opened in a local Orca browser tab, so a closing dialog can focus it. */
+  /** Set when the page opened in a local 0tan browser tab, so a closing dialog can focus it. */
   openedPage: BrowserOpenResult | null
 }
 

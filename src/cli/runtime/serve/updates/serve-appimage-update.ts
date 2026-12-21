@@ -49,7 +49,7 @@ export function resolveAppImageBuildWatch(
   return appImagePath && runningKey ? { appImagePath, runningKey } : null
 }
 
-/** Always set, so a value inherited from an Orca server cannot claim a watch this supervisor lacks. */
+/** Always set, so a value inherited from a 0tan server cannot claim a watch this supervisor lacks. */
 export function withServeAppImageRelaunch(
   env: NodeJS.ProcessEnv,
   relaunchTarget: string | null
@@ -103,7 +103,7 @@ export async function restartFromNewAppImage(
   watch: AppImageBuildWatch,
   deps: AppImageRestartDeps
 ): Promise<string> {
-  deps.log(`[serve] ${watch.appImagePath} holds a new Orca build; restarting from it.`)
+  deps.log(`[serve] ${watch.appImagePath} holds a new 0tan build; restarting from it.`)
   const env = appImageEnv(deps.env)
   // Probe FUSE support first to keep mount failures from causing a service restart loop.
   const refusal = await (deps.probe ?? probeAppImage)(watch.appImagePath, env)

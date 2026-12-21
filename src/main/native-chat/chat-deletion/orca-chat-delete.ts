@@ -284,7 +284,7 @@ export async function deleteOrcaChat(
     dropListedProviderRelay(record.sessionId)
     dropMcpAppModelContext(record.sessionId)
   }
-  // Remove Orca-owned per-chat files sequentially in the background to bound filesystem concurrency.
+  // Remove 0tan-owned per-chat files sequentially in the background to bound filesystem concurrency.
   void (async () => {
     for (const record of chat.records) {
       await forgetHostChatFiles(host, record).catch(() => {})

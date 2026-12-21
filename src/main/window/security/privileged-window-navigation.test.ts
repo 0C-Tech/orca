@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { normalizePrivilegedExternalUrl } from './privileged-window-navigation'
 
 describe('normalizePrivilegedExternalUrl', () => {
-  it('allows exact Orca support mailto and safe http(s) URLs', () => {
+  it('allows exact 0tan support mailto and safe http(s) URLs', () => {
     expect(normalizePrivilegedExternalUrl('mailto:help@stably.ai')).toBe('mailto:help@stably.ai')
     expect(normalizePrivilegedExternalUrl('  MAILTO:Help@Stably.ai  ')).toBe(
       'MAILTO:Help@Stably.ai'

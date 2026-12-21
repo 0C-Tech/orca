@@ -97,7 +97,7 @@ function Row({
         busy: busy === 'abort',
         reason:
           busy === 'host-unsupported'
-            ? 'This host runs an older Orca that cannot continue or abort a cherry-pick.'
+            ? 'This host runs an older 0tan that cannot continue or abort a cherry-pick.'
             : null,
         onAbort: () => {}
       }}

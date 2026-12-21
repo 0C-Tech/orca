@@ -16,7 +16,7 @@ const { validatePluginFile, pluginManifestWarnings, parsePluginFileText } = load
 )
 const { parsePluginManifest } = loadPluginSchemaModule('manifest/plugin-manifest.ts')
 // Why the CLI's main entry: `orca plugin validate` and `release-entry` run these same checks, and
-// the printed contentHash must be what Orca computes at install.
+// the printed contentHash must be what 0tan computes at install.
 const { pluginCatalogReleaseForHead } = loadPluginSchemaModule(
   '../../main/plugins/catalog/plugin-catalog-release-entry.ts'
 )
@@ -36,7 +36,7 @@ const { englishSourceLookup } = loadPluginSchemaModule(
   'languages/plugin-translation-string-policy.ts'
 )
 let englishSource = null
-// Why Orca's English: pack strings are capped relative to the text they translate.
+// Why 0tan's English: pack strings are capped relative to the text they translate.
 function englishLookup() {
   englishSource ??= englishSourceLookup(
     JSON.parse(

@@ -120,7 +120,7 @@ export function ToolSignIn({
   logo: React.ReactNode
   title: string
   onPaste: (paste: boolean) => void
-  /** Orca's own sign-in: a fresh one, since its page can't be opened twice. */
+  /** 0tan's own sign-in: a fresh one, since its page can't be opened twice. */
   onOpenAgain?: (destination?: ConnectorBrowser) => void
   onEnded: (outcome: string | undefined) => void
   onClose: () => void
@@ -140,7 +140,7 @@ export function ToolSignIn({
       onEnded(outcome)
     }
   }, [active, outcome, onEnded])
-  // Once the page opens inside Orca's browser, step aside so this modal doesn't cover it.
+  // Once the page opens inside 0tan's browser, step aside so this modal doesn't cover it.
   React.useEffect(() => {
     if (!routedUrl) {
       return

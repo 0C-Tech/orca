@@ -75,7 +75,7 @@ describe('Unselected System default Codex usage', () => {
     expect(spawn).not.toHaveBeenCalled()
     expect(httpFetch).toHaveBeenCalledTimes(1)
     const headers = new Headers(httpFetch.mock.calls[0]?.[1]?.headers)
-    expect(headers.get('user-agent')).toBe('Orca')
+    expect(headers.get('user-agent')).toBe('0tan')
     expect(headers.get('originator')).toBe('orca')
   })
 

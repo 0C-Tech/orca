@@ -34,7 +34,7 @@ function AnnouncedProjects() {
           announceProjectCollapse('repo:orca')
         }}
       >
-        Orca
+        0tan
       </Button>
       <ContextualTourOverlay />
     </div>

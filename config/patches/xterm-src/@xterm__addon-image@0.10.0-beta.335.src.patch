@@ -338,7 +338,7 @@ index 5854efaec1fdf9dfcb886023542998a563b6d2f2..ec6a87b434c538aa45a678d028cc31dc
      this._layers.set(layer, ctx);
      this.clearAll(layer);
 +    if (layer === 'bottom') {
-+      // Repaint the main renderer transparently over the newly inserted bottom layer (Orca #23871).
++      // Repaint the main renderer transparently over the newly inserted bottom layer (0tan #23871).
 +      this.refreshAll();
 +    }
    }

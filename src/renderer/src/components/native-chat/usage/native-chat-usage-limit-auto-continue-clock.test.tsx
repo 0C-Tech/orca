@@ -67,7 +67,7 @@ it('turns the setting on too when a cancelled cut is re-armed with the setting o
   expect(openSettingsPage).not.toHaveBeenCalled()
 })
 
-it('opens Settings for a cut Orca stopped retrying, which the chat cannot turn back on', () => {
+it('opens Settings for a cut 0tan stopped retrying, which the chat cannot turn back on', () => {
   fireEvent.click(clock({ kind: 'cancelled' }))
 
   expect(openSettingsPage).toHaveBeenCalledTimes(1)

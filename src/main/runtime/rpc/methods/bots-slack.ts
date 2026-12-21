@@ -1,7 +1,7 @@
 import { botShareScopedView } from '../../../bots/team-share/bot-share-scoped-view'
 import { viewedAnswer } from '../../../bots/team-share/bot-share-connector-views'
 import { SHARE_BY_BOT } from '../../../../shared/bots/bot-share-rpc-methods'
-// `bots.slack.*`: a bot's Slack app and the account's Slack config grants, as this host's own Orca
+// `bots.slack.*`: a bot's Slack app and the account's Slack config grants, as this host's own 0tan
 // account, for whichever of its clients asks (its own window, a paired desktop or the web client).
 import {
   BOT_SLACK_DESKTOP_ERRORS,
@@ -29,7 +29,7 @@ import { CONNECT_ACCOUNT_CHANGED } from '../../../../shared/connectors/connector
 import { defineMethod, type RpcContext } from '../core'
 import { recordSlack } from './bots-slack-record'
 
-/** Runs `run` with this host's cloud client, as the host's own Orca account. */
+/** Runs `run` with this host's cloud client, as the host's own 0tan account. */
 export function withHostCloudClient<T>(
   context: RpcContext,
   run: (client: BotsCloudClient) => Promise<BotSlackResult<T>>
@@ -172,7 +172,7 @@ export const BOT_SLACK_METHODS = [
     handler: ({ botId, teamId, expectedAccountId }, context) =>
       setUpSlackApp(context, botId, teamId, expectedAccountId)
   }),
-  // Another signed-in Orca account (a paired desktop's own) creates the app with its grant; the code
+  // Another signed-in 0tan account (a paired desktop's own) creates the app with its grant; the code
   // is spent only by that desktop's own cloud session, never through any runtime's RPC.
   defineMethod({
     name: 'bots.slack.handOff',

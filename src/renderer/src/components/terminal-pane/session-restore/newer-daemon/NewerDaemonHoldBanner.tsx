@@ -9,7 +9,7 @@ import {
   useNewerDaemonHold
 } from './newer-daemon-hold-state'
 
-/** Shown on a restored pane held back because a newer Orca build's daemon may still run it. */
+/** Shown on a restored pane held back because a newer 0tan build's daemon may still run it. */
 export function NewerDaemonHoldBanner({
   tabId,
   leafId
@@ -32,7 +32,7 @@ export function NewerDaemonHoldBanner({
           ? t('terminal.newerDaemonBanner.failedTitle', "Couldn't reopen this terminal")
           : t(
               'terminal.newerDaemonBanner.title',
-              'This terminal was opened in a newer version of Orca'
+              'This terminal was opened in a newer version of 0tan'
             )
       }
       body={

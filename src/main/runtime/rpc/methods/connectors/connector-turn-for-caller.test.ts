@@ -1,11 +1,11 @@
-// Whom a bot's turn acts for, by who asks: a request Orca verified as the chat itself reads the turn;
+// Whom a bot's turn acts for, by who asks: a request 0tan verified as the chat itself reads the turn;
 // one it verified as another chat, or verified as none (a paired client, no evidence), says none; the
 // host's own delivery of a run's result reads the turn.
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { OWNER_ACTS_FOR } from '../../../../../shared/bots/bot-acts-for'
 
 const { reply } = vi.hoisted(() => ({ reply: vi.fn() }))
-// The owner's own turn: only a caller Orca trusts may say so.
+// The owner's own turn: only a caller 0tan trusts may say so.
 vi.mock('../orchestration/messaging/bot-recipient', () => ({
   readBotTurn: async () => ({ turn: { askers: [...OWNER_ACTS_FOR] }, conversation: null })
 }))
@@ -64,7 +64,7 @@ describe('whom a bot turn acts for, by who asks', () => {
     reply.mockResolvedValue({ ok: true, value: {} })
   })
 
-  it('connector.reply reads the turn only for the chat Orca verified as the caller', async () => {
+  it('connector.reply reads the turn only for the chat 0tan verified as the caller', async () => {
     expect(await replySends(CHAT)).toBe('owner')
     expect(await replySends(OTHER_CHAT)).toBe('none')
     // No verified session: a paired client, or a request with no evidence, is no trusted host.

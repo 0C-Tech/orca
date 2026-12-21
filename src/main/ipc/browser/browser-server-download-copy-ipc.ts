@@ -15,7 +15,7 @@ function requiredString(value: unknown, label: string): string {
   return value
 }
 
-/** Save to this computer, on a streamed page's download toast: only Orca's own window starts one. */
+/** Save to this computer, on a streamed page's download toast: only 0tan's own window starts one. */
 export function registerBrowserServerDownloadCopyHandlers(ipc: IpcHandleRegistrar = ipcMain): void {
   if (ipc === ipcMain) {
     ipcMain.removeHandler('browser:copyServerDownload')

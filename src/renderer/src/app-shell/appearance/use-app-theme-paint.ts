@@ -66,7 +66,7 @@ export type AppThemePaintState = {
 }
 
 /** Paints the document in the selected app theme (a plugin's or Match Terminal's) and its mode.
- *  Every Orca window runs this, so pop-outs follow the main window's theme. */
+ *  Every 0tan window runs this, so pop-outs follow the main window's theme. */
 export function useAppThemePaint(): AppThemePaintState {
   const theme = useAppStoreKey('settings', (settings) => settings?.theme)
   const requestedDark = useSettingsDarkTheme()

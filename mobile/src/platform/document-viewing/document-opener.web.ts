@@ -76,7 +76,7 @@ export function useDocumentOpener(kind: DocumentKind): DocumentOpener | null {
             throw new DocumentOpenRefusedError(
               translate(
                 'files.documentPreview.attachmentNeedsUpdate',
-                'Update Orca Mobile to open chat attachments in another app.'
+                'Update 0tan Mobile to open chat attachments in another app.'
               )
             )
           }

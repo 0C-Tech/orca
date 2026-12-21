@@ -1,5 +1,5 @@
 // Connect GitHub as a page inside the bot's settings: the desktop's BotGitHubSetupDialog. The account link
-// returns to 127.0.0.1 on the host, so it opens in Orca's browser there (shown here as that tab) and the
+// returns to 127.0.0.1 on the host, so it opens in 0tan's browser there (shown here as that tab) and the
 // phone waits; GitHub's install page works in any browser, so it opens in the phone's, and the host
 // notices the install.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -97,7 +97,7 @@ export function MobileBotGitHubSetup(props: {
       setDone(true)
     }
   }
-  // The sign-in was for turning the bot on: once it links with Orca installed, it turns on.
+  // The sign-in was for turning the bot on: once it links with 0tan installed, it turns on.
   const resumed = useRef(false)
   useEffect(() => {
     if (trip.status === 'linked' && step === 'turn-on' && !resumed.current) {
@@ -174,12 +174,12 @@ export function MobileBotGitHubSetup(props: {
                 failed
                   ? undefined
                   : joinSentences([
-                      t('bots.connect.opensOnHost', 'Opens in Orca’s browser on {{host}}.', {
+                      t('bots.connect.opensOnHost', 'Opens in 0tan’s browser on {{host}}.', {
                         host: hostName
                       }),
                       t(
                         'bots.github.connect.readsOnly',
-                        'Orca only reads your GitHub username and id.'
+                        '0tan only reads your GitHub username and id.'
                       )
                     ])
               }
@@ -234,21 +234,21 @@ export function MobileBotGitHubSetup(props: {
             <ListRow
               leading={<ArrowUpRight size={18} color={colors.accentBlue} />}
               accent
-              title={t('bots.github.setup.install', 'Install the Orca app')}
+              title={t('bots.github.setup.install', 'Install the 0tan app')}
               subtitle={
                 state?.ipAllowListBlocked
                   ? t(
                       'bots.github.connect.ipAllowList',
-                      'Your organization\'s IP allow list blocks Orca. In your GitHub organization settings, under IP allow list, turn on "Enable IP allow list configuration for installed GitHub Apps".'
+                      'Your organization\'s IP allow list blocks 0tan. In your GitHub organization settings, under IP allow list, turn on "Enable IP allow list configuration for installed GitHub Apps".'
                     )
                   : trip.status === 'linked' && trip.link?.install === 'requested'
                     ? t(
                         'bots.github.connect.requested',
-                        'An owner of the organization has been asked to approve the Orca app.'
+                        'An owner of the organization has been asked to approve the 0tan app.'
                       )
                     : t(
                         'bots.github.connect.notInstalled',
-                        'The Orca app is not on any of your repositories yet.'
+                        'The 0tan app is not on any of your repositories yet.'
                       )
               }
               subtitleLines={state?.ipAllowListBlocked ? 0 : 2}

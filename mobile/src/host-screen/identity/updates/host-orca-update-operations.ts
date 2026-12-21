@@ -1,4 +1,4 @@
-// The updater RPCs Edit computer's Orca row and update sheet use; all run on the computer itself.
+// The updater RPCs Edit computer's 0tan row and update sheet use; all run on the computer itself.
 import * as z from 'zod'
 import type {
   RemoteServerUpdateInstallResult,

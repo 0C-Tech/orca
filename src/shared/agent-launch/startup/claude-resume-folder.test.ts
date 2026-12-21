@@ -22,7 +22,7 @@ function resolveTool(name: string): string | null {
   return resolved.startsWith('/') ? resolved : null
 }
 
-// Orca defines the claude function in bash, zsh and fish. sh, dash and ksh run the binary, so a
+// 0tan defines the claude function in bash, zsh and fish. sh, dash and ksh run the binary, so a
 // System default resume there takes the selection, as without the prefix.
 const shells = [
   ...['bash', 'zsh'].map((name) => ({ name, fn: getPosixClaudeShellFunction() })),

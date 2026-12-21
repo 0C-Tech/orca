@@ -111,7 +111,7 @@ const DANA_AS_MEMBER = {
   workspaceId: null,
   role: 'member'
 }
-// Dana typed in her own bot's chat on her own computer, so her Orca carries her as its owner.
+// Dana typed in her own bot's chat on her own computer, so her 0tan carries her as its owner.
 const DANA_TYPED = {
   kind: 'message',
   role: 'user',
@@ -132,7 +132,7 @@ function share(botId: string, deviceId: string, name: string) {
     devicePublicKeyB64: `${deviceId}-key`,
     pairedAt: 1
   }
-  // The share as Dana's Orca keeps it: the host's Relay reach and key, and her device there.
+  // The share as Dana's 0tan keeps it: the host's Relay reach and key, and her device there.
   const host: SharedHost = {
     name,
     ownerName: 'Jinwoo',
@@ -192,7 +192,7 @@ describe("a teammate's bots and the agent shared with them", () => {
   let dir: string
   let owner: Side
   let dana: Side
-  // What the owner's Orca says it can do; an older build lacks the teammate capability.
+  // What the owner's 0tan says it can do; an older build lacks the teammate capability.
   let ownerCapabilities: (capabilities: string[]) => string[]
   // Dana's kept shares: which are kept, and whether they are loaded yet (a restart reads them late).
   let kept: string[]
@@ -220,7 +220,7 @@ describe("a teammate's bots and the agent shared with them", () => {
     return { db, runtime }
   }
 
-  /** Every call from Dana's Orca, as the owner's computer admits its share's device. */
+  /** Every call from Dana's 0tan, as the owner's computer admits its share's device. */
   async function callOwner(
     selector: string,
     method: string,
@@ -470,7 +470,7 @@ describe("a teammate's bots and the agent shared with them", () => {
     )
   }
   const rangerHears = () => owner.db.getUnreadMessages(RANGER_ASKS).map((mail) => mail.body)
-  it("lists the shared agent's host under Messages from other computers, named as Dana's Orca names it, off", async () => {
+  it("lists the shared agent's host under Messages from other computers, named as Dana's 0tan names it, off", async () => {
     await vi.waitFor(async () =>
       expect(await serverRows()).toEqual([
         {
@@ -594,7 +594,7 @@ describe("a teammate's bots and the agent shared with them", () => {
 
     await expect(docsAsksRanger()).rejects.toMatchObject({
       code: 'server_mail_unsupported',
-      message: expect.stringContaining('older Orca')
+      message: expect.stringContaining('older 0tan')
     })
     expect(owner.db.getUnreadMessages(DANA_HOME_OF_RANGER)).toEqual([])
     expect(withChat).not.toHaveBeenCalled()

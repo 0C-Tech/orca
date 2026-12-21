@@ -54,7 +54,7 @@ describe('saving Hermes Arguments', () => {
     return { work, controller: new RuntimeClientSettingsController(store) }
   }
 
-  it("gives the profile they now select Orca's plugin, without a restart", async () => {
+  it("gives the profile they now select 0tan's plugin, without a restart", async () => {
     const { work, controller } = setup()
     const applyHooks = vi.spyOn(hookControls, 'applyAgentStatusHooksEnabled')
     await controller.mutateAgentLaunch({

@@ -69,7 +69,7 @@ function resolveClaudeProxy(env: Env): NetworkProxySettings {
   }
 }
 
-/** The proxy Claude uses when its settings env changes it from what Orca launches it with; null keeps the app-wide path. */
+/** The proxy Claude uses when its settings env changes it from what 0tan launches it with; null keeps the app-wide path. */
 export async function readClaudeSettingsProxy(
   configDir: string,
   networkProxySettings: NetworkProxySettings | undefined
@@ -82,7 +82,7 @@ export async function readClaudeSettingsProxy(
   if (!Object.keys(settingsEnv).some((key) => CLAUDE_PROXY_ENV_KEYS.has(key))) {
     return null
   }
-  // Claude applies settings env over the env Orca launches it with, managed settings last.
+  // Claude applies settings env over the env 0tan launches it with, managed settings last.
   // Read only the proxy names: spreading process.env costs O(n^2) getenv scans.
   const inheritedEnv = Object.fromEntries(
     [...CLAUDE_PROXY_ENV_KEYS].map((key) => [key, process.env[key]])

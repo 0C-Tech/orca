@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Seeds an empty dev profile with a slim copy of another Orca profile's durable configuration.
+// Seeds an empty dev profile with a slim copy of another 0tan profile's durable configuration.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import {
@@ -35,7 +35,7 @@ export const SEEDED_PROFILE_STATE_DOMAINS = [
   'deletedSshConfigAliases',
   'removedSshTargetTombstones'
 ]
-// Orca account session (encrypted with the app's safeStorage key).
+// 0tan account session (encrypted with the app's safeStorage key).
 const SEEDED_PROFILE_FILES = ['account-session.json.enc']
 // Why Local State: on Windows it holds the DPAPI-wrapped key that decrypts safeStorage secrets.
 const SEEDED_ROOT_FILES = ['Local State']
@@ -64,7 +64,7 @@ export function getDefaultSeedSource(env = process.env, platform = process.platf
 
 async function readProfileStateDatabaseDomains(databasePath) {
   const { DatabaseSync } = await import('node:sqlite')
-  // Why readOnly: the source may belong to a running Orca; a reader never writes its pages.
+  // Why readOnly: the source may belong to a running 0tan; a reader never writes its pages.
   const db = new DatabaseSync(databasePath, { readOnly: true })
   try {
     const domains = {}
@@ -122,7 +122,7 @@ function isInside(parent, child) {
 // Seed legacy JSON for first-launch SQLite migration; never copy live databases or write to sourceDir.
 export async function seedDevProfile({ sourceDir, targetDir, report = console.error }) {
   if (!profileHasState(sourceDir)) {
-    throw new Error(`Seed source has no Orca profile state: ${sourceDir}`)
+    throw new Error(`Seed source has no 0tan profile state: ${sourceDir}`)
   }
   if (isInside(sourceDir, targetDir) || isInside(targetDir, sourceDir)) {
     throw new Error('Seed source and target must be separate directories')
@@ -153,7 +153,7 @@ export async function seedDevProfile({ sourceDir, targetDir, report = console.er
     }
     writePrivateJson(path.join(targetDir, PROFILE_INDEX_FILE), index)
   } else {
-    // Pre-profile layout: Orca migrates a root orca-data.json itself.
+    // Pre-profile layout: 0tan migrates a root orca-data.json itself.
     const domains = JSON.parse(readFileSync(path.join(sourceDir, LEGACY_DATA_FILE), 'utf8'))
     writePrivateJson(path.join(targetDir, LEGACY_DATA_FILE), pickSeededDomains(domains))
   }
@@ -212,7 +212,7 @@ async function main() {
       [
         'Usage: pnpm dev:seed-profile [--from=<profile dir>] [--to=<profile dir>] [--reset]',
         '',
-        'Copies projects, workspaces, settings, SSH targets, and the Orca account session into an empty',
+        'Copies projects, workspaces, settings, SSH targets, and the 0tan account session into an empty',
         "dev profile. Default --from: orca-dev, else the installed app's profile. Default --to: this",
         "worktree's `pnpm dev` profile. --reset first deletes an existing per-worktree profile."
       ].join('\n')

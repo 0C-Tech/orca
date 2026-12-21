@@ -64,7 +64,7 @@ export function OpenCodeGoCredentials({ onSaved }: { onSaved: () => void }): Rea
       )}
       description={t(
         'auto.components.settings.AccountsPane.opencodeGo.apiKey.description',
-        'Optional override. Orca otherwise uses the key OpenCode saved when you ran /connect, then OPENCODE_API_KEY.'
+        'Optional override. 0tan otherwise uses the key OpenCode saved when you ran /connect, then OPENCODE_API_KEY.'
       )}
       keywords={getAccountsOpencodeSearchEntries()[2]?.keywords}
       className="space-y-2 py-3"

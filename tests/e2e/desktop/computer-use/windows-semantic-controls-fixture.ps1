@@ -66,7 +66,7 @@ function Save-FixtureState {
     } catch {}
 }
 
-# Why: hand activation back to the holder process later, so each action starts behind another app and Orca still sees what it caused.
+# Why: hand activation back to the holder process later, so each action starts behind another app and 0tan still sees what it caused.
 $handBack = New-Object Windows.Threading.DispatcherTimer
 $handBack.Interval = [TimeSpan]::FromSeconds(2)
 $handBack.Add_Tick({ $handBack.Stop(); Add-FixtureEvent "hand back $([OrcaFixtureForeground]::Give($HolderTitle))"; Save-FixtureState })

@@ -94,7 +94,7 @@ describe('a worker waiting on its own background task', () => {
     vi.useRealTimers()
   })
 
-  // One Orca process: a restart is a new one over the same database.
+  // One 0tan process: a restart is a new one over the same database.
   function startOrca(incarnation = 'incarnation_1'): WorkerBackgroundWaits {
     return new WorkerBackgroundWaits({
       getDb: () => db,
@@ -356,7 +356,7 @@ describe('a worker waiting on its own background task', () => {
 
     beforeEach(() => {
       if (!isOrcaSessionId(SESSION)) {
-        throw new Error('test session id must be an Orca session id')
+        throw new Error('test session id must be a 0tan session id')
       }
       chatDispatch = db.createDispatchContext({
         taskId: db.createTask({ spec: 'watch CI', runId }).id,
@@ -438,7 +438,7 @@ describe('a worker waiting on its own background task', () => {
       expect(chatBackgroundExitWake('opencode')).toBe('fallback')
     })
 
-    it('lets a reactive ACP chat worker take its own turn without sending a second Orca wake', () => {
+    it('lets a reactive ACP chat worker take its own turn without sending a second 0tan wake', () => {
       const orca = endWait('antigravity')
       expect(workerMail()).toEqual([])
       expect(
@@ -524,7 +524,7 @@ describe('a worker waiting on its own background task', () => {
       endWait('antigravity')
       expect(workerMail()).toEqual([])
 
-      // Orca restarts while the chat is still idle on the same turn end; arm() re-arms the timer.
+      // 0tan restarts while the chat is still idle on the same turn end; arm() re-arms the timer.
       const restarted = startOrca('incarnation_after_restart')
       restarted.arm(db, chatDispatch)
       expect(workerMail()).toEqual([])
@@ -587,7 +587,7 @@ describe('a worker waiting on its own background task', () => {
         at: 0
       })
 
-      // Orca quit interrupted the task; on restart the saved row shows the old done lead without fallbackPending.
+      // 0tan quit interrupted the task; on restart the saved row shows the old done lead without fallbackPending.
       row = chatRow('done', 'codex')
       const restarted = startOrca('incarnation_after_restart')
       restarted.arm(db, chatDispatch)

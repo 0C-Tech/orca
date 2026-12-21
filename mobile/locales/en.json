@@ -1,9 +1,9 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Allow Orca to use the camera for QR code scanning.",
-    "NSLocalNetworkUsageDescription": "Orca connects to the desktop app on your LAN.",
-    "NSMicrophoneUsageDescription": "Allow Orca to use your microphone for voice dictation, transcribed on this phone or on your paired computer.",
-    "NSPhotoLibraryAddUsageDescription": "Allow Orca to save images from your sessions to Photos.",
-    "NSPhotoLibraryUsageDescription": "Allow Orca to attach photos from your library to a terminal session on your paired desktop."
+    "NSCameraUsageDescription": "Allow 0tan to use the camera for QR code scanning.",
+    "NSLocalNetworkUsageDescription": "0tan connects to the desktop app on your LAN.",
+    "NSMicrophoneUsageDescription": "Allow 0tan to use your microphone for voice dictation, transcribed on this phone or on your paired computer.",
+    "NSPhotoLibraryAddUsageDescription": "Allow 0tan to save images from your sessions to Photos.",
+    "NSPhotoLibraryUsageDescription": "Allow 0tan to attach photos from your library to a terminal session on your paired desktop."
   }
 }

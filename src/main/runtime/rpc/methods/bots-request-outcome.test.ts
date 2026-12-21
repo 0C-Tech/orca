@@ -42,7 +42,7 @@ function readAs(
 }
 
 describe('bots.request.outcome', () => {
-  it("reads the answered request in a person's Orca, a paired desktop's or phone's, and the host CLI", () => {
+  it("reads the answered request in a person's 0tan, a paired desktop's or phone's, and the host CLI", () => {
     const desktop = readAs(
       { kind: 'paired-device', deviceId: 'desktop_b' },
       {

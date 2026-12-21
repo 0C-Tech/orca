@@ -5,7 +5,7 @@ import type { UpdateStatus } from '../../../../../shared/updater/update-status-t
 
 type KnownNewerUpdate = Extract<UpdateStatus, { state: 'available' | 'downloading' | 'downloaded' }>
 
-/** A newer release the updater already found on the user's channel that Orca can install itself. */
+/** A newer release the updater already found on the user's channel that 0tan can install itself. */
 export function getKnownNewerUpdate(status: UpdateStatus): KnownNewerUpdate | null {
   // Local and dedicated-repo builds are not ordinary releases.
   if (status.source !== undefined) {

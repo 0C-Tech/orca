@@ -101,9 +101,9 @@ export type SourceControlPrimaryActionDecisionInputs = {
   canPushLinkedReviewWithoutUpstream?: boolean
   isPrIntentInFlight?: boolean
   isHostedReviewCreationLoading?: boolean
-  // Orca rebased this branch: hide Pull/Sync faces; never promotes a force path.
+  // 0tan rebased this branch: hide Pull/Sync faces; never promotes a force path.
   suppressPullAfterRebase?: boolean
-  // Desktop only: whitespace-twin divergence where Sync stops; Force Push only after Orca's own rebase.
+  // Desktop only: whitespace-twin divergence where Sync stops; Force Push only after 0tan's own rebase.
   divergedTwinsNextStep?: DivergedTwinsNextStep
 }
 

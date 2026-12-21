@@ -192,7 +192,7 @@ export function registerTabsNamespace(): void {
         z.tuple([queryInfoSchema.optional(), z.array(nativeTabSchema)]),
         (caller, queryInfo, nativeTabs) => queryTabs(caller, queryInfo ?? {}, nativeTabs)
       ),
-      // Why a null native result: Electron's get fails for a discarded tab, which only Orca knows.
+      // Why a null native result: Electron's get fails for a discarded tab, which only 0tan knows.
       get: defineBrowserExtensionMethod(
         z.tuple([tabIdSchema, nativeTabSchema.nullable()]),
         (caller, tabId, nativeTab) => {
@@ -239,7 +239,7 @@ export function registerTabsNamespace(): void {
           }
         }
       ),
-      // Why main-side: Electron's native update navigates without Orca's URL rules.
+      // Why main-side: Electron's native update navigates without 0tan's URL rules.
       update: defineBrowserExtensionMethod(
         z.union([
           z.tuple([updatePropertiesSchema]),

@@ -1,11 +1,11 @@
-// A provider's page (GitHub's install, Linear's admin install, Slack's OAuth) ends at Orca Cloud's
-// return URL, which saves the result before it answers. A page in Orca's browser landing there, or the
-// owner coming back to Orca, means something may have changed: the setup reads now and a little faster
+// A provider's page (GitHub's install, Linear's admin install, Slack's OAuth) ends at 0tan Cloud's
+// return URL, which saves the result before it answers. A page in 0tan's browser landing there, or the
+// owner coming back to 0tan, means something may have changed: the setup reads now and a little faster
 // for a while, instead of waiting for its next slow tick.
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
 
-// Each source's return path on the connector, as Orca Cloud serves it.
+// Each source's return path on the connector, as 0tan Cloud serves it.
 const RETURN_PATHS = {
   github: '/github/install/callback',
   linear: '/linear/oauth/callback',
@@ -37,7 +37,7 @@ function landedPages(state: AppState, returnUrl: string): Set<string> {
   return ids
 }
 
-/** Calls `onReturn` whenever a page in Orca's browser arrives at `returnUrl`; returns the stop. */
+/** Calls `onReturn` whenever a page in 0tan's browser arrives at `returnUrl`; returns the stop. */
 export function watchBrowserReturn(returnUrl: string, onReturn: () => void): () => void {
   // Pages already there (an old tab) are not a return.
   let landed = landedPages(useAppStore.getState(), returnUrl)
@@ -60,8 +60,8 @@ const RETURNED_FOR_MS = 30_000
 const SETTLED_MS = 3_000
 
 /**
- * Follows one wait on a provider: `check` runs at once when Orca's browser lands on `returnUrl` or the
- * owner comes back to Orca's window (or a chat in it), and `delay()` is the next tick's wait: short for
+ * Follows one wait on a provider: `check` runs at once when 0tan's browser lands on `returnUrl` or the
+ * owner comes back to 0tan's window (or a chat in it), and `delay()` is the next tick's wait: short for
  * a while after either, else `settledMs`. `stop` removes every listener.
  */
 export function followProviderReturn({
@@ -78,7 +78,7 @@ export function followProviderReturn({
     fastUntil = now() + RETURNED_FOR_MS
     check()
   }
-  // The window's focus misses going back to a chat beside Orca's browser.
+  // The window's focus misses going back to a chat beside 0tan's browser.
   const onFocusIn = (event: FocusEvent): void => {
     if (event.target instanceof Element && event.target.closest('[data-native-chat-root]')) {
       returned()

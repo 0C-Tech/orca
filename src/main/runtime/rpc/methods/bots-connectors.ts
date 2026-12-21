@@ -1,4 +1,4 @@
-// `orca bot connectors`: what a bot can use where, read live on this computer and from Orca Cloud.
+// `orca bot connectors`: what a bot can use where, read live on this computer and from 0tan Cloud.
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 import {
@@ -72,7 +72,7 @@ export const BOT_CONNECTORS_METHOD = defineMethod({
               ? places.message
               : places && !places.ok
                 ? places.message
-                : 'Orca Cloud could not list them.'
+                : '0tan Cloud could not list them.'
         }
     const googleConnect = await resolveGoogleConnect()
     return {

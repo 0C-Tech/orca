@@ -1,7 +1,7 @@
 export type BrowserLinkOpenAs = 'split' | 'tab'
 
 export type BrowserLinkOpeningSettings = {
-  /** Links from Orca surfaces join the browser without taking focus from the pane they came from. */
+  /** Links from 0tan surfaces join the browser without taking focus from the pane they came from. */
   openLinksInAppInBackground?: boolean
   /** Split opens a link's browser tab beside its pane, tab in its group; optional for profiles saved before it existed. */
   openLinksInAppPlacement?: BrowserLinkOpenAs

@@ -151,7 +151,7 @@ export async function removeUnregisteredWorktree(
         return { replacementCheckoutAtPath: true }
       }
     }
-    // Persisted metadata proves an already-missing path was Orca-owned; cleanup needs no force.
+    // Persisted metadata proves an already-missing path was 0tan-owned; cleanup needs no force.
     await cleanupStoredWorktreeCompanions(store, args.worktreeId, worktreePath, {
       force: args.force,
       deleteBranch: removedMeta?.preserveBranchOnDelete !== true,

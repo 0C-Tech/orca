@@ -69,7 +69,7 @@ export function closeAcpCompactingJournal(
 ): void {
   closeAcpSessionJournal(
     session,
-    `${session.spec.agent} ACP agent ${exited ? 'exited' : 'closed by Orca'}`,
+    `${session.spec.agent} ACP agent ${exited ? 'exited' : 'closed by 0tan'}`,
     undefined,
     exited && !session.closeRequested ? { state: 'interrupted', completedAt: at } : undefined,
     at
@@ -114,10 +114,10 @@ export function endAcpStructuredSession(
   session.exitObservedAt = observedAt
   const stderr = session.connection.stderrTail()
   const how = providerExitStatusText(session.connection.exitStatus)
-  // Orca's own close (stream loss, refusal) names the cause; the agent's stderr stays beside it.
+  // 0tan's own close (stream loss, refusal) names the cause; the agent's stderr stays beside it.
   const lead = failureClose ?? session.journalClosed ?? `${session.spec.agent} ACP agent exited`
   const reason = session.closeRequested
-    ? `${session.spec.agent} ACP agent closed by Orca`
+    ? `${session.spec.agent} ACP agent closed by 0tan`
     : `${lead}${how ? ` ${how}` : ''}${stderr ? `: ${stderr}` : ''}`
   // Spontaneous exit interrupts now; requested close leaves the host to revise an unverifiable turn.
   closeAcpSessionJournal(

@@ -1,4 +1,4 @@
-# GitHub Themes for Orca
+# GitHub Themes for 0tan
 
 - GitHub Light Default (light)
 - GitHub Light High Contrast (light)

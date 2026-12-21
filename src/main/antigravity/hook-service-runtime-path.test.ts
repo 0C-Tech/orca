@@ -32,7 +32,7 @@ describe('AntigravityHookService Windows runtime path', () => {
   // #52542: resolving the path verifies the relocated daemon host, so skip it when nothing is installed.
   it('does not resolve the runtime path when no managed script is installed', async () => {
     const service = new AntigravityHookService()
-    const provider = vi.fn(async () => 'C:\\relocated\\Orca.exe')
+    const provider = vi.fn(async () => 'C:\\relocated\\0tan.exe')
     service.setWindowsRuntimePathProvider(provider)
 
     await service.refreshManagedScripts()
@@ -44,12 +44,12 @@ describe('AntigravityHookService Windows runtime path', () => {
     mkdirSync(join(home.dir, '.orca', 'agent-hooks'), { recursive: true })
     writeFileSync(scriptPath(), '@echo off\r\n')
     const service = new AntigravityHookService()
-    service.setWindowsRuntimePathProvider(async () => 'C:\\relocated\\Orca.exe')
+    service.setWindowsRuntimePathProvider(async () => 'C:\\relocated\\0tan.exe')
 
     await service.refreshManagedScripts()
 
     expect(readFileSync(scriptPath(), 'utf8')).toContain(
-      'set "ORCA_AGENT_HOOK_NODE=C:\\relocated\\Orca.exe"'
+      'set "ORCA_AGENT_HOOK_NODE=C:\\relocated\\0tan.exe"'
     )
   })
 
@@ -59,7 +59,7 @@ describe('AntigravityHookService Windows runtime path', () => {
     let enabled = true
     service.setWindowsRuntimePathProvider(async () => {
       enabled = false
-      return 'C:\\relocated\\Orca.exe'
+      return 'C:\\relocated\\0tan.exe'
     })
 
     await service.install({ shouldContinue: () => enabled })
@@ -69,7 +69,7 @@ describe('AntigravityHookService Windows runtime path', () => {
 
   it('writes hooks.json when hooks stay enabled', async () => {
     const service = new AntigravityHookService()
-    service.setWindowsRuntimePathProvider(async () => 'C:\\relocated\\Orca.exe')
+    service.setWindowsRuntimePathProvider(async () => 'C:\\relocated\\0tan.exe')
 
     await service.install({ shouldContinue: () => true })
 

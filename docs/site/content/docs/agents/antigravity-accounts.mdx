@@ -1,9 +1,9 @@
 ---
 title: Antigravity accounts
-description: Save multiple Antigravity CLI (agy) accounts in Orca, switch the active machine login from Settings, and track per-account usage.
+description: Save multiple Antigravity CLI (agy) accounts in 0tan, switch the active machine login from Settings, and track per-account usage.
 ---
 
-Orca can remember more than one Antigravity CLI (`agy`) account and switch between them. Unlike [Codex](/docs/agents/codex-hot-swap), this is **switching one shared login**, not running isolated accounts side by side.
+0tan can remember more than one Antigravity CLI (`agy`) account and switch between them. Unlike [Codex](/docs/agents/codex-hot-swap), this is **switching one shared login**, not running isolated accounts side by side.
 
 ## Save accounts
 
@@ -14,12 +14,12 @@ Orca can remember more than one Antigravity CLI (`agy`) account and switch betwe
 
 ## Switch accounts
 
-Click **Select** on a saved account. Orca writes that login into `agy`'s own credential store on this machine and checks that `agy` now reports it. New `agy` sessions use the selected account. Sessions already running may keep their previous account until restarted.
+Click **Select** on a saved account. 0tan writes that login into `agy`'s own credential store on this machine and checks that `agy` now reports it. New `agy` sessions use the selected account. Sessions already running may keep their previous account until restarted.
 
 ## Concurrency limits
 
 - `agy` keeps a single login per machine, so new Antigravity terminals on that machine all use whichever account is selected. Running sessions may keep their previous account, but you cannot pin two new sessions to two different accounts at once.
-- Saving several accounts does not give you parallel, isolated identities, and Orca does not pool quota across them.
+- Saving several accounts does not give you parallel, isolated identities, and 0tan does not pool quota across them.
 - The Antigravity usage meter reflects the account currently signed in to `agy` (via `agy -p /usage`). Select another account and refresh usage to see its quota.
 
 ## Antigravity chats
@@ -28,6 +28,6 @@ Antigravity in [Chat UI](/docs/agents/native-chat) uses its own sign-in, separat
 
 ## Where accounts live
 
-- Accounts belong to the machine that runs `agy`. On a [Remote Orca Server](/docs/remote-servers), save and select them on that server.
-- On Windows, Orca manages the Windows `agy` login, or the `agy` login inside the WSL distro selected as the account location. Each distro keeps its own saved accounts. Start the distro before managing its accounts; Orca does not start it for you.
-- On Linux desktops, `agy` keeps its login in the system keyring (Secret Service). Orca needs `secret-tool` (from `libsecret-tools` or your distribution's equivalent) and an unlocked keyring to switch it. Hosts where the keyring can't be reached or has no default collection (for example a headless server), containers, and SSH sessions use `agy`'s credential file instead, as `agy` does. For an hour after `agy` times out on a locked keyring it uses only its credential file, and Orca reads that file too, but doesn't switch accounts until `agy` goes back to the keyring. To keep both on the file, for example on a server whose keyring stays locked, set `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` for Orca and for the shells that run `agy`.
+- Accounts belong to the machine that runs `agy`. On a [Remote 0tan Server](/docs/remote-servers), save and select them on that server.
+- On Windows, 0tan manages the Windows `agy` login, or the `agy` login inside the WSL distro selected as the account location. Each distro keeps its own saved accounts. Start the distro before managing its accounts; 0tan does not start it for you.
+- On Linux desktops, `agy` keeps its login in the system keyring (Secret Service). 0tan needs `secret-tool` (from `libsecret-tools` or your distribution's equivalent) and an unlocked keyring to switch it. Hosts where the keyring can't be reached or has no default collection (for example a headless server), containers, and SSH sessions use `agy`'s credential file instead, as `agy` does. For an hour after `agy` times out on a locked keyring it uses only its credential file, and 0tan reads that file too, but doesn't switch accounts until `agy` goes back to the keyring. To keep both on the file, for example on a server whose keyring stays locked, set `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` for 0tan and for the shells that run `agy`.

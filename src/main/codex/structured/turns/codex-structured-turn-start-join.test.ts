@@ -238,7 +238,7 @@ describe('a turn/start written while a turn runs', () => {
     expect(echo('turn-1').answeredInTurn).toMatchObject({ via: 'steer' })
   })
 
-  it('joins a turn Codex answered before Orca saw it start', async () => {
+  it('joins a turn Codex answered before 0tan saw it start', async () => {
     // An earlier send's turn/start named turn-1; its turn/started is not translated yet.
     const { host, dispatchEchoes } = hostWith(null, 'turn-1')
     dispatchEchoes.arm('c1', 0)
@@ -259,7 +259,7 @@ describe('a turn/start written while a turn runs', () => {
   })
 
   it('joins the turn an earlier start opened, though that start never learned its turn', async () => {
-    // A's turn/start timed out: Orca never bound its turn, and nothing is running or opening.
+    // A's turn/start timed out: 0tan never bound its turn, and nothing is running or opening.
     const { host, dispatchEchoes } = hostWith(null, 'turn-9')
     dispatchEchoes.arm('a', 0)
     dispatchEchoes.expect('a', 'thread', 'start')

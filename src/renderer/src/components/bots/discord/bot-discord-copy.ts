@@ -16,12 +16,12 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
     case 'discord_not_allowed':
       return translate(
         'bots.discord.errors.notAllowed',
-        'Discord isn’t enabled for this Orca account yet.'
+        'Discord isn’t enabled for this 0tan account yet.'
       )
     case 'discord_capacity_reached':
       return translate(
         'bots.discord.errors.capacityReached',
-        "Orca can't be added to more Discord servers right now. Try again later."
+        "0tan can't be added to more Discord servers right now. Try again later."
       )
     case 'not_linked':
       return translate(
@@ -31,7 +31,7 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
     case 'not_installed':
       return translate(
         'bots.discord.errors.notInstalled',
-        'Orca isn’t installed in that Discord server.'
+        '0tan isn’t installed in that Discord server.'
       )
     case 'not_connected':
       return translate(
@@ -51,7 +51,7 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
     case 'wrong_account':
       return translate(
         'bots.discord.errors.wrongAccount',
-        'This sign-in was started from another Orca account. Link Discord again from this one.'
+        'This sign-in was started from another 0tan account. Link Discord again from this one.'
       )
     case 'rate_limited':
       return translate(
@@ -61,11 +61,11 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
     case 'discord_unavailable':
       return translate('bots.discord.errors.unavailable', 'Discord did not answer. Try again.')
     case 'signed_out':
-      return translate('bots.discord.errors.signedOut', 'Sign in to Orca Cloud to connect Discord.')
+      return translate('bots.discord.errors.signedOut', 'Sign in to 0tan Cloud to connect Discord.')
     case 'cloud_unreachable':
       return translate(
         'bots.discord.errors.unreachable',
-        'Orca Cloud could not be reached. Check your connection and try again.'
+        '0tan Cloud could not be reached. Check your connection and try again.'
       )
     default:
       return translate('bots.errors.generic', 'Something went wrong. Try again.')
@@ -76,12 +76,12 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
 export function discordHowToAsk(bot: Pick<Bot, 'folder'>): string {
   return translate(
     'bots.discord.howToAsk',
-    'Mention <code>@Orca</code> in a channel to start a thread, or <code>@Orca {{handle}}</code> to pick this one directly. Follow up inside the thread to continue.',
+    'Mention <code>@0tan</code> in a channel to start a thread, or <code>@0tan {{handle}}</code> to pick this one directly. Follow up inside the thread to continue.',
     { handle: bot.folder, ...HOW_TO_ASK_ESCAPED }
   )
 }
 
 /** Example named mention for Discord. */
 export function discordMention(bot: Pick<Bot, 'folder'>): string {
-  return `@Orca ${bot.folder}`
+  return `@0tan ${bot.folder}`
 }

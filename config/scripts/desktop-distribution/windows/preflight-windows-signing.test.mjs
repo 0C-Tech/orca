@@ -21,7 +21,7 @@ function seedValidWorkspace(
   ].filter(([arch]) => arches.includes(arch))) {
     const unpacked = join(rootDir, 'dist', unpackedName)
     for (const rel of [
-      'Orca.exe',
+      '0tan.exe',
       'resources/bin/orca.exe',
       'resources/bin/orca-agent-hook.exe',
       'resources/bin/orca-terminal-host.exe',
@@ -40,7 +40,7 @@ function seedValidWorkspace(
     )
 
     const listRelPaths = [
-      'Orca.exe',
+      '0tan.exe',
       'resources/bin/orca.exe',
       'resources/bin/orca-agent-hook.exe',
       'resources/bin/orca-terminal-host.exe',
@@ -254,7 +254,7 @@ describe('preflight-windows-signing', () => {
       const cacheDir = join(dir, 'pe-cache')
       mkdirSync(cacheDir, { recursive: true })
       const files = {
-        'Orca.exe': makePe('orca-'.repeat(200)),
+        '0tan.exe': makePe('orca-'.repeat(200)),
         'resources/bin/orca.exe': makePe('cli'),
         'resources/bin/orca-agent-hook.exe': makePe('hook'),
         'resources/bin/orca-terminal-host.exe': makePe('host'),

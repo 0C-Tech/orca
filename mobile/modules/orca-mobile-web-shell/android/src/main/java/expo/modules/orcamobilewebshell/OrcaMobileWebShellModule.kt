@@ -117,7 +117,7 @@ class OrcaMobileWebShellModule : Module() {
       MobileWebShellSparePool.discardAll()
     }.runOnQueue(Queues.MAIN)
 
-    // Takes a FileProvider content:// URI; the grant lets the chosen viewer read Orca's cache file.
+    // Takes a FileProvider content:// URI; the grant lets the chosen viewer read 0tan's cache file.
     AsyncFunction("presentPdf") { uri: String ->
       presentInViewer(
         uri = uri,

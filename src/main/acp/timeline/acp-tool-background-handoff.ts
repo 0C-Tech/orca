@@ -34,7 +34,7 @@ export class AcpToolBackgroundHandoff {
   // Active and unverifiable entries stay unbounded and separate from settled history,
   // matching AcpBackgroundTaskTimeline.running, so settled churn never evicts live work.
   private readonly active = new Map<string, ActiveBackgroundedCall>()
-  // Kept after settlement: the row is still Orca's inference, and settled verdicts latch.
+  // Kept after settlement: the row is still 0tan's inference, and settled verdicts latch.
   private readonly settled = new BoundedMap<string, SettledBackgroundedCall>({ maxEntries: 128 })
   /** Maps external background ids (e.g. OpenCode shellID) to handed-off call ids; active never evict. */
   private readonly aliases = new Map<string, string>()

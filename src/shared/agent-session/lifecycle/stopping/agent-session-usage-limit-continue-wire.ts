@@ -4,7 +4,7 @@ import type { AntigravityChatAuthConfig } from '../../../agent-accounts/antigrav
 export type AgentSessionUsageLimitContinue = {
   turnItemId: string
   resetsAt: number
-  /** When Orca continues instead of `resetsAt`: later while the account still shows spent,
+  /** When 0tan continues instead of `resetsAt`: later while the account still shows spent,
    *  earlier once the chat would continue on another account. Absent: `resetsAt`. */
   continueAt?: number
   /** Projected earliest reset among other cooling-down accounts when automatic switching is on;

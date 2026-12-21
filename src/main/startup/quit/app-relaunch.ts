@@ -57,7 +57,7 @@ export function relaunchApp(
   )
   try {
     if (!runWithLaunchPath(() => relaunchWithoutNoNewPrivs(options ?? defaultRelaunchOptions()))) {
-      throw new Error('Orca could not register the relaunch')
+      throw new Error('0tan could not register the relaunch')
     }
   } catch (error) {
     const cause = error instanceof Error ? error.name : typeof error
@@ -101,7 +101,7 @@ export function scheduleAppRelaunchExit(
   }, 150)
 }
 
-// The user restarted Orca, so the new window comes forward even when `orca open` started this one.
+// The user restarted 0tan, so the new window comes forward even when `orca open` started this one.
 function defaultRelaunchOptions(): Electron.RelaunchOptions | undefined {
   const administrator = getWindowsAdministratorRelaunchOptions()
   if (!administrator && !process.argv.includes(BACKGROUND_OPEN_ARG)) {
@@ -111,7 +111,7 @@ function defaultRelaunchOptions(): Electron.RelaunchOptions | undefined {
   return { ...administrator, args: args.filter((arg) => arg !== BACKGROUND_OPEN_ARG) }
 }
 
-/** Same-profile relaunches only: CLI callers in surviving terminals then wait instead of reopening Orca. */
+/** Same-profile relaunches only: CLI callers in surviving terminals then wait instead of reopening 0tan. */
 export async function announceRuntimeRelaunch(): Promise<void> {
   await writeRuntimeRestartMarker(getCanonicalUserDataPath(), 'relaunch')
 }

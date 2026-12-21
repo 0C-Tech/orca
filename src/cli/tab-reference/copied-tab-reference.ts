@@ -3,7 +3,7 @@ import { RuntimeClientError } from '../runtime/connection/types'
 import { ORCA_SESSION_ADDRESS_PREFIX } from '../../shared/agent-session/identity/orca-session-address-prefix'
 
 // Copy Tab ID copies the workspace tab id (`orcaTabId`), while `--terminal`/`--to` expect a
-// terminal handle and `agent show`/`read`/`send` expect an Orca session id.
+// terminal handle and `agent show`/`read`/`send` expect a 0tan session id.
 
 type InventoryTab =
   | {
@@ -78,7 +78,7 @@ export function chatSessionForTabId(value: string): string | null {
   return prefix ? id.slice(prefix.length) || null : null
 }
 
-/** Normalize a copied chat tab id for `agent show`/`read`/`send`; Orca session ids pass through. */
+/** Normalize a copied chat tab id for `agent show`/`read`/`send`; 0tan session ids pass through. */
 export function normalizeAgentReference(id: string): string {
   return chatSessionForTabId(id) ?? id
 }
@@ -145,7 +145,7 @@ export async function resolveTerminalReference(
     throw new RuntimeClientError(
       'terminal_not_ready',
       `Tab ${tabId} has no running terminal yet.`,
-      { nextSteps: ['Open the tab in Orca, then retry.'] }
+      { nextSteps: ['Open the tab in 0tan, then retry.'] }
     )
   }
   // A split tab holds several terminals; picking one would act on a pane the user did not mean.

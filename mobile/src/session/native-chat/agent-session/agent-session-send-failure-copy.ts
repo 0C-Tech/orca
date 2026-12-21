@@ -186,7 +186,7 @@ export function sendFailureCopy(t: Translate) {
     writeFailed: (values) =>
       t(
         'session.failure.writeFailed',
-        "Orca couldn't hand this message to the agent, so it was not sent.",
+        "0tan couldn't hand this message to the agent, so it was not sent.",
         values
       ),
     cancelled: (values) =>
@@ -198,7 +198,7 @@ export function sendFailureCopy(t: Translate) {
     chatClosed: (values) =>
       t('session.failure.chatClosed', 'The chat closed before this message was sent.', values),
     hostRestarted: (values) =>
-      t('session.failure.hostRestarted', 'Orca restarted before this message was sent.', values),
+      t('session.failure.hostRestarted', '0tan restarted before this message was sent.', values),
     notDelivered: (values) =>
       t('session.failure.notDelivered', 'This message was not delivered.', values),
     notDeliveredSendAgain: (values) =>

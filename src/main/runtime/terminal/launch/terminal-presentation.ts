@@ -7,11 +7,11 @@ export function createTerminalRevealWarning(handle: string, error?: unknown): st
       : ''
   const status =
     error === undefined
-      ? 'no Orca window was available to focus it.'
-      : `Orca could not make it discoverable.${reason}`
+      ? 'no 0tan window was available to focus it.'
+      : `0tan could not make it discoverable.${reason}`
   return [
     `Terminal ${handle} is running, but ${status}`,
-    `Run \`orca terminal switch --terminal ${handle}\` to ask Orca to show it.`
+    `Run \`orca terminal switch --terminal ${handle}\` to ask 0tan to show it.`
   ].join(' ')
 }
 

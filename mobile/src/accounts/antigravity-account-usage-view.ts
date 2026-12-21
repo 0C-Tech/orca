@@ -53,7 +53,7 @@ function antigravityRowNotes(state: AntigravityAccountState) {
     state.accounts.some((account) => account.id === state.selectedAccountId)
       ? state.selectedAccountId
       : null
-  // Desktop warns only where agy is signed out or on a login Orca hasn't saved.
+  // Desktop warns only where agy is signed out or on a login 0tan hasn't saved.
   const changed = moved && (!state.currentAccount || state.activeAccountId === null)
   return { launchesUse, changed }
 }

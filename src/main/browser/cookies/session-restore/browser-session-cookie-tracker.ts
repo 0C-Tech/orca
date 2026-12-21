@@ -64,7 +64,7 @@ export type SessionCookieTracker = {
   onChanged: (event: Electron.Event, cookie: Cookie, cause: string, removed: boolean) => void
 }
 
-// Why keyed by file path: the same browser profile id ('default') exists in every Orca profile.
+// Why keyed by file path: the same browser profile id ('default') exists in every 0tan profile.
 export const sessionCookieTrackers = new Map<string, SessionCookieTracker>()
 const activeTrackersBySession = new WeakMap<Session, SessionCookieTracker>()
 const snapshotPathBySession = new WeakMap<Session, string>()

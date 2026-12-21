@@ -1,4 +1,4 @@
-// `orca bot connectors --offer`: a bot that needs Slack, Linear, GitHub or Google asks Orca to put a
+// `orca bot connectors --offer`: a bot that needs Slack, Linear, GitHub or Google asks 0tan to put a
 // Connect card in its chat, instead of telling its owner where to click.
 import { noWindowAnswersGoogleCards } from '../../../google/google-card-reach'
 import { randomUUID } from 'node:crypto'
@@ -56,7 +56,7 @@ export async function postConnectorOffer(
   // Null for a session this host doesn't run.
   const destination = await host?.captureAgentStartDestination(callerSessionId)
   if (!host || !destination) {
-    throw new InvalidArgumentError('Run this from your chat in Orca.')
+    throw new InvalidArgumentError('Run this from your chat in 0tan.')
   }
   return host.appendAgentStart(
     destination,
@@ -69,11 +69,11 @@ export async function postConnectorOffer(
 }
 
 export const CONNECTOR_OFFER_NOT_SHOWN =
-  'No card was shown: this chat changed while Orca was adding it. Run the same command again.'
+  'No card was shown: this chat changed while 0tan was adding it. Run the same command again.'
 
 /**
  * Posts the card and answers for it: when its chat answers a Slack, Linear or GitHub thread, the
- * answer says the card is only in Orca and gives the line that sends the owner to it.
+ * answer says the card is only in 0tan and gives the line that sends the owner to it.
  */
 export async function offerConnectorCard(
   runtime: Pick<
@@ -104,7 +104,7 @@ export async function offerConnectorCard(
   }
 }
 
-/** The bot's thread this turn answers, as its workers' reports go there; null for a turn in Orca. */
+/** The bot's thread this turn answers, as its workers' reports go there; null for a turn in 0tan. */
 function answeredThread(
   runtime: Pick<
     OrcaRuntimeService,

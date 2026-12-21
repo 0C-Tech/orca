@@ -66,7 +66,7 @@ export const WebhookCallFieldsSchema = z.object({
   callId: WebhookCallIdSchema,
   // The hook's lifecycle generation at admission; pause, delete and revoke-now raise it.
   epoch: SequenceSchema,
-  // Always 1, as hooks never move host; older Orca requires it.
+  // Always 1, as hooks never move host; older 0tan requires it.
   hostGen: SequenceSchema,
   // Sent from the card's "Send a sample call", never from a caller.
   sample: z.literal(true).optional()

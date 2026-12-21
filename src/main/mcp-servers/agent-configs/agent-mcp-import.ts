@@ -1,6 +1,6 @@
 // "In your agents": list the servers agents keep in their own configs, and Move or Copy one into
-// Orca's host list. Move adds first, then takes the entries out of the agents' files, so a failed
-// removal never loses the server. It takes them only from agents whose sessions get Orca's list on
+// 0tan's host list. Move adds first, then takes the entries out of the agents' files, so a failed
+// removal never loses the server. It takes them only from agents whose sessions get 0tan's list on
 // this host: any other agent would lose a working server, so it keeps its copy.
 import { homedir } from 'node:os'
 import { basename } from 'node:path'
@@ -32,20 +32,20 @@ export type AgentMcpServerRow = DiscoveredMcpServer
 /** Only these workspaces; null keeps a server on everywhere. */
 export type AgentMcpServerWorkspaces = McpServerWorkspaces | null
 
-/** The host's workspace key and name for a project folder, or null when Orca doesn't know it. */
+/** The host's workspace key and name for a project folder, or null when 0tan doesn't know it. */
 export type WorkspaceForPath = (projectPath: string) => { key: string; name: string } | null
 
 export type ImportedMcpServerScope = {
   workspaces: AgentMcpServerWorkspaces
-  /** Agents whose own copy was switched off: the server stays off for them in Orca. */
+  /** Agents whose own copy was switched off: the server stays off for them in 0tan. */
   agentsOff: string[]
 }
 
 export type AddImportedMcpServer<T> = (
   server: BotToolServer,
   scope: ImportedMcpServerScope,
-  /** No agent copy is taken out (a Copy, or a Move whose agents Orca's list doesn't reach), so
-   *  a server Orca already has with this definition serves as is. */
+  /** No agent copy is taken out (a Copy, or a Move whose agents 0tan's list doesn't reach), so
+   *  a server 0tan already has with this definition serves as is. */
   keepsCopies: boolean
 ) => Promise<T>
 
@@ -54,7 +54,7 @@ export class AgentMcpServerImportError extends Error {
     super(
       reason === 'gone'
         ? 'That server changed in its agent’s settings. Refresh and try again.'
-        : 'That server is limited to a folder Orca doesn’t know, so it stays in its agent.'
+        : 'That server is limited to a folder 0tan doesn’t know, so it stays in its agent.'
     )
     this.name = 'AgentMcpServerImportError'
   }
@@ -62,13 +62,13 @@ export class AgentMcpServerImportError extends Error {
 
 export type AgentMcpImportHost = {
   context: AgentMcpConfigContext
-  /** Orca's data folder, which holds the managed Claude account profiles. */
+  /** 0tan's data folder, which holds the managed Claude account profiles. */
   userDataPath: string
   /** Read only when a server is limited to project folders: it lists every workspace on the host. */
   workspaceFor: () => Promise<WorkspaceForPath>
-  /** Claude projects Orca made itself (bots' sign-in folders), never the user's. */
+  /** Claude projects 0tan made itself (bots' sign-in folders), never the user's. */
   isOrcaProject: (projectPath: string) => boolean
-  /** Whether each agent's new sessions on this host get Orca's list, so Move may take its copy. */
+  /** Whether each agent's new sessions on this host get 0tan's list, so Move may take its copy. */
   listReaches: (agents: readonly string[]) => Promise<AgentMcpReach>
 }
 
@@ -88,7 +88,7 @@ export function localAgentMcpImportHost(
   }
 }
 
-// Bots' sign-in folders under Orca's data hold Orca's own mirrors of bot tools.
+// Bots' sign-in folders under 0tan's data hold 0tan's own mirrors of bot tools.
 function isOrcaDataProject(projectPath: string): boolean {
   return [getProfileUserDataPath(), getOrcaUserDataPath()].some((root) =>
     isPathInsideOrEqual(root, projectPath)
@@ -97,7 +97,7 @@ function isOrcaDataProject(projectPath: string): boolean {
 
 type ImportRow = {
   found: DiscoveredAgentMcpServer
-  /** The copies Move takes out: those of agents Orca's list reaches. */
+  /** The copies Move takes out: those of agents 0tan's list reaches. */
   removing: AgentMcpConfigSource[]
   row: AgentMcpServerRow
   scope: ImportedMcpServerScope
@@ -216,7 +216,7 @@ async function movableRow(
   return found
 }
 
-/** Copy to Orca: the agents keep their entries. */
+/** Copy to 0tan: the agents keep their entries. */
 export async function copyAgentMcpServer<T>(
   host: AgentMcpImportHost,
   key: string,
@@ -228,7 +228,7 @@ export async function copyAgentMcpServer<T>(
   })
 }
 
-// Orca's managed Claude accounts copy ~/.claude.json's servers forward and never drop one.
+// 0tan's managed Claude accounts copy ~/.claude.json's servers forward and never drop one.
 async function claudeProfileCopies(
   host: AgentMcpImportHost,
   sources: readonly AgentMcpConfigSource[]
@@ -243,8 +243,8 @@ async function claudeProfileCopies(
 }
 
 /**
- * Move to Orca: adds it (limited to the workspaces a project-scoped copy was for), then removes it
- * from the files of the agents Orca's list reaches and from Orca's Claude account profiles, keeping
+ * Move to 0tan: adds it (limited to the workspaces a project-scoped copy was for), then removes it
+ * from the files of the agents 0tan's list reaches and from 0tan's Claude account profiles, keeping
  * a backup of each. With no such agent it is a Copy. `confirmed`: the agents the user was shown it
  * leaves (absent from older clients); no other agent ever loses its copy.
  */

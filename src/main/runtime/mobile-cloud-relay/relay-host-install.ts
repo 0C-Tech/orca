@@ -10,7 +10,7 @@ import { createDesktopRelayServiceInstaller } from './desktop-relay-service-inst
 
 export type RelayHostOptions = {
   runtimeRpc: OrcaRuntimeRpcServer
-  /** This host's own data folder, so the relay serves its own Orca account and keys. */
+  /** This host's own data folder, so the relay serves its own 0tan account and keys. */
   userDataPath: string
   appVersion: string
   // App-owned fetchers must not run ahead of the persisted proxy.

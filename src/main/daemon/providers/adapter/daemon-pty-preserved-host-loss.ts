@@ -15,7 +15,7 @@ import {
 
 /**
  * Ends lost PTYs as host loss so their panes can cold-restore: every PTY of a daemon kept from an
- * older Orca (no respawn) that never comes back, and each PTY a respawned replacement does not list.
+ * older 0tan (no respawn) that never comes back, and each PTY a respawned replacement does not list.
  * Why (#38432): when a kept daemon died, nothing ended its PTYs, so every pane stayed "connected"
  * on a frozen frame and input went nowhere.
  */

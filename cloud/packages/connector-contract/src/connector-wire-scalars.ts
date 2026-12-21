@@ -12,14 +12,14 @@ export const ConnectorHostDescription = {
   platform: z.string().min(1),
   runtime: z.enum(CONNECTOR_HOST_RUNTIMES),
   orcaVersion: z.string().min(1),
-  // The display name of the Orca account signed in on the machine, which teammates see their shared
+  // The display name of the 0tan account signed in on the machine, which teammates see their shared
   // bots by; the cloud cleans it as it does every label. Absent from an older machine.
   ownerName: z.string().min(1).max(CONNECTOR_LIMITS.maxDisplayTextLength).optional()
 }
 
 // webhook: a hook's calls. orca: a teammate's message to a bot shared with them (share-messages.ts).
 export const CONNECTOR_SOURCES = ['slack', 'discord', 'linear', 'github', 'webhook', 'orca'] as const
-// Sources with places a bot acts or listens in, and people who ask it there: neither a hook nor Orca has any.
+// Sources with places a bot acts or listens in, and people who ask it there: neither a hook nor 0tan has any.
 export const CONNECTOR_PLACE_SOURCES = ['slack', 'discord', 'linear', 'github'] as const
 export type ConnectorPlaceSource = (typeof CONNECTOR_PLACE_SOURCES)[number]
 
@@ -57,5 +57,5 @@ export type ConnectorActsFor = z.infer<typeof ConnectorActsForSchema>
 export const ConnectorTurnForSchema = z.enum(['owner', 'someone_else', 'none'])
 export type ConnectorTurnFor = z.infer<typeof ConnectorTurnForSchema>
 
-// Why a bot's post can't wake an Orca bot it mentions, for the posting turn to read.
+// Why a bot's post can't wake a 0tan bot it mentions, for the posting turn to read.
 export const ConnectorPostNoticesSchema = z.array(z.string().min(1).max(500)).max(10)

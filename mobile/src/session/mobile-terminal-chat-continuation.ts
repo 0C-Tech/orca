@@ -270,12 +270,12 @@ const copy = {
   uncheckable: () =>
     translate(
       'session.terminalChatContinuation.uncheckable',
-      "Orca couldn't check what's running in this terminal. Try again."
+      "0tan couldn't check what's running in this terminal. Try again."
     ),
   terminalChanged: () =>
     translate(
       'session.terminalChatContinuation.terminalChanged',
-      'This terminal changed while Orca checked it. Try again.'
+      'This terminal changed while 0tan checked it. Try again.'
     ),
   tryAgain: () => translate('session.terminalChatContinuation.tryAgain', 'Try again.'),
   failed: (detail: string, terminalClosed: boolean) =>
@@ -295,6 +295,6 @@ const copy = {
   unconfirmed: () =>
     translate(
       'session.terminalChatContinuation.unconfirmed',
-      "Orca couldn't confirm the chat opened. Check your tabs before trying again."
+      "0tan couldn't confirm the chat opened. Check your tabs before trying again."
     )
 }

@@ -71,9 +71,9 @@ function HostServerUpdateRow(props: {
   managed: boolean
   client: RpcClient | null
   online: boolean
-  /** The Orca this computer would move an SSH-managed server to: its own. */
+  /** The 0tan this computer would move an SSH-managed server to: its own. */
   computerVersion: string | null
-  /** A newer Orca the computer's own updater offers, if any. */
+  /** A newer 0tan the computer's own updater offers, if any. */
   computerOffer: string | null
   computerName: string
   onOpenSheet: (key: string, name: string) => void
@@ -174,7 +174,7 @@ function ManagedServerRow(props: {
       })
     }
   }
-  // The computer moves the server to its own Orca, so the versions read as Orca's; only when those
+  // The computer moves the server to its own 0tan, so the versions read as 0tan's; only when those
   // match (a rebuild of the same version) do the server's build ids tell the two apart.
   const appVersions =
     status?.activeAppVersion != null &&
@@ -213,7 +213,7 @@ function ManagedServerRow(props: {
           onTryAgain={() => update()}
         />
       ) : run.phase === 'idle' && managedServerBehindComputer(props.update, props.computerOffer) ? (
-        // Nothing to deploy yet: the newer Orca comes to the server through the computer's update.
+        // Nothing to deploy yet: the newer 0tan comes to the server through the computer's update.
         <ListRow
           title={props.host.label}
           leading={leading}
@@ -269,16 +269,16 @@ function updateAnywayMessage(t: Translate, uncounted: true | undefined): string 
   return uncounted
     ? t(
         'host.updates.updateAnywayUncounted',
-        'Orca couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals Orca’s server runs itself will end.'
+        '0tan couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals 0tan’s server runs itself will end.'
       )
     : t(
         'host.updates.updateAnywayCounted',
-        'Terminals are running on this host. They keep running through the update, and their panes reconnect when Orca’s server restarts.'
+        'Terminals are running on this host. They keep running through the update, and their panes reconnect when 0tan’s server restarts.'
       )
 }
 
 /**
- * The servers this computer reaches that have an Orca update, as rows for the Updates group, and
+ * The servers this computer reaches that have a 0tan update, as rows for the Updates group, and
  * the update sheet a self-updating server opens (the computer's own sheet, through its connection).
  */
 export function useHostServerUpdates(props: {
@@ -287,7 +287,7 @@ export function useHostServerUpdates(props: {
   online: boolean
   hostCapabilities: readonly string[]
   computerVersion: string | null
-  /** A newer Orca the computer's own updater offers, if any. */
+  /** A newer 0tan the computer's own updater offers, if any. */
   computerOffer: string | null
   computerName: string
   showToast: (message: string) => void

@@ -17,7 +17,7 @@ const HOVERED_PAGE_PROBE = `(() => {
 })()`
 
 /**
- * Two-finger swipes over Orca's own UI step workspace history (pages handle their own swipes).
+ * Two-finger swipes over 0tan's own UI step workspace history (pages handle their own swipes).
  * The native `swipe` event covers three-finger page swipes and devices that emit it.
  */
 export function installMainWindowSwipeNavigation(mainWindow: BrowserWindow): void {

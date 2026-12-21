@@ -205,8 +205,8 @@ export function parseHookEnvelope(
   ) {
     return null
   }
-  // OpenCode plugins such as oh-my-opencode run ~/.claude hooks, Orca's included, for OpenCode's
-  // own turns; Orca's OpenCode plugin already reports those. Claude session ids are UUIDs (#26189).
+  // OpenCode plugins such as oh-my-opencode run ~/.claude hooks, 0tan's included, for OpenCode's
+  // own turns; 0tan's OpenCode plugin already reports those. Claude session ids are UUIDs (#26189).
   if (
     source === 'claude' &&
     'session_id' in hookPayload &&

@@ -188,7 +188,7 @@ describe('Antigravity chat naming', () => {
     folders.push(data, outside)
     const run = (n: number): string => `run-0f0e0d0c-0b0a-4909-8807-06050403020${n}`
     await mkdir(join(outside, run(1)))
-    await writeFile(join(outside, 'keep'), 'not Orca’s')
+    await writeFile(join(outside, 'keep'), 'not 0tan’s')
     const root = join(data, 'acp-text-task-homes', 'antigravity')
     await mkdir(join(data, 'acp-text-task-homes'))
     await symlink(outside, root, 'junction')
@@ -207,7 +207,7 @@ describe('Antigravity chat naming', () => {
     expect((await readdir(outside)).sort()).toEqual(['keep', run(1)])
   })
 
-  it("starts no agy when Orca inherited one of agy's own sign-in selectors", async () => {
+  it("starts no agy when 0tan inherited one of agy's own sign-in selectors", async () => {
     const { title, children } = await nameChat('present', undefined, undefined, {
       AGY_ADC_AUTH: '1'
     })

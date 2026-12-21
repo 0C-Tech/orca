@@ -112,12 +112,12 @@ describe('older-runtime Run hint quoting', () => {
   it.runIf(process.platform === 'win32')(
     'quotes executable paths with spaces for Windows shells in older-runtime hints',
     async () => {
-      const windowsExe = 'C:\\Program Files\\Orca\\orca.exe'
+      const windowsExe = 'C:\\Program Files\\0tan\\orca.exe'
       vi.stubEnv('ORCA_CLI_COMMAND', windowsExe)
       vi.stubEnv('ORCA_TERMINAL_WINDOWS_SHELL', 'powershell.exe')
 
       expect(extractBacktickCommand(olderRuntimeUnboundRunNext('run_1'))).toBe(
-        "& 'C:\\Program Files\\Orca\\orca.exe' orchestration run-use --id run_1 --json"
+        "& 'C:\\Program Files\\0tan\\orca.exe' orchestration run-use --id run_1 --json"
       )
 
       const client = new RuntimeClient('C:\\temp\\orca-unused', 1_000, null, null)
@@ -133,12 +133,12 @@ describe('older-runtime Run hint quoting', () => {
       )
       const runCreateMessage = explained instanceof RuntimeClientError ? explained.message : ''
       expect(extractBacktickCommand(runCreateMessage)).toBe(
-        '& \'C:\\Program Files\\Orca\\orca.exe\' orchestration run-create --objective "<goal>" --json'
+        '& \'C:\\Program Files\\0tan\\orca.exe\' orchestration run-create --objective "<goal>" --json'
       )
 
       vi.stubEnv('ORCA_TERMINAL_WINDOWS_SHELL', 'cmd.exe')
       expect(extractBacktickCommand(olderRuntimeUnboundRunNext('run_1'))).toBe(
-        '"C:\\Program Files\\Orca\\orca.exe" orchestration run-use --id run_1 --json'
+        '"C:\\Program Files\\0tan\\orca.exe" orchestration run-use --id run_1 --json'
       )
     }
   )

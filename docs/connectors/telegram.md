@@ -1,13 +1,13 @@
 # Telegram Connector
 
-Connect any Orca bot to its own Telegram bot using one-tap setup (Telegram Managed Bots). After setup, Orca connects directly from your computer or paired `orca serve` host to Telegram's official Bot API over outbound HTTPS long polling — chat messages never pass through Orca Cloud.
+Connect any 0tan bot to its own Telegram bot using one-tap setup (Telegram Managed Bots). After setup, 0tan connects directly from your computer or paired `orca serve` host to Telegram's official Bot API over outbound HTTPS long polling — chat messages never pass through 0tan Cloud.
 
 ## One-Tap Setup
 
-1. Open your bot in Orca and go to **Connectors → Add → Telegram**.
+1. Open your bot in 0tan and go to **Connectors → Add → Telegram**.
 2. Scan the QR code with your phone or click **Open in Telegram**.
 3. Telegram opens a pre-filled **Create New Bot** sheet with your bot's name and suggested `@username`. Tap **Create Bot**.
-4. Orca receives the bot token once from the pairing handoff (deleted from the cloud on first read), encrypts it locally in `~/.orca/telegram/bots.enc` (with polling offsets and thread state stored in `~/.orca/telegram/state.json`), and starts listening immediately.
+4. 0tan receives the bot token once from the pairing handoff (deleted from the cloud on first read), encrypts it locally in `~/.orca/telegram/bots.enc` (with polling offsets and thread state stored in `~/.orca/telegram/state.json`), and starts listening immediately.
 5. Verify the **Signed in as** line matches your Telegram account (click **Not you?** to disconnect and restart with another account).
 
 ## Using Your Bot in Telegram
@@ -20,7 +20,7 @@ Connect any Orca bot to its own Telegram bot using one-tap setup (Telegram Manag
 
 Telegram enables **Group Privacy** on every new bot by default, which hides plain `@<bot_username>` group mentions unless the bot is a group admin.
 
-- **Automatic on connect and startup**: Orca automatically disables Group Privacy (`setMySettings` with `can_read_all_group_messages: true`) when connecting a bot and on host startup for already-connected bots, so plain `@<bot_username>` mentions work in new groups without extra setup.
+- **Automatic on connect and startup**: 0tan automatically disables Group Privacy (`setMySettings` with `can_read_all_group_messages: true`) when connecting a bot and on host startup for already-connected bots, so plain `@<bot_username>` mentions work in new groups without extra setup.
 - **Existing groups**: Telegram requires removing and re-adding the bot to any group it was already in before Group Privacy was disabled.
 - **Fallback**: If the connector card still shows Group Privacy as on (for example, if Telegram refused the setting update), disable it in `@BotFather` (`/setprivacy` → choose your bot → **Disable**) or make the bot a group admin, remove and re-add the bot to existing groups, and click **Check** on the connector card.
 

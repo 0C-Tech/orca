@@ -79,7 +79,7 @@ export const EventSchema = lazyZodSchema(() =>
             organizer: z.boolean().optional(),
             self: z.boolean().optional()
           })
-          // A write sends attendees back whole; fields Orca doesn't show (optional, comment) stay.
+          // A write sends attendees back whole; fields 0tan doesn't show (optional, comment) stay.
           .passthrough()
       )
       .default([]),

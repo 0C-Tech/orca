@@ -64,7 +64,7 @@ describe('desktop commit-area primary action', () => {
     })
   })
 
-  it('drops Sync after an Orca rebase without promoting Force Push', () => {
+  it('drops Sync after a 0tan rebase without promoting Force Push', () => {
     const diverged = inputs({
       hostedReviewCreation: null,
       upstreamStatus: { hasUpstream: true, ahead: 3, behind: 2 },
@@ -89,7 +89,7 @@ describe('desktop commit-area primary action', () => {
     ).toMatchObject({ kind: 'push', labelIntent: 'force_push' })
   })
 
-  it('offers Pull on whitespace twins, Force Push only after a proven Orca rebase', () => {
+  it('offers Pull on whitespace twins, Force Push only after a proven 0tan rebase', () => {
     const twins = { hasUpstream: true, upstreamName: 'origin/topic', ahead: 1, behind: 1 }
     const decide = (step?: 'pull' | 'force_push') =>
       resolveSourceControlDesktopCommitAreaPrimaryActionDecision(

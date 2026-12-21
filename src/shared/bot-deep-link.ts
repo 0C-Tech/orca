@@ -7,7 +7,7 @@ import {
 } from './connectors/connector-return-link-url'
 import { CONNECTOR_SOURCES, type ConnectorSource } from './connectors/external-conversation-link'
 
-/** `orca://bot/<botId>?conversation=<source>:<externalId>`, the "Open in Orca" link on bot thread posts; bare `orca://bot/<botId>` opens the bot's Home. `&botItem=<n>` opens that item instead. */
+/** `orca://bot/<botId>?conversation=<source>:<externalId>`, the "Open in 0tan" link on bot thread posts; bare `orca://bot/<botId>` opens the bot's Home. `&botItem=<n>` opens that item instead. */
 export type BotDeepLink = {
   botId: string
   conversation?: { source: ConnectorSource; externalId: string }
@@ -25,7 +25,7 @@ export {
   type ConnectorLinkSource
 }
 
-/** `orca://bot/access-request?t=<token>`, the owner's "Review in Orca" on a request for access to a bot. */
+/** `orca://bot/access-request?t=<token>`, the owner's "Review in 0tan" on a request for access to a bot. */
 export type BotAccessRequestDeepLink = { token: string }
 
 /** A pulled bot link: main focused its terminal, the renderer opens its chat, or it is gone. */

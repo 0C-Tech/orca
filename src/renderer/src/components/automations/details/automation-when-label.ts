@@ -20,7 +20,7 @@ export function automationCadenceLabel(
   t: Translate = translate,
   intlLocale?: string
 ): string {
-  // A wait stores a schedule no Orca reaches: it reads "Once", then any events it waits for.
+  // A wait stores a schedule no 0tan reaches: it reads "Once", then any events it waits for.
   if (automation.once && !hasAutomationSchedule(automation)) {
     return [t('automations.once', 'Once'), botAutomationWhen(automation)]
       .filter(Boolean)

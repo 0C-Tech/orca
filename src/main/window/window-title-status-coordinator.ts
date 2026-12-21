@@ -87,7 +87,7 @@ export function shouldInvalidateWindowBaseTitles(
 
 /**
  * Tracks active non-idle agent panes and prefixes each full window's OS title with a status glyph
- * ("● acme-api — Orca" for needs-attention, "◌ acme-api — Orca" for working) routed by ownerOf (W25).
+ * ("● acme-api — 0tan" for needs-attention, "◌ acme-api — 0tan" for working) routed by ownerOf (W25).
  * Base titles are cached per window so agent status transitions are O(1) with zero row scans.
  */
 export class WindowTitleStatusCoordinator {

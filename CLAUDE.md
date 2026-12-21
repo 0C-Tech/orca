@@ -1,11 +1,11 @@
-# CLAUDE.md — ERX（Orca）工程指南
+# CLAUDE.md — ERX（0tan）工程指南
 
 > 仓库级 `/init` 速览，2026-12-20 基于 `main` @ `1d721512b6` 调研生成。
 > **操作规则以 [AGENTS.md](./AGENTS.md) 为准**；本文件是地图与索引，不替代它。改动前先读完 AGENTS.md。
 
 ## 这是什么
 
-- 0C 工作区产品语境里叫 **ERX**（父仓目录 `erx/`）；代码实体是开源 **Orca**——"Bots inside your agent IDE" 的并行 agentic 开发 IDE（Electron 桌面端 + CLI + 移动端 + 远程主机/云）。
+- 0C 工作区产品语境里叫 **ERX**（父仓目录 `erx/`）；代码实体是开源 **0tan**——"Bots inside your agent IDE" 的并行 agentic 开发 IDE（Electron 桌面端 + CLI + 移动端 + 远程主机/云）。
 - 仓库是 `stablyai/orca` 的 fork：`origin` = `git@github.com:0C-Tech/orca.git`，跟踪分支 `main`。调研基线 `1d721512b6`（2026-12-16，`fix(terminal-links): … (#70658)`）；之后新增了本文件与 `erx` 纳入父仓的记录，当前 HEAD 以 `git log -1` 为准。
 - 包名、二进制、环境变量仍用上游名：`orca` / `orca-dev` / `orcad` / `ORCA_*`；目录改叫 `erx` 只是父仓命名，不要跟着改代码标识符。
 - 许可证 MIT。产品介绍：[README.md](./README.md)，中文：[docs/readme/README.zh-CN.md](./docs/readme/README.zh-CN.md)。
@@ -37,11 +37,11 @@ Electron 45 · electron-vite 6 · React 19 · TypeScript 7 · Tailwind 4 · Vite
 ## 读代码前的心智模型
 
 - 三层：`src/main`（privileged Electron 主进程 / Node 服务）↔ `src/preload`（contextBridge + typed API）↔ `src/renderer`（React UI）；跨层共用的放 `src/shared`。
-- 远程优先：同一套代码要跑在本机、SSH 远程主机、远程 Orca Server（orcad）和云端 VM；不要假设进程/文件/凭据/网络只在本机。
+- 远程优先：同一套代码要跑在本机、SSH 远程主机、远程 0tan Server（orcad）和云端 VM；不要假设进程/文件/凭据/网络只在本机。
 - `src/main/*` 里有大量 agent/provider 集成目录，通用行为保持 provider-neutral，集成特有逻辑放各自目录。
 - 「workspace」可能是 git worktree，也可能是普通文件夹 workspace——不要假设一定是 git worktree。
 - 并行 worktree 是核心体验；`pnpm dev` 在 linked worktree 会用独立 profile 和端口（`out/dev-instance.json` 记 profile/userData）。
-- 内置能力还包括 Orca Bots（Slack/Linear/GitHub 触发 agent）、native chat、automations、browser、plugins、mobile 配对。
+- 内置能力还包括 0tan Bots（Slack/Linear/GitHub 触发 agent）、native chat、automations、browser、plugins、mobile 配对。
 
 ## 常用命令
 
@@ -62,7 +62,7 @@ Electron 45 · electron-vite 6 · React 19 · TypeScript 7 · Tailwind 4 · Vite
 
 ## 硬性规则摘要（完整版见 [AGENTS.md](./AGENTS.md)）
 
-- **绝不抢焦点**：测试和 agent 启动的应用一律 `ORCA_BACKGROUND_LAUNCH=1`；禁止 `show()` / `showInactive()` / `bringToFront()` / `app.focus()` / OS 激活；Orca UI 验证用 Playwright CDP 隐藏窗口截图，**不要用 computer-use**。改 launch-policy 代码后先重建再启动。
+- **绝不抢焦点**：测试和 agent 启动的应用一律 `ORCA_BACKGROUND_LAUNCH=1`；禁止 `show()` / `showInactive()` / `bringToFront()` / `app.focus()` / OS 激活；0tan UI 验证用 Playwright CDP 隐藏窗口截图，**不要用 computer-use**。改 launch-policy 代码后先重建再启动。
 - **测试是例外**：只为静默回归代价高的逻辑加测试（parser、安全边界、持久化、并发不变量等），不为 UI 行为、wiring、mock 调用、文案、常量、timing 加测试；关键用户流走 `tests/e2e/golden-journeys`。
 - **Renderer store**：用 `@/store/use-app-store-keys` 的 `useAppStoreKey` / `useAppStoreEntry` / `useAppStoreFields` 及其 When 版本做响应式读取，命令走 `appStoreActions`；改 store 读/写前读 `src/renderer/src/store/AGENTS.md`。
 - **设计系统**：所有 UI 按 [docs/STYLEGUIDE.md](./docs/STYLEGUIDE.md)；token 唯一来源 `src/renderer/src/assets/main.css`；shadcn 原语在 `src/renderer/src/components/ui/`；不要新造颜色/字号/阴影。

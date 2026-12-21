@@ -1,4 +1,4 @@
-// Git <2.36 lists worktrees without -z, so Orca reads each linked worktree's admin files and stats
+// Git <2.36 lists worktrees without -z, so 0tan reads each linked worktree's admin files and stats
 // its path itself. On a WSL project each is a touch of the share: once the read's distro may have
 // stopped (`wsl -t` mid-read), the next touch would boot it again, so the read stops instead.
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'

@@ -472,7 +472,7 @@ describe('Claude steer handoff when a steer aborts before assistant output', () 
       fence: 1
     })
 
-    // Attempt 3 of a 401 retry triggers Orca's auth-retry interrupt while the steer waiter is still live.
+    // Attempt 3 of a 401 retry triggers 0tan's auth-retry interrupt while the steer waiter is still live.
     h.emit(12_050, {
       type: 'system',
       subtype: 'api_retry',

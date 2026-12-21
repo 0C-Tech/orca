@@ -90,7 +90,7 @@ const fromSlack = (deliveryId: string): AgentJournalMessageItem => ({
 const typed: AgentJournalMessageItem = {
   kind: 'message',
   role: 'user',
-  blocks: [{ type: 'text', text: 'typed in Orca' }]
+  blocks: [{ type: 'text', text: 'typed in 0tan' }]
 }
 
 function admit(messageId: string, body: AgentJournalMessageItem, card?: string): void {
@@ -398,7 +398,7 @@ it('a Stop with nothing waiting tells only the stopped turn', async () => {
 })
 
 it.each(Object.entries(PROVIDERS).filter(([, rejected]) => rejected !== null))(
-  '%s: a steer typed in Orca that a Stop sends back waits as an ordinary card',
+  '%s: a steer typed in 0tan that a Stop sends back waits as an ordinary card',
   (_provider, rejected) => {
     followUpWaits(typed, true)
     stop()
@@ -493,7 +493,7 @@ it('a cloud rolled back past stop_covered is told the covered follow-up as withd
   outbox.clear()
 })
 
-it('a Stop of a turn typed in Orca tells the waiting thread follow-up its own Stopped', async () => {
+it('a Stop of a turn typed in 0tan tells the waiting thread follow-up its own Stopped', async () => {
   followUpWaits(fromSlack('msg2'), true, typed)
   stop()
   PROVIDERS.acp()

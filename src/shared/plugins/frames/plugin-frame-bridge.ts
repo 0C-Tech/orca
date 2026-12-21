@@ -22,7 +22,7 @@ export const FRAME_EVENTS = {
   theme: 'theme',
   ping: 'ping',
   pong: 'pong',
-  /** frame → host: a modifier chord, so Orca's save shortcut works inside an editor. */
+  /** frame → host: a modifier chord, so 0tan's save shortcut works inside an editor. */
   editorKeydown: 'editor.keydown',
   /** host → frame: the document, on ready and whenever it changes outside the frame. */
   editorDocument: 'editor.document',
@@ -50,7 +50,7 @@ export type PluginFrameHello = {
   api: { major: number; minor: number }
   methods: string[]
   theme: PluginFrameTheme
-  /** Orca's UI locale (BCP-47); Chromium's `navigator.language` does not follow it. */
+  /** 0tan's UI locale (BCP-47); Chromium's `navigator.language` does not follow it. */
   locale?: string
 }
 
@@ -76,7 +76,7 @@ export const panelActionCallSchema = lazyZodSchema(() =>
       sessionToken: panelSessionTokenSchema,
       action: z.string().min(1),
       params: z.unknown().optional(),
-      /** Set by Orca's renderer for a Link or Markdown link click; frames cannot supply it. */
+      /** Set by 0tan's renderer for a Link or Markdown link click; frames cannot supply it. */
       click: z
         .strictObject({ metaKey: z.boolean(), ctrlKey: z.boolean(), shiftKey: z.boolean() })
         .optional()
@@ -98,7 +98,7 @@ export type PluginFrameEntry = {
   sessionToken: string
   /** Desktop IPC only: browser clients never get one and keep the srcdoc iframe. */
   guest?: PluginFrameGuest
-  /** A declarative panel: the guest runs a module and Orca renders its tree; `html` is empty. */
+  /** A declarative panel: the guest runs a module and 0tan renders its tree; `html` is empty. */
   ui?: 'components'
 }
 

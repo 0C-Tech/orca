@@ -142,7 +142,7 @@ const AddProjectFromFolderDialog = React.memo(function AddProjectFromFolderDialo
           <DialogDescription>
             {t(
               'auto.components.sidebar.AddProjectFromFolderDialog.046751dbfb',
-              'Add this folder as a separate Orca project.'
+              'Add this folder as a separate 0tan project.'
             )}
           </DialogDescription>
         </DialogHeader>

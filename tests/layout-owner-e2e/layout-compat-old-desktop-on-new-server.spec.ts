@@ -64,7 +64,7 @@ async function focusPane(page: Page, leafId: string): Promise<void> {
 }
 
 test.describe('layout compat: released desktop and CLI on the current server', () => {
-  test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released Orca`)
+  test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released 0tan`)
 
   for (const server of SERVERS) {
     test(`old-desktop-on-${server.name}: split, close pane, server restart`, async ({

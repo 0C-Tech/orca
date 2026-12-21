@@ -157,7 +157,7 @@ export abstract class OrcaRuntimeWithBots extends OrcaRuntimeWithBotTeamShare {
     return this.shareServices.picks()
   }
 
-  /** The desktop app hands in its Orca Cloud client and where shared bots download; the headless
+  /** The desktop app hands in its 0tan Cloud client and where shared bots download; the headless
    *  runtime has none. */
   setBotShareClient(client: BotShareClientSource, download: BotShareDownloadPolicy): void {
     this.shareServices.setClient(client, download)

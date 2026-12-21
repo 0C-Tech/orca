@@ -49,7 +49,7 @@ export function collectRuntimeWorktreePtyAgentSources(args: {
   readStructuredSummary?: (sessionId: string) => AgentSessionStatusSummary | undefined
   mirroredWorktreeIdByTabId: ReadonlyMap<string, string>
   connectedPtyEvidence: ConnectedPtyEvidence
-  /** A chat's /clear root: the Orca session ID its row names. Defaults to this host's records. */
+  /** A chat's /clear root: the 0tan session ID its row names. Defaults to this host's records. */
   chatOrcaSessionId?: (sessionId: string) => string
   /** Whether a live PTY's screen may still show the dialog its restored hook row waits on (#35962). */
   screenMayHoldDialog: (ptyId: string) => boolean

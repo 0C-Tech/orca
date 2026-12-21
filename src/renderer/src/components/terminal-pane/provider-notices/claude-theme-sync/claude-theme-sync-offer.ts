@@ -25,12 +25,12 @@ function showClaudeThemeSyncOffer(): void {
   const { updateSettings, updateSettingsOrThrow } = useAppStore.getState()
   // Why settle before showing: shown means answered, so a dismiss, quit or reload never asks again.
   void updateSettings({ claudeCodeThemeSyncOffer: 'settled' })
-  toast(translate('terminal.claudeThemeSyncOffer.title', 'Match Claude Code to your Orca theme?'), {
+  toast(translate('terminal.claudeThemeSyncOffer.title', 'Match Claude Code to your 0tan theme?'), {
     // Why a stable id: a late settings sync can't stack a second offer.
     id: OFFER_TOAST_ID,
     description: translate(
       'terminal.claudeThemeSyncOffer.description',
-      'Claude Code on this computer would use your terminal colors and follow theme changes, including outside Orca. You can change this in Settings.'
+      'Claude Code on this computer would use your terminal colors and follow theme changes, including outside 0tan. You can change this in Settings.'
     ),
     duration: Infinity,
     classNames: TRAILING_ACTIONS_CLASS_NAMES,
@@ -45,7 +45,7 @@ function showClaudeThemeSyncOffer(): void {
               {
                 description: translate(
                   'terminal.claudeThemeSyncOffer.acceptedDescription',
-                  'New Claude Code sessions on this computer use your Orca theme.'
+                  'New Claude Code sessions on this computer use your 0tan theme.'
                 )
               }
             ),
@@ -72,7 +72,7 @@ function showClaudeThemeSyncOffer(): void {
   })
 }
 
-/** Offers theme sync once, when Claude Code runs in an Orca terminal after onboarding settles. */
+/** Offers theme sync once, when Claude Code runs in a 0tan terminal after onboarding settles. */
 export function useClaudeThemeSyncOffer(): void {
   const due = useAppStoreFields(['settings', 'persistedUIReady', 'onboardingSettled'], isOfferDue)
   const [deferred, setDeferred] = useState(false)

@@ -44,6 +44,6 @@ export type PairingCreateOfferResult =
       available: false
       reason: string
       guidance: string
-      /** Why Orca Relay could not mint the invite, e.g. `relay_control_closed_4409`. */
+      /** Why 0tan Relay could not mint the invite, e.g. `relay_control_closed_4409`. */
       relayFailure?: MobileRelayMintFailure
     }

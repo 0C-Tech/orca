@@ -1,7 +1,7 @@
-# 0C 工作台（Orca 插件）
+# 0C 工作台（0tan 插件）
 
-在 Orca 的侧栏面板里登录 0C（基础业务平台）：工号/姓名 + 密码 → `POST /api/public/auth/login`
-（`client: "erx"`）→ JWT **只保存到本机 Orca 的插件加密凭据**（`secrets`，OS keyring），
+在 0tan 的侧栏面板里登录 0C（基础业务平台）：工号/姓名 + 密码 → `POST /api/public/auth/login`
+（`client: "erx"`）→ JWT **只保存到本机 0tan 的插件加密凭据**（`secrets`，OS keyring），
 客户端记录的有效期 = `min(JWT exp, 登录时刻 + 10 天)`。面板不接触 token，worker 也不把 token 发给面板。
 
 ## 组成
@@ -9,7 +9,7 @@
 | 文件                 | 作用                                                                        |
 | -------------------- | --------------------------------------------------------------------------- |
 | `orca-plugin.json`   | 插件清单（`trusted-worker`：一个侧栏 panel + worker）                       |
-| `src/panel.tsx`      | 登录页 / 已登录页（Orca declarative components，无构建步骤）                |
+| `src/panel.tsx`      | 登录页 / 已登录页（0tan declarative components，无构建步骤）                |
 | `src/protocol.ts`    | panel ↔ worker 的三个请求契约：`auth.status` / `auth.login` / `auth.logout` |
 | `worker/main.mjs`    | 登录、读状态、退出；JWT 存 `secrets`，员工信息存 `storage`                  |
 | `worker/session.mjs` | 纯函数：JWT 过期时间、10 天上限、会话有效性                                 |
@@ -24,7 +24,7 @@
 ## 本地使用
 
 ```sh
-# 在插件目录里（需要已安装 Orca 桌面端 CLI）
+# 在插件目录里（需要已安装 0tan 桌面端 CLI）
 orca plugin dev watch .     # 加载、写 .orca/types 并热重载；面板出现在右侧栏「0C 登录」
 orca plugin validate .      # 清单校验
 ```

@@ -14,7 +14,7 @@ const COMMAND =
   "if [ -x '/home/u/.orca/agent-hooks/kimi-hook.sh' ]; then /bin/sh '/home/u/.orca/agent-hooks/kimi-hook.sh'; fi"
 const isManaged = (command: string | undefined): boolean =>
   typeof command === 'string' && command.includes('agent-hooks/kimi-hook.sh')
-const START_MARKER = '# >>> orca-managed-kimi-hooks (managed by Orca; do not edit) >>>'
+const START_MARKER = '# >>> orca-managed-kimi-hooks (managed by 0tan; do not edit) >>>'
 
 function install(
   configText: string,
@@ -158,7 +158,7 @@ describe('TOML basic-string command ownership', () => {
   const installPosix = (configText: string): string =>
     install(configText, posixCommand, isManagedPosix)
 
-  it('counts every event in the POSIX block Orca writes', () => {
+  it('counts every event in the POSIX block 0tan writes', () => {
     const events = readManagedKimiHookEvents(
       buildManagedKimiHooksBlock(posixCommand),
       isManagedPosix

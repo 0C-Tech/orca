@@ -21,7 +21,7 @@ export class DocumentOpenRefusedError extends Error {
 /** The workspace's host is too old to hand the phone a file; the preview offers the update instead. */
 export class DocumentHostOutdatedError extends DocumentOpenRefusedError {
   constructor() {
-    super('Update Orca where this workspace runs to open this file on mobile')
+    super('Update 0tan where this workspace runs to open this file on mobile')
     this.name = 'DocumentHostOutdatedError'
   }
 }

@@ -37,7 +37,7 @@ export async function automationItemFlag(
   if (!status.result.capabilities?.includes(BOTS_ITEM_WAITING_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Orca host cannot link automations to items. Update Orca on that host.'
+      'This 0tan host cannot link automations to items. Update 0tan on that host.'
     )
   }
   const shown = await client.call<{ item: BotItem }>('bots.items.show', {

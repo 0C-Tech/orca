@@ -39,7 +39,7 @@ const linearItem: Extract<ActionableTaskItem, { provider: 'linear' }> = {
     branchName: 'neil/orc-970-folder-task',
     url: 'https://linear.app/orca/issue/ORC-970/folder-task',
     state: { name: 'Todo', type: 'unstarted', color: '#ccc' },
-    team: { id: 'team-1', name: 'Orca', key: 'ORC' },
+    team: { id: 'team-1', name: '0tan', key: 'ORC' },
     labels: [],
     labelIds: [],
     priority: 0,

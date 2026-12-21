@@ -33,7 +33,7 @@ export type OwnApprovalRecord = {
   answer?: string | null
 }
 
-/** The chat's own prompt, answered here, on another device, or by its coordinator through Orca. */
+/** The chat's own prompt, answered here, on another device, or by its coordinator through 0tan. */
 export function ownApprovalRecord(
   body: AgentJournalApprovalItem,
   say: NativeChatApprovalJournalSay
@@ -46,7 +46,7 @@ export function ownApprovalRecord(
   }
   const option = body.options.find((entry) => entry.id === resolution.selectedOptionId)
   const resolvedBy = resolution.resolvedBy ?? ''
-  // Orca answers a worker's prompt only by allowing or refusing this one call.
+  // 0tan answers a worker's prompt only by allowing or refusing this one call.
   const allows = option?.intent === 'allow_once'
   const tone = allows ? 'allowed' : 'denied'
   if (allows || option?.intent === 'reject_once') {

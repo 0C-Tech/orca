@@ -1,5 +1,5 @@
 /**
- * Leaf signal for "Orca just ran wsl.exe in this distro", which starts a stopped one. Spawners low in
+ * Leaf signal for "0tan just ran wsl.exe in this distro", which starts a stopped one. Spawners low in
  * the import graph (the runner, the home probe) can't import the background gate without a cycle,
  * so they signal here and the gate turns it into its woken note.
  */

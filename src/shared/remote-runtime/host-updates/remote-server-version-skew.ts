@@ -1,6 +1,6 @@
 import { compareAppVersions, isValidAppVersion } from '../../app-lifecycle/identity/app-version'
 
-/** Whether the remote host runs an older Orca version than this client. */
+/** Whether the remote host runs an older 0tan version than this client. */
 export function isRemoteServerOlderThanClientVersion(
   hostVersion: string | null | undefined,
   clientVersion: string | null | undefined

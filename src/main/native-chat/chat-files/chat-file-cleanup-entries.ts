@@ -1,4 +1,4 @@
-// Orca-data storage entries for per-chat file cleanup: chat-scratch, agy-sessions, acp-instructions,
+// 0tan-data storage entries for per-chat file cleanup: chat-scratch, agy-sessions, acp-instructions,
 // hand-off snapshots, and rewind checkpoints.
 
 import type { Dirent } from 'node:fs'

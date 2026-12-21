@@ -1827,7 +1827,7 @@ index c9ec396ab66cb966d49aa63bed09cdf9cd6c4246..a6b277a2816dd9f1f875d8951282e51c
 +      this._compositionView.style.direction = 'ltr';
 +      this._compositionView.style.display = showsRemainder ? '' : 'flex';
 +      this._compositionView.style.justifyContent = showsRemainder ? '' : 'flex-end';
-+      // Without a preedit the view shows another writer's text (Orca's iPad Hangul overlay), which
++      // Without a preedit the view shows another writer's text (0tan's iPad Hangul overlay), which
 +      // sets its own colours.
 +      if (this._compositionPreedit) {
 +        this._compositionView.style.background = this._viewBackground?.css ?? '#000';
@@ -1835,7 +1835,7 @@ index c9ec396ab66cb966d49aa63bed09cdf9cd6c4246..a6b277a2816dd9f1f875d8951282e51c
 +      }
 +      // Sized and placed to match the preedit, not the whole view, so the candidate window
 +      // anchors to the composing text rather than the end of the rendered tail. The clamp has to
-+      // be applied here and not only in Orca's terminal-ime-candidate-anchor.ts, because
++      // be applied here and not only in 0tan's terminal-ime-candidate-anchor.ts, because
 +      // CoreBrowserTerminal calls this from onRender as well as from composition events, and a
 +      // render can land after the last composition event that module can hear.
 +      this._textarea.style.left = anchorLeft + 'px';
@@ -2054,7 +2054,7 @@ index 70e9c3a6d130d687b7f6c70ca8e8b518a8bee654..7d0ecdbccfb6039475ab1e47b7799da0
        `${this._terminalSelector} .${Constants.ROW_CONTAINER_CLASS}.${Constants.FOCUS_CLASS} .${RowCss.CURSOR_CLASS}.${RowCss.CURSOR_BLINK_CLASS}.${RowCss.CURSOR_STYLE_BAR_CLASS} {` +
        ` animation: ${blinkAnimationBarId} 1s step-end infinite;` +
        `}` +
-+      // Orca: step-start makes the off half jump to the implicit 100% keyframe: the cell's own colours.
++      // 0tan: step-start makes the off half jump to the implicit 100% keyframe: the cell's own colours.
        `${this._terminalSelector} .${Constants.ROW_CONTAINER_CLASS}.${Constants.FOCUS_CLASS} .${RowCss.CURSOR_CLASS}.${RowCss.CURSOR_BLINK_CLASS}.${RowCss.CURSOR_STYLE_BLOCK_CLASS} {` +
 -      ` animation: ${blinkAnimationBlockId} 1s step-end infinite;` +
 +      ` animation: ${blinkAnimationBlockId} 1s step-start infinite;` +
@@ -2071,7 +2071,7 @@ index 70e9c3a6d130d687b7f6c70ca8e8b518a8bee654..7d0ecdbccfb6039475ab1e47b7799da0
 -      ` color: ${colors.cursorAccent.css};` +
 -      `}` +
 -      `${this._terminalSelector} .${Constants.ROW_CONTAINER_CLASS} .${RowCss.CURSOR_CLASS}.${RowCss.CURSOR_STYLE_BLOCK_CLASS}:not(.${RowCss.CURSOR_BLINK_CLASS}) {` +
-+      // Orca: every block cursor that is not animating; !important beats inline cell colours (RGB
++      // 0tan: every block cursor that is not animating; !important beats inline cell colours (RGB
 +      // bg, selection). A blinking one can't use it, as it would also beat the animation.
 +      `${this._terminalSelector} .${Constants.ROW_CONTAINER_CLASS} .${RowCss.CURSOR_CLASS}.${RowCss.CURSOR_STYLE_BLOCK_CLASS}:not(.${RowCss.CURSOR_BLINK_CLASS}),` +
 +      `${this._terminalSelector} .${Constants.ROW_CONTAINER_CLASS}:not(.${Constants.FOCUS_CLASS}) .${RowCss.CURSOR_CLASS}.${RowCss.CURSOR_STYLE_BLOCK_CLASS},` +
@@ -2110,7 +2110,7 @@ index 6ae089a4387de14488f39f5dab7024cffdcd9d10..9deba6019223f2e26bcf7534fc43eae2
          bgColorMode = temp2;
        }
  
-+      // Orca: a translucent terminal paints its backdrop once; an explicit background equal to the
++      // 0tan: a translucent terminal paints its backdrop once; an explicit background equal to the
 +      // default background is that backdrop, not an opaque fill. The buffer keeps the original color.
 +      if (!isInverse && this._optionsService.rawOptions.allowTransparency && isTranslucentDefaultBackground(bgColorMode, bg, colors)) {
 +        bg = 0;
@@ -2180,7 +2180,7 @@ index b773391f9645e157801aa6d6b1c10a08972fc5f3..f6852e5bdde5b91f1470a1c2a58bcde3
          this._array[i] = undefined;
        }
 +    } else if (newLength < this._length) {
-+      // Orca: release vacated tail references so shrunk scrollback buffers can be GC'd immediately.
++      // 0tan: release vacated tail references so shrunk scrollback buffers can be GC'd immediately.
 +      for (let i = newLength; i < this._length; i++) {
 +        this._array[this._getCyclicIndex(i)] = undefined;
 +      }
@@ -2213,7 +2213,7 @@ index b773391f9645e157801aa6d6b1c10a08972fc5f3..f6852e5bdde5b91f1470a1c2a58bcde3
      if (count > this._length) {
        count = this._length;
      }
-+    // Orca: release trimmed scrollback slots immediately (e.g. ED 3 / clear / Cmd+K).
++    // 0tan: release trimmed scrollback slots immediately (e.g. ED 3 / clear / Cmd+K).
 +    for (let i = 0; i < count; i++) {
 +      this._array[this._getCyclicIndex(i)] = undefined;
 +    }
@@ -2397,7 +2397,7 @@ index b3ad14ee041fac933a7f90bf66fe7985eef4beed..3e1b4e3f83231d810d633d3bd9991185
          }
        }
 +
-+      // Orca: re-compact scrollback lines after reflow/resize so unpacked or sliced
++      // 0tan: re-compact scrollback lines after reflow/resize so unpacked or sliced
 +      // lines do not retain full-width backing arrays.
 +      for (let i = 0; i < this.ybase; i++) {
 +        (this.lines.get(i) as BufferLine | undefined)?.compact();
@@ -3390,7 +3390,7 @@ index 3bd1f7e42df645b1a98af7feeb316784f06d754d..72b21a840d909c69635986953a154990
          }
        }
 +
-+      // Orca: compact the line that just scrolled off the viewport into scrollback.
++      // 0tan: compact the line that just scrolled off the viewport into scrollback.
 +      if (buffer.ybase > 0) {
 +        (buffer.lines.get(buffer.ybase - 1) as BufferLine | undefined)?.compact();
 +      }

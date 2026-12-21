@@ -32,7 +32,7 @@ export type RuntimeDesktopSurface = {
     title: string
     body: string
     sound?: DesktopNotificationSound
-    /** The chat a click opens, as on phones; other targets only bring Orca forward. */
+    /** The chat a click opens, as on phones; other targets only bring 0tan forward. */
     worktreeId?: string
     paneKey?: string
   }): boolean

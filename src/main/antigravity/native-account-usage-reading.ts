@@ -221,7 +221,7 @@ export async function recordAntigravityUsageReading(
     }
     account = resolveRecordedAntigravityAccount(vault, before, { ...after, login: after.login })
   } else if (after.login.kind === 'keychain') {
-    // A token agy refreshed in place during the read keeps the account, unless Orca rewrote it.
+    // A token agy refreshed in place during the read keeps the account, unless 0tan rewrote it.
     if (
       after.login.rewrites === before.rewrites &&
       (after.login.fingerprint === before.fingerprint ||

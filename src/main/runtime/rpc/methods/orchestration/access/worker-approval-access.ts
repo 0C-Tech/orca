@@ -7,7 +7,7 @@ import type { OrchestrationAccessRuleInput } from './orchestration-method-access
 import type { RpcContext } from '../../../core'
 
 /** A person, proven by the transport: the desktop app's own IPC, a phone's pairing, or a paired
- *  window that says so; never the orca CLI, an agent session, or a paired Orca's forwarded call. */
+ *  window that says so; never the orca CLI, an agent session, or a paired 0tan's forwarded call. */
 export function isPersonCaller(
   ctx: Pick<RpcContext, 'caller' | 'orchestrationCaller' | 'clientKind' | 'clientCapabilities'>
 ): boolean {
@@ -28,7 +28,7 @@ export type WorkerApprovalAccess = { answeredBy: 'person' | 'coordinator'; reaso
 /** Approve requires a person, or an agent caller when the user's setting is on (here, or on the
  *  paired computer coordinating this Run); deny allows an agent or a person. A person is proven by
  *  the transport: the desktop app's own IPC, a phone's pairing, or a paired window that says so;
- *  the orca CLI never does, so an older CLI fails closed. An agent session and a paired Orca's
+ *  the orca CLI never does, so an older CLI fails closed. An agent session and a paired 0tan's
  *  forwarded call are agents. */
 export function workerApprovalAccess({
   params,
@@ -45,7 +45,7 @@ export function workerApprovalAccess({
   if (params.decision === 'allow' && !person && !(reason && coordinatorAllowed)) {
     throw new OrchestrationError(
       'approval_requires_person',
-      `Only a person can allow ${params.prompt}, from Orca or the worker itself. You can deny it with a reason, or leave it for the person.`,
+      `Only a person can allow ${params.prompt}, from 0tan or the worker itself. You can deny it with a reason, or leave it for the person.`,
       { effectsApplied: false }
     )
   }

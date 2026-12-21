@@ -82,7 +82,7 @@ vi.mock('@/lib/bot-hosts', () => ({
       throw new RuntimeRpcCallError(
         runtimeHostStatusFailure(
           'runtime_timeout',
-          'Timed out waiting for the remote Orca runtime to respond.'
+          'Timed out waiting for the remote 0tan runtime to respond.'
         )
       )
     }
@@ -193,7 +193,7 @@ it('keeps a further answer when its reply is lost, so the same sign-in tells the
   renderHook(() => useNativeChatOffer('bot', 'card'), { wrapper }).result.current.answer(
     async () => {
       host.told.push('Use side@x.com')
-      throw failure('runtime_timeout', 'Timed out waiting for the remote Orca runtime to respond.')
+      throw failure('runtime_timeout', 'Timed out waiting for the remote 0tan runtime to respond.')
     },
     ['side@x.com'],
     true

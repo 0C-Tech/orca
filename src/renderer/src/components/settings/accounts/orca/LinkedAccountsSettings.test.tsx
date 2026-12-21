@@ -47,7 +47,7 @@ const SERVER = toRuntimeExecutionHostId('env_lab')
 
 let uninstallCatalog = (): void => {}
 
-/** This account's Orca Cloud, as main reports whether it takes shares. */
+/** This account's 0tan Cloud, as main reports whether it takes shares. */
 async function cloudTakesShares(sharing: boolean): Promise<void> {
   uninstallCatalog()
   Reflect.set(window, 'api', {

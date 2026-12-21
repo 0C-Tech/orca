@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // The cards re-ask main on focus while a card could show, so a distro unregistered or re-registered
-// outside Orca updates them without a restart; main's shared minute keeps that cheap. Check again
+// outside 0tan updates them without a restart; main's shared minute keeps that cheap. Check again
 // asks main to read now.
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'

@@ -77,7 +77,7 @@ export async function lookupCodexHookAnswer(
     const answer = zeroWait
       ? readMemoizedCodexHookAnswerSync(codexPath, command, fingerprint)
       : await readMemoizedCodexHookAnswer(codexPath, command, fingerprint)
-    return answer ?? { kind: 'pending', failure: 'Orca has not asked Codex yet' }
+    return answer ?? { kind: 'pending', failure: '0tan has not asked Codex yet' }
   }
   return dedupeInFlightRun(derivations, fingerprint, () =>
     askCodexForHookHashes(codexPath, command, fingerprint)
@@ -203,7 +203,7 @@ export const CODEX_ANSWER_AWAITED: CodexHookAnswer = {
 function codexNotFound(codexPath: string): CodexHookAnswer {
   return {
     kind: 'pending',
-    failure: `Orca could not find Codex at ${codexPath}`,
+    failure: `0tan could not find Codex at ${codexPath}`,
     codexMissing: true
   }
 }
@@ -217,7 +217,7 @@ export function resolveCodexHookAnswerForLaunch(waitMs: number): Promise<CodexHo
   )
 }
 
-/** Include all remembered versions to recognize Orca's earlier approvals. */
+/** Include all remembered versions to recognize 0tan's earlier approvals. */
 export function readEveryKnownCodexHookHashes(): CodexHookHashes[] {
   return [...readAnsweredCodexHookHashes(), ...readEveryMemoizedCodexHookHashes()]
 }

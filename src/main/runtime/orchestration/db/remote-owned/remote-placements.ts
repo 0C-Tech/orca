@@ -217,7 +217,7 @@ export function recordRemoteStart(
       placement?.conversation_id === params.conversationId &&
       (placement.request_key === params.requestKey || placement.dispatch_id === params.dispatchId)
     const adopted = link && ours ? adoptRemoteAttempt(db, link, params) : undefined
-    // This Orca's own receipt of the start it sent: its asker is the attempt's, as a local creator.
+    // This 0tan's own receipt of the start it sent: its asker is the attempt's, as a local creator.
     if (adopted && placement?.request_key === params.requestKey && !placement.asker_unproven) {
       markRemoteAskerProven(db, adopted.dispatch_id, placement)
     }
@@ -255,7 +255,7 @@ export function adoptRemoteAttempt(
     return record
   }
   if (known) {
-    // A Dispatch this Orca already knew predates the placement's attempt or reservation; only a new one is its answer.
+    // A Dispatch this 0tan already knew predates the placement's attempt or reservation; only a new one is its answer.
     return record
   }
   db.db

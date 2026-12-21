@@ -3,7 +3,7 @@ import { RelayedProviderConsumption } from '../../provider-relay/relayed-provide
 import { claudeRelaySdkRecordTaking } from './claude-relay-sdk-record-taking'
 
 describe('Claude relay acks through the SDK', () => {
-  it('covers only lines whose messages Orca handled, and the SDK-only lines before them', () => {
+  it('covers only lines whose messages 0tan handled, and the SDK-only lines before them', () => {
     const consumption = new RelayedProviderConsumption(() => {})
     const taking = claudeRelaySdkRecordTaking(consumption.taking)
     const lines = [
@@ -20,7 +20,7 @@ describe('Claude relay acks through the SDK', () => {
       consumption.pushed(true, index + 1)
       taking.observe(`${line}\n`)
     })
-    // The SDK read every line, but Orca's reader is paused: nothing may be acked.
+    // The SDK read every line, but 0tan's reader is paused: nothing may be acked.
     expect(consumption.upTo(4)).toBe(0)
     // The control answer counts as soon as every line before it does.
     taking.handled({ type: 'system', uuid: 'u1' })

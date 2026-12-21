@@ -88,10 +88,10 @@ export async function postTelegramPrompt(
   }
   const token = randomBytes(4).toString('hex')
   const isApproval = prompt.kind === 'approval'
-  // Outside a private chat an Orca-raised prompt shows neither its text nor its option labels.
+  // Outside a private chat a 0tan-raised prompt shows neither its text nor its option labels.
   const masked = prompt.raisedBy === 'orca' && !isPrivateTelegramChatId(target.chatId)
   const text = masked
-    ? 'Needs attention in Orca.'
+    ? 'Needs attention in 0tan.'
     : isApproval
       ? prompt.summary
         ? `${prompt.tool}\n\n${prompt.summary}`
@@ -202,7 +202,7 @@ function promptWithStatus(promptText: string, status: string): string {
   return `${escapeTelegramHtml(sliceAtCodeUnitLimit(promptText, room))}\n\n${escapeTelegramHtml(status)}`
 }
 
-/** Prompts answered in Orca, superseded, or whose turn ended lose their buttons and say so. */
+/** Prompts answered in 0tan, superseded, or whose turn ended lose their buttons and say so. */
 export async function retireTelegramPrompts(
   client: TelegramBotApiClient,
   prompts: readonly PendingTelegramPrompt[],
@@ -214,8 +214,8 @@ export async function retireTelegramPrompts(
         ? 'This prompt is no longer pending.'
         : `✓ ${
             why.answeredWith
-              ? `${entry.isApproval ? '' : 'Selected: '}${why.answeredWith} in Orca`
-              : 'Answered in Orca'
+              ? `${entry.isApproval ? '' : 'Selected: '}${why.answeredWith} in 0tan`
+              : 'Answered in 0tan'
           }`
     await client
       .editMessageText({

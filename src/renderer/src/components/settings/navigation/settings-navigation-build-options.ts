@@ -38,9 +38,9 @@ export type SettingsNavigationBuildOptions = {
   promptCacheTimerEnabled?: boolean
   /** Desktop client viewing local accounts, where ZCode CLI setup is rendered. */
   showZcodeCliSetup?: boolean
-  /** Update delay row is shown in General › Orca Updates. */
+  /** Update delay row is shown in General › 0tan Updates. */
   showUpdateDelay?: boolean
-  /** At least one paired remote server has an update entry in General › Orca Updates. */
+  /** At least one paired remote server has an update entry in General › 0tan Updates. */
   showRemoteServerUpdates?: boolean
   projectGroups?: readonly ProjectGroupSettingsEntry[]
   repos: readonly Repo[]

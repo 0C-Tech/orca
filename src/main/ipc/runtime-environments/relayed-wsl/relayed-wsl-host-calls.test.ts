@@ -102,13 +102,13 @@ describe('relayed WSL host calls', () => {
       relaying([RUNTIME_CLIENT_RELAY_RUNTIME_CAPABILITY], 'checking'),
       /isn’t connected/
     ],
-    // Its Orca quit: the last answer still names the relay, but nothing answers now.
+    // Its 0tan quit: the last answer still names the relay, but nothing answers now.
     [
       'an offline machine',
       relaying([RUNTIME_CLIENT_RELAY_RUNTIME_CAPABILITY], 'unavailable'),
       /isn’t connected/
     ],
-    ['an older machine', relaying([]), /needs an Orca update/]
+    ['an older machine', relaying([]), /needs a 0tan update/]
   ])('refuses without sending on %s', async (_case, snapshot, message) => {
     if (snapshot) {
       snapshots.set('windows', snapshot)
@@ -283,7 +283,7 @@ describe('relayed WSL host calls', () => {
     const response = await callRelayedWslHost('/data', target, { method: 'terminal.create' })
     expect(response).toMatchObject({
       ok: false,
-      error: { message: expect.stringMatching(/start it in Orca on Windows/) }
+      error: { message: expect.stringMatching(/start it in 0tan on Windows/) }
     })
     expect(JSON.stringify(response)).not.toContain('your computer')
   })

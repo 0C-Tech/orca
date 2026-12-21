@@ -318,7 +318,7 @@ export function ToolRow(props: {
       : problem?.kind === 'unconfirmed'
         ? t('bots.tools.unconfirmed', 'Not confirmed')
         : null
-  // Orca's own sentence gets a second line; host text and Won't start keep one.
+  // 0tan's own sentence gets a second line; host text and Won't start keep one.
   const ownWords =
     keyMissingLine === null &&
     signInLine === null &&

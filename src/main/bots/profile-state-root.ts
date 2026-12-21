@@ -48,7 +48,7 @@ export function profileStateRoot(paths: ProfileStatePaths = resolveProfileStateP
     join(paths.appData, 'orca'),
     join(paths.appData, 'orca-dev'),
     join(paths.home, '.orca'),
-    ...(paths.xdgDataHome ? [join(paths.xdgDataHome, 'Orca')] : [])
+    ...(paths.xdgDataHome ? [join(paths.xdgDataHome, '0tan')] : [])
   ].map(comparable)
   const machineDataRoot =
     comparable(dirname(paths.userData)) === comparable(paths.home) &&

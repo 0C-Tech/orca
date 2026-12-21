@@ -303,7 +303,7 @@ it('handles Antigravity hooks in RelayAgentHookServer without sync fs calls on t
         headers: {
           'Content-Type': 'application/json',
           Connection: 'close',
-          'X-Orca-Agent-Hook-Token': coords.token
+          'X-0tan-Agent-Hook-Token': coords.token
         },
         body: JSON.stringify(buildBody(payload, { hookEventName, env: 'remote' }))
       })
@@ -361,7 +361,7 @@ it('preserves Antigravity Stop reply preview on RelayAgentHookServer even when a
         headers: {
           'Content-Type': 'application/json',
           Connection: 'close',
-          'X-Orca-Agent-Hook-Token': coords.token
+          'X-0tan-Agent-Hook-Token': coords.token
         },
         body: JSON.stringify(buildBody(payload, { hookEventName, env: 'remote' }))
       })
@@ -450,7 +450,7 @@ it('attaches late-flushed Antigravity Stop reply on RelayAgentHookServer even af
         headers: {
           'Content-Type': 'application/json',
           Connection: 'close',
-          'X-Orca-Agent-Hook-Token': coords.token
+          'X-0tan-Agent-Hook-Token': coords.token
         },
         body: JSON.stringify(buildBody(payload, { hookEventName, env: 'remote', agentProcess }))
       })
@@ -647,7 +647,7 @@ it('relay still ignores /btw Stop after root omits transcript path without sync 
     const post = async (hookEventName: string, payload: Record<string, unknown>) => {
       const response = await fetch(`http://127.0.0.1:${port}/hook/antigravity`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Orca-Agent-Hook-Token': token },
+        headers: { 'Content-Type': 'application/json', 'X-0tan-Agent-Hook-Token': token },
         body: JSON.stringify(buildBody(payload, { hookEventName, env: 'remote', agentProcess }))
       })
       expect(response.status).toBe(204)

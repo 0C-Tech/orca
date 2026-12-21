@@ -154,7 +154,7 @@ async function resolveForkSource(input: StructuredAgentSessionForkInput) {
       )
     let selected = boundary(capability)
     const inherited = isInheritedAgentSessionItem(snapshot.items, anchor, input.throughItemId)
-    // Orca copies a reply the agent's own copy cannot reach (an inherited one goes to the original
+    // 0tan copies a reply the agent's own copy cannot reach (an inherited one goes to the original
     // unless this chat has no conversation yet) or past its available tip.
     if (
       (capability === 'checkpoint' &&

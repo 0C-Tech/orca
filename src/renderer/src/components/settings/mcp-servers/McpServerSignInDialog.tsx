@@ -1,4 +1,4 @@
-// Orca's own sign-in to a host server: "Finish in your browser" while the host waits for it. On this
+// 0tan's own sign-in to a host server: "Finish in your browser" while the host waits for it. On this
 // computer the browser comes back to the host's listener; on a remote host from Desktop, a local
 // loopback listener catches the return and relays the query; on a paired web client (or if binding
 // fails), its address is pasted back.

@@ -19,7 +19,7 @@ import { storedSenderName } from '../../../../../../shared/orchestration/mailbox
 
 const SEND_MESSAGE_TYPE_ERROR = [
   `Invalid --type. Expected one of: ${MESSAGE_TYPES.join(', ')}.`,
-  'To answer a worker question, use the same Orca CLI executable with orchestration reply --id <msg_id> --body <text>.'
+  'To answer a worker question, use the same 0tan CLI executable with orchestration reply --id <msg_id> --body <text>.'
 ].join(' ')
 
 export const SendParams = lazyZodSchema(() =>
@@ -49,7 +49,7 @@ export const SendParams = lazyZodSchema(() =>
       item: OptionalString,
       /** With `item`: files on this computer, sent with the mail into the item's chat. */
       files: z.array(z.string().min(1).max(4096)).max(30).optional(),
-      // A paired server: this Orca carries the mail there and the replies back (`send --on`).
+      // A paired server: this 0tan carries the mail there and the replies back (`send --on`).
       on: OptionalString,
       // A paired computer's agent: it pulls the mail while connected and decides there (`send --on-client`).
       // Supplied but empty is refused, never read as a local send.
@@ -126,7 +126,7 @@ export const SendParams = lazyZodSchema(() =>
         })
       }
     })
-    // Both names of a background-task wake are stored as Orca's one sender.
+    // Both names of a background-task wake are stored as 0tan's one sender.
     .transform((params): typeof params => ({
       ...params,
       ...(params.from === undefined ? {} : { from: storedSenderName(params.from) }),

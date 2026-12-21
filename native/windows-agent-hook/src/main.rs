@@ -1,5 +1,5 @@
-//! Orca's native Windows agent hook, registered as `orca-agent-hook.exe <agent>`: answers
-//! the agent's reply, then posts the hook payload to Orca's loopback listener and waits for
+//! 0tan's native Windows agent hook, registered as `orca-agent-hook.exe <agent>`: answers
+//! the agent's reply, then posts the hook payload to 0tan's loopback listener and waits for
 //! the reply, so status events arrive in the order the agent emitted them.
 //!
 //! Why native: the `.cmd` form costs a cmd.exe start (plus the user's AutoRun) and
@@ -112,7 +112,7 @@ fn main() {
         let _ = stdout.write_all(reply);
         let _ = stdout.flush();
     }
-    // Why no stdin for an unknown agent: a newer Orca may register one this copy predates.
+    // Why no stdin for an unknown agent: a newer 0tan may register one this copy predates.
     let exit_code = agent.as_ref().map_or(0, |agent| agent.exit_code);
     if let Some(agent) = agent {
         run(&agent);
@@ -122,14 +122,14 @@ fn main() {
 }
 
 fn run(agent: &Agent) {
-    // Why: refresh the listener coordinates for terminals that survived an Orca restart.
+    // Why: refresh the listener coordinates for terminals that survived a 0tan restart.
     let endpoint = read_endpoint_file();
     let coordinate = |key: &str| endpoint_value(&endpoint, key).unwrap_or_else(|| var(key));
     let port = coordinate("ORCA_AGENT_HOOK_PORT");
     let token = coordinate("ORCA_AGENT_HOOK_TOKEN");
     let identity_var = |names| identity_value(names, agent.restores_scrubbed_identity, var);
     let pane_key = identity_var(PANE_KEY);
-    // Why (#11549): without Orca's env the hook ran outside an Orca pane, where the caller
+    // Why (#11549): without 0tan's env the hook ran outside a 0tan pane, where the caller
     // may abandon stdin; exit before reading it.
     if port.is_empty() || token.is_empty() || pane_key.is_empty() {
         return;
@@ -233,7 +233,7 @@ fn post(
         body.push(b'&');
     }
     append_form_field(&mut body, "payload", payload);
-    // Not `agentProcess`: an older Orca that can't check a Windows identity must not record one.
+    // Not `agentProcess`: an older 0tan that can't check a Windows identity must not record one.
     // Optional, so an event near the size cap still reports without it.
     if let Some(identity) = identity {
         let mut field = Vec::with_capacity(160);
@@ -250,7 +250,7 @@ fn post(
     let mut request = format!(
         "POST /hook/{source} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\
          Content-Type: application/x-www-form-urlencoded\r\n\
-         X-Orca-Agent-Hook-Token: {token}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+         X-0tan-Agent-Hook-Token: {token}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
         body.len()
     )
     .into_bytes();

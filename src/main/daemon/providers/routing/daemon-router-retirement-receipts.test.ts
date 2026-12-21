@@ -56,7 +56,7 @@ afterEach(async () => {
 })
 
 describe.skipIf(process.platform === 'win32')('daemon retirement receipts and relay counts', () => {
-  it.each(['Orca quit', 'orcad host stop'] as const)(
+  it.each(['0tan quit', 'orcad host stop'] as const)(
     'retires a Windows-retained legacy generation on %s',
     async (stop) => {
       const current = await (await daemon()).start()
@@ -78,7 +78,7 @@ describe.skipIf(process.platform === 'win32')('daemon retirement receipts and re
       // Await the real checks, including their inventory and retirement RPCs.
       await Promise.all(checks)
       expect(router.getLegacyAdapters()).toEqual([legacy.adapter])
-      await (stop === 'Orca quit'
+      await (stop === '0tan quit'
         ? router.disconnectOnly()
         : expect(retireOrcadDaemonIfIdle()).resolves.toMatchObject({ retirement: 'retired' }))
       await expect(legacy.idled).resolves.toBeUndefined()

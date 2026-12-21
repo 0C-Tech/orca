@@ -25,7 +25,7 @@ const LEGS = [
   {
     platform: Platform.MAC,
     arch: Arch.arm64,
-    file: 'Orca-1.0.0-arm64-mac.zip',
+    file: '0tan-1.0.0-arm64-mac.zip',
     yml: 'latest-mac.yml'
   },
   { platform: Platform.WINDOWS, arch: Arch.x64, file: 'orca-windows-setup.exe', yml: 'latest.yml' },

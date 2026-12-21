@@ -6,7 +6,7 @@ cask "orca" do
          intel: "5f677c13a08f7a5740442e29d388285a86488c8c1f7aa5f10a8721a2c6ede8e4"
 
   url "https://github.com/stablyai/orca/releases/download/v#{version}/orca-macos-#{arch}.dmg"
-  name "Orca"
+  name "0tan"
   desc "IDE for orchestrating AI coding agents across terminals and worktrees"
   homepage "https://orca.dev/"
 
@@ -20,24 +20,24 @@ cask "orca" do
   conflicts_with cask: "orca@rc"
   depends_on macos: :ventura
 
-  app "Orca.app"
+  app "0tan.app"
 
   # Expose the symlink-resolving bundled CLI on PATH so headless hosts can use orca serve without the in-app installer.
-  binary "#{appdir}/Orca.app/Contents/Resources/bin/orca"
+  binary "#{appdir}/0tan.app/Contents/Resources/bin/orca"
 
   # depends_on can't say 13.4, and Homebrew upgrades auto_updates casks past the in-app updater's macOS gate.
   preflight_steps do
     run "/bin/sh", args: [
       "-c",
       'case "$(/usr/bin/sw_vers -productVersion)" in 13|13.[0-3]|13.[0-3].*) ' \
-      'echo "Orca needs macOS 13.4 or later. Update macOS to upgrade Orca." >&2; exit 1;; esac',
+      'echo "0tan needs macOS 13.4 or later. Update macOS to upgrade 0tan." >&2; exit 1;; esac',
     ]
   end
 
   # Zap app-created ~/.orca and Electron userData for a clean uninstall.
   zap trash: [
     "~/.orca",
-    "~/Library/Application Support/Orca",
+    "~/Library/Application Support/0tan",
     "~/Library/Caches/com.stablyai.orca",
     "~/Library/Caches/com.stablyai.orca.ShipIt",
     "~/Library/HTTPStorages/com.stablyai.orca",

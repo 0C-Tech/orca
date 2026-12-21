@@ -37,7 +37,7 @@ export type MobileNativeChatFork = {
   fork: (message: NativeChatMessage) => void
   newChatOffer: () => 'hidden' | 'disabled' | 'available'
   startNewChatWithMessage: (message: NativeChatMessage, onCopy?: CopyTextCallback) => void
-  /** Whether `/fork` is Orca's here: the host and agent confirmed they can fork, as on desktop. */
+  /** Whether `/fork` is 0tan's here: the host and agent confirmed they can fork, as on desktop. */
   commandOffered: () => boolean
   /** `/fork`: copies through the newest response that offers a fork, as desktop's command does. */
   forkLatest: () => MobileNativeChatForkLatestOutcome

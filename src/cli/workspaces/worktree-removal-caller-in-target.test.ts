@@ -176,7 +176,7 @@ describe('findCallerInRemovalTarget', () => {
     ).resolves.toBeUndefined()
   })
 
-  it('finds no caller for another host, another Orca profile, remote targets, or no caller env', async () => {
+  it('finds no caller for another host, another 0tan profile, remote targets, or no caller env', async () => {
     await expect(find(host, target, { ORCA_TERMINAL_HANDLE: 'term_twin' })).resolves.toBeUndefined()
     await expect(find(host, target, {})).resolves.toBeUndefined()
     await expect(

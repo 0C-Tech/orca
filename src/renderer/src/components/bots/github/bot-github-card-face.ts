@@ -96,11 +96,11 @@ function gitHubStateFace(
         ? gitHubIpAllowListMessage()
         : translate(
             'bots.github.connection.notInstalled',
-            'Signed in as @{{login}}. Install the Orca app on the repositories it may work in.',
+            'Signed in as @{{login}}. Install the 0tan app on the repositories it may work in.',
             { login: account.login }
           ),
       status: {
-        label: translate('settings.bots.githubStatus.notInstalled', 'Orca not installed'),
+        label: translate('settings.bots.githubStatus.notInstalled', '0tan not installed'),
         tone: 'attention'
       },
       ready: false

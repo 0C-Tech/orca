@@ -8,7 +8,7 @@ import { readRemoteCliAdmittedPage } from '../../routing/input-ownership/remote-
 import { SNAPSHOT_DOM_FALLBACK_PROBE_SCRIPT } from './agent-browser-snapshot-dom-fallback-script'
 import { ellipsizeCodeUnits } from '../../../../shared/text/surrogate-safe-text-slice'
 
-// Clear of Electron's 999, extension worlds, and 1207/1208/1998/1999 already used in Orca.
+// Clear of Electron's 999, extension worlds, and 1207/1208/1998/1999 already used in 0tan.
 const SNAPSHOT_DOM_FALLBACK_WORLD_ID = 1_209
 const DOM_FALLBACK_TIMEOUT_MS = 500
 const MAX_FALLBACK_ITEMS = 50

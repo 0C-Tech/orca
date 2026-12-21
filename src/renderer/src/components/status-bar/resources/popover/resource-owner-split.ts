@@ -10,7 +10,7 @@ import { toWebTerminalSurfaceTabId } from '../../../../../../shared/workspace-la
 
 export type ResourceOwnerUsage = { memory: number }
 
-/** Orca's tracked memory by who started it, so no single total reads as Orca's own usage. */
+/** 0tan's tracked memory by who started it, so no single total reads as 0tan's own usage. */
 export type ResourceOwnerSplit = {
   orca: ResourceOwnerUsage
   browsers?: ResourceOwnerUsage

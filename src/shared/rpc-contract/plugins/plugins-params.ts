@@ -186,7 +186,7 @@ export const PluginShotEditorParams = lazyZodSchema(() =>
   })
 )
 
-/** `orca plugin shot --status-bar` / `--window`: Orca's own chrome, where plugins draw too. */
+/** `orca plugin shot --status-bar` / `--window`: 0tan's own chrome, where plugins draw too. */
 export const PluginShotChromeParams = lazyZodSchema(() =>
   z.object({
     pluginKey: pluginKeyParam,
@@ -195,7 +195,7 @@ export const PluginShotChromeParams = lazyZodSchema(() =>
   })
 )
 
-// Why the render lane's cap: the same bytes a live panel may send Orca for one tree.
+// Why the render lane's cap: the same bytes a live panel may send 0tan for one tree.
 export const PLUGIN_SHOT_REPLAY_MAX_TREE_BYTES = PLUGIN_DECLARATIVE_RENDER_LANE.maxBytes
 
 function jsonBytes(value: unknown): number {

@@ -4,7 +4,7 @@ import { satisfiesOrcaEngineRange } from './plugin-manifest'
 /** Newest manifest format this build reads. */
 export const PLUGIN_MANIFEST_VERSION_CURRENT = 2
 
-/** Lenient pre-read of a manifest the strict schema rejected. A plugin built for a newer Orca
+/** Lenient pre-read of a manifest the strict schema rejected. A plugin built for a newer 0tan
  *  fails on fields this build has never heard of; naming the version gap is the useful fix. */
 export function pluginManifestCompatibilityError(raw: unknown, hostVersion: string): string | null {
   if (typeof raw !== 'object' || raw === null) {
@@ -16,7 +16,7 @@ export function pluginManifestCompatibilityError(raw: unknown, hostVersion: stri
   // Why only the leading floor: a later range grammar (`>=1.6.0 <2`) must still name the gap here.
   const floor = typeof range === 'string' ? /^\s*(>=\d+\.\d+\.\d+)/.exec(range)?.[1] : undefined
   if (typeof range === 'string' && floor && !satisfiesOrcaEngineRange(hostVersion, floor)) {
-    return `requires Orca ${range} (this is ${hostVersion})`
+    return `requires 0tan ${range} (this is ${hostVersion})`
   }
   const version = 'manifestVersion' in raw ? raw.manifestVersion : undefined
   if (
@@ -24,12 +24,12 @@ export function pluginManifestCompatibilityError(raw: unknown, hostVersion: stri
     Number.isInteger(version) &&
     version > PLUGIN_MANIFEST_VERSION_CURRENT
   ) {
-    return `requires Orca support for manifest format ${version} (this is ${hostVersion})`
+    return `requires 0tan support for manifest format ${version} (this is ${hostVersion})`
   }
   return null
 }
 
-/** Why before any download: a release for a newer Orca stays listed, but fetching bytes this
+/** Why before any download: a release for a newer 0tan stays listed, but fetching bytes this
  *  build will refuse only delays the real answer. */
 export function pluginCatalogReleaseCompatibilityError(
   release: PluginCatalogRelease,
@@ -37,5 +37,5 @@ export function pluginCatalogReleaseCompatibilityError(
 ): string | null {
   return satisfiesOrcaEngineRange(hostVersion, `>=${release.minimumOrca}`)
     ? null
-    : `requires Orca >=${release.minimumOrca} (this is ${hostVersion})`
+    : `requires 0tan >=${release.minimumOrca} (this is ${hostVersion})`
 }

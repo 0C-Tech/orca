@@ -4,12 +4,12 @@ import { TERMINAL_INPUT_MAX_BYTES } from '../../terminal/input/terminal-input'
 import type { PluginHookName } from '../contributions/plugin-hook-contribution'
 import { PLUGIN_TERMINAL_ID_MAX_LENGTH } from '../workers/plugin-host-api'
 
-/** How long Orca waits on one plugin's hook before it carries on as if the plugin passed. */
+/** How long 0tan waits on one plugin's hook before it carries on as if the plugin passed. */
 export const PLUGIN_HOOK_DEFAULT_DEADLINE_MS = 2_000
 
 const denyResultSchema = lazyZodSchema(() =>
   z.strictObject({
-    /** Why Orca refused; shown to whoever asked for the action. */
+    /** Why 0tan refused; shown to whoever asked for the action. */
     deny: z.string().min(1).max(500)
   })
 )
@@ -31,7 +31,7 @@ export const terminalSendHookPayloadSchema = lazyZodSchema(() =>
     text: z.string().max(TERMINAL_INPUT_MAX_BYTES),
     /** Whether Enter follows the text. */
     enter: z.boolean(),
-    /** `driving`: the CLI or a plugin sending on someone's behalf; `orchestration`: Orca's own
+    /** `driving`: the CLI or a plugin sending on someone's behalf; `orchestration`: 0tan's own
      *  dispatches and relayed messages; `launch`: startup commands and drafts. */
     inputKind: z.enum(['driving', 'orchestration', 'launch'])
   })
@@ -43,7 +43,7 @@ export const workspaceCreateBeforeHookPayloadSchema = lazyZodSchema(() =>
     /** The project the workspace is created in. */
     projectId: z.string().min(1).max(2048),
     name: z.string().min(1).max(1024),
-    /** Branch to create or open; absent when Orca derives it from `name`. Worktrees only. */
+    /** Branch to create or open; absent when 0tan derives it from `name`. Worktrees only. */
     branch: z.string().min(1).max(1024).optional(),
     /** Ref the new branch starts from; absent for the project's default. Worktrees only. */
     base: z.string().min(1).max(1024).optional()
@@ -63,7 +63,7 @@ export const workspaceCreateAfterHookPayloadSchema = lazyZodSchema(() =>
   })
 )
 
-/** Variables a hook may add or override; Orca's own (`ORCA_*`) stay Orca's. */
+/** Variables a hook may add or override; 0tan's own (`ORCA_*`) stay 0tan's. */
 export const pluginHookEnvSchema = lazyZodSchema(() =>
   z
     .record(
@@ -86,18 +86,18 @@ export const agentLaunchBeforeHookPayloadSchema = lazyZodSchema(() =>
     /** Null for a terminal outside any workspace. */
     workspaceId: z.string().min(1).max(2048).nullable(),
     workspaceKind: workspaceKindSchema.nullable(),
-    /** As `terminal.sendText` names it, when Orca has one before the process starts. */
+    /** As `terminal.sendText` names it, when 0tan has one before the process starts. */
     terminalId: z.string().min(1).max(PLUGIN_TERMINAL_ID_MAX_LENGTH).optional(),
-    /** The command line Orca runs in the terminal's shell; a prompt given at launch is part of it. */
+    /** The command line 0tan runs in the terminal's shell; a prompt given at launch is part of it. */
     command: z.string().min(1).max(TERMINAL_INPUT_MAX_BYTES),
-    /** Starts empty: variables to add or override. Orca never shows the agent's environment. */
+    /** Starts empty: variables to add or override. 0tan never shows the agent's environment. */
     env: pluginHookEnvSchema
   })
 )
 
 export const agentPromptBeforeHookPayloadSchema = lazyZodSchema(() =>
   z.object({
-    /** The agent running in the terminal, when Orca knows it. */
+    /** The agent running in the terminal, when 0tan knows it. */
     agent: z.string().min(1).max(64).nullable(),
     terminalId: z.string().min(1).max(PLUGIN_TERMINAL_ID_MAX_LENGTH),
     prompt: z.string().max(TERMINAL_INPUT_MAX_BYTES),
@@ -151,7 +151,7 @@ export const PLUGIN_HOOK_SPECS = {
     mutable: ['text', 'enter'],
     deadlineMs: PLUGIN_HOOK_DEFAULT_DEADLINE_MS,
     summary:
-      'Text Orca, the CLI or a plugin is about to send to a terminal. A person typing (on the desktop, a phone or a paired client) is never hooked, and prompts Orca submits to an agent take `agent.prompt.before` instead. Writes to one terminal stay in order while a hook decides. Rewrite `text` or `enter` with `next`, or return `{ deny }` to refuse the send.'
+      'Text 0tan, the CLI or a plugin is about to send to a terminal. A person typing (on the desktop, a phone or a paired client) is never hooked, and prompts 0tan submits to an agent take `agent.prompt.before` instead. Writes to one terminal stay in order while a hook decides. Rewrite `text` or `enter` with `next`, or return `{ deny }` to refuse the send.'
   },
   'workspace.create.before': {
     payload: workspaceCreateBeforeHookPayloadSchema,
@@ -167,7 +167,7 @@ export const PLUGIN_HOOK_SPECS = {
     mutable: [],
     deadlineMs: PLUGIN_HOOK_DEFAULT_DEADLINE_MS,
     summary:
-      'A worktree or folder workspace was created. Observe only: Orca does not wait for it, and results are ignored.'
+      'A worktree or folder workspace was created. Observe only: 0tan does not wait for it, and results are ignored.'
   },
   'agent.launch.before': {
     payload: agentLaunchBeforeHookPayloadSchema,
@@ -175,7 +175,7 @@ export const PLUGIN_HOOK_SPECS = {
     mutable: ['command', 'env'],
     deadlineMs: PLUGIN_HOOK_DEFAULT_DEADLINE_MS,
     summary:
-      'Orca is about to start an agent CLI in a terminal, from any launcher (new tab, workspace create, CLI, automation, orchestration). Change `command` or add `env` with `next`, or return `{ deny }` to refuse the launch. Restores of saved sessions are not hooked.'
+      '0tan is about to start an agent CLI in a terminal, from any launcher (new tab, workspace create, CLI, automation, orchestration). Change `command` or add `env` with `next`, or return `{ deny }` to refuse the launch. Restores of saved sessions are not hooked.'
   },
   'agent.prompt.before': {
     payload: agentPromptBeforeHookPayloadSchema,
@@ -183,7 +183,7 @@ export const PLUGIN_HOOK_SPECS = {
     mutable: ['prompt'],
     deadlineMs: PLUGIN_HOOK_DEFAULT_DEADLINE_MS,
     summary:
-      'Orca is about to submit a prompt to an agent in a terminal: a launch prompt, an orchestration dispatch, an issue or task prompt, or a prompt sent with `orca terminal send`. A prompt a person submits is never hooked, and writes to one terminal stay in order while it decides. Rewrite `prompt` with `next`, or return `{ deny }` to refuse it.'
+      '0tan is about to submit a prompt to an agent in a terminal: a launch prompt, an orchestration dispatch, an issue or task prompt, or a prompt sent with `orca terminal send`. A prompt a person submits is never hooked, and writes to one terminal stay in order while it decides. Rewrite `prompt` with `next`, or return `{ deny }` to refuse it.'
   },
   'agent.tool.before': {
     payload: agentToolBeforeHookPayloadSchema,
@@ -191,7 +191,7 @@ export const PLUGIN_HOOK_SPECS = {
     mutable: ['input'],
     deadlineMs: PLUGIN_HOOK_DEFAULT_DEADLINE_MS,
     summary:
-      'An agent in an Orca terminal is about to run a tool. Claude Code waits for the answer: return `{ deny }` to refuse the call (the agent sees the reason) or change `input` with `next`; the person is still asked as usual. Other agents only report the call, so their results are ignored. Agents on SSH or WSL hosts are not hooked yet.'
+      'An agent in a 0tan terminal is about to run a tool. Claude Code waits for the answer: return `{ deny }` to refuse the call (the agent sees the reason) or change `input` with `next`; the person is still asked as usual. Other agents only report the call, so their results are ignored. Agents on SSH or WSL hosts are not hooked yet.'
   },
   'agent.tool.after': {
     payload: agentToolAfterHookPayloadSchema,
@@ -199,7 +199,7 @@ export const PLUGIN_HOOK_SPECS = {
     mutable: [],
     deadlineMs: PLUGIN_HOOK_DEFAULT_DEADLINE_MS,
     summary:
-      'An agent in an Orca terminal finished a tool call (successfully or not). Observe only: Orca does not wait for it.'
+      'An agent in a 0tan terminal finished a tool call (successfully or not). Observe only: 0tan does not wait for it.'
   },
   'editor.save.before': {
     payload: editorSaveBeforeHookPayloadSchema,
@@ -207,7 +207,7 @@ export const PLUGIN_HOOK_SPECS = {
     mutable: ['text'],
     deadlineMs: PLUGIN_HOOK_DEFAULT_DEADLINE_MS,
     summary:
-      'The person is about to save a text file from an Orca editor tab (an explicit save, not autosave). Change `text` with `next` (format on save) or return `{ deny }` to refuse the save, which shows your reason. Edits made while the hook ran stay unsaved.'
+      'The person is about to save a text file from a 0tan editor tab (an explicit save, not autosave). Change `text` with `next` (format on save) or return `{ deny }` to refuse the save, which shows your reason. Edits made while the hook ran stay unsaved.'
   }
 } satisfies Record<PluginHookName, PluginHookSpec>
 

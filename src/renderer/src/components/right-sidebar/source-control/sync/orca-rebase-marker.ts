@@ -8,7 +8,7 @@ import type { OrcaRebaseMarker } from '../panel/worktree-operation-store'
 
 type OperationStore = SourceControlWorktreeOperationState['operationStore']
 
-/** Main reports the upstream tip only when Orca's own rebase integrated it; nothing else arms the marker. */
+/** Main reports the upstream tip only when 0tan's own rebase integrated it; nothing else arms the marker. */
 export function orcaRebaseMarkerFromResult(
   branch: string,
   result: RebaseFromBaseResult | ContinueRebaseResult
@@ -23,7 +23,7 @@ export function orcaRebaseMarkerFromResult(
     : null
 }
 
-/** Store the stop a Continue/inspect reported, and arm the marker when it finished Orca's rebase. */
+/** Store the stop a Continue/inspect reported, and arm the marker when it finished 0tan's rebase. */
 export function recordRebaseStopReading(
   operationStore: OperationStore,
   result: ContinueRebaseResult
@@ -64,7 +64,7 @@ export function orcaRebaseMarkerMatches(
   )
 }
 
-/** Collision Force Push promotion requires the exact local tip Orca's own rebase produced. */
+/** Collision Force Push promotion requires the exact local tip 0tan's own rebase produced. */
 export function orcaRebaseMarkerMatchesCollisionHead(
   marker: OrcaRebaseMarker | null,
   branchName: string,

@@ -28,15 +28,15 @@ ORCA orchestration worker-start --task <task_id> --on <server> --worktree new-to
 With `--on`, both `new-child` and `new-top-level` need `--repo` naming a
 project on that server: `id:<repoId>` from that server's `project setups` row
 (see "Which machine" below). `new-child` nests the server's worktree under your
-workspace on this machine. A server whose Orca is too old to nest across
+workspace on this machine. A server whose 0tan is too old to nest across
 machines still starts the worker, top-level, and the receipt's `warning` says
 so; the worker is fine to use. `current` is not valid with `--on`.
 
-`--name` is optional: without it Orca picks a name as it does for an unnamed
+`--name` is optional: without it 0tan picks a name as it does for an unnamed
 workspace, and the start output names the workspace it created.
 
 After start, address a remote worker only by Dispatch ID, never by a terminal
-handle. On a server, mail to a terminal that is working another Orca's Task is
+handle. On a server, mail to a terminal that is working another 0tan's Task is
 refused with nothing sent; message that Task's coordinator instead.
 
 ## Which machine
@@ -61,7 +61,7 @@ worker, do not pass `--on`: ask your coordinator to place it.
    two servers share a name). A name the user gave that matches more than one
    row, such as an SSH target and a server, is not resolved: ask which.
 
-2. Where the project is. A listing covers only the Orca that answers it, so ask
+2. Where the project is. A listing covers only the 0tan that answers it, so ask
    each one, the servers together in one shell command:
 
    ```text
@@ -173,14 +173,14 @@ A bot there takes only `status`, `handoff` or `question`, plus
 `--chat <id|new>` and `--item <n>` as it does on its own computer, and treats
 the request as its owner's.
 
-Your own Orca carries the mail and keeps the conversation. Replies come back to
+Your own 0tan carries the mail and keeps the conversation. Replies come back to
 your own mailbox and wake you like local mail. The other agent answers
 with a plain `reply --id <msg_id> --body <text>`; no flag is needed on either
 side. Mail from another server names its sender as `<sender> on <server name>`.
 
 `--environment <server>` runs one command on that server and delivers nothing back
-to you, so an agent never mails with it. Your mailbox stays on your own Orca:
+to you, so an agent never mails with it. Your mailbox stays on your own 0tan:
 `check` takes no `--environment`. Read-only commands such as `inbox` or
-`worker-list` with `--environment` show that server's records. A server whose Orca
+`worker-list` with `--environment` show that server's records. A server whose 0tan
 is too old answers `server_mail_unsupported` and nothing is sent. Pair servers
 with `orca pair` or in Settings.

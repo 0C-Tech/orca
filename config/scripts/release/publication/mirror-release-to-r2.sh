@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Needs bash 4+ (mapfile); on macOS use Homebrew bash.
-# Mirror Orca release assets from GitHub Releases to the public R2 bucket
+# Mirror 0tan release assets from GitHub Releases to the public R2 bucket
 # served at https://downloads.orca.dev. orca.dev's "Download started" page
 # offers these as an opt-in "mirror link" for when GitHub returns 5xx.
 # Run by .github/workflows/release-mirror-r2.yml after each published release.

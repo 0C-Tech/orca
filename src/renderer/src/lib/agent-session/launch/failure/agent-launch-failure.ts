@@ -21,19 +21,19 @@ export function agentLaunchRecoveryMessage(recovery: Recovery): string {
     case 'reconnectServer':
       return translate(
         'agentLaunch.reconnectServer',
-        'Reconnect to this workspace’s Orca server, then try again.'
+        'Reconnect to this workspace’s 0tan server, then try again.'
       )
     case 'updateServer':
       return translate(
         'agentLaunch.updateServer',
-        'Update Orca on this workspace’s server, then try again.'
+        'Update 0tan on this workspace’s server, then try again.'
       )
     case 'wakeHost':
       return translate('agentLaunch.wakeHost', 'Wake this WSL host, then try again.')
     case 'refreshProjects':
       return translate(
         'auto.store.slices.workspace.cleanup.hostUnresolved',
-        'Orca cannot tell which host owns this workspace. Refresh projects and review it again.'
+        '0tan cannot tell which host owns this workspace. Refresh projects and review it again.'
       )
   }
 }

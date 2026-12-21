@@ -236,7 +236,7 @@ export class SharedMcpProcesses {
     }
   }
 
-  /** Orca is quitting: every child is killed now. */
+  /** 0tan is quitting: every child is killed now. */
   close(): void {
     for (const process of this.running.values()) {
       process.stop(true)

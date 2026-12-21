@@ -77,7 +77,7 @@
       "showDetails": "詳細を表示",
       "loading": "Agent セッションを読み込み中…",
       "showAllAgents": "すべての Agent を表示",
-      "needsNewerOrca": "Agent セッション履歴を使用するには Orca の更新が必要です。",
+      "needsNewerOrca": "Agent セッション履歴を使用するには 0tan の更新が必要です。",
       "missingResumeId": "このセッションには再開用の ID がありません。",
       "noSearchResults": "検索に一致するセッションはありません。",
       "noSessions": "Agent セッションはありません",
@@ -164,7 +164,7 @@
       "stepProgress": "{{total}} ステップ中 {{step}} ステップ目"
     },
     "notifications": {
-      "description": "アプリを閉じていても Agent の通知を受け取れます。Orca のプッシュ通知サービスと Apple または Google を通じて配信されます。"
+      "description": "アプリを閉じていても Agent の通知を受け取れます。0tan のプッシュ通知サービスと Apple または Google を通じて配信されます。"
     },
     "pair": {
       "backToHome": "ホームに戻る",
@@ -184,20 +184,20 @@
     "pairScan": {
       "connecting": "接続中…",
       "invalidPairingCode": "ペアリングコードが無効です。コンピュータからコピーして、もう一度貼り付けてください。",
-      "invalidQrCode": "Orca の有効な QR コードではありません",
+      "invalidQrCode": "0tan の有効な QR コードではありません",
       "openSettings": "設定を開く",
       "pairingFailed": "ペアリングに失敗しました：{{error}}",
       "pasteCodeMessage": "コンピュータの QR コードの下に表示されているコードをコピーしてください。",
       "pasteCodePlaceholder": "orca://pair?code=... またはコードを貼り付け",
       "pasteCodeTitle": "ペアリングコードを貼り付け",
-      "runtimeAccessLink": "このリンクは別の Orca アプリ用です。コンピュータの「設定」→「モバイル」にあるコードをスキャンするか、サーバーで orca pair --mobile を実行してください。",
+      "runtimeAccessLink": "このリンクは別の 0tan アプリ用です。コンピュータの「設定」→「モバイル」にあるコードをスキャンするか、サーバーで orca pair --mobile を実行してください。",
       "couldNotPair": "ペアリングできませんでした",
       "pasteCode": "コードを貼り付け",
       "retry": "再試行",
       "cameraOff": "カメラがオフです",
       "allowCameraOrPaste": "カメラを許可してスキャンするか、コードを貼り付けてください。",
       "allowCamera": "カメラを許可",
-      "pointAtCode": "コンピュータの Orca に表示されたコードにカメラを向けてください",
+      "pointAtCode": "コンピュータの 0tan に表示されたコードにカメラを向けてください",
       "scanCode": "コードをスキャン",
       "downloadCodeScanned": "これはダウンロード用のコードです。コンピュータの「設定」→「モバイル」にあるペアリングコードをスキャンしてください。"
     },
@@ -223,7 +223,7 @@
       "weightMedium": "中太",
       "fontPickerTitle": "ターミナルのフォント",
       "fontsOnDevice": "このデバイス",
-      "fontsIncluded": "Orca に同梱",
+      "fontsIncluded": "0tan に同梱",
       "systemMono": "システム等幅",
       "defaultFont": "デフォルト",
       "resetFont": "フォント設定をリセット",
@@ -258,15 +258,15 @@
   },
   "appMove": {
     "play": {
-      "title": "Orca は Google Play で配信中です",
+      "title": "0tan は Google Play で配信中です",
       "description": "このアプリは引き続き使えますが、今後のアップデートは Google Play から配信されます。移行は数分で完了します。",
-      "installTitle": "Google Play から Orca をインストール",
+      "installTitle": "Google Play から 0tan をインストール",
       "installDescription": "今すぐ、どこからでもインストールできます。",
       "openGooglePlay": "Google Play を開く",
       "cantUseGooglePlay": "Google Play を使えない"
     },
     "download": {
-      "title": "新しい Orca アプリを入手",
+      "title": "新しい 0tan アプリを入手",
       "description": "このアプリは引き続き使えますが、今後のアップデートとセキュリティ修正は新しいアプリで配信されます。移行は数分で完了します。",
       "installTitle": "新しいアプリをダウンロード",
       "installDescription": "確認が表示されたら、ブラウザにアプリのインストールを許可してください。",
@@ -275,7 +275,7 @@
       "keepThisVersionNote": "セキュリティ修正は届かなくなります。1 週間後にもう一度お知らせします。"
     },
     "pairTitle": "コンピュータとペアリング",
-    "pairDescription": "コンピュータの Orca で「設定」→「モバイル」を開き、コードをスキャンしてください。",
+    "pairDescription": "コンピュータの 0tan で「設定」→「モバイル」を開き、コードをスキャンしてください。",
     "deleteTitle": "このアプリを削除",
     "deleteDescription": "新しいアプリに Agent が表示されたら削除してください。それまではこのアプリを使い続けてください。",
     "dataKept": "Agent、チャット、ワークスペースはコンピュータに保存されているので、新しいアプリでもすべて表示されます。",
@@ -323,7 +323,7 @@
       "typingFailed": "入力をページに送信できませんでした"
     },
     "stream": {
-      "updateApp": "ここでブラウザのタブをストリーミングするには、Orca アプリを更新してください。",
+      "updateApp": "ここでブラウザのタブをストリーミングするには、0tan アプリを更新してください。",
       "hostCannotStream": "このホストはブラウザのタブをここにストリーミングできません。",
       "checking": "デスクトップのブラウザストリーミングへの対応を確認しています。",
       "pageUnavailable": "ブラウザのページはまだ利用できません。",
@@ -337,13 +337,13 @@
       "connectionNotSecure": "接続は安全ではありません",
       "certificateNameMismatch": "証明書が {{value0}} と一致しません。",
       "certificateDateInvalid": "{{value0}} の証明書は現在の日時では有効ではありません。",
-      "certificateAuthorityInvalid": "Orca は {{value0}} の証明書を発行した認証局を信頼していません。",
-      "certificateVerificationFailed": "Orca は {{value0}} の証明書を検証できませんでした。",
+      "certificateAuthorityInvalid": "0tan は {{value0}} の証明書を発行した認証局を信頼していません。",
+      "certificateVerificationFailed": "0tan は {{value0}} の証明書を検証できませんでした。",
       "proceedUnsafe": "続行（安全ではない）",
       "connecting": "接続中…",
       "certificateChallengeExpired": "この証明書の承認は期限切れです。ページを再試行して、承認をもう一度リクエストしてください。",
       "certificateChallengeChanged": "証明書のリクエストが変更されました。ページを再試行して、警告の内容を改めて確認してください。",
-      "certificateProceedFailed": "Orca はこの証明書のリクエストを承認できませんでした。ページを再試行して、もう一度お試しください。",
+      "certificateProceedFailed": "0tan はこの証明書のリクエストを承認できませんでした。ページを再試行して、もう一度お試しください。",
       "certificateChallengeUnavailable": "この証明書のリクエストは利用できなくなりました。ページを再試行して、もう一度リクエストしてください。",
       "thisAddress": "このアドレス"
     },
@@ -497,7 +497,7 @@
       "copyFailed": "画像をコピーできませんでした",
       "saveFailed": "画像を保存できませんでした",
       "shareFailed": "画像を共有できませんでした",
-      "photosAccessDenied": "設定で Orca に写真の追加を許可してください",
+      "photosAccessDenied": "設定で 0tan に写真の追加を許可してください",
       "imageTooLarge": "この画像は大きすぎます",
       "previousImage": "前の画像",
       "nextImage": "次の画像"
@@ -598,23 +598,23 @@
     },
     "orcaStop": {
       "canContinue": "この会話で続行できます。",
-      "crash": "この応答の途中で、{{machine}} の Orca が予期せず停止しました。",
-      "quit": "この応答の途中で、{{machine}} の Orca が終了しました。",
+      "crash": "この応答の途中で、{{machine}} の 0tan が予期せず停止しました。",
+      "quit": "この応答の途中で、{{machine}} の 0tan が終了しました。",
       "reboot": "この応答の処理中に {{machine}} が再起動しました。",
       "rebootUnnamed": "この応答の処理中にリモートサーバーが再起動しました。",
-      "remote": "この応答の途中で、{{machine}} の Orca が停止しました。",
+      "remote": "この応答の途中で、{{machine}} の 0tan が停止しました。",
       "unnamedServer": "リモートサーバー",
-      "update": "この応答の途中で、{{machine}} の Orca がアップデートのため再起動しました。"
+      "update": "この応答の途中で、{{machine}} の 0tan がアップデートのため再起動しました。"
     },
     "interruptedContinue": {
       "failed": "このチャットを続行できませんでした。もう一度試すか、メッセージを送信してください。",
       "explanation": "続行すると、Agent はまず最後の手順が完了したかどうかを確認します。"
     },
     "restartNote": {
-      "continued": "再起動後、Orca はこの Agent に続行を依頼しました。あなたのプロンプトは再送信されていません。",
-      "refused": "再起動後、Orca はこのチャットを続行できませんでした。続けるにはメッセージを送信してください。",
-      "unconfirmed": "再起動後、Orca はこの Agent に続行を依頼しましたが、実行されたかどうか確認できませんでした。別のメッセージを送信する前に、最新の返信を確認してください。",
-      "notConnected": "再起動後、Orca はこのチャットに再接続できなかったため、Agent に続行を依頼していません。"
+      "continued": "再起動後、0tan はこの Agent に続行を依頼しました。あなたのプロンプトは再送信されていません。",
+      "refused": "再起動後、0tan はこのチャットを続行できませんでした。続けるにはメッセージを送信してください。",
+      "unconfirmed": "再起動後、0tan はこの Agent に続行を依頼しましたが、実行されたかどうか確認できませんでした。別のメッセージを送信する前に、最新の返信を確認してください。",
+      "notConnected": "再起動後、0tan はこのチャットに再接続できなかったため、Agent に続行を依頼していません。"
     },
     "sendError": {
       "dismiss": "閉じる",
@@ -625,7 +625,7 @@
     },
     "permission": {
       "needsAccessTo": "アクセスが必要なパス: ",
-      "newerVersionRequired": "このリクエストには新しいバージョンの Orca が必要です。",
+      "newerVersionRequired": "このリクエストには新しいバージョンの 0tan が必要です。",
       "planFile": "計画ファイル: {{filePath}}",
       "reason": "理由: ",
       "denyAndSend": "拒否して送信",
@@ -682,7 +682,7 @@
       "waitingFor": "{{host}} に再接続すると送信されます",
       "waiting": "デスクトップに再接続すると送信されます",
       "behind": "待機中 — 前のメッセージに対応が必要です",
-      "closed": "Orca が閉じる前に送信されませんでした"
+      "closed": "0tan が閉じる前に送信されませんでした"
     },
     "receipt": {
       "cancelled": "キャンセル",
@@ -931,9 +931,9 @@
       "autoContinueCancel": "続けない",
       "statusResetAt": "{{time}} にリセット済み",
       "statusResetsAt": "{{time}} にリセット",
-      "statusContinuesShortly": "Orca がまもなく続けます",
-      "statusContinuesThen": "その時点で Orca が続けます",
-      "statusWontContinue": "Orca は自動的には続けません"
+      "statusContinuesShortly": "0tan がまもなく続けます",
+      "statusContinuesThen": "その時点で 0tan が続けます",
+      "statusWontContinue": "0tan は自動的には続けません"
     },
     "useImageUpload": {
       "attachFailed": "添付に失敗しました。",
@@ -1039,10 +1039,10 @@
       "historyLimit": "この会話は長すぎて巻き戻せません。何も変更されていません。",
       "providerRefused": "Agent はこのメッセージに戻れませんでした。",
       "proofMismatch": "Agent の履歴がこのチャットと一致しませんでした。続行する前に会話を確認してください。",
-      "outcomeUnknown": "Orca は会話が以前のメッセージに戻ったかどうかを確認できませんでした。次のメッセージが送信される前に確認します。",
-      "refused": "Orca はこのメッセージに戻れませんでした。続行する前に会話を確認してください。",
+      "outcomeUnknown": "0tan は会話が以前のメッセージに戻ったかどうかを確認できませんでした。次のメッセージが送信される前に確認します。",
+      "refused": "0tan はこのメッセージに戻れませんでした。続行する前に会話を確認してください。",
       "unavailable": "チャットの接続が完了するまでお待ちください。",
-      "outcomeUnknownReturned": "Orca は会話がこのメッセージに戻ったかどうかを確認できませんでした。メッセージは入力欄に戻っており、次のメッセージが送信される前に Orca が会話を確認します。",
+      "outcomeUnknownReturned": "0tan は会話がこのメッセージに戻ったかどうかを確認できませんでした。メッセージは入力欄に戻っており、次のメッセージが送信される前に 0tan が会話を確認します。",
       "timeout": "このメッセージに戻った後、チャットが更新されませんでした。最新の内容を確認するには、開き直してください。",
       "pending": "会話が以前のメッセージに戻るまでお待ちください。",
       "checkpointUnavailable": "このメッセージのファイルスナップショットは利用できなくなっています。変更は行われていません。",
@@ -1190,7 +1190,7 @@
           "guideHere": "ここで案内してもらう",
           "guideBrowser": "ブラウザで案内してもらう",
           "doItNote": "{{bot}} が操作します",
-          "guideHereNote": "Orca であなたが操作します",
+          "guideHereNote": "0tan であなたが操作します",
           "guideBrowserNote": "ブラウザであなたが操作します"
         },
         "notNow": "後で",
@@ -1217,7 +1217,7 @@
         "connect": {
           "titleAccount": "サインインして {{email}} を接続",
           "title": "サインインして接続",
-          "onComputer": "コンピュータの Orca で Google にサインインしてください。",
+          "onComputer": "コンピュータの 0tan で Google にサインインしてください。",
           "signIn": "Google にサインイン"
         },
         "movedDown": "この続きは下にあります。",
@@ -1227,7 +1227,7 @@
         },
         "copied": "コピーしました。Google 管理者に送信してください。",
         "action": {
-          "onComputer": "「{{action}}」はコンピュータの Orca で行ってください。",
+          "onComputer": "「{{action}}」はコンピュータの 0tan で行ってください。",
           "makeNewKey": "新規キーを作成",
           "importKey": "キーファイルをインポート",
           "allow": "{{services}} を許可",
@@ -1277,7 +1277,7 @@
           },
           "branding": {
             "start": "<b>スタートガイド</b>をクリックしてください。",
-            "name": "アプリ名に <b>Orca</b>、サポートメールにあなたのメールアドレスを指定してください。",
+            "name": "アプリ名に <b>0tan</b>、サポートメールにあなたのメールアドレスを指定してください。",
             "external": "対象: <b>外部</b>。",
             "internal": "対象: <b>内部</b>。",
             "either": "対象: Gmail アカウントなら<b>外部</b>、仕事用アカウントなら<b>内部</b>。",
@@ -1296,7 +1296,7 @@
           "client": {
             "type": "アプリケーションの種類で<b>デスクトップアプリ</b>を選択し、<b>作成</b>をクリックしてください。",
             "agent": "<b>このクライアントを AI 搭載 Agent に使用する</b>が表示されたら、チェックを入れてください。",
-            "download": "<b>JSON をダウンロード</b>をクリックしてください。キーは Orca が保存します。"
+            "download": "<b>JSON をダウンロード</b>をクリックしてください。キーは 0tan が保存します。"
           }
         },
         "blocker": {
@@ -1304,7 +1304,7 @@
           "stopped": "セットアップを停止しました。",
           "paused": "セットアップは「{{step}}」で一時停止しました。ここまでの内容は保存されています。",
           "yourTurn": "あなたの番です: {{step}}。",
-          "noKey": "Orca には先にアプリのキーが必要です。",
+          "noKey": "0tan には先にアプリのキーが必要です。",
           "keyGone": "このアプリのキーは使用できなくなりました: Google Cloud で削除されています。",
           "keyOtherProject": "保存されたキーは {{project}} ではなく、プロジェクト {{keyProject}} のものです。",
           "otherAccount": "{{signedIn}} としてサインインしましたが、このセットアップは {{wanted}} 用です。",
@@ -1312,7 +1312,7 @@
           "needsPermission": "あと少しです: {{services}} を許可してください。Google はサービスごとにチェックボックスを表示するので、すべてにチェックを入れてください。",
           "apiOff": "Google Cloud で {{services}} がオフになっています。",
           "adminBlocked": "会社の Google 管理者が {{services}} をブロックしています。",
-          "checkFailed": "Orca は {{services}} を確認できませんでした。"
+          "checkFailed": "0tan は {{services}} を確認できませんでした。"
         },
         "ownerStep": "3 ステップ中 {{step}} ステップ目",
         "adminRequest": "管理コンソール（セキュリティ › API の制御 › サードパーティ製アプリのアクセスを管理）で、この Google アプリを「信頼できる」に設定してください: {{clientId}}"
@@ -1324,7 +1324,7 @@
         "stayed": "{{app}} に残したもの: {{things}}。{{app}} では何も変更されていません。",
         "unchanged": "{{app}} では何も変更されていません。",
         "paused": "二重に実行されないよう、オートメーションは一時停止しています。{{app}} で古いボットをオフにしてから、オートメーションをオンにしてください。",
-        "soulOnComputer": "ソウルとメモリーはコンピュータの Orca で開いてください。"
+        "soulOnComputer": "ソウルとメモリーはコンピュータの 0tan で開いてください。"
       },
       "importPlan": {
         "comes": "インポートする項目",
@@ -1352,8 +1352,8 @@
         "checkAgain": "再確認",
         "connectTitle": "{{app}} を接続",
         "connecting": "ブラウザでのサインインの完了を待っています",
-        "connectKeyNote": "Composio を開いて {{app}} の API キーを入力します。キーは Orca ではなく Composio が保管します。",
-        "connectNote": "Composio から {{app}} のサインインをブラウザで開きます。このサインイン情報は Orca ではなく Composio が保管します。",
+        "connectKeyNote": "Composio を開いて {{app}} の API キーを入力します。キーは 0tan ではなく Composio が保管します。",
+        "connectNote": "Composio から {{app}} のサインインをブラウザで開きます。このサインイン情報は 0tan ではなく Composio が保管します。",
         "signInOnComposio": "Composio のページで {{app}} にサインインしてください。",
         "openAgain": "もう一度開く",
         "cancel": "キャンセル",
@@ -1363,10 +1363,10 @@
         "byHandPaste": "Composio でプロジェクトの設定を開き、Webhooks を開いて貼り付けてください。",
         "byHandOpen": "Composio を開く",
         "byHandDone": "完了",
-        "byHandDoneNote": "その後、Orca が {{trigger}} をオンにし、Composio の署名シークレットを保存します。",
+        "byHandDoneNote": "その後、0tan が {{trigger}} をオンにし、Composio の署名シークレットを保存します。",
         "eventsTitle": "{{trigger}} のときに Composio から {{bot}} を呼び出す",
         "eventsReplaceNote": "Composio プロジェクトはすでに別のアドレスにイベントを送信しています。この設定を行うと、イベントは代わりにここへ送信され、そのアドレスには届かなくなります。",
-        "eventsOneAddressNote": "Orca はあなたのサインインに対して {{trigger}} をオンにします。Composio プロジェクトのイベントは 1 つのアドレスで Orca に届き、それぞれ対象のボットに送られます。",
+        "eventsOneAddressNote": "0tan はあなたのサインインに対して {{trigger}} をオンにします。Composio プロジェクトのイベントは 1 つのアドレスで 0tan に届き、それぞれ対象のボットに送られます。",
         "eventsDone": "✓ 設定しました",
         "eventsChosenByHand": "Composio で設定",
         "eventsReplace": "置き換えて設定",
@@ -1393,7 +1393,7 @@
         "goneDetail": "ボットのツールからもう一度設定してください。",
         "readyAs": "{{label}} として接続しました。アプリのサインイン情報は Composio が保管しています。",
         "custody": "アプリのサインイン情報は Composio が保管しています。",
-        "browseOnComputer": "その他のアプリは、コンピュータの Orca でボットのツールから探してください。",
+        "browseOnComputer": "その他のアプリは、コンピュータの 0tan でボットのツールから探してください。",
         "browse": "その他のアプリを見る"
       },
       "webhookSetup": {
@@ -1515,7 +1515,7 @@
       "pasteHint": "ブラウザーが読み込めないページに移動したら、そのアドレスをコピーしてここに貼り付けてください。",
       "manage": "MCP サーバーを管理",
       "stillFailing": "再接続後も失敗しています。",
-      "needsNewerOrca": "ここで MCP サーバーを管理するには、{{host}} の Orca を更新してください。",
+      "needsNewerOrca": "ここで MCP サーバーを管理するには、{{host}} の 0tan を更新してください。",
       "pasteHintCopyLink": "ブラウザを自動で開けませんでした。「リンクをコピー」をタップしてブラウザで開き、最終的なアドレスをここに貼り付けてください。"
     },
     "lookAroundOff": {
@@ -1605,7 +1605,7 @@
     "offline": {
       "waitingFor": "{{host}} の接続待ち",
       "waiting": "ホストの接続待ち",
-      "message": "ホストがスリープしておらず、Orca が起動していることを確認してください。",
+      "message": "ホストがスリープしておらず、0tan が起動していることを確認してください。",
       "reconnect": "再接続"
     },
     "noMatch": {
@@ -1656,7 +1656,7 @@
       "repair": "再ペアリング"
     },
     "desktopLinkPairing": {
-      "message": "このスマートフォンは別の Orca アプリ用のリンクでペアリングされているため、チャットが非表示になっています。コンピュータの「設定」→「モバイル」にあるコードで再ペアリングするか、サーバーで orca pair --mobile を実行してください。",
+      "message": "このスマートフォンは別の 0tan アプリ用のリンクでペアリングされているため、チャットが非表示になっています。コンピュータの「設定」→「モバイル」にあるコードで再ペアリングするか、サーバーで orca pair --mobile を実行してください。",
       "repair": "再ペアリング",
       "title": "このスマートフォンではチャットが非表示です"
     },
@@ -1855,13 +1855,13 @@
     },
     "jiraConnectPrompt": {
       "checkAgain": "再確認",
-      "connectHint": "デスクトップの Orca で「設定 → 連携」から Jira サイトを追加し、再確認してください。",
+      "connectHint": "デスクトップの 0tan で「設定 → 連携」から Jira サイトを追加し、再確認してください。",
       "connectOnDesktop": "デスクトップで Jira に接続",
       "credentialUnreadable": "Jira の認証情報は保存されていますが、読み取れません：{{credentialError}}",
       "connectTitle": "Jira アカウントを接続",
       "connectMessage": "割り当てられた Jira 課題をタスクから直接閲覧して作業を始められます。",
       "connect": "Jira を接続",
-      "needsNewerOrca": "Jira を使用するには Orca の更新が必要です。"
+      "needsNewerOrca": "Jira を使用するには 0tan の更新が必要です。"
     },
     "markdownBlocks": {
       "copyCode": "コードをコピーする",
@@ -1943,22 +1943,22 @@
     },
     "protocolBlockScreen": {
       "backToHosts": "ホストに戻る",
-      "getVersion": "Orca {{version}} を入手",
-      "mobileTooOldAppStore": "このホストには、より新しいバージョンの Orca Mobile が必要です。App Store から Orca Mobile を更新して、このホストへの接続を再試行してください。",
-      "mobileTooOldGooglePlay": "このホストには、より新しいバージョンの Orca Mobile が必要です。Google Play から Orca Mobile を更新して、このホストへの接続を再試行してください。",
-      "mobileTooOldGitHubReleases": "このホストには、より新しいバージョンの Orca Mobile が必要です。GitHub Releases から Orca Mobile を更新して、このホストへの接続を再試行してください。",
+      "getVersion": "0tan {{version}} を入手",
+      "mobileTooOldAppStore": "このホストには、より新しいバージョンの 0tan Mobile が必要です。App Store から 0tan Mobile を更新して、このホストへの接続を再試行してください。",
+      "mobileTooOldGooglePlay": "このホストには、より新しいバージョンの 0tan Mobile が必要です。Google Play から 0tan Mobile を更新して、このホストへの接続を再試行してください。",
+      "mobileTooOldGitHubReleases": "このホストには、より新しいバージョンの 0tan Mobile が必要です。GitHub Releases から 0tan Mobile を更新して、このホストへの接続を再試行してください。",
       "openAppStore": "App Store を開く",
       "openGooglePlay": "Google Play を開く",
       "openGitHubReleases": "GitHub Releases を開く",
       "refreshRecoveryNote": "このメッセージが表示され続ける場合は、このホストを削除して、再度ペアリングしてください。",
       "refreshWorkspaceBody": "このホスト用にキャッシュされたワークスペースは、ホストが必要とするバージョンより古くなっています。このホストに再接続して、最新のワークスペースをダウンロードしてください。",
-      "desktopUpdateFeature": "このスマートフォンで使用するには、そのコンピュータに新しいバージョンの Orca が必要です。コンピュータで Orca を開き、アップデートを確認してください。",
+      "desktopUpdateFeature": "このスマートフォンで使用するには、そのコンピュータに新しいバージョンの 0tan が必要です。コンピュータで 0tan を開き、アップデートを確認してください。",
       "refreshWorkspaceTitle": "モバイルワークスペースを更新",
-      "updateMobileTitle": "Orca Mobile を更新",
+      "updateMobileTitle": "0tan Mobile を更新",
       "updateRecoveryNote": "すでに更新済みですか？「ホスト」に戻り、接続を更新してください。このメッセージが表示され続ける場合は、このホストを削除して、再度ペアリングしてください。",
-      "workspaceNeedsUpdateAppStore": "このホストのモバイルワークスペースには、より新しいバージョンの Orca Mobile が必要です。App Store から Orca Mobile を更新して、このホストへの接続を再試行してください。",
-      "workspaceNeedsUpdateGooglePlay": "このホストのモバイルワークスペースには、より新しいバージョンの Orca Mobile が必要です。Google Play から Orca Mobile を更新して、このホストへの接続を再試行してください。",
-      "workspaceNeedsUpdateGitHubReleases": "このホストのモバイルワークスペースには、より新しいバージョンの Orca Mobile が必要です。GitHub Releases から Orca Mobile を更新して、このホストへの接続を再試行してください。"
+      "workspaceNeedsUpdateAppStore": "このホストのモバイルワークスペースには、より新しいバージョンの 0tan Mobile が必要です。App Store から 0tan Mobile を更新して、このホストへの接続を再試行してください。",
+      "workspaceNeedsUpdateGooglePlay": "このホストのモバイルワークスペースには、より新しいバージョンの 0tan Mobile が必要です。Google Play から 0tan Mobile を更新して、このホストへの接続を再試行してください。",
+      "workspaceNeedsUpdateGitHubReleases": "このホストのモバイルワークスペースには、より新しいバージョンの 0tan Mobile が必要です。GitHub Releases から 0tan Mobile を更新して、このホストへの接続を再試行してください。"
     },
     "richMarkdownEditor": {
       "imageUrl": "画像 URL",
@@ -2355,7 +2355,7 @@
       "disconnected": "切断済み",
       "hostFallback": "ホスト",
       "hostOffline": "{{host}} はオフラインです",
-      "hostOfflineDetail": "コンピュータがスリープしていないこと、Orca が起動していること、サインイン済みであることを確認してください。",
+      "hostOfflineDetail": "コンピュータがスリープしていないこと、0tan が起動していること、サインイン済みであることを確認してください。",
       "labelWithHint": "{{label}}（{{hint}}）",
       "pairingInvalid": "ペアリングが無効です。デスクトップと再度ペアリングしてください。",
       "relayAccessRefreshDetail": "{{host}} と同じネットワークで一度接続して Relay アクセスを更新してください。それでも拒否される場合は再度ペアリングしてください",
@@ -2364,7 +2364,7 @@
       "relayAccessRefused": "{{host}} へのリレーアクセスが拒否されました",
       "relayConnectFailed": "リレー経由で接続できません",
       "relayUnreachable": "リレーに接続できません",
-      "signInDetail": "再接続するには、デスクトップで Orca にサインインしてください。",
+      "signInDetail": "再接続するには、デスクトップで 0tan にサインインしてください。",
       "signInRequired": "{{host}} でサインインが必要です",
       "tailscaleHint": "Tailscale を確認"
     },
@@ -2408,7 +2408,7 @@
         "reconnecting": "再接続中",
         "authFailed": "再ペアリングが必要"
       },
-      "sendReport": "レポートを Orca に送信",
+      "sendReport": "レポートを 0tan に送信",
       "sendHint": "機密情報は除去されます。ターミナルの内容や認証情報は含まれません。",
       "connectionLog": "接続ログ",
       "pickComputer": "{{name}} の接続ログ、コンピュータを選択",
@@ -2435,25 +2435,25 @@
       "title": "ワークスペースの更新"
     },
     "troubleshootCommonIssues": {
-      "allowNotifications": "システム設定で Orca の通知が許可され、集中モードやおやすみモードがオフになっていることを確認してください。",
+      "allowNotifications": "システム設定で 0tan の通知が許可され、集中モードやおやすみモードがオフになっていることを確認してください。",
       "checkTailnet": "デスクトップがスリープ状態になっておらず、tailnet 内で接続済みと表示されていることを確認してください。",
       "disableVpn": "その VPN を無効にするか、スプリットトンネリングまたは「LAN を許可」を有効にしてください。",
       "notificationsIssue": "通知が届かない",
       "wifiIssue": "同じ Wi-Fi に接続していない",
-      "desktopIssue": "コンピュータで Orca が起動していない",
+      "desktopIssue": "コンピュータで 0tan が起動していない",
       "timeoutIssue": "接続がタイムアウトする",
       "tailscaleIssue": "Tailscale で接続できない",
       "vpnIssue": "別の VPN がオンになっている",
       "firewallIssue": "ポート {{port}} がブロックされている",
       "linuxFirewall": "Linux: sudo ufw allow {{port}}",
       "keepTailscaleOn": "100.x.x.x や *.ts.net のようなホストアドレスには Tailscale 経由で接続します。Tailscale をオンにしておいてください。",
-      "macosFirewall": "macOS: 「システム設定」→「ネットワーク」→「ファイアウォール」で Orca を許可してください。",
+      "macosFirewall": "macOS: 「システム設定」→「ネットワーク」→「ファイアウォール」で 0tan を許可してください。",
       "notificationNetwork": "モバイルデータ通信か別の Wi-Fi ネットワークを試してください。切り替え後に通知が届く場合は、元のネットワークで配信が遅れている可能性があります。",
-      "openDesktop": "接続を受け付けるには、デスクトップで Orca を起動しておく必要があります。",
+      "openDesktop": "接続を受け付けるには、デスクトップで 0tan を起動しておく必要があります。",
       "pairAfterUpdate": "更新後は、QR コードで再度ペアリングする必要がある場合があります。",
       "reconnectWifi": "両方のデバイスで Wi-Fi を接続し直してください。",
       "restartBothApps": "タイムアウトが続く場合は、両方のアプリを再起動してください。",
-      "restartDesktop": "Orca を再起動してみてください。アプリの起動時にモバイル連携用サーバーも起動します。",
+      "restartDesktop": "0tan を再起動してみてください。アプリの起動時にモバイル連携用サーバーも起動します。",
       "restartTailscale": "iOS/Android では、気づかないうちにトンネル接続が停止することがあります。Tailscale アプリで Tailscale を一度オフにしてから、再びオンにしてください。",
       "restrictedNetwork": "企業や学校のネットワークでは P2P 通信がブロックされる場合があります。スマートフォンのテザリングを試してください。",
       "retryHost": "ホスト一覧に戻り、ホストをタップして再試行してください。",
@@ -2462,7 +2462,7 @@
       "updateTailscale": "Tailscale アプリを更新してください。最近のバージョンでは再接続の不具合が修正されています。",
       "vpnRouting": "Tailscale 以外の VPN では、ローカル通信がリモートサーバーを経由する場合があります。",
       "wifiSignal": "スマートフォンの Wi-Fi の電波強度を確認してください。",
-      "windowsFirewall": "Windows: 「Defender ファイアウォール」→「アプリの許可」で、プライベートネットワークでの Orca の通信を許可してください。"
+      "windowsFirewall": "Windows: 「Defender ファイアウォール」→「アプリの許可」で、プライベートネットワークでの 0tan の通信を許可してください。"
     },
     "troubleshootView": {
       "commonIssues": "よくある問題",
@@ -2544,36 +2544,36 @@
       "checkNetworkAndDesktop": "ローカル／VPN ネットワークを確認し、デスクトップがスリープしていないか確認してください。",
       "connectedHost": "接続済みホスト",
       "directTimeout": "保存された直接接続エンドポイントがタイムアウト前に応答しませんでした。",
-      "handshakeTimeout": "エンドポイントは開きましたが、Orca の暗号化ハンドシェイクが完了しませんでした。",
-      "handshakeTimeoutNextStep": "デスクトップで互換性のある Orca バージョンが実行されていることを確認し、再試行してください。",
+      "handshakeTimeout": "エンドポイントは開きましたが、0tan の暗号化ハンドシェイクが完了しませんでした。",
+      "handshakeTimeoutNextStep": "デスクトップで互換性のある 0tan バージョンが実行されていることを確認し、再試行してください。",
       "healthy": "接続は正常です。",
       "healthyViaPath": "{{path}} 経由の接続は正常です。",
-      "keepOpenRetryAuto": "Orca を開いたままにしてください。自動的に再試行して復旧します。",
+      "keepOpenRetryAuto": "0tan を開いたままにしてください。自動的に再試行して復旧します。",
       "livenessTimeout": "{{path}} が認証済みヘルスチェックに応答しなくなりました。",
-      "livenessTimeoutNextStep": "Orca は古いセッションを閉じて復旧を開始しました。",
+      "livenessTimeoutNextStep": "0tan は古いセッションを閉じて復旧を開始しました。",
       "noActionNeeded": "対応は不要です。",
       "pathLanDirect": "LAN／直接接続",
       "pathTailscaleDirect": "Tailscale／直接接続",
       "relayCredentialRefused": "Relay がこのデバイスの Relay 認証情報を拒否しました（終了コード {{code}}）。",
       "relayCredentialRefusedNextStep": "デスクトップと同じネットワークで一度接続して Relay アクセスを更新するか、再ペアリングしてください。",
       "relayDialBeforeCell": "Relay セルが応答する前に接続が失敗しました。",
-      "relayDialClosedNextStep": "Relay の復旧が再試行されている間、Orca を開いたままにしてください。",
+      "relayDialClosedNextStep": "Relay の復旧が再試行されている間、0tan を開いたままにしてください。",
       "relayDialClosedRetry": "Relay がコード {{code}} で接続を閉じました。復旧を再試行します。",
       "relayHostOffline": "Relay は応答しましたが、デスクトップが接続されていません（終了コード {{code}}、ホストがオフライン）。",
-      "relayHostOfflineNextStep": "デスクトップが起動していること、Orca が実行中であること、および Orca Cloud にサインインしていることを確認してください。",
+      "relayHostOfflineNextStep": "デスクトップが起動していること、0tan が実行中であること、および 0tan Cloud にサインインしていることを確認してください。",
       "relayPending": "Relay 復旧が選択されていますが、より具体的な失敗理由はまだ記録されていません。",
       "relayPendingNextStep": "次の復旧イベントが記録されるまでこのページを開いたままにしてください。",
-      "relayRecoveryInProgress": "Relay の復旧が進行中です。再試行中は Orca を開いたままにしてください。",
+      "relayRecoveryInProgress": "Relay の復旧が進行中です。再試行中は 0tan を開いたままにしてください。",
       "relayResumeRejected": "Relay が保存済みの再開認証情報を拒否しました。",
       "relaySessionFailed": "アクティブな Relay セッションが予期せず終了しました。",
-      "relaySessionFailedNextStep": "Orca は Relay 復旧を開始しました。イベント履歴にセルの終了理由が含まれています。",
+      "relaySessionFailedNextStep": "0tan は Relay 復旧を開始しました。イベント履歴にセルの終了理由が含まれています。",
       "relayUnavailable": "Relay サービスが一時的に利用できませんでした。",
-      "relayUnavailableRetry": "Relay サービスが一時的に利用できず、{{delay}} 後に再試行するよう Orca に要求しました。",
+      "relayUnavailableRetry": "Relay サービスが一時的に利用できず、{{delay}} 後に再試行するよう 0tan に要求しました。",
       "relayUnreachable": "スマートフォンから Relay セルに接続できませんでした（トランスポート終了コード {{code}}）。",
       "relayUnreachableNextStep": "このスマートフォンのネットワーク接続を確認してください。Relay 復旧は自動的に再試行されます。",
       "repairPhone": "このスマートフォンを再ペアリングしてください。",
       "suspendedDial": "接続タイムアウト通知の配信が遅延しました。アプリが一時停止されていた可能性があります。",
-      "suspendedDialNextStep": "Orca は接続を確認するために再接続しています。再試行中はアプリを開いたままにしてください。",
+      "suspendedDialNextStep": "0tan は接続を確認するために再接続しています。再試行中はアプリを開いたままにしてください。",
       "tailscaleTimeout": "保存された Tailscale エンドポイントがタイムアウト前に応答しませんでした。",
       "unknown": "記録されたイベントから単一の失敗原因を特定できません。",
       "unknownNextStep": "次回の接続試行後に診断を再実行し、レポートをもう一度コピーしてください。"
@@ -2586,17 +2586,17 @@
   },
   "dictation": {
     "setup": {
-      "alreadyActive": "コンピュータまたは別のスマートフォンで、すでにディクテーションを使用中です。複数のデバイスから同時にディクテーションするには、コンピュータの Orca をアップデートしてください。",
+      "alreadyActive": "コンピュータまたは別のスマートフォンで、すでにディクテーションを使用中です。複数のデバイスから同時にディクテーションするには、コンピュータの 0tan をアップデートしてください。",
       "cloudModelNeedsKey": "OpenAI キーが必要",
       "openAiCompatibleLabel": "OpenAI 互換",
       "inUseNeedsUpdate": "別のデバイスで、すでにディクテーションを使用中です。両方のデバイスでディクテーションするには、{{update}}。",
       "deleteFailed": "モデルの削除に失敗しました。",
-      "desktopUpdateRequired": "モバイルの音声設定を使用するには、ペアリング済みのデスクトップの Orca アプリを更新してください。",
+      "desktopUpdateRequired": "モバイルの音声設定を使用するには、ペアリング済みのデスクトップの 0tan アプリを更新してください。",
       "downloadFailed": "ダウンロードの開始に失敗しました。",
       "loadFailed": "ディクテーションモデルの読み込みに失敗しました。",
       "modelBusy": "別のデバイスが異なる音声モデルでディクテーション中です。終わってから、もう一度お試しください。",
       "repairRequired": "ディクテーションを使用するには、このスマートフォンをコンピュータと再度ペアリングしてください。",
-      "serverUpdateRequired": "音声ディクテーションを使用するには、このサーバーの Orca を更新してください。",
+      "serverUpdateRequired": "音声ディクテーションを使用するには、このサーバーの 0tan を更新してください。",
       "sessionLimit": "このコンピュータでディクテーション中のデバイスが多すぎます。いずれかが終わってから、もう一度お試しください。",
       "sessionLost": "ディクテーション中にコンピュータとの接続が切れました。再試行してください。",
       "updateFailed": "ディクテーション設定の更新に失敗しました。",
@@ -2709,7 +2709,7 @@
       "share": "共有",
       "shareFailed": "{{name}} を共有できませんでした",
       "shareTooLarge": "256 MB を超えるファイルはスマートフォンから共有できません",
-      "shareHostOutdated": "ファイルを共有するには、このワークスペースを実行している Orca を更新してください",
+      "shareHostOutdated": "ファイルを共有するには、このワークスペースを実行している 0tan を更新してください",
       "uploadHere": "ここにアップロード",
       "uploadFiles": "ファイルをアップロード",
       "noFreeCopyName": "{{name}} のコピーに使える名前がありません"
@@ -2753,7 +2753,7 @@
       "loadFailed": "メディアを読み込めませんでした。",
       "loading": "メディアを読み込んでいます…",
       "needsNewerOrca": "メディアのプレビューには新しいバージョンが必要です。",
-      "updateRequired": "このワークスペースでメディアを再生するには Orca Mobile を更新してください",
+      "updateRequired": "このワークスペースでメディアを再生するには 0tan Mobile を更新してください",
       "unsupportedCodec": "このメディアファイルを再生できません。コーデックがこのデバイスに対応していない可能性があります。"
     },
     "fileMutationOwnership": {
@@ -2822,19 +2822,19 @@
       "open": "PDF を開く",
       "openFailed": "この PDF を開けませんでした",
       "opening": "PDF を開いています…",
-      "updateRequired": "PDF を開くには Orca Mobile を更新してください。",
+      "updateRequired": "PDF を開くには 0tan Mobile を更新してください。",
       "needsNewerOrca": "PDF を開くには新しいバージョンが必要です。",
       "noViewer": "この端末には PDF を開けるアプリがありません"
     },
     "documentPreview": {
       "openFailed": "このドキュメントを開けませんでした",
-      "updateRequired": "Office ドキュメントを開くには Orca Mobile を更新してください。",
+      "updateRequired": "Office ドキュメントを開くには 0tan Mobile を更新してください。",
       "opening": "ドキュメントを開いています…",
       "open": "ドキュメントを開く",
       "needsNewerOrca": "Office ドキュメントを開くには新しいバージョンが必要です。",
       "noViewer": "この端末にはこのドキュメントを開けるアプリがありません",
       "tooLarge": "256 MB を超えるファイルはスマートフォンで開けません",
-      "attachmentNeedsUpdate": "チャットの添付ファイルを別のアプリで開くには Orca Mobile を更新してください。"
+      "attachmentNeedsUpdate": "チャットの添付ファイルを別のアプリで開くには 0tan Mobile を更新してください。"
     },
     "unsavedEditsOffer": {
       "changedSince": "{{time}} の編集以降、デスクトップで変更されました",
@@ -2861,14 +2861,14 @@
   },
   "home": {
     "appUpdateCard": {
-      "dismissAccessibilityLabel": "Orca {{version}} の更新通知を閉じる",
+      "dismissAccessibilityLabel": "0tan {{version}} の更新通知を閉じる",
       "update": "更新",
-      "title": "Orca {{version}} が利用可能です",
-      "updateAccessibilityLabel": "Orca {{version}} が利用可能です。タップして更新してください。"
+      "title": "0tan {{version}} が利用可能です",
+      "updateAccessibilityLabel": "0tan {{version}} が利用可能です。タップして更新してください。"
     },
     "emptyState": {
       "connectComputer": "コンピュータを接続",
-      "openSettingsMobile": "コンピュータで Orca を開き、「設定」→「モバイル」に進んでください。"
+      "openSettingsMobile": "コンピュータで 0tan を開き、「設定」→「モバイル」に進んでください。"
     },
     "automationsTab": {
       "connectDesktop": "自動化を表示・実行するには、{{desktop}} に接続してください。",
@@ -2937,10 +2937,10 @@
     "bots": {
       "noBotsTitle": "ボットはまだありません",
       "seeAll": "すべてのボットを表示",
-      "offOneBody": "オンにするには、{{host}} で Orca を開き、「設定」›「Bots」›「ボットを有効にする」に進んでください。",
-      "offServerBody": "オンにするには、{{desktop}} で Orca を開き、「設定」›「Bots」›「{{host}} でボットを有効にする」に進んでください。",
+      "offOneBody": "オンにするには、{{host}} で 0tan を開き、「設定」›「Bots」›「ボットを有効にする」に進んでください。",
+      "offServerBody": "オンにするには、{{desktop}} で 0tan を開き、「設定」›「Bots」›「{{host}} でボットを有効にする」に進んでください。",
       "offManyTitle": "コンピュータでボットがオフになっています",
-      "offManyBody": "オンにするには、各コンピュータで Orca を開き、「設定」›「Bots」›「ボットを有効にする」に進んでください。",
+      "offManyBody": "オンにするには、各コンピュータで 0tan を開き、「設定」›「Bots」›「ボットを有効にする」に進んでください。",
       "waits": {
         "questions_other": "{{count}} 件の質問",
         "access_other": "{{count}} 件のアクセスリクエスト",
@@ -2992,8 +2992,8 @@
       "connectionPreview": "{{endpoint}} に接続します",
       "updateStepsServiceManager": "パッケージマネージャーまたはサービスマネージャーで更新してください。",
       "updateStepsSourceCheckout": "ソースチェックアウトから更新してください。",
-      "updateStepsServer": "サーバーで Orca を更新してから、再起動してください。",
-      "orcaVersion": "Orca のバージョン",
+      "updateStepsServer": "サーバーで 0tan を更新してから、再起動してください。",
+      "orcaVersion": "0tan のバージョン",
       "computerNotFound": "このホストはこのスマートフォンに登録されていません。",
       "goBack": "戻る",
       "name": "名前",
@@ -3003,7 +3003,7 @@
       "couldNotSave": "ホストの保存に失敗しました。",
       "save": "保存",
       "removeComputer": "ホストを削除",
-      "updateStepsDesktop": "コンピュータで Orca を開き、アップデートを確認してください。",
+      "updateStepsDesktop": "コンピュータで 0tan を開き、アップデートを確認してください。",
       "updateStepsServerOld": "このサーバーは古いバージョンのため、別マシンからの更新に対応していません。サーバー上で一度更新すると、次からはここから更新できるようになります。"
     },
     "updates": {
@@ -3025,17 +3025,17 @@
       "title": "アップデート",
       "updateAll": "すべて更新",
       "doneNote": "更新済みの行は、次にこの画面を開いたときに一覧から消えます。",
-      "orca": "Orca",
+      "orca": "0tan",
       "updatingTo": "{{version}} に更新中…",
       "hide": "非表示",
       "version": "バージョン",
-      "updateOrca": "Orca を更新",
-      "restarting": "{{host}} の Orca を再起動中…",
+      "updateOrca": "0tan を更新",
+      "restarting": "{{host}} の 0tan を再起動中…",
       "notBack": "{{host}} がまだオンラインに戻っていません",
       "mayStillInstall": "まだインストール中の可能性があります。",
       "checkAgain": "再確認",
       "couldntUpdate": "更新できませんでした",
-      "restartOrca": "Orca を再起動",
+      "restartOrca": "0tan を再起動",
       "downloading": "ダウンロード中",
       "percent": "{{percent}}%",
       "download": "ダウンロード",
@@ -3044,45 +3044,45 @@
       "failedPolicy": "この更新は更新ポリシーで許可されていません。",
       "failedServerPolicy": "このサーバーの管理者が設定したポリシーにより、この更新は許可されていません。",
       "failedVersionMismatch": "ダウンロードした更新がインストール前に変更されました。再試行する前にもう一度確認してください。",
-      "failedRuntimeChanged": "確認後に Orca が再起動しました。再試行する前にもう一度確認してください。",
+      "failedRuntimeChanged": "確認後に 0tan が再起動しました。再試行する前にもう一度確認してください。",
       "failedGone": "コンピュータはこのアップデートを提供しなくなりました。",
       "failedDownload": "ダウンロードが中断されました。",
       "failedTimeout": "更新について、コンピュータからの応答がなくなりました。",
       "failedOffline": "コンピュータとの接続が切れました。",
-      "impactUnknown": "実行中の項目を確認できませんでした。Orca が直接実行している Agent とターミナルは停止します。",
+      "impactUnknown": "実行中の項目を確認できませんでした。0tan が直接実行している Agent とターミナルは停止します。",
       "willRestart": "再起動の対象",
       "moreRestart": "ほか {{number}} 件",
       "sshTerminal": "SSH ターミナル",
       "chat": "チャット",
       "terminals_other": "{{count}} 件のターミナル",
       "upToDate": "最新",
-      "alreadyCurrent": "Orca は最新バージョンです",
+      "alreadyCurrent": "0tan は最新バージョンです",
       "serverUpdateAnyway": "それでも {{server}} を更新しますか？",
       "updateAnyway": "それでも更新",
       "notNow": "後で",
-      "updateAnywayUncounted": "Orca はこのホスト上のターミナルを数えられませんでした。更新は、そこでターミナルデーモンが動作していない場合にのみ実行され、Orca のサーバー自体が実行しているターミナルは終了します。",
-      "updateAnywayCounted": "このホストでターミナルが実行中です。更新中も実行は続き、Orca のサーバーが再起動するとペインが再接続されます。",
+      "updateAnywayUncounted": "0tan はこのホスト上のターミナルを数えられませんでした。更新は、そこでターミナルデーモンが動作していない場合にのみ実行され、0tan のサーバー自体が実行しているターミナルは終了します。",
+      "updateAnywayCounted": "このホストでターミナルが実行中です。更新中も実行は続き、0tan のサーバーが再起動するとペインが再接続されます。",
       "serverUpdatedTo": "{{server}} を {{version}} に更新しました",
       "updateComputerFirst": "先に {{computer}} をアップデート",
       "terminals_one": "{{count}} 個のターミナル",
       "updateInstructions": "更新手順：",
       "failure": {
-        "restartToInstallFailedMac": "アップデートをインストールするための再起動に失敗しました。Orca を終了して再度開いてから、もう一度お試しください。",
-        "installerStartFailed": "アップデートインストーラーを起動できませんでした。Orca は開いたままです。",
-        "runningInstancesCheckFailed": "他の実行中の Orca インスタンスを確認できませんでした。Orca は開いたままです。もう一度お試しください。確認が引き続き失敗する場合は、他の Orca インスタンスとバックグラウンドの orca serve サーバーを閉じてから Orca を終了し、終了時にアップデートをインストールさせてください。その後、Orca を再度開いてください。",
-        "serveRestartPrepareFailed": "監視対象サーバーの再起動を準備できませんでした。Orca は引き続き実行中です。",
-        "serveNotSupervised": "この orca serve プロセスはアップデート対応のスーパーバイザーによって起動されていません。このまま実行を続け、サービスマネージャーから Orca を更新してください。",
+        "restartToInstallFailedMac": "アップデートをインストールするための再起動に失敗しました。0tan を終了して再度開いてから、もう一度お試しください。",
+        "installerStartFailed": "アップデートインストーラーを起動できませんでした。0tan は開いたままです。",
+        "runningInstancesCheckFailed": "他の実行中の 0tan インスタンスを確認できませんでした。0tan は開いたままです。もう一度お試しください。確認が引き続き失敗する場合は、他の 0tan インスタンスとバックグラウンドの orca serve サーバーを閉じてから 0tan を終了し、終了時にアップデートをインストールさせてください。その後、0tan を再度開いてください。",
+        "serveRestartPrepareFailed": "監視対象サーバーの再起動を準備できませんでした。0tan は引き続き実行中です。",
+        "serveNotSupervised": "この orca serve プロセスはアップデート対応のスーパーバイザーによって起動されていません。このまま実行を続け、サービスマネージャーから 0tan を更新してください。",
         "serveUpdateIncomplete": "サーバーのアップデートが完了しませんでした: {{reason}}"
       }
     },
     "updateNotice": {
-      "toast": "{{host}} の Orca を更新する必要があります",
+      "toast": "{{host}} の 0tan を更新する必要があります",
       "update": "更新",
       "howToUpdate": "更新方法",
-      "title": "{{host}} の Orca を更新"
+      "title": "{{host}} の 0tan を更新"
     },
     "removalRefusal": {
-      "useAppHostList": "このホストは Orca アプリのホスト一覧から削除してください。"
+      "useAppHostList": "このホストは 0tan アプリのホスト一覧から削除してください。"
     },
     "routeNotice": {
       "worktreeMissing": "そのワークスペースはこのホスト上にもう存在しません。"
@@ -3124,12 +3124,12 @@
       "ignoredNamesCount": "{{names}} 他 {{value0}} 件",
       "ignoredUnchecked": "無視されたファイルを完全には確認できませんでした",
       "removeTitle": "ワークスペースを削除",
-      "removeFolderMessage": "「{{name}}」を Orca から削除しますか？ディスク上のフォルダーは残ります。"
+      "removeFolderMessage": "「{{name}}」を 0tan から削除しますか？ディスク上のフォルダーは残ります。"
     },
     "hostScreenOverlays": {
       "deleteConfirmMessage": "「{{name}}」（{{branch}}）を削除しますか？",
-      "deleteDestroysEnvironment": "Orca がこのワークツリー用に作成した環境「{{environment}}」も、コミットされていない変更や実行中のターミナルごと破棄されます。",
-      "deleteKeepsEnvironment": "Orca がこのワークツリー用に作成した環境「{{environment}}」は動作し続けます。レシピに破棄ステップがありません。",
+      "deleteDestroysEnvironment": "0tan がこのワークツリー用に作成した環境「{{environment}}」も、コミットされていない変更や実行中のターミナルごと破棄されます。",
+      "deleteKeepsEnvironment": "0tan がこのワークツリー用に作成した環境「{{environment}}」は動作し続けます。レシピに破棄ステップがありません。",
       "pin": "ピン",
       "removeHost": "ホストを削除",
       "removeHostMessage": "「{{name}}」を削除しますか？後で再度ペアリングできます。",
@@ -3153,7 +3153,7 @@
       "closed": "クローズ",
       "createdByAutomation": "オートメーションによって作成",
       "createdByNamedAutomation": "オートメーション「{{name}}」によって作成",
-      "createdFromCli": "Orca CLI から作成",
+      "createdFromCli": "0tan CLI から作成",
       "draft": "下書き",
       "merged": "マージ済み",
       "openLink": "{{label}} を開く",
@@ -3239,7 +3239,7 @@
       "hostNotFound": "ホストが見つかりません"
     },
     "serverOwnPairing": {
-      "updateDesktop": "{{server}} を接続可能に保つには、{{desktop}} の Orca を更新してください。",
+      "updateDesktop": "{{server}} を接続可能に保つには、{{desktop}} の 0tan を更新してください。",
       "failed": "{{server}} に接続できませんでした。{{desktop}} がスリープしていないときに、もう一度お試しください。",
       "thisServer": "このサーバー",
       "keepReachable": "{{server}} を接続可能に保つ",
@@ -3287,7 +3287,7 @@
       "loading": "読み込み中"
     },
     "createdSetupReview": {
-      "hostUnsupported": "承認しました。既存のワークスペースでセットアップを実行するには、ワークスペースのホストの Orca を更新してください。",
+      "hostUnsupported": "承認しました。既存のワークスペースでセットアップを実行するには、ワークスペースのホストの 0tan を更新してください。",
       "changedAgain": "セットアップは実行されませんでした。確認した後に、このワークスペースの orca.yaml が再度変更されています。",
       "runFailed": "セットアップを開始できませんでした。"
     },
@@ -3311,7 +3311,7 @@
   "notifications": {
     "desktopChannel": {
       "name": "デスクトップ通知",
-      "silentName": "Orca のサイレント通知"
+      "silentName": "0tan のサイレント通知"
     },
     "notificationDeliverySection": {
       "onlyWhenAgentNeedsInput": "Agent が対応を求めているときのみ",
@@ -3340,7 +3340,7 @@
       "sessionViewTitle": "セッションの表示方法は？",
       "skipNotifications": "今は通知を有効にしない",
       "sessionViewLine": "「設定」→「チャット」でいつでも変更できます。",
-      "notificationsLine": "コンピュータがアイドル状態のときに Agent の作業が完了するか、対応が必要になると、Orca のプッシュサービスがこのスマートフォンに通知します。",
+      "notificationsLine": "コンピュータがアイドル状態のときに Agent の作業が完了するか、対応が必要になると、0tan のプッシュサービスがこのスマートフォンに通知します。",
       "useChatUi": "チャット UI を使用"
     }
   },
@@ -3783,8 +3783,8 @@
     },
     "aiVaultResumePreparation": {
       "openInChat": "この {{agent}} の会話はチャットで開かれています。開くにはセッション履歴を更新してください。",
-      "ownershipUnknown": "Orca はこの {{agent}} の会話の所有者を確認できませんでした。セッション履歴を更新して、再試行してください。",
-      "preparationRefused": "Orca はこの {{agent}} の会話を準備できませんでした。続けるには新しいチャットを開始してください。",
+      "ownershipUnknown": "0tan はこの {{agent}} の会話の所有者を確認できませんでした。セッション履歴を更新して、再試行してください。",
+      "preparationRefused": "0tan はこの {{agent}} の会話を準備できませんでした。続けるには新しいチャットを開始してください。",
       "prepareFailed": "この旧形式の Codex セッションを準備できませんでした。再開を再試行してください。"
     },
     "backgroundTask": {
@@ -3877,7 +3877,7 @@
       "committedDiffUnavailable": "コミット済みの差分は利用できません。",
       "commitLoadFailed": "このコミットを読み込めません。",
       "commitDiffUnavailable": "コミットの差分は利用できません。",
-      "needsNewerOrca": "レビューを使用するには Orca の更新が必要です。",
+      "needsNewerOrca": "レビューを使用するには 0tan の更新が必要です。",
       "diffLoadFailed": "差分を読み込めません。",
       "reviewNotesLoadFailed": "レビューノートを読み込めません。"
     },
@@ -3905,7 +3905,7 @@
       "forkOriginalLatestOnly": "{{agent}} は元のチャットの最新の応答からしか分岐できません。そのチャットを開き、最新の応答が完了してから、その応答から分岐してください。",
       "forkOriginalLatestOnlyNamed": "{{agent}} は「{{detail}}」の最新の応答からしか分岐できません。そのチャットを開き、最新の応答が完了してから、その応答から分岐してください。",
       "accountSwitchInProgress": "このホストで {{agent}} のセットアップを変更中です。完了してからもう一度お試しください。",
-      "agentCommandNotRunnable": "[設定] → [Agent] にある {{agent}} の [コマンド] には、Orca が見つけられるプログラムのパスまたは名前を、引数や変数なしで指定する必要があります。変更するか、[リセット] してください。",
+      "agentCommandNotRunnable": "[設定] → [Agent] にある {{agent}} の [コマンド] には、0tan が見つけられるプログラムのパスまたは名前を、引数や変数なしで指定する必要があります。変更するか、[リセット] してください。",
       "agentCommandFailed": "設定 → Agent にある {{agent}} の「コマンド」で {{agent}} を起動できませんでした: {{detail}}。コマンドを変更するかリセットしてください。",
       "antigravityAccountTypeUnsupported": "Antigravity は選択したアカウントの種類に対応していません。Antigravity を更新するか、設定でアカウントの種類を変更してください。",
       "antigravityCloudProjectMissing": "Google Agent Platform には Google Cloud プロジェクトが必要です。`gcloud config set project <id>` を実行するか、設定でプロジェクトを入力してください。",
@@ -3971,16 +3971,16 @@
       "emptyMessage": "このメッセージは空のため、送信されませんでした。",
       "fullAccessAsRoot": "{{agent}} は root として実行されている間はフルアクセスを使用しません。このチャットを実行しているコンピューターの [設定 → Agent] で {{agent}} に別の権限を選択してから、新しいチャットを開始してください。",
       "botToolsNeedStatusHooks": "{{agent}} のボットにはAgent 状態フックが必要です。ボットのツールはこれによってボットとして動作します。[設定 → Agent] で {{agent}} のフックをオンにしてから、新しいチャットを開始してください。",
-      "botToolsGatewayOutdated": "{{agent}} のゲートウェイがまだ古い Orca プラグインで動作しているため、このボットのツールはボットとして動作できません。`hermes gateway stop` を実行してから、新しいチャットを開始してください。",
+      "botToolsGatewayOutdated": "{{agent}} のゲートウェイがまだ古い 0tan プラグインで動作しているため、このボットのツールはボットとして動作できません。`hermes gateway stop` を実行してから、新しいチャットを開始してください。",
       "historyInOtherAccount": "このチャットの履歴は別の Claude アカウントにあります。続けるには、そのアカウントに切り替えてください。",
       "historyTooLarge": "この会話の履歴は大きすぎるため、ここでは復元できません。",
-      "hostFault": "Orca で問題が発生したため、この操作は完了しませんでした。",
-      "hostFaultTryAgain": "Orca で問題が発生したため、この操作は完了しませんでした。もう一度お試しください。",
-      "hostRestarted": "このメッセージが送信される前に Orca が再起動しました。",
-      "hostStopped": "{{agent}} の起動が完了しなかったため、Orca が停止させました。",
+      "hostFault": "0tan で問題が発生したため、この操作は完了しませんでした。",
+      "hostFaultTryAgain": "0tan で問題が発生したため、この操作は完了しませんでした。もう一度お試しください。",
+      "hostRestarted": "このメッセージが送信される前に 0tan が再起動しました。",
+      "hostStopped": "{{agent}} の起動が完了しなかったため、0tan が停止させました。",
       "interactiveAgentNotSignedIn": "このチャットを実行しているコンピューターで `{{loginCommand}}` を起動し、`{{slashCommand}}` を使って {{agent}} にサインインしてください。",
       "launchFolderMissing": "このチャットが実行されていたフォルダーは存在しなくなりました。このチャットを続けるには、フォルダーを復元してください。",
-      "launchPreparationFailed": "Orca は、このチャットを実行しているコンピューターで {{agent}} の起動を準備できませんでした。",
+      "launchPreparationFailed": "0tan は、このチャットを実行しているコンピューターで {{agent}} の起動を準備できませんでした。",
       "managedAccountEnvOverride": "この Claude の起動では独自の Anthropic サインイン変数が設定されています。管理対象の Claude アカウントを使用するには、それらを削除してください。",
       "managedAccountUnsupported": "WSL に Claude アカウントが追加されていますが、Claude チャットには Windows の Claude アカウントが必要です。",
       "modelUnavailable": "{{agent}} は {{detail}} を使用できませんでした。別のモデルを選択して、もう一度送信してください。",
@@ -4017,7 +4017,7 @@
       "quitTerminalAgent": "ここでチャットを続けるには、その Agent を終了してください。",
       "runCommandAgain": "/{{command}} をもう一度実行してください。",
       "runCommandWhenDone": "終わったら /{{command}} を実行してください。",
-      "runtimeNotInstalled": "{{agent}} はこのチャットを実行しているコンピューターにインストールされていません。最新バージョンの Orca でチャットからインストールしてください。",
+      "runtimeNotInstalled": "{{agent}} はこのチャットを実行しているコンピューターにインストールされていません。最新バージョンの 0tan でチャットからインストールしてください。",
       "autoPermissionUnavailable": "このコンピューターまたはアカウントでは、{{agent}} の「代わりに承認」は利用できません。別の権限を選んでから、メッセージをもう一度送信してください。",
       "sendAgainToTryOnceMore": "メッセージをもう一度送信して、再度お試しください。",
       "sendToTryAgain": "もう一度試すには、メッセージを送信してください。",
@@ -4043,7 +4043,7 @@
       "usageLimitWindowWeeklyModel": "モデル別の週間",
       "waitForBackgroundTasks": "バックグラウンドタスクが終わるまでお待ちください。",
       "waitForStart": "Agent の起動が終わるまでお待ちください。",
-      "writeFailed": "Orca はこのメッセージを Agent に渡せなかったため、送信されませんでした。",
+      "writeFailed": "0tan はこのメッセージを Agent に渡せなかったため、送信されませんでした。",
       "pluginInputRequired": "{{agent}} は「{{plugin}}」プラグインがターミナルペインで入力を待っているため停止しました。チャットセッションでプラグインを無効にするか、{{agent}} のターミナルでタスクを実行してください。",
       "agentSwitchUnavailable": "このチャットを実行しているコンピューターでは {{targetAgent}} を利用できないため、引き続き {{agent}} を使用します。そのコンピューターに {{targetAgent}} をインストールするか、別の Agent を選んでください。",
       "agentSwitchNoAccount": "ここでは {{targetAgent}} にサインインしていないため、切り替えられませんでした。{{targetAgent}} にサインインしてから、このメッセージを再送信してください。このチャットでは引き続き {{agent}} を使用します。",
@@ -4336,7 +4336,7 @@
     },
     "useCloseActions": {
       "closeFailed": "タブを閉じられませんでした。もう一度お試しください。",
-      "closeFailedDesktopNotReady": "タブを閉じられませんでした。コンピューターの Orca はまだ読み込み中です。少ししてからもう一度お試しください。",
+      "closeFailedDesktopNotReady": "タブを閉じられませんでした。コンピューターの 0tan はまだ読み込み中です。少ししてからもう一度お試しください。",
       "chatNameEmpty": "チャット名を空にすることはできません",
       "chatRenameChangedElsewhere": "チャット名は別の場所で変更されました。",
       "chatRenameNotConfirmed": "もう一度お試しください。"
@@ -4364,7 +4364,7 @@
     },
     "useDiffReviewController": {
       "loadFailed": "レビューを読み込めませんでした。",
-      "commitMissing": "ここでコミットのファイルを開くには、Orca アプリを更新してください。",
+      "commitMissing": "ここでコミットのファイルを開くには、0tan アプリを更新してください。",
       "missingWorktree": "ワークツリーが指定されていません。"
     },
     "useDiffReviewDiffLoading": {
@@ -4443,7 +4443,7 @@
       "liveInputInterrupted": "ライブ入力が中断されました。入力欄をクリアしました。続行する前にターミナルを確認してください。"
     },
     "useStartup": {
-      "wakeAgents": "スリープ中の Agent を再開するには、ホストで Orca を開いてください。"
+      "wakeAgents": "スリープ中の Agent を再開するには、ホストで 0tan を開いてください。"
     },
     "useTerminalCreateActions": {
       "createFailed": "ターミナルの作成に失敗しました。",
@@ -4478,10 +4478,10 @@
       "attachmentExpired": "この添付ファイルは期限切れです。",
       "backgroundTasksRunning": "バックグラウンドタスクがまだ実行中です。",
       "cancelNotSaved": "この質問または承認依頼をキャンセルできませんでした。",
-      "cannotRunHere": "Orca はここでこの Agent をチャットで実行できません。",
-      "capacity": "このチャットを実行しているコンピューターの Orca がリクエストの上限に達しました。そのコンピューターで Orca を更新してから、もう一度お試しください。",
-      "chatNotFound": "Orca はこのチャットを見つけられません。",
-      "chatSavedByNewerOrca": "このチャットは新しいバージョンの Orca で保存されました。",
+      "cannotRunHere": "0tan はここでこの Agent をチャットで実行できません。",
+      "capacity": "このチャットを実行しているコンピューターの 0tan がリクエストの上限に達しました。そのコンピューターで 0tan を更新してから、もう一度お試しください。",
+      "chatNotFound": "0tan はこのチャットを見つけられません。",
+      "chatSavedByNewerOrca": "このチャットは新しいバージョンの 0tan で保存されました。",
       "clearAfterAnswer": "Agent の質問または承認依頼に回答してから、/clear を実行してください。",
       "clearAfterRetry": "以前のメッセージを再試行してから、/clear を実行してください。",
       "clearAfterSending": "以前のメッセージはまだ送信中です。送信が終わったら /clear を実行してください。",
@@ -4494,13 +4494,13 @@
       "conversationCleared": "この会話はクリアされました。",
       "goalsUnsupported": "この Agent は目標に対応していません。",
       "goalsDisabled": "この Agent の設定で目標が無効になっているため、目標は変更されませんでした。",
-      "historyUnavailable": "Orca は現在このチャットの履歴を開けませんでした。",
+      "historyUnavailable": "0tan は現在このチャットの履歴を開けませんでした。",
       "diskFull": "このチャットを実行しているコンピューターのディスクがいっぱいです。",
       "freeDiskSpace": "そのディスクの空き容量を増やしてから、もう一度お試しください。",
       "savedInOtherFolder": "この会話は別のフォルダーに保存されています。",
-      "historyUnreadable": "Orca はこのチャットの保存済み履歴を読み取れませんでした。",
+      "historyUnreadable": "0tan はこのチャットの保存済み履歴を読み取れませんでした。",
       "historyUnusable": "このチャットを読み込めません。",
-      "hostReconciling": "Orca は再起動後、このチャットをまだ確認しています。",
+      "hostReconciling": "0tan は再起動後、このチャットをまだ確認しています。",
       "messageNotSaved": "メッセージを保存できませんでした。",
       "messageTooLarge": "1 件のメッセージの上限である 256 KB を超えています。",
       "messagesUnsettled": "以前に送信したメッセージの送信状況を、まだ確認できていません。",
@@ -4517,7 +4517,7 @@
       "notDoneStopTasks": "バックグラウンドタスクは停止されませんでした。",
       "openCurrentConversation": "続けるには、現在の会話を開いてください。",
       "optionRejected": "Agent はこの設定を受け入れませんでした。",
-      "outcomeUnknown": "Orca は何が起きたかを確認できませんでした。チャットを確認してください。",
+      "outcomeUnknown": "0tan は何が起きたかを確認できませんでした。チャットを確認してください。",
       "ownerUnproven": "このチャットの以前の Agent がまだ実行中の可能性があります。",
       "pendingWork": "このコマンドを使用する前に、保留中の作業とメッセージの送信が完了するまでお待ちください。",
       "promptPending": "Agent は質問または承認依頼への回答を待っています。",
@@ -4526,28 +4526,28 @@
       "quitTerminalAgent": "ここでチャットを続けるには、その Agent を終了してください。",
       "reattachFile": "削除してから、もう一度添付してください。",
       "reattachFiles": "削除してから、もう一度添付してください。",
-      "recordFailed": "Orca はこれをチャットの履歴に保存できませんでした。",
-      "recordUnreadable": "Orca はこのチャットの保存済みの状態を読み取れませんでした。",
-      "mailOwnerUnconfirmed": "Orca は、このメッセージが引き続きこのチャット宛てであることを確認できませんでした。",
+      "recordFailed": "0tan はこれをチャットの履歴に保存できませんでした。",
+      "recordUnreadable": "0tan はこのチャットの保存済みの状態を読み取れませんでした。",
+      "mailOwnerUnconfirmed": "0tan は、このメッセージが引き続きこのチャット宛てであることを確認できませんでした。",
       "reopenChat": "もう一度確認するには、チャットを開き直してください。",
       "restartFailed": "Agent を再起動できませんでした。",
       "runClearWhenDone": "終わったら /clear を実行してください。",
       "runCompactWhenDone": "終わったら /compact を実行してください。",
-      "savedByNewerOrca": "チャットは新しいバージョンの Orca で保存されました。",
-      "sendOutcomeLost": "Orca はメッセージが Agent に届いたことを確認できませんでした。チャットを確認し、必要であればもう一度送信してください。",
+      "savedByNewerOrca": "チャットは新しいバージョンの 0tan で保存されました。",
+      "sendOutcomeLost": "0tan はメッセージが Agent に届いたことを確認できませんでした。チャットを確認し、必要であればもう一度送信してください。",
       "settleEarlierMessage": "以前のメッセージが届くまで待つか、再試行してください。",
       "shortenMessage": "短くするか分割してから、もう一度送信してください。",
       "shrinkQueue": "キュー内のメッセージを削除するか、送信されるまで待ってから、もう一度お試しください。",
       "startNewChat": "続けるには、新しいチャットを開始してください。",
       "terminalAgentHoldsChat": "このチャットはまだターミナルの Agent で開かれています。",
       "tryAgain": "もう一度お試しください。",
-      "requestLimit": "Orca がリクエストの上限に達しました。",
+      "requestLimit": "0tan がリクエストの上限に達しました。",
       "tryAgainComposerSend": "もう一度送信してください。",
       "turnActive": "Agent はまだ応答中です。",
-      "unreachable": "Orca は Agent に接続できませんでした。",
-      "unsupported": "このチャットを実行しているコンピューターに新しいバージョンの Orca が必要です。そのコンピューターで Orca を更新してから、もう一度お試しください。",
-      "updateOrcaToKeepUsing": "引き続き使用するには、Orca を更新してください。",
-      "updateOrcaToOpenChat": "開くには Orca を更新してください。",
+      "unreachable": "0tan は Agent に接続できませんでした。",
+      "unsupported": "このチャットを実行しているコンピューターに新しいバージョンの 0tan が必要です。そのコンピューターで 0tan を更新してから、もう一度お試しください。",
+      "updateOrcaToKeepUsing": "引き続き使用するには、0tan を更新してください。",
+      "updateOrcaToOpenChat": "開くには 0tan を更新してください。",
       "waitForBackgroundTasks": "バックグラウンドタスクが終わるまでお待ちください。",
       "waitForCommand": "/compact または /clear が終わるまでお待ちください。",
       "waitForStart": "Agent の起動が終わるまでお待ちください。",
@@ -4609,15 +4609,15 @@
     "structuredOpen": {
       "goneGeneric": "Agent のチャットはこのホスト上に存在しないため、ここで再度開くことはできません。",
       "unknownGeneric": "Agent のチャットがこのホスト上で見つかりませんでした。そのコンピュータに再接続して、もう一度お試しください。",
-      "unsupportedGeneric": "Orca を更新するまで、Agent のチャットを再度開くことはできません。",
+      "unsupportedGeneric": "0tan を更新するまで、Agent のチャットを再度開くことはできません。",
       "unreachableGeneric": "Agent のチャットはまだ利用できません。しばらくしてから再試行してください。",
       "gone": "{{agent}} のチャットはこのホスト上に存在しないため、ここで再度開くことはできません。",
       "unknown": "{{agent}} のチャットがこのホスト上で見つかりませんでした。そのコンピュータに再接続して、もう一度お試しください。",
-      "unsupported": "Orca を更新するまで、{{agent}} のチャットを再度開くことはできません。",
+      "unsupported": "0tan を更新するまで、{{agent}} のチャットを再度開くことはできません。",
       "unreachable": "{{agent}} のチャットはまだ利用できません。しばらくしてから再試行してください。",
       "paneUnavailable": "Agent のペインは使用できなくなりました。",
       "worktreeDeleted": "ワークツリーは削除されました。",
-      "projectRemoved": "プロジェクトは Orca から削除されました。",
+      "projectRemoved": "プロジェクトは 0tan から削除されました。",
       "folderWorkspaceRemoved": "フォルダーワークスペースは削除されました。"
     },
     "nativeChatView": {
@@ -4641,7 +4641,7 @@
       "outsideWorkspace": "このファイルはワークスペースの外にあります。表示するにはデスクトップで開いてください。"
     },
     "linkActionSheet": {
-      "openInOrca": "Orca ブラウザで開く",
+      "openInOrca": "0tan ブラウザで開く",
       "openInBrowser": "システムブラウザで開く",
       "copyLink": "リンクをコピー"
     },
@@ -4722,11 +4722,11 @@
       "failed": "チャットで続行できませんでした。{{detail}}",
       "failedAfterClose": "チャットで続行できませんでした。{{detail}} 会話は Agent の履歴にあります。",
       "otherJob": "このターミナルで {{process}} が実行中です。終了してからチャットで続行してください。",
-      "terminalChanged": "Orca が確認している間にこのターミナルが変わりました。再試行してください。",
+      "terminalChanged": "0tan が確認している間にこのターミナルが変わりました。再試行してください。",
       "tryAgain": "再試行してください。",
       "unavailable": "このコンピューターでは {{agent}} のチャットを利用できません。",
-      "uncheckable": "このターミナルで何が実行中か Orca が確認できませんでした。再試行してください。",
-      "unconfirmed": "チャットが開いたことを Orca が確認できませんでした。再試行する前にタブを確認してください。"
+      "uncheckable": "このターミナルで何が実行中か 0tan が確認できませんでした。再試行してください。",
+      "unconfirmed": "チャットが開いたことを 0tan が確認できませんでした。再試行する前にタブを確認してください。"
     },
     "textSizeSheet": {
       "chatTitle": "チャットの文字",
@@ -4792,11 +4792,11 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "リンクを開けませんでした。再試行してください。",
-      "socialProfile": "Orca の X アカウント",
-      "sourceCode": "Orca のソースコード",
+      "socialProfile": "0tan の X アカウント",
+      "sourceCode": "0tan のソースコード",
       "tagline": "100 倍の生産性を目指す開発者向けのオープンソース Agent IDE",
-      "title": "Orca について",
-      "website": "Orca のウェブサイト"
+      "title": "0tan について",
+      "website": "0tan のウェブサイト"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "確認できませんでした",
@@ -4812,7 +4812,7 @@
       "lastCheckedMinutes_other": "最終確認：{{count}} 分前",
       "neverChecked": "未確認",
       "upToDate": "最新",
-      "updateToVersion": "Orca {{version}} に更新"
+      "updateToVersion": "0tan {{version}} に更新"
     },
     "appearance": {
       "language": {
@@ -4837,7 +4837,7 @@
     },
     "browserSettingsScreen": {
       "askEachTime": "毎回確認する",
-      "desktopBrowser": "デスクトップの Orca ブラウザ",
+      "desktopBrowser": "デスクトップの 0tan ブラウザ",
       "loadFailed": "ブラウザ設定を読み込めませんでした。再試行してください。",
       "openLinks": "リンクを開く",
       "askHint": "ブラウザを選択するか、リンクをコピー",
@@ -4848,7 +4848,7 @@
       "title": "ブラウザ"
     },
     "menuItems": {
-      "about": "Orca について",
+      "about": "0tan について",
       "chat": "チャット",
       "updateAvailable": "更新があります",
       "appearance": "外観",
@@ -4895,15 +4895,15 @@
       "needsNewerOrca": "このスマートフォンで通知を受け取るには新しいバージョンが必要です。"
     },
     "notificationDisplayTest": {
-      "accepted": "Orca のプッシュサービスが通知を受け付けました。通知が届いているか確認してください。",
+      "accepted": "0tan のプッシュサービスが通知を受け付けました。通知が届いているか確認してください。",
       "connectDesktop": "デスクトップに接続してから再試行してください。",
       "description": "プッシュ通知の配信をテストします。プッシュを利用できない場合はローカル通知をテストします。",
       "desktopUnreachable": "デスクトップに接続できませんでした。再試行してください。",
       "loadFailed": "ペアリング済みのデスクトップ一覧を読み込めませんでした。",
       "pairDesktop": "デスクトップとペアリングしてから再試行してください。",
-      "pushServiceFailed": "Orca のプッシュサービス経由で送信できませんでした。再試行してください。",
-      "hostClockSkew": "{{host}} の時計が {{seconds}} 秒ずれているため、Orca のプッシュサービスに拒否されました。時計を正しい時刻に合わせてから、もう一度お試しください。",
-      "hostClockSkewDuration": "{{host}} の時計が {{duration}} ずれているため、Orca のプッシュサービスに拒否されました。時計を正しい時刻に合わせてから、もう一度お試しください。",
+      "pushServiceFailed": "0tan のプッシュサービス経由で送信できませんでした。再試行してください。",
+      "hostClockSkew": "{{host}} の時計が {{seconds}} 秒ずれているため、0tan のプッシュサービスに拒否されました。時計を正しい時刻に合わせてから、もう一度お試しください。",
+      "hostClockSkewDuration": "{{host}} の時計が {{duration}} ずれているため、0tan のプッシュサービスに拒否されました。時計を正しい時刻に合わせてから、もう一度お試しください。",
       "rateLimited": "通知が多すぎます。しばらくしてから再試行してください。",
       "sendButton": "テスト通知を送信する",
       "sendFailed": "テスト用のプッシュ通知を送信できませんでした。",
@@ -4913,11 +4913,11 @@
       "localTitle": "テスト通知",
       "localBody": "この端末からのローカル通知テストです。",
       "localScheduled": "{{reason}} ローカルテストを予約しました。通知を確認してください。このテストは表示のみを確認し、Agentのアラート配信は確認しません。",
-      "disabled": "Orca の通知がオフになっています。通知を有効にして、もう一度お試しください。",
+      "disabled": "0tan の通知がオフになっています。通知を有効にして、もう一度お試しください。",
       "osDisabled": "システム設定で通知がオフになっています。通知を許可して、もう一度お試しください。",
       "noToken": "この端末ではプッシュトークンを利用できません。",
       "registrationPending": "このデスクトップではプッシュ登録がまだ完了していません。しばらくしてからもう一度お試しください。",
-      "liveFallbackScheduled": "{{reason}} ローカルテストを予約しました。通知を確認してください。Orca が実行中で接続されている間は、リアルタイムのアラートを受信できます。",
+      "liveFallbackScheduled": "{{reason}} ローカルテストを予約しました。通知を確認してください。0tan が実行中で接続されている間は、リアルタイムのアラートを受信できます。",
       "needsNewerOrca": "プッシュ通知には新しいバージョンが必要です。"
     },
     "notificationSettingsScreen": {
@@ -5000,12 +5000,12 @@
         "empty": "まだ変更はありません。"
       },
       "githubStatus": {
-        "notInstalled": "Orca 未インストール",
+        "notInstalled": "0tan 未インストール",
         "unlinked": "未リンク"
       },
       "linearStatus": {
         "unlinked": "未リンク",
-        "notInstalled": "Orca 未インストール"
+        "notInstalled": "0tan 未インストール"
       }
     },
     "sharedLinks": {
@@ -5286,14 +5286,14 @@
       "createFailed": "{{repo}} にワークツリーを作成できませんでした。",
       "loadReposRetry": "リポジトリを読み込む",
       "setupChoiceTitle": "セットアップなしで再試行しますか？",
-      "setupChoiceMessage": "Orca は {{repo}} での前回の作成を確認できませんでした。再試行にはセットアップの選択が必要なため、リポジトリのセットアップを実行せずに作成します。",
+      "setupChoiceMessage": "0tan は {{repo}} での前回の作成を確認できませんでした。再試行にはセットアップの選択が必要なため、リポジトリのセットアップを実行せずに作成します。",
       "setupChoiceSkip": "セットアップなしで再試行",
       "checking": "{{repo}} のワークツリーがすでに作成されている可能性があります。フォルダーを確認中…"
     },
     "prCreate": {
       "authRequired": "{{reviewLabel}} を作成する前に認証してください。",
       "baseNotOnRemote": "{{reviewLabel}} を作成する前にベースブランチをプッシュしてください。",
-      "createdNotRefreshed": "{{titleLabel}} を作成しましたが、Orca はまだその情報を更新できていません。",
+      "createdNotRefreshed": "{{titleLabel}} を作成しましたが、0tan はまだその情報を更新できていません。",
       "defaultBranch": "{{reviewLabel}} を作成する前に、フィーチャーブランチに切り替えてください。",
       "detachedHead": "{{reviewLabel}} を作成する前にブランチをチェックアウトしてください。",
       "dirty": "{{reviewLabel}} を作成する前に変更をコミットしてください。",
@@ -5301,7 +5301,7 @@
       "existingNumber": "{{titleLabel}} #{{number}} はすでにオープンです。",
       "existingReview": "このブランチの {{reviewLabel}} はすでに存在します。",
       "forkHeadUnsupported": "このフォークからの {{reviewLabel}} の作成はサポートされていません。",
-      "lookupUnconfirmed": "このブランチに既存の {{reviewLabel}} があるかどうかを Orca で確認できませんでした。しばらくしてから再試行してください。",
+      "lookupUnconfirmed": "このブランチに既存の {{reviewLabel}} があるかどうかを 0tan で確認できませんでした。しばらくしてから再試行してください。",
       "needsSync": "{{reviewLabel}} を作成する前にこのブランチを同期してください。",
       "noUpstream": "{{reviewLabel}} を作成する前にコミットを公開してください。",
       "notReady": "このブランチは、まだ {{reviewLabel}} を作成できる状態ではありません。",
@@ -5400,7 +5400,7 @@
       "antigravityInvalidEvents": "Antigravity が無効な JSON イベントを返しました。",
       "antigravityInvalidResult": "Antigravity が無効な結果を返しました。",
       "antigravityNoFinalResult": "Antigravity が最終結果を返しませんでした。",
-      "kimiUnreadableOutput": "Kimi が Orca で読み取れない出力を返しました。もう一度お試しください。",
+      "kimiUnreadableOutput": "Kimi が 0tan で読み取れない出力を返しました。もう一度お試しください。",
       "kimiSessionOccupied": "Kimi は、別のクライアントで使用中のため、このセッションを使用できませんでした。そのクライアントでセッションを停止するか、クライアントを終了してから、もう一度お試しください。",
       "kimiInterrupted": "Kimi はテキストの生成が完了する前に中断されました。もう一度お試しください。",
       "kimiFailed": "Kimi はテキストの生成を完了できませんでした。再試行する前に実行ホストで Kimi を開き、エラーを確認してください。",
@@ -5435,7 +5435,7 @@
       "agentBinaryNotFound": "PATH に {{binary}} が見つかりません。AI コミットメッセージを使用するには、{{label}} をインストールしてください。",
       "timedOut": "生成が {{seconds}} 秒でタイムアウトしました。",
       "outputTooLarge": "{{label}} の CLI コマンドの出力が多すぎます。Agent の CLI 設定を確認し、もう一度お試しください。",
-      "windowsBatchUnsafeArguments": "{{label}} の実行に使われる Windows バッチスクリプトは、複数行のプロンプトを引数として受け取れません。設定で Agent の実行ファイルを指定するか、{prompt} を含まないカスタムコマンドを使用して、Orca がプロンプトを stdin に送信できるようにしてください。",
+      "windowsBatchUnsafeArguments": "{{label}} の実行に使われる Windows バッチスクリプトは、複数行のプロンプトを引数として受け取れません。設定で Agent の実行ファイルを指定するか、{prompt} を含まないカスタムコマンドを使用して、0tan がプロンプトを stdin に送信できるようにしてください。",
       "cliTerminated": "{{label}} の CLI コマンドは終了前に停止されました。",
       "cliTerminatedWithDetail": "{{label}} の CLI コマンドは終了前に停止されました：{{detail}}",
       "cliFailed": "{{label}} の CLI コマンドがコード {{exitCode}} で失敗しました。",
@@ -5498,7 +5498,7 @@
     },
     "conflictActions": {
       "resolveFile": "{{action}}: {{path}}",
-      "needsNewerHost": "スマートフォンからマージ競合を解決するには、このワークスペースを実行しているコンピューターの Orca を更新してください。",
+      "needsNewerHost": "スマートフォンからマージ競合を解決するには、このワークスペースを実行しているコンピューターの 0tan を更新してください。",
       "markResolved": "解決済みとしてマーク",
       "keepFile": "ファイルを残す",
       "keepDeletion": "削除を維持",
@@ -5586,9 +5586,9 @@
       "failedToLoadJobLog": "ジョブログの読み込みに失敗しました",
       "requestFailed": "リクエストに失敗しました",
       "unableToLoadPrDetails": "PR の詳細を読み込めません。",
-      "connectionChanged": "Orca サーバーとの接続が変更されました。再試行してください。",
-      "targetCheckTimedOut": "実行中の Orca サーバーの確認がタイムアウトしました。",
-      "desktopUpdateRequired": "この項目を編集するかリポジトリのオプションを読み込むには、Orca デスクトップを更新してください。"
+      "connectionChanged": "0tan サーバーとの接続が変更されました。再試行してください。",
+      "targetCheckTimedOut": "実行中の 0tan サーバーの確認がタイムアウトしました。",
+      "desktopUpdateRequired": "この項目を編集するかリポジトリのオプションを読み込むには、0tan デスクトップを更新してください。"
     },
     "createReviewFailure": {
       "baseAndTitleRequired": "ベースブランチとタイトルは必須です。",
@@ -5660,7 +5660,7 @@
       "searchProjects": "プロジェクトを検索する",
       "subtitle": "「タスク」ページで使うプロジェクトビューを選択してください。",
       "title": "GitHub Projects",
-      "unsupportedLayout": "Orca はこの GitHub プロジェクトのレイアウトにまだ対応していません。",
+      "unsupportedLayout": "0tan はこの GitHub プロジェクトのレイアウトにまだ対応していません。",
       "view": "プロジェクトビュー"
     },
     "githubViewControls": {
@@ -5971,7 +5971,7 @@
       "show": "表示"
     },
     "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "{{repository}} は Orca に追加されていません。デスクトップアプリからこのリポジトリを追加し、モバイルの「タスク」を更新してください。",
+      "addRepositoryFromDesktop": "{{repository}} は 0tan に追加されていません。デスクトップアプリからこのリポジトリを追加し、モバイルの「タスク」を更新してください。",
       "clearType": "種類をクリア",
       "closeItem": "項目をクローズ",
       "copyGitHubLink": "GitHub リンクをコピーする",
@@ -5982,7 +5982,7 @@
       "issueType": "Issue の種類",
       "loadingIssueTypes": "Issue の種類を読み込み中…",
       "mergePullRequest": "PR をマージ",
-      "mergeRepositoryRequirement": "マージするには、このリポジトリを Orca に追加する必要があります。",
+      "mergeRepositoryRequirement": "マージするには、このリポジトリを 0tan に追加する必要があります。",
       "noIssueTypes": "このリポジトリには Issue の種類が設定されていません。",
       "noType": "種類なし",
       "openInGitHub": "GitHub で開く",
@@ -5990,11 +5990,11 @@
       "projectSubtitle": "GitHub プロジェクト · {{repository}}{{itemNumber}}",
       "pullRequest": "PR",
       "reopenItem": "項目を再オープン",
-      "repositoryNotInOrca": "このリポジトリは Orca に登録されていません",
+      "repositoryNotInOrca": "このリポジトリは 0tan に登録されていません",
       "status": "状態",
       "type": "種類",
       "workspaceCreationRequirement": "ワークスペースは GitHub の Issue と PR からのみ作成できます。",
-      "notInOrca": "Orca にありません",
+      "notInOrca": "0tan にありません",
       "cloneTo": "{{host}} にクローン",
       "chooseItsFolder": "フォルダーを選択…"
     },
@@ -6189,8 +6189,8 @@
       "storageHint": "トークンはこのホストに保存され、OS が対応していれば暗号化されます。",
       "createToken": "API トークンを作成",
       "failed": "接続に失敗しました",
-      "serverNeedsUpdate": "このサーバーは先に Orca の更新が必要です。代わりに Orca デスクトップで Jira を接続してください。",
-      "updateHost": "モバイルで Jira を閲覧するには、このホストの Orca を更新してください。"
+      "serverNeedsUpdate": "このサーバーは先に 0tan の更新が必要です。代わりに 0tan デスクトップで Jira を接続してください。",
+      "updateHost": "モバイルで Jira を閲覧するには、このホストの 0tan を更新してください。"
     },
     "github": {
       "needsNewerOrca": "GitHub の項目を編集するには新しいバージョンが必要です。",
@@ -6224,7 +6224,7 @@
     },
     "projectBoard": {
       "addProjectFailed": "プロジェクトの追加に失敗しました。",
-      "addRepoBeforeCreateWorkspace": "ワークスペースを作成する前に、プロジェクト項目のリポジトリを Orca に追加してください。",
+      "addRepoBeforeCreateWorkspace": "ワークスペースを作成する前に、プロジェクト項目のリポジトリを 0tan に追加してください。",
       "commentNotDeletableOnMobile": "このプロジェクトコメントはモバイルから削除できません。",
       "commentNotEditableOnMobile": "このプロジェクトコメントはモバイルから編集できません。",
       "deleteCommentFailed": "コメントの削除に失敗しました",
@@ -6360,13 +6360,13 @@
       "downloadingLatestApp": "最新のアプリをダウンロードしています",
       "hostProfileUnreadable": "このデバイスでこのホストの情報を読み取れませんでした。再試行してください。",
       "isolationUnavailable": "このデバイスの WebView が古すぎるため、ワークスペースを安全に開けません。",
-      "isolationUnavailableAndroid": "Orca には Android System WebView または Chrome 99 以降が必要です。Play ストアから更新するか、「開発者向けオプション」>「WebView 実装」で 99 以降のものを選択してください。",
+      "isolationUnavailableAndroid": "0tan には Android System WebView または Chrome 99 以降が必要です。Play ストアから更新するか、「開発者向けオプション」>「WebView 実装」で 99 以降のものを選択してください。",
       "webViewInUse": "このデバイスでは {{name}} {{version}} が使用されています。",
       "openingWorkspace": "ワークスペースを開いています",
       "renderProcessGone": "ワークスペースが応答しなくなりました。",
       "statusUnreadable": "このホストの状態を読み取れませんでした。前の画面に戻り、もう一度開いてください。",
       "tryAgain": "再試行",
-      "sameBuildFailed": "お使いのコンピュータは同じアプリビルドを配信し続けています。コンピュータ上の Orca をアップデートするか、診断を確認してください。",
+      "sameBuildFailed": "お使いのコンピュータは同じアプリビルドを配信し続けています。コンピュータ上の 0tan をアップデートするか、診断を確認してください。",
       "generationUnreadableDetail": "キャッシュされたアプリファイルを読み込めませんでした。",
       "pageFaultDetail": "アプリを開く途中でエラーが発生しました。",
       "documentLoadTimeoutDetail": "アプリの読み込みに時間がかかりすぎました。",
@@ -6375,17 +6375,17 @@
       "diagnostics": "診断"
     },
     "pageRouteUnavailable": {
-      "updateTitle": "Orca を更新",
-      "updateMessage": "この画面を表示するには、スマートフォンまたは {{host}} の Orca を更新する必要があります。",
-      "updateMessageNoHost": "この画面を表示するには、Orca を更新する必要があります。",
+      "updateTitle": "0tan を更新",
+      "updateMessage": "この画面を表示するには、スマートフォンまたは {{host}} の 0tan を更新する必要があります。",
+      "updateMessageNoHost": "この画面を表示するには、0tan を更新する必要があります。",
       "serverTitle": "このサーバーに接続できません",
       "serverMessage": "スマートフォンから {{host}} 経由でこのワークスペースのサーバーに接続できません。",
       "updateFeature": "この画面を表示するには新しいバージョンが必要です。"
     },
     "iosTooOld": {
-      "update": "Orca には iOS {{version}} 以降が必要です。「設定」>「一般」>「ソフトウェアアップデート」から更新してください。",
-      "cannotUpdate": "Orca には iOS {{version}} 以降が必要ですが、このデバイスにはインストールできません。",
-      "noUpdateOffered": "アップデートが表示されない場合、このデバイスでは Orca を使用できません。"
+      "update": "0tan には iOS {{version}} 以降が必要です。「設定」>「一般」>「ソフトウェアアップデート」から更新してください。",
+      "cannotUpdate": "0tan には iOS {{version}} 以降が必要ですが、このデバイスにはインストールできません。",
+      "noUpdateOffered": "アップデートが表示されない場合、このデバイスでは 0tan を使用できません。"
     }
   },
   "workspace": {
@@ -6405,9 +6405,9 @@
     "desktopWslHostNotice": {
       "yourComputer": "お使いのコンピューター",
       "distroHost": "WSL ディストリビューション {{distro}}",
-      "stopped": "ディストリビューションが停止しているため、{{host}} のプロジェクトを利用できません。{{computer}}で Orca を開いて起動してください。",
-      "updateNeeded": "Orca サーバーの更新が必要なため、{{host}} のプロジェクトを利用できません。{{computer}}で Orca を開いてサーバーを更新してください。",
-      "notConnected": "{{computer}}がホストに接続されていないため、{{host}} のプロジェクトを利用できません。{{computer}}で Orca を開いて接続してください。"
+      "stopped": "ディストリビューションが停止しているため、{{host}} のプロジェクトを利用できません。{{computer}}で 0tan を開いて起動してください。",
+      "updateNeeded": "0tan サーバーの更新が必要なため、{{host}} のプロジェクトを利用できません。{{computer}}で 0tan を開いてサーバーを更新してください。",
+      "notConnected": "{{computer}}がホストに接続されていないため、{{host}} のプロジェクトを利用できません。{{computer}}で 0tan を開いて接続してください。"
     },
     "agentRowDisplay": {
       "blocked": "ブロック中",
@@ -6431,12 +6431,12 @@
       "working": "作業中"
     },
     "hostWorkspaceListStates": {
-      "checkHost": "コンピュータがスリープしておらず、Orca が起動していることを確認してください。",
+      "checkHost": "コンピュータがスリープしておらず、0tan が起動していることを確認してください。",
       "empty": "ワークスペースがありません",
       "tapPlusToStart": "+ をタップして作成",
       "loadFailed": "このホストからワークスペースを読み込めませんでした。",
       "pairingRefused": "ペアリングが拒否されました",
-      "pairAgain": "コンピュータの Orca からもう一度ペアリングしてください。",
+      "pairAgain": "コンピュータの 0tan からもう一度ペアリングしてください。",
       "clearFilters": "フィルターをクリア",
       "noFilterMatches": "フィルターに一致するワークスペースがありません",
       "reopen": "開き直して更新",
@@ -6470,8 +6470,8 @@
       "ctrlC": "Ctrl+C"
     },
     "bridge": {
-      "envelopeUngranted": "このアプリバージョンでは追加のリクエストフィールドを送信できません。Orca アプリを更新してください",
-      "requestOversized": "この操作は一度に送信するデータ量が多すぎて Orca に届きません。ファイル数を減らして再試行してください。"
+      "envelopeUngranted": "このアプリバージョンでは追加のリクエストフィールドを送信できません。0tan アプリを更新してください",
+      "requestOversized": "この操作は一度に送信するデータ量が多すぎて 0tan に届きません。ファイル数を減らして再試行してください。"
     }
   },
   "automations": {
@@ -6559,7 +6559,7 @@
       "invalidDestination": "この管理元ではそのホストは利用できなくなりました。ホストを選択して再試行してください。",
       "agentDiscoveryUnavailable": "このプロジェクトのホストではAgentを検出できません。保存済みの選択は保持されます。",
       "agentVerificationUnavailable": "このホストではプロジェクトのAgentを確認できません。ホストを更新して再試行してください。",
-      "hostUnavailable": "このホストでは自動化を利用できません。ホストの Orca を更新して再接続してください。",
+      "hostUnavailable": "このホストでは自動化を利用できません。ホストの 0tan を更新して再接続してください。",
       "hostUnreachable": "このホストに接続できませんでした。再接続し、更新して現在の状態を確認してください。",
       "actionFailed": "ホストでこの操作を完了できませんでした。更新して再試行してください。",
       "dispatched": "送信済み",
@@ -6638,19 +6638,19 @@
       "workspaceHostAmbiguous": "ワークスペースが複数のホストにまたがっているため、所有者を一つに特定できません。"
     },
     "runFailures": {
-      "noDispatchHost": "オートメーションを起動できる Orca ウィンドウがありませんでした。",
-      "unevaluableSchedule": "Orca はこのオートメーションを評価できず、今回の実行をスキップしました。",
+      "noDispatchHost": "オートメーションを起動できる 0tan ウィンドウがありませんでした。",
+      "unevaluableSchedule": "0tan はこのオートメーションを評価できず、今回の実行をスキップしました。",
       "noRunnableHost": "このオートメーションには実行するホストがありません。",
-      "wslMoveInProgress": "このオートメーションのプロジェクトを WSL ホストへ移動中のため、Orca は今回の実行をスキップしました。移動が完了すると実行が再開されます。",
-      "wslMoveOwnedByHost": "このオートメーションのプロジェクトは現在 WSL ホスト上で動作しており、オートメーションもそこで実行されます。Orca はこのローカルコピーを実行しなくなりました。",
+      "wslMoveInProgress": "このオートメーションのプロジェクトを WSL ホストへ移動中のため、0tan は今回の実行をスキップしました。移動が完了すると実行が再開されます。",
+      "wslMoveOwnedByHost": "このオートメーションのプロジェクトは現在 WSL ホスト上で動作しており、オートメーションもそこで実行されます。0tan はこのローカルコピーを実行しなくなりました。",
       "managedHostServer": "{{host}} への移行が必要",
-      "missedGraceWindow": "Orca が次に確認した時点で、この実行は実行漏れの猶予時間を過ぎていました。",
+      "missedGraceWindow": "0tan が次に確認した時点で、この実行は実行漏れの猶予時間を過ぎていました。",
       "targetMissing": "オートメーションのホストは登録されていないため、このオートメーションを実行する場所がありません。",
       "targetReplaced": "オートメーションのホストが削除され、再登録されたため、実行するにはこのオートメーションを再度関連付ける必要があります。",
-      "workspaceHostAmbiguous": "オートメーションのワークスペースが複数のホストにまたがっているため、Orca はどのホストで実行すべきか判断できません。",
-      "legacyTwinHosts": "このオートメーションは、Orca が実行ホストを記録するようになる前に保存されており、プロジェクトが複数のホストにあります。オートメーションを開き、実行するホストを選択してください。",
+      "workspaceHostAmbiguous": "オートメーションのワークスペースが複数のホストにまたがっているため、0tan はどのホストで実行すべきか判断できません。",
+      "legacyTwinHosts": "このオートメーションは、0tan が実行ホストを記録するようになる前に保存されており、プロジェクトが複数のホストにあります。オートメーションを開き、実行するホストを選択してください。",
       "targetUnavailable": "オートメーションの実行ターゲットは利用できなくなりました。",
-      "remoteSchedulingUnavailable": "この Orca クライアントでは、リモートサーバーのオートメーションのスケジュール設定はまだ利用できません。リモートサーバー上でこのオートメーションを実行するか、永続的なリモートスケジュール機能が利用可能になったら Orca を更新してください。",
+      "remoteSchedulingUnavailable": "この 0tan クライアントでは、リモートサーバーのオートメーションのスケジュール設定はまだ利用できません。リモートサーバー上でこのオートメーションを実行するか、永続的なリモートスケジュール機能が利用可能になったら 0tan を更新してください。",
       "projectSetupMissing": "オートメーション用に選択したホストでは、プロジェクトがセットアップされていない状態になっています。",
       "targetSetupMismatch": "オートメーションの実行ターゲットが、プロジェクトで選択したホストの設定と一致しなくなりました。",
       "repoUnavailable": "選択したオートメーションのホストのリポジトリは利用できなくなりました。",
@@ -6662,7 +6662,7 @@
       "agentNeverStarted": "プロンプトの送信後、オートメーションの Agent が起動しませんでした。",
       "agentNoCompletion": "オートメーションの Agent から完了の報告がありませんでした。",
       "agentInterrupted": "この実行が完了する前に Agent が中断されました。",
-      "watchTimedOut": "完了シグナルがないまま 6 時間が経過したため、Orca はこの実行の監視を終了しました。",
+      "watchTimedOut": "完了シグナルがないまま 6 時間が経過したため、0tan はこの実行の監視を終了しました。",
       "projectSetupState": {
         "notSetUp": "選択したオートメーションのホストでは、プロジェクトがセットアップされていません。",
         "settingUp": "選択したオートメーションのホストで、プロジェクトをまだセットアップ中です。",
@@ -6670,19 +6670,19 @@
         "unsupported": "選択したオートメーションのホストは、このプロジェクトをサポートしていません。"
       },
       "wslDistroStopped": "WSL ディストリビューション {{distro}} が停止しているため、このスケジュール実行では起動しませんでした。ディストリビューションを起動するか、「今すぐ実行」を使ってください。起動中は以降の実行が行われます。",
-      "wslBridgeOffline": "Windows から開いている {{distro}} のプロジェクトはオフラインです。{{distro}} ホストに移動するか、Orca から削除してください。",
-      "botsOff": "設定でボットがオフになっているため、Orca はこの実行をスキップしました。",
-      "botsOffByTeam": "チームによってボットがオフになっているため、Orca はこの実行をスキップしました。",
+      "wslBridgeOffline": "Windows から開いている {{distro}} のプロジェクトはオフラインです。{{distro}} ホストに移動するか、0tan から削除してください。",
+      "botsOff": "設定でボットがオフになっているため、0tan はこの実行をスキップしました。",
+      "botsOffByTeam": "チームによってボットがオフになっているため、0tan はこの実行をスキップしました。",
       "botMissing": "このオートメーションを実行するボットはもう存在しません。",
       "botFolderMissing": "ボットのフォルダーは利用できなくなりました。",
-      "botPaused": "{{bot}} は一時停止中のため、Orca はこの実行をスキップしました。",
-      "earlierRunQueued": "以前のスケジュール実行がまだ開始待ちだったため、Orca はこの実行をスキップしました。",
+      "botPaused": "{{bot}} は一時停止中のため、0tan はこの実行をスキップしました。",
+      "earlierRunQueued": "以前のスケジュール実行がまだ開始待ちだったため、0tan はこの実行をスキップしました。",
       "sessionBusy": "セッションが使用中",
       "precheckDidNotExit": "事前チェックが {{seconds}} 秒以内に終了しませんでした。",
       "newWorkspaceDidNotStart": "新しいワークスペースとその Agent が {{seconds}} 秒以内に開始しませんでした。",
       "chatDidNotTakeRun": "Agent のチャットが {{seconds}} 秒以内にこの実行を受け取りませんでした。",
       "terminalDidNotStart": "Agent のターミナルが {{seconds}} 秒以内に開始しませんでした。",
-      "runCancelled": "Orca が完了を確認する前にキャンセルされました。",
+      "runCancelled": "0tan が完了を確認する前にキャンセルされました。",
       "agentDidNotReceiveQueuedPrompt": "{{agent}} はキューに入ったこのプロンプトを受信できませんでした。チャットを開いてから再実行してください。",
       "agentCouldNotConfirmPromptOpenChatRunningItAgain": "{{agent}} は今回の実行のプロンプトを確認できませんでした。チャットを開いてから再実行してください。",
       "agentCouldNotConfirmPromptOpenChat": "{{agent}} は今回の実行のプロンプトを確認できませんでした。チャットを開いてから再実行してください。",
@@ -6690,10 +6690,10 @@
       "agentInterruptedOpenChat": "{{agent}} が中断されました。チャットを開くか、オートメーションを再実行してください。",
       "agentDidNotComplete": "{{agent}} は今回の実行を完了しませんでした。チャットを開いてもう一度お試しください。",
       "agentDidNotStartSlept": "{{agent}} が起動しなかったため（マシンがスリープしたか起動がタイムアウトした可能性があります）、今回の実行のプロンプトを受信できませんでした。オートメーションを再実行してください。",
-      "agentResultNotRecorded": "今回の実行結果が記録される前に Orca が再起動しました。{{agent}} のチャットを開いて終了状態を確認してください。",
+      "agentResultNotRecorded": "今回の実行結果が記録される前に 0tan が再起動しました。{{agent}} のチャットを開いて終了状態を確認してください。",
       "agentCommandMissing": "オートメーション Agent を起動できませんでした。このホストでコマンド（{{missingCommandLine}}）を実行できませんでした。",
       "agentNoResultWithin6h": "{{agent}} は 6 時間以内に結果を報告しませんでした。チャットを開いてから再実行してください。",
-      "agentUnconfirmedAfterRestart": "Orca の再起動後、{{agent}} は今回の実行を確認できませんでした。ワークスペースを開いてから再実行してください。",
+      "agentUnconfirmedAfterRestart": "0tan の再起動後、{{agent}} は今回の実行を確認できませんでした。ワークスペースを開いてから再実行してください。",
       "agentStoppedReporting": "{{agent}} は今回の実行結果の報告を停止しました。チャットを開いてから再実行してください。"
     },
     "botTarget": {
@@ -6849,7 +6849,7 @@
             "cursor": {
               "expired": {
                 "label": "サインインの有効期限切れ",
-                "message": "Orca を実行しているコンピュータのターミナルで cursor-agent login を実行し、使用状況の取得を再試行してください。"
+                "message": "0tan を実行しているコンピュータのターミナルで cursor-agent login を実行し、使用状況の取得を再試行してください。"
               }
             },
             "usage": {
@@ -6860,8 +6860,8 @@
             "7ad719c4bf": "制限中",
             "e740f92596": "更新に失敗しました",
             "2c35eca8d4": "使用状況を取得できません",
-            "d1b7f509ac": "Orca を実行しているコンピュータのターミナルで grok を実行し、起動するまで待ってください。サインインを求められた場合は完了してから、使用状況を再取得してください。チャットメッセージを送る必要はありません。",
-            "a37e8c15d4": "Orca を実行しているコンピュータのターミナルで kimi を実行し、起動するまで待ってから、使用状況を再取得してください。",
+            "d1b7f509ac": "0tan を実行しているコンピュータのターミナルで grok を実行し、起動するまで待ってください。サインインを求められた場合は完了してから、使用状況を再取得してください。チャットメッセージを送る必要はありません。",
+            "a37e8c15d4": "0tan を実行しているコンピュータのターミナルで kimi を実行し、起動するまで待ってから、使用状況を再取得してください。",
             "3d3c9c0c1f": "ライブ Claude ターミナルが認証情報をローテーションした後、Claude 使用量が更新されます。",
             "42fdd4da1d": "Claude サインインを更新中です。Agent セッションはまだサインイン済みの場合があります。",
             "c06c1d215d": "ネットワークリクエストに失敗したため、Claude 使用量を更新できませんでした。",
@@ -6902,7 +6902,7 @@
           "kimiCredentialsMissingToken": "Kimi の認証情報ファイルにアクセストークンがありません",
           "kimiQuotaWindowsMissing": "Kimi の使用量レスポンスにクォータの期間が含まれていませんでした",
           "wslKimiHomeUnavailable": "{{distro}} の WSL Kimi ホームディレクトリを利用できません",
-          "kimiSessionExpiredLocal": "Kimi のセッションの有効期限が切れました — Orca を実行しているコンピュータで kimi を実行してから、使用量の取得を再試行してください。",
+          "kimiSessionExpiredLocal": "Kimi のセッションの有効期限が切れました — 0tan を実行しているコンピュータで kimi を実行してから、使用量の取得を再試行してください。",
           "kimiSessionExpiredWsl": "Kimi のセッションの有効期限が切れました — WSL（{{distro}}）内で kimi を実行してから、使用量の取得を再試行してください。",
           "kimiSessionExpiredWslDefault": "Kimi のセッションの有効期限が切れました — 既定の WSL ディストリビューションで kimi を実行してから、使用量の取得を再試行してください。",
           "kimiUsageUnauthorizedHttp": "Kimi の使用量リクエストが認証されていません（HTTP {{status}}）",
@@ -6910,7 +6910,7 @@
           "grokNotSignedIn": "Grok にサインインしていません — grok login を実行してください",
           "grokAuthInvalid": "Grok の認証ファイルが無効です",
           "grokAuthUnreadable": "Grok の認証ファイルを読み取れません",
-          "grokSignInExpired": "Grok のサインインの有効期限が切れました — Orca を実行しているコンピュータで grok を実行し、求められたらサインインしてください。チャットメッセージを送る必要はありません。",
+          "grokSignInExpired": "Grok のサインインの有効期限が切れました — 0tan を実行しているコンピュータで grok を実行し、求められたらサインインしてください。チャットメッセージを送る必要はありません。",
           "grokBillingConfigMissing": "Grok の課金レスポンスに設定が含まれていませんでした",
           "grokBillingUsageMissing": "Grok の課金レスポンスにクレジット使用量が含まれていませんでした",
           "grokUsageUnauthorizedHttp": "Grok の使用量リクエストが認証されていません（HTTP {{status}}）",
@@ -6989,7 +6989,7 @@
           "antigravityRateLimited": "現在 Antigravity の使用量は利用できません。Antigravity API がこのアカウントにレート制限を適用しています。",
           "antigravityNotEntitled": "Antigravity の使用量は利用できません。このアカウントはサインインしていますが、Antigravity のクォータ利用権限がありません。",
           "antigravityServerError": "現在 Antigravity の使用量は利用できません。Antigravity API がサーバーエラーを返しました。",
-          "antigravityUsageCommandUnsupported": "Antigravity の使用量は利用できません。このバージョンの Antigravity CLI は `/usage` をコマンドではなくプロンプトとして処理するため、クォータ消費を避けるために Orca は問い合わせを停止しました。`agy` を更新して Orca を再起動してください。",
+          "antigravityUsageCommandUnsupported": "Antigravity の使用量は利用できません。このバージョンの Antigravity CLI は `/usage` をコマンドではなくプロンプトとして処理するため、クォータ消費を避けるために 0tan は問い合わせを停止しました。`agy` を更新して 0tan を再起動してください。",
           "antigravityCliStartFailed": "Antigravity の使用量は利用できません。Antigravity CLI を起動できませんでした: {{error}}。",
           "antigravityUnsupportedSystemProxy": "Antigravity の使用量は利用できません。OS のシステムプロキシが `agy` 非対応のプロトコル（SOCKS4/QUIC）を使用しています。設定 → 詳細設定 → ネットワーク で HTTP、HTTPS、または SOCKS5 プロキシを設定してください。",
           "antigravityConflictingSystemProxy": "Antigravity の使用量は利用できません。OS の PAC プロキシが Antigravity のクォータと OAuth のエンドポイントを別々のプロキシにルーティングしているため、`agy` で同時に表現できません。設定 → 詳細設定 → ネットワーク で単一のプロキシを設定してください。",
@@ -7092,7 +7092,7 @@
       "clear": "クリア"
     },
     "activity": {
-      "needsWindow": "更新できませんでした。{{desktop}} で Orca を開いてください。",
+      "needsWindow": "更新できませんでした。{{desktop}} で 0tan を開いてください。",
       "failed": "Agent 一覧を更新できませんでした。"
     },
     "filterSheet": {
@@ -7108,7 +7108,7 @@
   },
   "bots": {
     "link": {
-      "updateOrca": "Orca を更新",
+      "updateOrca": "0tan を更新",
       "openRequestFailed": "リクエストを開けませんでした",
       "botNotFound": "ボットが見つかりません",
       "openOn": "{{name}} を開くコンピュータ",
@@ -7135,7 +7135,7 @@
       "needsNewerOrca": "このリンクを開くには新しいバージョンが必要です。",
       "itemNotOpened": "開けません",
       "itemMissing": "その項目はこのコンピューターにありません。",
-      "itemNotOwner": "この作業はオーナーの Orca で管理されています。Agent のオーナーのみが開けます。"
+      "itemNotOwner": "この作業はオーナーの 0tan で管理されています。Agent のオーナーのみが開けます。"
     },
     "activity": {
       "loading": "アクティビティを読み込み中…",
@@ -7175,8 +7175,8 @@
       "whoCanAsk": "質問できる人",
       "deleteBot": "ボットを削除…",
       "accountChecking": "確認中…",
-      "signedOut": "Orca からサインアウトしました",
-      "orcaAccount": "Orca アカウント",
+      "signedOut": "0tan からサインアウトしました",
+      "orcaAccount": "0tan アカウント",
       "folder": "フォルダー",
       "copyPath": "パスをコピー",
       "pathCopied": "パスをコピーしました",
@@ -7187,7 +7187,7 @@
       "model": "モデル",
       "effort": "推論レベル",
       "modelDefault": "既定",
-      "signInChanged": "Orca のサインインが変わりました",
+      "signInChanged": "0tan のサインインが変わりました",
       "whoCanAskName": "{{name}} に質問できる人",
       "you": "あなた",
       "owner": "オーナー",
@@ -7261,10 +7261,10 @@
     },
     "connectorOffer": {
       "connected": "接続済み",
-      "paused": "{{host}} で Orca にサインインするまで一時停止中です。",
-      "onComputer": "コンピュータの Orca で、このチャットのカードから接続してください。",
-      "addGitHubAccess": "コンピュータの Orca で、このチャットのカードからリポジトリまたは組織を追加してください。",
-      "addWorkspace": "コンピュータの Orca で、このチャットのカードから別のワークスペースを追加してください。",
+      "paused": "{{host}} で 0tan にサインインするまで一時停止中です。",
+      "onComputer": "コンピュータの 0tan で、このチャットのカードから接続してください。",
+      "addGitHubAccess": "コンピュータの 0tan で、このチャットのカードからリポジトリまたは組織を追加してください。",
+      "addWorkspace": "コンピュータの 0tan で、このチャットのカードから別のワークスペースを追加してください。",
       "slack": "Slack のチャンネルやダイレクトメッセージからボットとチャットできます。",
       "google": "Gmail、カレンダー、Drive でボットに作業させ、新着メールでオートメーションを開始します。",
       "linear": "@メンションまたは割り当てでボットに Issue を任せ、Linear のイベントでオートメーションを開始します。",
@@ -7327,7 +7327,7 @@
       "remoteMayAnswer": "{{computer}} 上でまだ回答する可能性があります。",
       "remoteShortened": "短縮されています。回答の全文は {{computer}} にあります。",
       "needsLocalBot": "このグループには、このコンピュータ上のボットが少なくとも 1 つ必要です。",
-      "remoteOnComputer": "他のコンピュータのボットは、{{host}} の Orca で追加または削除してください。",
+      "remoteOnComputer": "他のコンピュータのボットは、{{host}} の 0tan で追加または削除してください。",
       "handoffsPaused": "引き継ぎを {{count}} 回行ったため一時停止しました。続けるには返信してください。",
       "deleteTitle": "{{name}} を削除しますか？",
       "deleteDescription": "グループ内のボットは削除されません。",
@@ -7372,7 +7372,7 @@
       "title": "ボットテンプレート",
       "blank": "空のボット",
       "blankLine": "最初のチャットで用途を伝えましょう。",
-      "byOrca": "{{category}} · Orca 提供",
+      "byOrca": "{{category}} · 0tan 提供",
       "useTemplate": "テンプレートを使う…",
       "firstChat": "最初にすること",
       "needsSetup": "設定が必要",
@@ -7436,8 +7436,8 @@
       "unreviewed-work": {
         "name": "未レビューの Agent の作業",
         "line": "Agent が完了した作業のうち、誰も確認していないものを毎日一覧にします。",
-        "firstChat": "Agent の作業が完了したワークスペースのうち、あなたがまだレビューも PR の作成もしていない変更があるものを一覧にします。Agent があなたの対応待ちのときは、Orca の既存の通知で分かります。ここでは完了した作業をまとめます。",
-        "watches": "あなたの Orca ワークスペース",
+        "firstChat": "Agent の作業が完了したワークスペースのうち、あなたがまだレビューも PR の作成もしていない変更があるものを一覧にします。Agent があなたの対応待ちのときは、0tan の既存の通知で分かります。ここでは完了した作業をまとめます。",
+        "watches": "あなたの 0tan ワークスペース",
         "does": "Agent の作業が完了したワークスペースのうち、誰もレビューしておらず、PR も作成されていない変更があるものを一覧にします。",
         "reports": "ここで、月曜から金曜の午前 9 時",
         "example1": "mobile-pairing は昨日完了。差分は 340 行で、PR はありません。",
@@ -7453,7 +7453,7 @@
         "name": "ワークスペースの整理",
         "line": "作業が完了した、または放置されているワークスペースを探し、削除を提案します。",
         "firstChat": "PR がマージされたか、2 週間変更されていないワークスペースを、未コミットの変更とともに一覧にします。削除するのは、あなたが選んだものだけです。",
-        "watches": "あなたの Orca ワークスペースと関連する PR",
+        "watches": "あなたの 0tan ワークスペースと関連する PR",
         "does": "完了済み、または放置されているワークスペースを、未コミットの変更とともに一覧にします。削除するのは、あなたが選んだものだけです。",
         "reports": "ここで、毎週金曜の午後 4 時",
         "example1": "6 件のワークスペースが完了。関連する PR は今週マージされました。",
@@ -8188,8 +8188,8 @@
     },
     "accessDecide": {
       "expired": "このリクエストはすでに回答済みか、期限切れです。",
-      "grantedNotAdded": "アクセスは許可されましたが、{{person}} はまだ一覧に表示されていません。Orca が追加します。",
-      "signedOut": "リクエストに回答するには、お使いのコンピュータで Orca にサインインしてください。",
+      "grantedNotAdded": "アクセスは許可されましたが、{{person}} はまだ一覧に表示されていません。0tan が追加します。",
+      "signedOut": "リクエストに回答するには、お使いのコンピュータで 0tan にサインインしてください。",
       "whatTheyCanDoMany": "アクセスを許可した人ができること"
     },
     "waits": {
@@ -8204,7 +8204,7 @@
       "resume": "再開",
       "pause": "一時停止",
       "more": "その他の操作",
-      "orphanedNote": "{{bot}} の Orca にこのオートメーションがなくなったため、呼び出しは実行されません。",
+      "orphanedNote": "{{bot}} の 0tan にこのオートメーションがなくなったため、呼び出しは実行されません。",
       "url": "URL",
       "copy": "コピー",
       "copyUrl": "URLをコピー",
@@ -8241,9 +8241,9 @@
         "changeTitle": "署名シークレットを変更",
         "addTitle": "署名シークレットを追加",
         "sender": "送信元",
-        "modeGenerate": "Orca が作成",
+        "modeGenerate": "0tan が作成",
         "modePaste": "送信元のものを貼り付け",
-        "generateNote": "このシークレットは Orca が作成します。次に {{sender}} にコピーします。",
+        "generateNote": "このシークレットは 0tan が作成します。次に {{sender}} にコピーします。",
         "paste": "{{sender}} のシークレット",
         "save": "保存",
         "saved": "署名シークレットを保存しました",
@@ -8365,9 +8365,9 @@
       "reading": "環境を把握しています…",
       "read": "環境を把握しています",
       "namesMore": "{{names}} ほか {{count}} 件",
-      "projectsReading": "プロジェクト: Orca にあるものを確認中…",
+      "projectsReading": "プロジェクト: 0tan にあるものを確認中…",
       "projectsDone": "プロジェクトを確認しました",
-      "projectsNone": "Orca にはまだプロジェクトがありません",
+      "projectsNone": "0tan にはまだプロジェクトがありません",
       "projectsOne": "1 件のプロジェクトが見つかりました: {{names}}",
       "projectsMany": "{{count}} 件のプロジェクトが見つかりました: {{names}}",
       "githubReading": "GitHub: オープンな PR を読み込み中…",
@@ -8396,7 +8396,7 @@
     "picture": {
       "invalid": "その画像は使用できませんでした。PNG または JPG の画像を選んでください。",
       "permissionDenied": "写真へのアクセスが拒否されました。",
-      "unreadable": "Orca はこの画像を読み込めません。PNG または JPEG を試してください。",
+      "unreadable": "0tan はこの画像を読み込めません。PNG または JPEG を試してください。",
       "colorSky": "空色",
       "colorWhite": "白",
       "colorPink": "ピンク",
@@ -8470,7 +8470,7 @@
         "needsSignIn": "サインインが必要です",
         "finishInBrowser": "ブラウザで完了",
         "finishing": "サインインを完了しています…",
-        "updateHost": "{{host}} の Orca を更新",
+        "updateHost": "{{host}} の 0tan を更新",
         "cantReach": "接続できません",
         "unsupported": "このアプリはまだサポートされていません"
       },
@@ -8489,7 +8489,7 @@
         "step2": "アドレスをコピー",
         "step2Detail": "最後のページが読み込まれないのは正常です。そのアドレスをコピーしてください。",
         "step3": "ここに貼り付け",
-        "step3Detail": "Orca が {{host}} でサインインを完了します。",
+        "step3Detail": "0tan が {{host}} でサインインを完了します。",
         "title": "{{app}} にサインイン",
         "pastePlaceholder": "アドレスを貼り付け",
         "open": "サインインページを開く",
@@ -8536,7 +8536,7 @@
         "unsupported": "このアプリにはまだ対応していません。",
         "unavailable": "このアプリに接続できません。アドレスを確認してから、もう一度お試しください。",
         "noTool": "このボットにはそのツールがなくなりました。",
-        "desktopOnly": "{{host}} の Orca からサインインしてください。",
+        "desktopOnly": "{{host}} の 0tan からサインインしてください。",
         "denied": "アクセスが許可されませんでした。",
         "expired": "サインインの有効期限が切れました。もう一度お試しください。",
         "couldNotSignIn": "サインインできませんでした。もう一度お試しください。"
@@ -8717,10 +8717,10 @@
       "needYou_one": "{{count}} 件が要確認"
     },
     "failures": {
-      "itemsReadOnly": "この Orca は、項目を最後に変更した Orca より古いバージョンです。編集するには Orca を更新してください。",
+      "itemsReadOnly": "この 0tan は、項目を最後に変更した 0tan より古いバージョンです。編集するには 0tan を更新してください。",
       "lookUnfinished": "前回の見回りは完了しませんでした。",
       "lookTimedOut": "前回の見回りは {{minutes}} 分後に停止されました。",
-      "lookInterrupted": "前回の見回り中に Orca が停止しました。",
+      "lookInterrupted": "前回の見回り中に 0tan が停止しました。",
       "lookCouldNotStart": "前回の見回りを開始できませんでした。",
       "lookAsleep": "このコンピューターがスリープ中だったため、前回の見回りは実行されませんでした。",
       "tidyUpUnfinished": "前回の整理は完了しませんでした。",
@@ -8729,11 +8729,11 @@
       "tidyUpAsleep": "このコンピューターがスリープ中だったため、前回の整理は実行されませんでした。",
       "tidyUpUnreadChats": "前回の整理はチャットを読み取れなかったため、実行されませんでした。",
       "tidyUpNoDraft": "前回の整理は新しい MEMORY.md を返しませんでした。",
-      "tidyUpNoOps": "前回の整理の返答は、Orca が読み取れる変更の一覧ではありませんでした。",
+      "tidyUpNoOps": "前回の整理の返答は、0tan が読み取れる変更の一覧ではありませんでした。",
       "tidyUpAllSkipped": "前回の整理が求めた変更をすべてスキップしたため、何も変更されていません。({{detail}})",
       "tidyUpNotListLines": "前回の整理は実行されませんでした: MEMORY.md にリスト形式でない行がいくつもあり、整理はリスト形式の行しか読みません。",
-      "tidyUpMovedOnly": "前回の整理でステータス行を memory/journal/ に移動しましたが、残りの返答は Orca が使用できませんでした。({{detail}})",
-      "tidyUpBadTopic": "前回の整理が Orca の書き込めないトピックファイルを指定したため、何も変更されていません。",
+      "tidyUpMovedOnly": "前回の整理でステータス行を memory/journal/ に移動しましたが、残りの返答は 0tan が使用できませんでした。({{detail}})",
+      "tidyUpBadTopic": "前回の整理が 0tan の書き込めないトピックファイルを指定したため、何も変更されていません。",
       "tidyUpTooLong": "前回の整理の MEMORY.md は {{max}} 行を超えたまま短くならなかったため、何も変更されていません。",
       "tidyUpTooManyRemoved": "前回の整理が一度に多くの行を削除しすぎたため、何も変更されていません。",
       "tidyUpTooManyAdded": "前回の整理が一度に多くの新しい行を追加しすぎたため、何も変更されていません。",
@@ -8747,9 +8747,9 @@
       "toolSavedValueGone": "その保存済みの値は使用できなくなりました。入力し直すか、その行を削除してください。",
       "toolValueMissing": "各行に値を入力するか、行を削除してください。",
       "toolCredentialsUnreadable": "ボットに保存されたツールの認証情報を読み取れません。ツールの値を入力し直してください。",
-      "toolSignInManaged": "このツールには Orca がサインインします。代わりにサインインまたはサインアウトしてください。",
-      "toolCredentialsRaced": "ボットのツールの認証情報が別の Orca で変更されました。もう一度お試しください。",
-      "toolSourceManaged": "このツールは Orca が管理しています。設定した場所で変更してください。",
+      "toolSignInManaged": "このツールには 0tan がサインインします。代わりにサインインまたはサインアウトしてください。",
+      "toolCredentialsRaced": "ボットのツールの認証情報が別の 0tan で変更されました。もう一度お試しください。",
+      "toolSourceManaged": "このツールは 0tan が管理しています。設定した場所で変更してください。",
       "toolValuesUnmoved": "保存済みの値を保持したままのツールがあります。ボットのツールを開き直して移動してください。",
       "googleAccountsChanged": "開いた後に Google アカウントが変更されました。確認してから、もう一度保存してください。",
       "toolCodexCheckFailed": "Codex はツールを確認または接続できませんでした。設定を確認してもう一度お試しください。",
@@ -8765,7 +8765,7 @@
       "toolSignInEnded": "サインインはすでに終了したか、タイムアウトしました。接続からやり直してください。",
       "toolNotFound": "このボットには {{name}} という名前のツールがありません。",
       "toolNeedsNoSignIn": "{{name}} は保存済みの値を使うため、サインインは不要です。",
-      "toolSignInAgentUnsupported": "Orca が {{name}} にサインインできるのは Claude Code と Codex の場合だけです。代わりにサインイン用の値を指定して追加してください。",
+      "toolSignInAgentUnsupported": "0tan が {{name}} にサインインできるのは Claude Code と Codex の場合だけです。代わりにサインイン用の値を指定して追加してください。",
       "toolCodexNoSignInPage": "Codex は {{name}} のサインインページを返しませんでした。",
       "toolClaudeSignInFailed": "Claude は {{name}} へのサインインを開始できませんでした。",
       "toolClaudeNoSignInPage": "Claude は {{name}} のサインインページを開きませんでした。",
@@ -8784,7 +8784,7 @@
       "groupNeedsLocalBot": "このグループには、このコンピューター上のボットが少なくとも 1 つ必要です。",
       "groupNameTaken": "{{name}} はすでにこのグループにいます。メンションを区別できるよう、メンバーには別々の名前が必要です。",
       "groupPostFromHost": "他のコンピューター上のボットがいるグループに投稿するには、{{host}} を使用してください。",
-      "groupPeerTooOld": "{{host}} の Orca を更新すると、そのボットをグループに追加できます。",
+      "groupPeerTooOld": "{{host}} の 0tan を更新すると、そのボットをグループに追加できます。",
       "attachmentUnreadable": "{{name}} を読み取れません。",
       "attachmentTooLarge": "{{name}} は {{maxMb}} MB を超えています。",
       "attachmentUploading": "{{name}} はまだアップロード中です。",
@@ -8810,7 +8810,7 @@
       "groupRemoteUnreachableRetry": "{{host}} に接続できませんでした。{{detail}} もう一度投稿すると再試行します。",
       "composioKeyCantCreateSessions": "この Composio のキーではセッションを作成できません。{{permission}} が必要です。",
       "composioKeyNeedsPermission": "この Composio のキーには権限が不足しています。{{permission}} が必要です。",
-      "composioKeyMissingPermission": "この Composio のキーには、Orca が必要とする権限がありません。"
+      "composioKeyMissingPermission": "この Composio のキーには、0tan が必要とする権限がありません。"
     },
     "automations": {
       "couldNotFinish": "完了できませんでした",
@@ -8980,9 +8980,9 @@
       "safetyCheck": "安全性チェック",
       "done": "完了",
       "waitingSignIn": "ブラウザでのサインインを待っています",
-      "signInFor": "{{host}} で Orca にサインインします。",
+      "signInFor": "{{host}} で 0tan にサインインします。",
       "cancelSignIn": "サインインをキャンセル",
-      "signIn": "共有するには Orca にサインインしてください。",
+      "signIn": "共有するには 0tan にサインインしてください。",
       "signInToPublish": "サインインして公開",
       "reload": "再読み込み",
       "updateLink": "リンクを更新",
@@ -9039,11 +9039,11 @@
         "prepareAgain": "その間に別のウィンドウからこのボットが共有されました。「ボットを共有」をもう一度開いてください。",
         "stopped": "このリンクは停止されました。公開すると新規リンクが作成されます。",
         "moved": "このリンクは別の場所で更新されました。確認するには「ボットを共有」をもう一度開いてください。",
-        "unavailable": "Orca Cloud はまだボットの共有に対応していません。",
-        "avatarRefused": "Orca Cloud がボットの画像を受け付けませんでした。別の画像を選んでから、もう一度お試しください。",
+        "unavailable": "0tan Cloud はまだボットの共有に対応していません。",
+        "avatarRefused": "0tan Cloud がボットの画像を受け付けませんでした。別の画像を選んでから、もう一度お試しください。",
         "tooLarge": "このボットは大きすぎて共有できません。メモリーやスキルの一部を除外してから、もう一度お試しください。"
       },
-      "reconnect": "共有するには、もう一度 Orca にサインインしてください。",
+      "reconnect": "共有するには、もう一度 0tan にサインインしてください。",
       "flag": {
         "secret": "シークレット",
         "pipeToShell": "ダウンロードしたスクリプトを実行",
@@ -9134,7 +9134,7 @@
       "takesOverList": "{{names}} を引き継ぎます。各ワークスペースの Agent は引き続き動作します。",
       "runsOn": "実行場所",
       "cantReach": "{{host}} に接続できません。別のコンピュータを選んでください。",
-      "otherAccount": "{{host}} は独自の Orca アカウント（{{email}}）を使います。そのボットはこのアカウントとして投稿や接続を行います。",
+      "otherAccount": "{{host}} は独自の 0tan アカウント（{{email}}）を使います。そのボットはこのアカウントとして投稿や接続を行います。",
       "agent": "Agent",
       "computer": "コンピュータ",
       "computerMessage": "ボットの実行場所です。",
@@ -9142,7 +9142,7 @@
       "noAgent": "なし",
       "noChatAgents": "{{host}} で利用できるチャット Agent はありません。",
       "botsOffOn": "{{host}} のボットはオフです",
-      "updateDesktopFirst": "先に {{host}} の Orca を更新",
+      "updateDesktopFirst": "先に {{host}} の 0tan を更新",
       "checking": "確認中…",
       "longerPurposeNeedsNewerOrca": "用途が 200 文字を超えています。短くするか、更新して長い用途を使えるようにしてください。",
       "agentAsked": "{{bot}} が {{agent}} を要求しました。",
@@ -9196,10 +9196,10 @@
     },
     "host": {
       "errors": {
-        "signedOut": "{{service}} を接続するには、{{host}} で Orca Cloud にサインインしてください。",
-        "accountChanged": "{{host}} の Orca のサインインが変わりました。もう一度始めてください。",
-        "notRouted": "{{host}} では、{{service}} のページを Orca のブラウザで開く必要があります。{{host}} に再接続してから、もう一度始めてください。",
-        "updateMobile": "このスマートフォンから {{service}} を接続するには Orca Mobile を更新してください。"
+        "signedOut": "{{service}} を接続するには、{{host}} で 0tan Cloud にサインインしてください。",
+        "accountChanged": "{{host}} の 0tan のサインインが変わりました。もう一度始めてください。",
+        "notRouted": "{{host}} では、{{service}} のページを 0tan のブラウザで開く必要があります。{{host}} に再接続してから、もう一度始めてください。",
+        "updateMobile": "このスマートフォンから {{service}} を接続するには 0tan Mobile を更新してください。"
       }
     },
     "slack": {
@@ -9210,10 +9210,10 @@
         "slackUnavailable": "Slack から応答がありませんでした。もう一度お試しください。",
         "slackRefused": "Slack がアプリのセットアップを拒否しました。",
         "slackRefusedReason": "Slack がアプリのセットアップを拒否しました: {{reason}}",
-        "unknownBot": "Orca Cloud はまだこのボットを認識していません。1 分ほどしてから、もう一度お試しください。",
+        "unknownBot": "0tan Cloud はまだこのボットを認識していません。1 分ほどしてから、もう一度お試しください。",
         "wrongWorkspace": "このボットの Slack アプリは別のワークスペースにあります。先に Slack から削除してください。",
         "notInstalled": "先にこのボットを Slack に追加してください。",
-        "unreachable": "Orca Cloud に接続できませんでした。接続を確認して、もう一度お試しください。"
+        "unreachable": "0tan Cloud に接続できませんでした。接続を確認して、もう一度お試しください。"
       },
       "setup": {
         "checking": "Slack を確認中…",
@@ -9232,7 +9232,7 @@
         "approve": "Slack で承認",
         "waiting": "Slack を待っています…",
         "newLink": "新規リンクを取得",
-        "uncertain": "Orca が使用できない {{name}} という名前のアプリが Slack に作成された可能性があります。ある場合は Slack アプリの設定で削除してから、もう一度セットアップしてください。",
+        "uncertain": "0tan が使用できない {{name}} という名前のアプリが Slack に作成された可能性があります。ある場合は Slack アプリの設定で削除してから、もう一度セットアップしてください。",
         "uncertainChecked": "Slack を確認しました: そのアプリは存在しないか、削除済みです",
         "again": "もう一度セットアップ",
         "tryIt": "任意のチャンネルや DM で試してください",
@@ -9262,10 +9262,10 @@
       "postAs": {
         "title": "投稿者",
         "changeOn": "{{host}} で変更してください",
-        "orcaUser": "Orca ユーザー",
-        "viaOrca": "{{name}}（Orca 経由）",
+        "orcaUser": "0tan ユーザー",
+        "viaOrca": "{{name}}（0tan 経由）",
         "sample": "そのあとでリリースしましょう",
-        "linePlain": "Orca から Slack スレッドに返信すると、{{name}} として投稿されます。",
+        "linePlain": "0tan から Slack スレッドに返信すると、{{name}} として投稿されます。",
         "approve": "Slack で承認",
         "waitingOn": "{{name}} に切り替えるには、{{installer}} が Slack で承認する必要があります。",
         "waiting": "{{name}} に切り替えるには、Slack での承認が必要です。"
@@ -9278,7 +9278,7 @@
         "label": "設定用リフレッシュトークン",
         "paste": "貼り付け",
         "accessPasted": "それは Access Token です。その隣にある Refresh Token をコピーしてください。",
-        "kept": "このトークンは Orca Cloud に暗号化して保持されるため、このワークスペースで次に作るボットでも再利用できます。",
+        "kept": "このトークンは 0tan Cloud に暗号化して保持されるため、このワークスペースで次に作るボットでも再利用できます。",
         "step2Title": "ワークスペースを選択",
         "step3Title": "Refresh Token を貼り付け"
       },
@@ -9292,7 +9292,7 @@
         "workspace": "ワークスペース"
       },
       "reconnect": {
-        "whyNeeded": "Orca にはこのワークスペースで使用できる Slack のトークンがありません。",
+        "whyNeeded": "0tan にはこのワークスペースで使用できる Slack のトークンがありません。",
         "continue": "続行",
         "stopped": "{{host}} が使用しているトークンを Slack が受け付けなくなりました。"
       }
@@ -9409,7 +9409,7 @@
       "search": "プロジェクトを検索する",
       "noMatch": "検索条件に一致するプロジェクトはありません。",
       "remoteShort": "別のホスト上",
-      "missingShort": "Orca にはもうありません",
+      "missingShort": "0tan にはもうありません",
       "remove": "削除",
       "removeProject": "{{project}} を削除",
       "count_one": "{{count}} 個のスキル"
@@ -9422,23 +9422,23 @@
       "errors": {
         "off": "Linear は近日対応予定です。",
         "replaced": "Linear の接続が完了しませんでした。その後に開始された Linear または GitHub の接続に置き換えられた可能性があります。もう一度始めてください。",
-        "wrongAccount": "このサインインは別の Orca アカウントから開始されました。このアカウントからもう一度 Linear に接続してください。",
-        "alreadyLinked": "この Orca アカウントは、そのワークスペースの別の Linear ユーザーにリンクされています。先に Linear ページの ⋯ からリンクを解除してください。",
+        "wrongAccount": "このサインインは別の 0tan アカウントから開始されました。このアカウントからもう一度 Linear に接続してください。",
+        "alreadyLinked": "この 0tan アカウントは、そのワークスペースの別の Linear ユーザーにリンクされています。先に Linear ページの ⋯ からリンクを解除してください。",
         "notAMember": "Linear ワークスペースからユーザーを選べるのは、そのワークスペースの正式メンバーのみです。",
         "rateLimited": "試行回数が多すぎます。1 分ほど待ってから、もう一度お試しください。",
         "unavailable": "Linear から応答がありませんでした。もう一度お試しください。"
       },
       "connection": {
-        "removeNote": "{{workspace}} のユーザーはこのボットに Issue を任せられなくなり、このボットの Linear ユーザーの一覧は消去されます。Orca はそこにインストールされたままです。",
+        "removeNote": "{{workspace}} のユーザーはこのボットに Issue を任せられなくなり、このボットの Linear ユーザーの一覧は消去されます。0tan はそこにインストールされたままです。",
         "removeConfirm": "削除",
         "finishSetup": "セットアップを完了"
       },
-      "howToAskPlain": "Issue で @Orca {{handle}} をメンションするか、ラベル bot:{{handle}} を追加してください。",
+      "howToAskPlain": "Issue で @0tan {{handle}} をメンションするか、ラベル bot:{{handle}} を追加してください。",
       "setup": {
         "isOn": "{{name}} は Linear に参加しています",
         "checking": "Linear を確認中…",
         "retry": "再試行",
-        "install": "{{workspace}} にはまだ Orca がインストールされていません。Linear の管理者が 1 回インストールすれば、全員が使えます。",
+        "install": "{{workspace}} にはまだ 0tan がインストールされていません。Linear の管理者が 1 回インストールすれば、全員が使えます。",
         "copyForAdmin": "管理者用リンクをコピー",
         "installing": "インストールを待っています…",
         "copied": "リンクをコピーしました。",
@@ -9449,7 +9449,7 @@
       },
       "connect": {
         "another": "別のワークスペースを使用",
-        "stuck": "Linear のページで「Could not find OAuth client」と表示されて進めませんか？Orca の Linear アプリはまだこのワークスペースに公開されていません。アプリを所有するワークスペースの管理者がアプリを公開する必要があります。",
+        "stuck": "Linear のページで「Could not find OAuth client」と表示されて進めませんか？0tan の Linear アプリはまだこのワークスペースに公開されていません。アプリを所有するワークスペースの管理者がアプリを公開する必要があります。",
         "pick": "Linear ワークスペースを選択してください。",
         "handoffPick": "ワークスペースを選び、「Authorize」を選択してください。",
         "signIn": "Linear にサインイン",
@@ -9473,8 +9473,8 @@
       "errors": {
         "off": "GitHub は近日対応予定です。",
         "replaced": "GitHub の接続が完了しませんでした。その後に開始された Linear または GitHub の接続に置き換えられた可能性があります。もう一度始めてください。",
-        "wrongAccount": "このサインインは別の Orca アカウントから開始されました。このアカウントからもう一度 GitHub でサインインしてください。",
-        "alreadyLinked": "この Orca アカウントは別の GitHub ユーザーにリンクされています。先に GitHub ページの ⋯ からリンクを解除してください。",
+        "wrongAccount": "このサインインは別の 0tan アカウントから開始されました。このアカウントからもう一度 GitHub でサインインしてください。",
+        "alreadyLinked": "この 0tan アカウントは別の GitHub ユーザーにリンクされています。先に GitHub ページの ⋯ からリンクを解除してください。",
         "unavailable": "GitHub から応答がありませんでした。もう一度お試しください。"
       },
       "setup": {
@@ -9483,7 +9483,7 @@
         "checking": "GitHub を確認中…",
         "retry": "再試行",
         "installing": "インストール、または組織のオーナーによる承認を待っています…",
-        "install": "Orca アプリをインストール",
+        "install": "0tan アプリをインストール",
         "finish": "完了",
         "connectTitle": "GitHub に接続",
         "close": "閉じる",
@@ -9494,7 +9494,7 @@
         "pushesOnHost": "{{name}} は {{host}} 上の git ログインを使ってコードをプッシュします。"
       },
       "connection": {
-        "removeNote": "GitHub でこのボットに質問できなくなり、このボットの GitHub ユーザーの一覧は消去されます。Orca アプリはインストールされたままです。",
+        "removeNote": "GitHub でこのボットに質問できなくなり、このボットの GitHub ユーザーの一覧は消去されます。0tan アプリはインストールされたままです。",
         "removeConfirm": "削除",
         "finishSetup": "セットアップを完了",
         "refresh": "更新",
@@ -9509,13 +9509,13 @@
       "addMore": "リポジトリまたは組織を追加",
       "checkingInstalls": "GitHub の変更を確認中…",
       "connect": {
-        "readsOnly": "Orca が読み取るのは GitHub のユーザー名と ID のみです。",
-        "requested": "組織のオーナーに Orca アプリの承認を依頼しました。",
-        "notInstalled": "Orca アプリはまだどのリポジトリにもインストールされていません。",
+        "readsOnly": "0tan が読み取るのは GitHub のユーザー名と ID のみです。",
+        "requested": "組織のオーナーに 0tan アプリの承認を依頼しました。",
+        "notInstalled": "0tan アプリはまだどのリポジトリにもインストールされていません。",
         "handoffPick": "サインインしてリポジトリを選択してください。",
         "signIn": "GitHub にサインイン",
         "pickSubtitle": "作業できるリポジトリを選択",
-        "ipAllowList": "組織の IP 許可リストにより Orca がブロックされています。GitHub 組織設定の「IP allow list」で「Enable IP allow list configuration for installed GitHub Apps」をオンにしてください。"
+        "ipAllowList": "組織の IP 許可リストにより 0tan がブロックされています。GitHub 組織設定の「IP allow list」で「Enable IP allow list configuration for installed GitHub Apps」をオンにしてください。"
       },
       "allRepositoriesShort": "すべてのリポジトリ",
       "ghSignedOut": {
@@ -9524,13 +9524,13 @@
       }
     },
     "connect": {
-      "finishOnHost": "{{host}} の Orca で {{service}} の接続を完了してください。",
+      "finishOnHost": "{{host}} の 0tan で {{service}} の接続を完了してください。",
       "otherComputer": "別のコンピュータ上のボット",
       "askEachTime": "どのボットにするか確認",
       "account": "アカウント",
       "linkedAs": "リンク済みアカウント",
       "defaultBot": "自分のリクエストに使うデフォルトのボット",
-      "opensOnHost": "{{host}} の Orca のブラウザで開きます。",
+      "opensOnHost": "{{host}} の 0tan のブラウザで開きます。",
       "signedInAs": "{{who}} としてサインイン済み",
       "continueOn": "{{host}} で続行",
       "openSignInPage": "サインインページを開く",
@@ -9558,7 +9558,7 @@
         "description": "{{bot}} が Gmail、カレンダー、ドライブにサインインする方法を選択してください。",
         "self": "セルフホスト",
         "selfNote": "自分の Google アプリ。",
-        "orca": "Orca ホスト",
+        "orca": "0tan ホスト",
         "orcaNote": "Google でサインイン。",
         "soon": "近日公開"
       },
@@ -9607,7 +9607,7 @@
       },
       "disconnect": {
         "title": "{{email}} を切断しますか？",
-        "revokeNote": "ここではボットがこのアカウントを使用しなくなり、Google は許可されていたすべての場所で Orca のアクセスを取り消します。",
+        "revokeNote": "ここではボットがこのアカウントを使用しなくなり、Google は許可されていたすべての場所で 0tan のアクセスを取り消します。",
         "removeOneNote": "ここではボットがこのアカウントを使用しなくなります。",
         "removeNote": "ここではボットがこのアカウントを使用しなくなります。ボットの設定は残るため、「Google に接続」で再びオンにできます。",
         "promotes": "{{email}} がデフォルトになります。",
@@ -9623,7 +9623,7 @@
       "addAccount": "別のアカウントを追加",
       "signIn": "Google にサインイン",
       "handoff": "アカウントを選び、「許可」を選択してください。",
-      "signInWarning": "このアプリはあなたが作成したばかりのものなので、Google に警告が表示されます。「詳細」、「Orca に移動」の順に選択し、次の画面ですべてのチェックボックスにチェックを入れてください。",
+      "signInWarning": "このアプリはあなたが作成したばかりのものなので、Google に警告が表示されます。「詳細」、「0tan に移動」の順に選択し、次の画面ですべてのチェックボックスにチェックを入れてください。",
       "signInRun": {
         "failed": "Google のサインインに失敗しました。もう一度お試しください。"
       }
@@ -9635,13 +9635,13 @@
       "tidyUp": "整理"
     },
     "list": {
-      "updateOrcaOn": "{{host}} の Orca を更新",
+      "updateOrcaOn": "{{host}} の 0tan を更新",
       "cantReach": "{{host}} に接続できません。オンラインに戻るとボットが表示されます。",
       "noBotsYet": "ボットはまだありません。",
       "offline": "オフライン",
       "offEnd": "{{host}} のボットはオフです。",
       "readFailed": "{{host}} のボットを読み込めませんでした。",
-      "updateToSee": "ボットを表示するには、{{host}} の Orca を更新してください。",
+      "updateToSee": "ボットを表示するには、{{host}} の 0tan を更新してください。",
       "showMore": "さらに {{count}} 件を表示",
       "showMoreBots_other": "さらに {{count}} 件のボットを表示",
       "showMoreBots_one": "さらに {{count}} 個のボットを表示",
@@ -9682,7 +9682,7 @@
   },
   "hostMutation": {
     "renameOffline": "{{host}} はオフラインです。保存できるようになるまで、入力内容はここに残ります。",
-    "renameUnconfirmed": "まだ確認されていません。{{host}} が復帰すると、Orca が名前を確認します。",
+    "renameUnconfirmed": "まだ確認されていません。{{host}} が復帰すると、0tan が名前を確認します。",
     "saving": "保存中",
     "serverUnreachable": "サーバーに接続できません。"
   },
@@ -9761,8 +9761,8 @@
     "signIn": "サインイン",
     "projectsOnly": "{{projects}} のみ",
     "moreFor": "{{name}} のその他の操作",
-    "moveToOrca": "Orca に移動",
-    "copyToOrca": "Orca にコピー",
+    "moveToOrca": "0tan に移動",
+    "copyToOrca": "0tan にコピー",
     "signInAgain": "もう一度サインイン",
     "signOut": "サインアウト",
     "workspaces": "ワークスペース",
@@ -9796,14 +9796,14 @@
     "restartAction": "再起動",
     "restarted": "{{count}} 件のセッションを再起動しました",
     "agentFileTitle": "{{agent}} で {{server}} をオンにしますか？",
-    "agentFileMessage": "Orca は MCP サーバーを {{agent}} の設定ファイル（{{file}}）で管理します。自分で追加した項目はそのまま残ります。",
-    "agentFilesMessage": "Orca は MCP サーバーを各 Agent の設定ファイルで管理します。自分で追加した項目はそのまま残ります。",
+    "agentFileMessage": "0tan は MCP サーバーを {{agent}} の設定ファイル（{{file}}）で管理します。自分で追加した項目はそのまま残ります。",
+    "agentFilesMessage": "0tan は MCP サーバーを各 Agent の設定ファイルで管理します。自分で追加した項目はそのまま残ります。",
     "allow": "許可",
     "removeTitle": "{{name}} を削除しますか？",
     "removeMessageSavedData": "これを使用しているセッションは、すぐにアクセスできなくなる場合があります。保存済みのヘッダー、環境変数、サインイン情報が削除されることがあります。その場合、アクセスを回復するには、それらを入力し直すか、もう一度サインインする必要があります。",
     "remove": "削除",
-    "moveTitle": "{{name}} を Orca に移動しますか？",
-    "moveMessage": "Orca は、このホストの MCP サーバー一覧にある新規または既存のエントリを使用します。{{agents}} の設定から対象となるコピーの削除を試みます。設定ファイルからエントリを削除する前に、Orca はそのファイルをバックアップします。",
+    "moveTitle": "{{name}} を 0tan に移動しますか？",
+    "moveMessage": "0tan は、このホストの MCP サーバー一覧にある新規または既存のエントリを使用します。{{agents}} の設定から対象となるコピーの削除を試みます。設定ファイルからエントリを削除する前に、0tan はそのファイルをバックアップします。",
     "move": "移動",
     "workspacesCount": "{{count}} 件のワークスペース",
     "workspacesAllButCount": "{{count}} 件以外すべて",
@@ -9917,41 +9917,41 @@
   },
   "hostCopy": {
     "transcriptUnavailable": "トランスクリプトを利用できません",
-    "mcpServerRemoved": "Orca はこのサーバーを削除しました。次のメッセージでこのサーバーなしでチャットが再起動されます。",
+    "mcpServerRemoved": "0tan はこのサーバーを削除しました。次のメッセージでこのサーバーなしでチャットが再起動されます。",
     "antigravitySigningInSelectLater": "Antigravity にサインインしています。完了してからアカウントを選択してください。",
     "antigravityIdentifyUnreachable": "Google に接続できず Antigravity アカウントを特定できなかったため、何も保存されませんでした。",
     "antigravityKeychainUnanswered": "キーチェーンから応答がありませんでした。ロックを解除してからもう一度お試しください。",
-    "antigravityKeychainDenied": "キーチェーン内の agy のログイン情報へのアクセスが Orca に拒否されました。アカウントを表示または切り替えるには、確認時に許可してください。",
+    "antigravityKeychainDenied": "キーチェーン内の agy のログイン情報へのアクセスが 0tan に拒否されました。アカウントを表示または切り替えるには、確認時に許可してください。",
     "antigravityMultipleSignInRequests": "Antigravity が複数の Google サインイン要求を開始しました。",
     "orcaAccountOrgPolicyInvalid": "このデバイスの組織ポリシーが無効です（{{error}}）。IT 管理者にお問い合わせください。",
     "orcaAccountOrgNotApproved": "このデバイスは組織によって管理されています。承認された組織に属するアカウントでサインインしてください。",
     "gitAmInProgress": "コミットする前に、進行中の git am を完了または中止してください。",
     "noMergeInProgress": "進行中のマージはありません。",
-    "googleSignInNetwork": "Orca はこのコンピューターから Google に接続できませんでした。VPN、プロキシ、または HTTPS インスペクションを確認してからもう一度お試しください。",
-    "googleSignInInvalidClient": "Google がこのアプリのクライアントシークレットを拒否しました。クライアントファイルを再度ダウンロードして Orca にインポートしてください。",
-    "googleSignInInvalidGrant": "Google によると、このサインインは既に使用されているか有効期限が切れています。Orca でもう一度やり直してください。",
-    "googleSignInRefused": "Google でサインインが完了しませんでした。Orca でもう一度やり直してください。",
+    "googleSignInNetwork": "0tan はこのコンピューターから Google に接続できませんでした。VPN、プロキシ、または HTTPS インスペクションを確認してからもう一度お試しください。",
+    "googleSignInInvalidClient": "Google がこのアプリのクライアントシークレットを拒否しました。クライアントファイルを再度ダウンロードして 0tan にインポートしてください。",
+    "googleSignInInvalidGrant": "Google によると、このサインインは既に使用されているか有効期限が切れています。0tan でもう一度やり直してください。",
+    "googleSignInRefused": "Google でサインインが完了しませんでした。0tan でもう一度やり直してください。",
     "googleSignInNoAccount": "サインインしたアカウントが Google から返されませんでした。もう一度お試しください。",
     "googleSignInNoRefreshToken": "Google から持続的なサインインが返されませんでした。もう一度お試しください。",
-    "googleSignInSaveFailed": "Orca はこのコンピューターに Google アカウントを保存できませんでした。もう一度お試しください。",
-    "googleSignInExpired": "Google サインインの有効期限が切れました。Orca でもう一度やり直してください。",
+    "googleSignInSaveFailed": "0tan はこのコンピューターに Google アカウントを保存できませんでした。もう一度お試しください。",
+    "googleSignInExpired": "Google サインインの有効期限が切れました。0tan でもう一度やり直してください。",
     "googleSignInCancelled": "Google サインインがキャンセルされました。",
-    "googleSignInPortUnavailable": "Google からのリダイレクトを受け取るローカルポートを Orca で開けませんでした。",
-    "googleSignInFailed": "Google サインインに失敗しました。Orca でもう一度やり直してください。",
+    "googleSignInPortUnavailable": "Google からのリダイレクトを受け取るローカルポートを 0tan で開けませんでした。",
+    "googleSignInFailed": "Google サインインに失敗しました。0tan でもう一度やり直してください。",
     "googleSignInNotStarted": "Google サインインが開始されませんでした。",
     "desktopClientSteps": "Google Cloud Console で「認証情報」（{{page}}）を開き、「認証情報を作成」›「OAuth クライアント ID」›「デスクトップ アプリ」を選択してから、「OAuth クライアントを作成しました」ダイアログで「JSON をダウンロード」をクリックしてください。",
     "googleClientFileTooLarge": "このファイルは Google クライアントファイルとしては大きすぎます。{{steps}}",
     "googleClientFileNotJson": "これは Google クライアントファイルではありません（JSON 形式ではありません）。{{steps}}",
     "googleClientFileNotClient": "これは Google クライアントファイルではありません。{{steps}}",
     "googleClientFileServiceAccount": "これはサービスアカウントキーであり、個人のサインインには使用できません。代わりにデスクトップアプリのクライアントを選択してください。{{steps}}",
-    "googleClientFileSavedSignIn": "これはクライアントファイルではなく、保存済みの Google サインイン情報です。共有しないでください。Orca が自動でサインインします。{{steps}}",
+    "googleClientFileSavedSignIn": "これはクライアントファイルではなく、保存済みの Google サインイン情報です。共有しないでください。0tan が自動でサインインします。{{steps}}",
     "googleClientFileWebClient": "これはウェブアプリのクライアントです。デスクトップアプリのクライアントを選択してください。{{steps}}",
     "googleClientFileNotOAuth": "これは Google OAuth クライアントファイルではありません。{{steps}}",
     "googleClientFileNoSecret": "このデスクトップアプリクライアントファイルにはクライアントシークレットが含まれていません。Google はクライアントを作成した直後にダウンロードするファイルにのみこれを含めます。{{steps}}",
     "googleClientFileDamaged": "このデスクトップアプリクライアントファイルは破損しています。{{steps}}",
     "googleReadinessUnreachable": "Google に接続できませんでした。",
-    "claudeUnrenderableContent": "Claude から、Orca がまだ表示できないコンテンツが送信されました",
+    "claudeUnrenderableContent": "Claude から、0tan がまだ表示できないコンテンツが送信されました",
     "commandNotStarted": "コマンドはまだ開始されていません。",
-    "piDialogTooLarge": "Pi が大きすぎるダイアログ、または同時に開けるダイアログの上限を超える要求を行ったため、Orca がキャンセルしました。"
+    "piDialogTooLarge": "Pi が大きすぎるダイアログ、または同時に開けるダイアログの上限を超える要求を行ったため、0tan がキャンセルしました。"
   }
 }

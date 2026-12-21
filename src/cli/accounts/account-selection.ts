@@ -29,7 +29,7 @@ type AccountChoice = { id: string; names: readonly (string | null | undefined)[]
  */
 type ProviderAccounts = {
   label: string
-  /** Whether `system` (the provider's own sign-in, outside Orca's vault) can be selected. */
+  /** Whether `system` (the provider's own sign-in, outside 0tan's vault) can be selected. */
   hasSystemDefault: boolean
   choices: () => Promise<AccountChoice[]>
   list: () => Promise<void>
@@ -235,7 +235,7 @@ export async function selectAgentAccount(ctx: HandlerContext): Promise<void> {
   if (agent === 'claude' && query === 'system' && getWslAccountTarget(ctx.cwd)) {
     throw new RuntimeClientError(
       'invalid_argument',
-      'Select the Claude system default for a WSL distro in Orca Settings > AI Provider Accounts.'
+      'Select the Claude system default for a WSL distro in 0tan Settings > AI Provider Accounts.'
     )
   }
   const provider = providerAccounts(ctx, agent)

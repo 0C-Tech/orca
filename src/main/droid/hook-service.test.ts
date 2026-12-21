@@ -94,7 +94,7 @@ describe('Droid managed hooks', () => {
         Stop: [USER_STOP[0], {}],
         PreToolUse: [USER_GUARD[0], {}]
       })
-      // Uninstall must disclose hooks.json while it carries Orca's entries.
+      // Uninstall must disclose hooks.json while it carries 0tan's entries.
       expect(droidHookService.getStatus()).toMatchObject({
         state: 'installed',
         additionalConfigPaths: [hooksPath]
@@ -136,7 +136,7 @@ describe('Droid managed hooks', () => {
       text: '{ // audit\n "Stop": [] }',
       state: 'partial',
       detail: (path: string): string | null =>
-        `Managed hook missing for events: Stop; ${path} has comments; Orca cannot edit it`
+        `Managed hook missing for events: Stop; ${path} has comments; 0tan cannot edit it`
     },
     { name: 'malformed', text: '{ "Stop": [', state: 'installed', detail: () => null }
   ])('installs settings.json hooks beside a $name hooks.json', async ({ text, state, detail }) => {
@@ -153,7 +153,7 @@ describe('Droid managed hooks', () => {
     expect(readJson(settingsPath)).toEqual({ hooks: { Stop: USER_STOP } })
   })
 
-  // Droid rejects a hooks.json whose event is not an array, so Orca must not repair it into use.
+  // Droid rejects a hooks.json whose event is not an array, so 0tan must not repair it into use.
   it('leaves a non-array hooks.json event alone', () => {
     writeFileSync(settingsPath, '{}')
     writeFileSync(hooksPath, JSON.stringify({ Stop: null }))
@@ -222,9 +222,9 @@ describe('Droid managed hooks', () => {
     expect(managedEvents(effectiveHooks(legacyPath))).toEqual(EVENTS)
   })
 
-  // STA-17696: installing and removing Orca hooks must preserve unrelated and composite user commands.
+  // STA-17696: installing and removing 0tan hooks must preserve unrelated and composite user commands.
   it.each(['hooks.json', 'hooks/hooks.json'] as const)(
-    'preserves composite and user-maintained commands referencing the Orca hook in %s',
+    'preserves composite and user-maintained commands referencing the 0tan hook in %s',
     async (relativeHooksFile) => {
       const targetHooksPath = join(factoryDir, relativeHooksFile)
       mkdirSync(join(factoryDir, 'hooks'), { recursive: true })
@@ -255,7 +255,7 @@ describe('Droid managed hooks', () => {
     }
   )
 
-  it('recognizes Orca-owned command forms while rejecting composite user commands', () => {
+  it('recognizes 0tan-owned command forms while rejecting composite user commands', () => {
     const matches = createManagedCommandMatcher('droid-hook.sh')
     const posix = '/home/u/.orca/agent-hooks/droid-hook.sh'
     const winCmd = 'C:\\Users\\Zoë & Co\\.orca\\agent-hooks\\droid-hook.cmd'
@@ -273,7 +273,7 @@ describe('Droid managed hooks', () => {
     expect(matches(`${wrapWindowsHookCommand(winCmd)} && my-hook`)).toBe(false)
     expect(matches('C:/Users/u/.orca/agent-hooks/orca-agent-hook.exe droid && my-hook')).toBe(false)
     expect(matches(`${posix}.custom`)).toBe(false)
-    // A quoted `]` in the profile path must not hide Orca's own wrapper.
+    // A quoted `]` in the profile path must not hide 0tan's own wrapper.
     expect(matches(wrapPosixHookCommand('/home/Dev [QA]/.orca/agent-hooks/droid-hook.sh'))).toBe(
       true
     )
@@ -286,7 +286,7 @@ describe('Droid managed hooks', () => {
         `if [ -f '${posix}' ]; then /bin/sh '${posix}'; else printf '%s\\n'\n'my-hook'; :; fi`
       )
     ).toBe(false)
-    // A user condition around the Orca script is the user's wrapper, not Orca's.
+    // A user condition around the 0tan script is the user's wrapper, not 0tan's.
     expect(matches(`if [ "$(date +%u)" -lt 6 ]; then /bin/sh '${posix}'; fi`)).toBe(false)
     expect(matches(`sh\n${posix}`)).toBe(false)
     const encoded = wrapWindowsHookCommand(winCmd).match(/-EncodedCommand\s+(\S+)/)![1]
@@ -302,7 +302,7 @@ describe('Droid managed hooks', () => {
     let injected = false
     const racingSftp = localDiskSftp({
       onBeforeWrite: (path) => {
-        // Simulate a user saving a new hook in hooks.json right before Orca publishes its temp file.
+        // Simulate a user saving a new hook in hooks.json right before 0tan publishes its temp file.
         if (!injected && path.startsWith(`${factoryDir}/.`)) {
           injected = true
           writeFileSync(
@@ -346,7 +346,7 @@ describe('Droid managed hooks', () => {
 
     expect(status).toMatchObject({
       state: 'partial',
-      detail: `Managed hook missing for events: Stop; ${hooksPath} has comments; Orca cannot edit it`
+      detail: `Managed hook missing for events: Stop; ${hooksPath} has comments; 0tan cannot edit it`
     })
     expect(readFileSync(hooksPath, 'utf-8')).toBe(userJsonc)
   })
@@ -375,7 +375,7 @@ describe('Droid managed hooks', () => {
     expect(status).toMatchObject({
       state: 'error',
       configPath: hooksPath,
-      detail: `${hooksPath} kept changing while Orca updated it`
+      detail: `${hooksPath} kept changing while 0tan updated it`
     })
     expect(readJson(hooksPath)).toEqual({
       Stop: [{ hooks: [{ type: 'command', command: `user-rev-${revision}` }] }]

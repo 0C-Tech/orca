@@ -77,7 +77,7 @@ const WORKER_ENV_ALLOWLIST = [
   'LOCALAPPDATA',
   // Windows OpenSSH exits at startup without %ProgramData%.
   'PROGRAMDATA',
-  // The profile Orca runs from (a path, not a credential), so a worker's `orca` CLI reaches this app.
+  // The profile 0tan runs from (a path, not a credential), so a worker's `orca` CLI reaches this app.
   'ORCA_USER_DATA_PATH',
   // The user's TLS trust settings (paths and a flag, not credentials), so corporate CAs verify
   // for Node and for the git, curl and Python requests children a worker runs.
@@ -125,7 +125,7 @@ export function buildPluginWorkerEnv(
   return env
 }
 
-/** The environment a worker starts with, naming the profile this Orca runs from. */
+/** The environment a worker starts with, naming the profile this 0tan runs from. */
 export function pluginWorkerEnv(): Record<string, string> {
   const userDataPath = hasAppEnvironment() ? getAppEnvironment().getPath('userData') : undefined
   return buildPluginWorkerEnv(process.env, process.platform, userDataPath)

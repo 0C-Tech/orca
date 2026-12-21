@@ -31,13 +31,13 @@ function isRecord(value: unknown): value is Record<string, unknown> {
  *  runs Full access or Plan entered from it: a Full access launch is that pick, or a kept agent's
  *  live pick (`live`: watching from that pick, so Claude's mode is unknown until it reports).
  *  The SDK answers permission requests straight from its reader while ordinary frames queue
- *  behind Orca's pausable consumer, and a stdout chunk is read ahead of the requests in it,
+ *  behind 0tan's pausable consumer, and a stdout chunk is read ahead of the requests in it,
  *  so each request keeps the mode in effect at its own position in the stream. */
 export function createClaudeFullAccessPolicy(
   providerSessionId: string,
   live = false,
-  /** Orca learned Claude refuses bypass. Claude reports no change while it stays in Plan, so a
-   *  refusal Orca never reads (settings changed mid-Plan) shows only once Plan ends. */
+  /** 0tan learned Claude refuses bypass. Claude reports no change while it stays in Plan, so a
+   *  refusal 0tan never reads (settings changed mid-Plan) shows only once Plan ends. */
   bypassRefused: () => boolean = () => false
 ): ClaudeFullAccessPolicy {
   const decoder = new StringDecoder('utf8')
@@ -97,7 +97,7 @@ export function createClaudeFullAccessPolicy(
     if (frame.type === 'control_response') {
       // Initialize's reply resends requests still waiting for an answer.
       const response = isRecord(frame.response) ? frame.response : null
-      // Initialize's reply also names the mode Claude opened in, ahead of any Plan Orca restores.
+      // Initialize's reply also names the mode Claude opened in, ahead of any Pla 0tan restores.
       const opened = readClaudeOpenedPermissionMode(response?.response)
       if (mode === undefined && opened !== null && opened !== 'plan') {
         beforePlan = readClaudePermissionMode(opened)
@@ -144,7 +144,7 @@ export function createClaudeFullAccessPolicy(
     allows: (requestId) => {
       const atRequest = modeAtRequest.get(requestId)
       modeAtRequest.delete(requestId)
-      // A request Orca never saw on the wire has no position, so it never inherits a later mode.
+      // A request 0tan never saw on the wire has no position, so it never inherits a later mode.
       return picked && (atRequest === 'plan' ? !bypassRefused() : (atRequest ?? false))
     },
     mode: () => mode,

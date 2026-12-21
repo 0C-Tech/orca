@@ -71,12 +71,12 @@ export function HostRecoveryBlock({
             unreachable
               ? t(
                   'bots.page.serverDownBody',
-                  'Check that Orca is running on {{host}}, then reconnect.',
+                  'Check that 0tan is running on {{host}}, then reconnect.',
                   { host: HOST_MARK }
                 )
               : t(
                   'resourceManager.serverNeedsUpdateBody',
-                  'Update Orca on {{host}} to see its resources.',
+                  'Update 0tan on {{host}} to see its resources.',
                   { host: HOST_MARK }
                 ),
             host

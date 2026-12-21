@@ -9,7 +9,7 @@ import {
   type BrowserExtensionWebStoreInstallResult
 } from '../../../shared/browser/extensions/browser-extension-webstore'
 
-/** "Add from Chrome Web Store" and Orca's install/uninstall confirmation round trip. */
+/** "Add from Chrome Web Store" and 0tan's install/uninstall confirmation round trip. */
 export const browserExtensionWebStoreApi = {
   extensionsInstallFromWebStore: (args: {
     profileId: string

@@ -21,7 +21,7 @@ const TAB_ACTIONS_WITHOUT_KEYBOARD_OWNER = new Set<KeybindingActionId>([
   'tab.openMarkdown'
 ])
 
-/** A focused page hands tab chords back to Orca. */
+/** A focused page hands tab chords back to 0tan. */
 export function matchesGuestTabShortcut(
   input: WindowShortcutInput,
   platform: NodeJS.Platform,
@@ -42,7 +42,7 @@ export const GUEST_WORKTREE_NAVIGATION_ACTIONS = [
   'worktree.navigateDown'
 ] as const satisfies readonly KeybindingActionId[]
 
-/** Main cannot see whether the page is editing text, so it takes only the worktree chords Orca's own
+/** Main cannot see whether the page is editing text, so it takes only the worktree chords 0tan's own
  *  fields give up (rebound ones); the page preload claims the default Mod+Shift+Up/Down outside fields. */
 export function matchesGuestReboundWorktreeChord(
   input: WindowShortcutInput & TextShortcutInput,

@@ -8,7 +8,7 @@ const notConnected = new RuntimeRpcFailureError({
   ok: false,
   error: {
     code: 'linear_not_connected',
-    message: 'Linear is not connected on this Orca host.',
+    message: 'Linear is not connected on this 0tan host.',
     data: { nextSteps: ['Connect Linear on this host, then retry the search.'] }
   }
 })
@@ -42,7 +42,7 @@ describe('linear_not_connected recovery', () => {
 
   it('adds nothing for the local host or an explicit local route', () => {
     const expected =
-      'Linear is not connected on this Orca host.\nNext step: Connect Linear on this host, then retry the search.'
+      'Linear is not connected on this 0tan host.\nNext step: Connect Linear on this host, then retry the search.'
     expect(format([])).toBe(expected)
     expect(format([['environment', 'local']], { ORCA_ENVIRONMENT: 'build-vm' })).toBe(expected)
   })

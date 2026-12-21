@@ -117,7 +117,7 @@ function resolveLaunchPathValue(
   return expanded
 }
 
-/** Extracts safe `agy acp`-compatible flags from saved Arguments while dropping TUI-only, Orca-owned, and unknown flags. */
+/** Extracts safe `agy acp`-compatible flags from saved Arguments while dropping TUI-only, 0tan-owned, and unknown flags. */
 export function resolveAntigravityUserLaunchArgs(
   tokens: readonly string[],
   homePath?: string,
@@ -179,7 +179,7 @@ export function resolveAntigravityUserLaunchArgs(
       forwarded.push(allowedValue.option, value)
       continue
     }
-    // Anything else (TUI-only, Orca-owned, unknown, or a bare operand) is dropped: `agy acp` exits on undefined flags.
+    // Anything else (TUI-only, 0tan-owned, unknown, or a bare operand) is dropped: `agy acp` exits on undefined flags.
   }
   return forwarded
 }

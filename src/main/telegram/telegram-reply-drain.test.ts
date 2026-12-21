@@ -571,7 +571,7 @@ describe('Telegram reply drain', () => {
     }
   })
 
-  it('takes the buttons off a Telegram prompt that was answered in Orca', async () => {
+  it('takes the buttons off a Telegram prompt that was answered in 0tan', async () => {
     const h = await harness()
     let emit!: (e: ConversationEvent | ConversationSnapshot) => void
     const seam: Pick<ExternalConversationSeam, 'watch'> = {
@@ -620,7 +620,7 @@ describe('Telegram reply drain', () => {
     } as ConversationEvent)
     await expect
       .poll(() => h.fake.recordedCalls.find((c) => c.method === 'editMessageText')?.body)
-      .toMatchObject({ text: expect.stringContaining('✓ Allow in Orca') })
+      .toMatchObject({ text: expect.stringContaining('✓ Allow in 0tan') })
     const edit = h.fake.recordedCalls.find((c) => c.method === 'editMessageText')!
     expect(edit.body.reply_markup).toBeUndefined()
     bridge.stopWatching()

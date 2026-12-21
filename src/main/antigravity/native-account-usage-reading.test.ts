@@ -95,7 +95,7 @@ it('keeps attributing quota across agy refreshing its keychain login in place, n
   await h.service.prepareForLaunch({ mayPrompt: false })
   expect(h.backend.read).toHaveBeenCalledTimes(readsBeforeRefresh + 1)
 
-  // A usage read spanning Orca switches reports switched=true and never writes stale quota.
+  // A usage read spanning 0tan switches reports switched=true and never writes stale quota.
   const spanning = await startRead()
   await h.service.selectAccount(b)
   await h.service.selectAccount(a)

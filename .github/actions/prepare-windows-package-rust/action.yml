@@ -42,7 +42,7 @@ runs:
       shell: bash
       run: node config/scripts/native-build/windows/build-windows-agent-hook.mjs
 
-    # The hook decides which process Orca treats as the agent; its walk tests must run where it compiles.
+    # The hook decides which process 0tan treats as the agent; its walk tests must run where it compiles.
     - name: Test the Windows agent hook
       shell: bash
       env:

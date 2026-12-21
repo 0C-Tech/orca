@@ -24,7 +24,7 @@ describe('getRemoteFileUrl for slashed branches with unpushed commits (real Git)
     const git = (...args: string[]): string =>
       execFileSync('git', args, { cwd: repoPath, encoding: 'utf8' }).trim()
     execFileSync('git', ['init', '-q', '-b', branch, repoPath])
-    git('config', 'user.name', 'Orca Test')
+    git('config', 'user.name', '0tan Test')
     git('config', 'user.email', 'orca@example.com')
     git('remote', 'add', 'origin', remoteUrl)
     writeFileSync(join(repoPath, 'file.ts'), 'one\n')

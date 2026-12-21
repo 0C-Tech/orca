@@ -55,7 +55,7 @@ const retry = (status: number, attempt = 3) => ({
   error: 'authentication_failed'
 })
 
-// The result Claude ends a turn with once Orca interrupts it.
+// The result Claude ends a turn with once 0tan interrupts it.
 const interrupted = {
   type: 'result',
   subtype: 'error_during_execution',
@@ -73,7 +73,7 @@ const failureKinds = (items: AgentJournalRenderItem[]) =>
       : []
   )
 
-it('ends a turn Orca interrupted on a 401 retry as a sign-in failure', () => {
+it('ends a turn 0tan interrupted on a 401 retry as a sign-in failure', () => {
   const { items, send } = claudeChat()
   send(retry(401))
   send(interrupted)
@@ -315,7 +315,7 @@ it('spares external-auth 401 retries and classifies gateway/upstream-api_error 4
   }
 })
 
-it('never leaks error_during_execution diagnostics or flips kind from errors[] when Orca interrupts an auth retry', () => {
+it('never leaks error_during_execution diagnostics or flips kind from errors[] when 0tan interrupts an auth retry', () => {
   const { items, send } = claudeChat()
   send(retry(401, 3))
   send({

@@ -128,7 +128,7 @@ export function useNativeChatExternalAttachments({
     }
     const state = useAppStore.getState()
     const owner = resolveNativeChatAttachmentOwnerForWorktree(state, structuredWorktreeId)
-    // A local chat saves into Orca's chat store, so it need not wait for its new worktree's listing.
+    // A local chat saves into 0tan's chat store, so it need not wait for its new worktree's listing.
     return structuredSession &&
       (owner.kind === 'local' ||
         (owner.kind === 'not-ready' &&

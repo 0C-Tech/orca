@@ -22,7 +22,7 @@ export type ChatHistorySweepResult = {
   freedBytes: number
   /** Per-agent breakdown when a sweep handles multiple transcript agents in one pass. */
   byAgent?: Partial<Record<'claude' | 'codex', ChatHistoryCleanupAgentTotals>>
-  /** Chats left for a later try: an older Orca's copy of each is still being converted. */
+  /** Chats left for a later try: an older 0tan's copy of each is still being converted. */
   skipped?: string[]
   /** Present when Codex SQLite state reconciliation was skipped or failed for one or more rollouts. */
   codexReconciliation?: WorkspaceCleanupCodexReconciliationSummary
@@ -68,7 +68,7 @@ export async function groupChatsByGoneFolder<T>(
       goneByPath.set(path, pending)
     }
     const folder = await pending
-    // Deleted means: the first missing folder sits directly in an Orca workspace parent, and Orca no
+    // Deleted means: the first missing folder sits directly in a 0tan workspace parent, and 0tan no
     // longer lists it or anything inside it. A missing parent (unmounted volume) never qualifies.
     if (!folder) {
       if (scope.kept) {
@@ -113,7 +113,7 @@ export async function sweepGoneWorkspaceFolderGroups<T>(
   const result: ChatHistorySweepResult = { deleted: 0, failed: 0, freedBytes: 0 }
   const byFolder = await groupChatsByGoneFolder(scope, chats)
 
-  // Re-read Orca's rows after each folder was seen gone, but stat them again only when they changed.
+  // Re-read 0tan's rows after each folder was seen gone, but stat them again only when they changed.
   type CurrentRows = {
     fingerprint: string
     revision: number | null

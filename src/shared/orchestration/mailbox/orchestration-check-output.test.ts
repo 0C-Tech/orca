@@ -30,7 +30,7 @@ describe('formatOrchestrationCheckText reply guidance', () => {
   const check = (message: OrchestrationMessageSummary) =>
     formatOrchestrationCheckText({ messages: [message], count: 1 }, message.to_handle ?? '')
 
-  it('omits the raw check reply action for Orca system senders only', () => {
+  it('omits the raw check reply action for 0tan system senders only', () => {
     expect(check(botItemMail)).toMatch(replyAction)
     expect(check(orcaItemMail)).not.toMatch(replyAction)
     expect(check(backgroundWakeMail)).not.toMatch(replyAction)

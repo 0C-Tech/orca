@@ -21,7 +21,7 @@ export type StartedMacOSProviderSocket = {
   socketToken: string
 }
 
-// Darwin 22 is macOS 13; Orca.app's own 13.4 minimum already rules out 13.0-13.3.
+// Darwin 22 is macOS 13; 0tan.app's own 13.4 minimum already rules out 13.0-13.3.
 export function isMacOS13OrNewer(): boolean {
   const darwinMajor = Number.parseInt(release().split('.')[0] ?? '', 10)
   return Number.isFinite(darwinMajor) && darwinMajor >= 22
@@ -105,7 +105,7 @@ export async function startMacOSNativeProviderSocket({
   const socketToken = randomUUID()
   const socketTokenPath = join(socketDirectory, 'provider.token')
   writeFileSync(socketTokenPath, socketToken, { encoding: 'utf8', mode: 0o600 })
-  // Spawn the signed helper directly so TCC does not charge LaunchServices activity to Orca.app.
+  // Spawn the signed helper directly so TCC does not charge LaunchServices activity to 0tan.app.
   const provider = spawnProvider(helperExecutablePath, socketPath, socketTokenPath)
   // Own the helper before connecting so shutdown during startup cannot strand it.
   providerProcess.adopt(provider)
@@ -146,7 +146,7 @@ function spawnProvider(
   socketTokenPath: string
 ): ChildProcess {
   const args = ['--agent', socketPath, '--token-file', socketTokenPath]
-  // Why: a dev helper is not nested in Orca.app, so TCC must judge the helper, not the dev spawner.
+  // Why: a dev helper is not nested in 0tan.app, so TCC must judge the helper, not the dev spawner.
   if (process.env[COMPUTER_SIDECAR_DEV_BUILD_ENV] === '1') {
     args.push('--self-responsible')
   }

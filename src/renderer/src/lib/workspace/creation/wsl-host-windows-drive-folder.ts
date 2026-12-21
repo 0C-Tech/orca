@@ -1,4 +1,4 @@
-// An agents-only folder project on a WSL host's Windows drive (/mnt/<letter>/…): Orca runs no Git
+// An agents-only folder project on a WSL host's Windows drive (/mnt/<letter>/…): 0tan runs no Git
 // there, so the Windows entry keeps Source Control, worktrees and branches.
 import { toast } from 'sonner'
 import type { Repo } from '../../../../../shared/repository/repo-types'
@@ -61,7 +61,7 @@ export function wslHostWindowsDriveFolderUpdateCopy(
 ): string {
   return t(
     'wslHostWindowsDriveFolder.updateHost',
-    'Update Orca in {{distro}} to run agents on a Windows-drive folder there.',
+    'Update 0tan in {{distro}} to run agents on a Windows-drive folder there.',
     { distro }
   )
 }

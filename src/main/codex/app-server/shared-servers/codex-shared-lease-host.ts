@@ -62,7 +62,7 @@ export type CodexSharedLeaseHost = {
 
 /** What a lease on a relayed server needs from it beyond its frames. */
 export type CodexSharedLeaseRelay = {
-  /** Daemon relay id of the shared app-server process, preserved across Orca restarts. */
+  /** Daemon relay id of the shared app-server process, preserved across 0tan restarts. */
   readonly relayId?: string
   /** Quit: this chat's part goes on under the daemon; nothing of it is stopped. */
   detachForQuit: (lease: CodexSharedServerLease) => Promise<void>

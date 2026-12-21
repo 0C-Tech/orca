@@ -1,5 +1,5 @@
 // The host list's servers each chat actually got, after its agent's own same-named servers won, so
-// its `/mcp` tray can show them as Orca's and an edit to one it didn't get never restarts it.
+// its `/mcp` tray can show them as 0tan's and an edit to one it didn't get never restarts it.
 import type {
   AgentSessionMcpOrcaServer,
   AgentSessionMcpResult
@@ -60,8 +60,8 @@ export async function deliverHostMcpServers(
   const ownSet = new Set(own)
   const excluded = 'own' in read ? (read.excluded ?? []) : []
   const excludedSet = new Set(excluded)
-  // Bridged host servers reach the agent via Orca's entries in its own file, so they stay out of
-  // session launch args while still counting as delivered by Orca for change/restart tracking.
+  // Bridged host servers reach the agent via 0tan's entries in its own file, so they stay out of
+  // session launch args while still counting as delivered by 0tan for change/restart tracking.
   const bridged =
     'own' in read
       ? (read.bridged ?? []).filter(
@@ -72,7 +72,7 @@ export async function deliverHostMcpServers(
   const shadowed = skipped.filter((name) => ownSet.has(name))
   if (shadowed.length > 0) {
     console.warn(
-      `[mcp-servers] ${agent}'s own settings already have ${shadowed.join(', ')}; this session uses those instead of Orca's`
+      `[mcp-servers] ${agent}'s own settings already have ${shadowed.join(', ')}; this session uses those instead of 0tan's`
     )
   }
   delivered.set(sessionId, new Set([...kept.hostNames, ...bridged]))
@@ -84,7 +84,7 @@ export function peekSessionHostMcpDelivered(sessionId: string): ReadonlySet<stri
   return delivered.peek(sessionId)
 }
 
-/** The agent's answer with the servers this session got from the host's list under Orca's group. */
+/** The agent's answer with the servers this session got from the host's list under 0tan's group. */
 export function withOrcaMcpSource(
   sessionId: string,
   result: AgentSessionMcpResult,
@@ -106,7 +106,7 @@ export function withOrcaMcpSource(
         source: ORCA_MCP_SOURCE,
         ...(orca ? { orca, ...(orca.signsIn ? { canSignIn: false } : {}) } : {})
       }
-      // Agents report the relay's "sign in" answer as a failed connect; Orca signs in, not the agent.
+      // Agents report the relay's "sign in" answer as a failed connect; 0tan signs in, not the agent.
       return server.status === 'failed' && server.error?.includes(SIGN_IN_NEEDED)
         ? {
             ...tagged,
@@ -119,7 +119,7 @@ export function withOrcaMcpSource(
   }
 }
 
-/** Orca's rows, the agent's or the ones Orca lists for it, marked when Orca removed or changed them since launch. */
+/** 0tan's rows, the agent's or the ones 0tan lists for it, marked when 0tan removed or changed them since launch. */
 export function withOrcaMcpChanges(
   result: AgentSessionMcpResult,
   changes: ReadonlyMap<string, 'removed' | 'changed'> | undefined
@@ -136,7 +136,7 @@ export function withOrcaMcpChanges(
   }
 }
 
-/** A reconnect to an Orca server the list no longer has would only fail again: say why instead. */
+/** A reconnect to a 0tan server the list no longer has would only fail again: say why instead. */
 export function refuseRemovedOrcaReconnect(
   sessionId: string,
   server: string,

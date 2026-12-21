@@ -107,15 +107,15 @@ describe('isAppSilencedByMacosFocus', () => {
   })
 
   it.each([
-    ['allows Orca for all notifications', { listType: 0, allowed: { [ORCA]: 2 } }, false],
-    ['allows Orca for time-sensitive only', { listType: 0, allowed: { [ORCA]: 1 } }, true],
+    ['allows 0tan for all notifications', { listType: 0, allowed: { [ORCA]: 2 } }, false],
+    ['allows 0tan for time-sensitive only', { listType: 0, allowed: { [ORCA]: 1 } }, true],
     ['allows only other apps', { listType: 0, allowed: { 'com.example.chat': 2 } }, true],
     ['silences only other apps', { listType: 1, silenced: ['com.example.chat'] }, false],
-    ['silences Orca', { listType: 1, silenced: ['com.example.chat', ORCA] }, true],
+    ['silences 0tan', { listType: 1, silenced: ['com.example.chat', ORCA] }, true],
     ['silences other apps, intelligent off', { listType: 1, intelligentManagement: 1 }, false],
     ['silences other apps, intelligent on', { listType: 1, intelligentManagement: 2 }, true],
     [
-      'allows Orca, intelligent on',
+      'allows 0tan, intelligent on',
       { listType: 0, intelligentManagement: 2, allowed: { [ORCA]: 2 } },
       false
     ],
@@ -125,7 +125,7 @@ describe('isAppSilencedByMacosFocus', () => {
     await expect(silenced()).resolves.toBe(expected)
   })
 
-  it('silences unless every live Focus allows Orca', async () => {
+  it('silences unless every live Focus allows 0tan', async () => {
     const allowsOrca = { listType: 0, allowed: { [ORCA]: 2 } }
     writeStore(paths, [WORK, PERSONAL], { [WORK]: allowsOrca, [PERSONAL]: allowsOrca })
     await expect(silenced()).resolves.toBe(false)

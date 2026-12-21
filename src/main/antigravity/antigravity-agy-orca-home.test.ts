@@ -30,7 +30,7 @@ vi.mock('./native-account-launch', () => ({
   restoreSelectedAntigravityAccount: async () => undefined
 }))
 
-// By default no key is saved in Orca's store.
+// By default no key is saved in 0tan's store.
 const hasSavedKey = vi.hoisted(() => vi.fn(async () => false))
 vi.mock('./antigravity-chat-api-key-store', () => ({ hasAntigravityChatApiKey: hasSavedKey }))
 
@@ -88,7 +88,7 @@ it.each([
   )
 })
 
-it("resumes chats Orca's retired server started on agy, where they are", () => {
+it("resumes chats 0tan's retired server started on agy, where they are", () => {
   const server = { variable: 'GEMINI_HOME', path: '/data/antigravity-chat' }
   expect(args(server)).toEqual([
     'acp',
@@ -194,7 +194,7 @@ it("brings the user's ~/.gemini rules and skills to agy's layout in the home", a
 })
 
 it.skipIf(process.platform === 'win32')(
-  'replaces a destination symlink and never traverses a symlinked config directory outside Orca home',
+  'replaces a destination symlink and never traverses a symlinked config directory outside 0tan home',
   async () => {
     const home = folder()
     const user = folder()
@@ -226,7 +226,7 @@ it.skipIf(process.platform === 'win32')(
     expect(existsSync(join(home, 'config'))).toBe(false)
     expect(readFileSync(userConfig, 'utf8')).toBe(gateway)
 
-    // A symlinked <orca-home>/antigravity-acp/cache must not delete acp-auth-state.json outside Orca home.
+    // A symlinked <orca-home>/antigravity-acp/cache must not delete acp-auth-state.json outside 0tan home.
     const outsideCache = folder()
     const outsideState = join(outsideCache, 'acp-auth-state.json')
     writeFileSync(outsideState, '{"methodId":"gemini-api-key"}')

@@ -25,7 +25,7 @@ export type AntigravityAccountState = {
     subject: string | null
     authMethod: string
     identityKnown: boolean
-    /** agy is signed in, but Orca hasn't read which account since its login last changed: that
+    /** agy is signed in, but 0tan hasn't read which account since its login last changed: that
      *  read may ask for keychain access, so only `accounts.antigravityReadCurrent` makes it. The
      *  other fields are empty and no saved account is active. Absent from older hosts. */
     unread?: true
@@ -49,15 +49,15 @@ export type AntigravityAccountState = {
   /** That agy's version, when new chats run on it. */
   chatAgyVersion?: string
   /** Host only: whether agy is where new chats look for it (PATH, then Google's install folders).
-   *  Orca doesn't install it. Absent from older hosts, WSL, and a host that didn't answer in time. */
+   *  0tan doesn't install it. Absent from older hosts, WSL, and a host that didn't answer in time. */
   agyInstalled?: boolean
   /** Host only: new chats run on agy, which isn't signed in yet. Absent from older hosts and WSL. */
   chatAgySignedOut?: boolean
-  /** Where new Google-account chats run, as the route answered: agy, or Orca's server sign-in.
+  /** Where new Google-account chats run, as the route answered: agy, or 0tan's server sign-in.
    *  Absent when the saved method isn't Google account, the route didn't answer in time, on older
    *  hosts and on WSL; Settings shows the Google sign-in choice only where it is present. */
   chatGoogleSignInInUse?: 'agy' | 'orca'
-  /** Host only: new Gemini API key chats run on agy (in a home Orca owns) with the
+  /** Host only: new Gemini API key chats run on agy (in a home 0tan owns) with the
    *  method and credential saved here. Absent from older hosts, which run them on the server. */
   chatKeyOnAgy?: boolean
   /** Host only: agy launches with AGY_ADC_AUTH, so it signs in with gcloud and leaves its Google
@@ -91,7 +91,7 @@ export type AntigravityChatSignInState = {
   /** agy launched the browser on this host; only a local desktop client skips opening `url`. */
   hostOpenedBrowser?: true
   error?: string
-  /** Set when `error` is Orca's own HOST_COPY text; absent from older hosts. */
+  /** Set when `error` is 0tan's own HOST_COPY text; absent from older hosts. */
   errorCode?: string
 }
 

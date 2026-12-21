@@ -142,7 +142,7 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
   })
 
   // Why (#62176): curl has no implicit loopback exemption, so HTTP_PROXY would send the post and the hook token to the proxy.
-  it('posts straight to Orca when HTTP_PROXY is set', async () => {
+  it('posts straight to 0tan when HTTP_PROXY is set', async () => {
     const proxied: string[] = []
     const proxy = createServer((request, response) => {
       proxied.push(`${request.method} ${request.url}`)

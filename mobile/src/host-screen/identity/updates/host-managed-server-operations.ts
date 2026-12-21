@@ -4,10 +4,10 @@ import type { OrcadManagedPastLiveTerminals } from '../../../../../src/shared/re
 import { bindDeferredRpcOperation, defineRpcOperation } from '../../../transport/rpc/rpc-operation'
 import { rpcResultVariant } from '../../../transport/rpc/rpc-operation-result-reader'
 
-/** What the phone shows of a managed server: the Orca it runs, and the build Update would move it to. */
+/** What the phone shows of a managed server: the 0tan it runs, and the build Update would move it to. */
 export type ManagedServerUpdateStatus = {
   activeVersion: string | null
-  /** The Orca release behind `activeVersion`, when the desktop knows it. */
+  /** The 0tan release behind `activeVersion`, when the desktop knows it. */
   activeAppVersion: string | null
   /** The desktop's bundled build when Update would move the server to it. */
   availableUpdate: string | null

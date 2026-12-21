@@ -189,9 +189,9 @@ export async function escalateChatWorkerError(
       }
       return
     }
-    // A worker an earlier Orca started that can't come back after the restart: nothing runs it, and each
+    // A worker an earlier 0tan started that can't come back after the restart: nothing runs it, and each
     // mail would only fail the same restart again, so the Dispatch fails once and its Task can start
-    // again. Unknown liveness is no proof, and a worker of this Orca, or a chat assigned a Task directly
+    // again. Unknown liveness is no proof, and a worker of this 0tan, or a chat assigned a Task directly
     // (it has no worker row to say who started it), reports a rest as before.
     const startedEarlier = (dispatchId: string): boolean => {
       const worker = db.getWorkerDispatch(dispatchId)

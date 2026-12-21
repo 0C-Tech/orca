@@ -131,7 +131,7 @@ export class RemoteRuntimeCompatGate {
         return relayedProbeRefusal(status, name)
       }
       // The relay judges a link by the request that opens it: a status read is a probe it lets
-      // wake a host Orca stopped idle only rarely, while a person's call always may. This command
+      // wake a host 0tan stopped idle only rarely, while a person's call always may. This command
       // is a person's, so a cheap read wakes the host, and its status is read again.
       await this.sendVetted(args, connection, route, name, { method: RELAYED_WSL_WAKE_READ_METHOD })
       status = await read()
@@ -228,7 +228,7 @@ export class RemoteRuntimeCompatGate {
   }
 }
 
-/** Its machine can't reach the WSL host now: stopped, or stopped idle by its Orca. */
+/** Its machine can't reach the WSL host now: stopped, or stopped idle by its 0tan. */
 function isHostUnreachable(response: RuntimeRpcResponse<unknown>): boolean {
   return response.ok === false && response.error.code === 'remote_runtime_unavailable'
 }
@@ -241,7 +241,7 @@ function relayedProbeRefusal<TResult>(
   if (response.ok) {
     return response
   }
-  const message = `${machineName} can’t reach this WSL host right now: it is idle or stopped. A command that names it wakes an idle host; start a stopped one in Orca on ${machineName}.`
+  const message = `${machineName} can’t reach this WSL host right now: it is idle or stopped. A command that names it wakes an idle host; start a stopped one in 0tan on ${machineName}.`
   return { ...response, error: { ...response.error, message } }
 }
 

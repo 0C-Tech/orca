@@ -1,4 +1,4 @@
-// An item's file link uses Orca's standard file-link action popover, confined to its bot's folder:
+// An item's file link uses 0tan's standard file-link action popover, confined to its bot's folder:
 // a bot wrote the path, so unlike a chat link a click is no grant to read elsewhere or open a folder.
 import type { MouseEvent as ReactMouseEvent } from 'react'
 import { toast } from 'sonner'

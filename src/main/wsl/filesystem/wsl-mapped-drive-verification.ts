@@ -94,7 +94,7 @@ export function recheckWslMappedDriveInBackground(
  * Launch: a project or folder's letter with no saved answer, or one whose last lookup failed, is
  * classified before any scan can read it, since the gates only know a drive maps into WSL from
  * that answer. Every other letter (answered ones, and those only worktree records or terminal tabs
- * name) is classified in the same run without waiting (a drive remapped while Orca was closed).
+ * name) is classified in the same run without waiting (a drive remapped while 0tan was closed).
  * Only a host whose registry shows WSL, or can't be read, waits: elsewhere no drive can map into
  * a distro, so readiness never waits on the service queries that would prove it.
  */

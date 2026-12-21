@@ -29,7 +29,7 @@ describe('Git runner pathspec mode', () => {
     await fs.rm(repo, { recursive: true, force: true })
   })
 
-  it('matches a :(literal) bracketed path when Orca inherits GIT_LITERAL_PATHSPECS=1', async () => {
+  it('matches a :(literal) bracketed path when 0tan inherits GIT_LITERAL_PATHSPECS=1', async () => {
     vi.stubEnv('GIT_LITERAL_PATHSPECS', '1')
     const pathspec = literalPathspec('pages/[id].tsx', repo, {})
 

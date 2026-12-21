@@ -25,11 +25,11 @@ export const PARENT_AGENT_SESSION_STAMP_ENV_KEYS = [
   'CODEX_PERMISSION_PROFILE',
   'CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS',
   'CODEX_PLUGIN_METRICS_OUTPUT',
-  // Registered Core needs Codex Desktop's package identity, which no Orca-launched process has (#39272).
+  // Registered Core needs Codex Desktop's package identity, which no 0tan-launched process has (#39272).
   'CODEX_WINDOWS_REGISTERED_CORE'
 ] as const
 
-// Host-owned integration tokens read by Orca itself; child agents, chats, and terminals should not inherit them.
+// Host-owned integration tokens read by 0tan itself; child agents, chats, and terminals should not inherit them.
 export const ORCA_HOST_CREDENTIAL_ENV_KEYS = [
   'ORCA_AZURE_DEVOPS_TOKEN',
   'ORCA_AZURE_DEVOPS_PAT',
@@ -83,7 +83,7 @@ export function stripInheritedAgentSessionEnv(
   stripAutoAppliedWindowsCompatLayers(env, platform)
 }
 
-/** Orca's own environment as an independent child's base, without the agent session that launched Orca. */
+/** 0tan's own environment as an independent child's base, without the agent session that launched 0tan. */
 export function processEnvWithoutAgentSession(
   platform: NodeJS.Platform = process.platform
 ): NodeJS.ProcessEnv {

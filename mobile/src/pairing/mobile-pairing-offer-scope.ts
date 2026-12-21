@@ -1,9 +1,9 @@
 import type { PairingOffer } from '../../../src/shared/remote-runtime/pairing/mobile-relay-pairing-offer'
 
-/** A runtime-scope link pairs as another Orca: the host refuses the phone's capabilities and hides its chats. */
+/** A runtime-scope link pairs as another 0tan: the host refuses the phone's capabilities and hides its chats. */
 export class RuntimeAccessLinkError extends Error {
   constructor() {
-    super('pairing link is for another Orca client, not Orca Mobile')
+    super('pairing link is for another 0tan client, not 0tan Mobile')
   }
 }
 

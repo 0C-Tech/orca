@@ -6,7 +6,7 @@ keywords: ['bots', 'orca bots', 'ai teammate', 'bot quickstart']
 
 import { Callout, ImagePlaceholder } from '@/components/docs/prose'
 
-A bot takes jobs from its chat, Slack, Linear, GitHub or a schedule. It works on your computer with your own Claude Code or Codex, or another supported agent, and reports back where you asked. When it needs a decision, it waits for you in Orca.
+A bot takes jobs from its chat, Slack, Linear, GitHub or a schedule. It works on your computer with your own Claude Code or Codex, or another supported agent, and reports back where you asked. When it needs a decision, it waits for you in 0tan.
 
 This page gets you from no bot to one with a first job, a schedule and a way for teammates to reach it. For ideas, see [Use cases](/docs/bots/use-cases).
 
@@ -14,9 +14,9 @@ Each bot has a name, a purpose, a memory and automations, and lives in a folder 
 
 ## Before you start
 
-- Orca on your computer, on the latest version.
+- 0tan on your computer, on the latest version.
 - Claude Code, Codex or another supported agent, installed and signed in on that computer. The bot runs on it, so its work counts against that plan.
-- To reach the bot from Slack, GitHub or Linear: sign in to Orca. Chat, schedules and Google work without it.
+- To reach the bot from Slack, GitHub or Linear: sign in to 0tan. Chat, schedules and Google work without it.
 
 ## Create a bot
 
@@ -51,11 +51,11 @@ A template comes with a purpose and, for some, abilities and schedules. Its sche
 
 ## Talk to it
 
-Select the bot in the sidebar to open its chat and ask it anything. In any Orca chat, type `@` to mention a bot and bring it into the conversation.
+Select the bot in the sidebar to open its chat and ask it anything. In any 0tan chat, type `@` to mention a bot and bring it into the conversation.
 
-By default, your follow-ups to a busy bot in Orca join its current turn. To wait until it finishes instead, turn on **Queue follow-ups while a bot works** in **Settings → Bots**. This setting also applies to your posts answering a busy bot in a group room and is separate from the [Chat UI follow-up setting](/docs/agents/native-chat).
+By default, your follow-ups to a busy bot in 0tan join its current turn. To wait until it finishes instead, turn on **Queue follow-ups while a bot works** in **Settings → Bots**. This setting also applies to your posts answering a busy bot in a group room and is separate from the [Chat UI follow-up setting](/docs/agents/native-chat).
 
-On macOS and Linux, supported local bot chats can keep running and retain their tools across an Orca restart or update. Tool calls made while Orca is restarting may need to be retried. This depends on the agent and background service; chats on Windows or remote hosts still end with the app.
+On macOS and Linux, supported local bot chats can keep running and retain their tools across a 0tan restart or update. Tool calls made while 0tan is restarting may need to be retried. This depends on the agent and background service; chats on Windows or remote hosts still end with the app.
 
 When the bot needs you, for a decision, a sign-in or an approval, it says so, and the request waits under **Needs you** on the bot's **Home** until you answer. Pick one of the replies it suggests, or answer in your own words. Items waiting on something else, such as CI, a review or a deploy, can show **Waiting** with the reason.
 
@@ -73,7 +73,7 @@ In an open item, use **Assignee** to assign it to yourself or another bot on the
 
 ## Work together in a group
 
-A bot group can include bots from this computer and paired computers. At least one bot must live on the computer hosting the group, and members must have distinct names. Mention a remote bot in the group to send it a question on its own computer; its answer appears under your post. Post from the hosting computer's Orca window. Phones and paired windows can read the group, but cannot post to a group with remote members. Images in the post do not reach remote members, and stopping the room does not stop their work. Update the paired computer if Orca asks you to before adding its bot. See [Remote Orca Server](/docs/remote-servers).
+A bot group can include bots from this computer and paired computers. At least one bot must live on the computer hosting the group, and members must have distinct names. Mention a remote bot in the group to send it a question on its own computer; its answer appears under your post. Post from the hosting computer's 0tan window. Phones and paired windows can read the group, but cannot post to a group with remote members. Images in the post do not reach remote members, and stopping the room does not stop their work. Update the paired computer if 0tan asks you to before adding its bot. See [Remote 0tan Server](/docs/remote-servers).
 
 An automation created from a group room can run in that room. Its member can mention other members in the room as it works; if that member leaves the room, the run is refused. See [Scheduled automations](/docs/cli/automations).
 
@@ -94,18 +94,18 @@ Schedules can be hourly, daily, weekdays, weekly, cron or RRULE. The events a bo
 
 <Callout title="The computer has to be on">
   A bot works while the computer it lives on is awake and online. The **Keep computer awake**
-  setting in Orca prevents idle sleep while agents work; on a Mac, closing the lid still sleeps it.
+  setting in 0tan prevents idle sleep while agents work; on a Mac, closing the lid still sleeps it.
   Requests from Slack, GitHub and Linear wait up to a day for the computer to come back. To keep a
-  bot reachable, run it on a [server you've paired with Orca](/docs/remote-servers) and keep that
+  bot reachable, run it on a [server you've paired with 0tan](/docs/remote-servers) and keep that
   server awake.
 </Callout>
 
 ## Step in
 
-A bot's work stays in Orca, so you can pick it up at any point:
+A bot's work stays in 0tan, so you can pick it up at any point:
 
 - **A worker's workspace:** select the worker under the bot in the sidebar. You get its worktree with the editor, terminal and browser, where the worker left off.
-- **A conversation from Slack, GitHub or Linear:** it has its own chat under the bot. In Slack, look for the **Open this thread in Orca** link in the thread. In Linear, open the bot's agent session on the issue and select **Open in Orca**.
+- **A conversation from Slack, GitHub or Linear:** it has its own chat under the bot. In Slack, look for the **Open this thread in 0tan** link in the thread. In Linear, open the bot's agent session on the issue and select **Open in 0tan**.
 - **Its pull requests:** review them like any other. They come from a worker's branch, not from your checkout.
 
 ## Reach it from Slack, GitHub and Linear
@@ -114,13 +114,13 @@ Add a connector from the bot's **Connectors** tab. Then people ask it where they
 
 - **Slack:** `@scout` in a channel, or a direct message. Each bot is its own Slack app.
 - **GitHub:** a mention on an issue or pull request, as the bot's **How to ask** line shows.
-- **Linear:** `@Orca scout` on an issue (Linear mentions go through the Orca app), or the label `bot:scout`.
+- **Linear:** `@0tan scout` on an issue (Linear mentions go through the 0tan app), or the label `bot:scout`.
 
 Slack needs a one-time App Configuration Token per workspace. Your workspace may also need an admin to approve the bot's app. [Connectors](/docs/bots/connectors#slack) walks through it.
 
 ## Decide who can ask
 
-By default, only you can ask your bot. To let teammates ask it from Slack, Linear or GitHub, add them under **Who can ask**. Their requests run on your access, on your computer, so add only people you'd trust at your keyboard. When someone who isn't on the list asks, Orca normally replies with a note to ask you: privately on Slack, publicly on GitHub and Linear. You decide in Orca.
+By default, only you can ask your bot. To let teammates ask it from Slack, Linear or GitHub, add them under **Who can ask**. Their requests run on your access, on your computer, so add only people you'd trust at your keyboard. When someone who isn't on the list asks, 0tan normally replies with a note to ask you: privately on Slack, publicly on GitHub and Linear. You decide in 0tan.
 
 Before you add anyone, read [Security](/docs/bots/security). Consider switching the bot to **Ask for approval**, if its agent supports it; see [Permissions](/docs/bots/security#permissions).
 
@@ -128,12 +128,12 @@ Before you add anyone, read [Security](/docs/bots/security). Consider switching 
 
 Besides your asks and automations, a bot does two small jobs on its own. Both use your agent's plan:
 
-- **Look around:** a few times a day, a bot on Claude Code or Codex reads what's waiting for you in Slack, Linear, GitHub and your projects, and lists next steps under **Suggestions**. It is read-only: it can't post or change files. By default it is scheduled every 4 hours from 8 AM to 8 PM on weekdays, and runs while Orca is running on the bot's computer. Change how often, or turn it off, under **Look around** in the bot's settings.
+- **Look around:** a few times a day, a bot on Claude Code or Codex reads what's waiting for you in Slack, Linear, GitHub and your projects, and lists next steps under **Suggestions**. It is read-only: it can't post or change files. By default it is scheduled every 4 hours from 8 AM to 8 PM on weekdays, and runs while 0tan is running on the bot's computer. Change how often, or turn it off, under **Look around** in the bot's settings.
 - **Memory upkeep:** by default, after a day with new chats, a bot on Claude Code or Codex tidies its memory that night after 3 AM, when it isn't paused or busy. A run missed while the computer was asleep can catch up once it wakes. You can review the changes, and restore `MEMORY.md` with **Undo** when it's available. Switch it to once a week, or turn it off, under **Memory upkeep** in the bot's settings.
 
 ## Bring over a bot you already have
 
-If you run a bot in another bot app, select **+** in the **Bots** section, then **New bot** → **Import from another app…**. Your new bot reads the old one, shows you a plan and sets itself up. Import skips key and login files, and you reconnect each service in Orca. See [Import a bot](/docs/bots/import).
+If you run a bot in another bot app, select **+** in the **Bots** section, then **New bot** → **Import from another app…**. Your new bot reads the old one, shows you a plan and sets itself up. Import skips key and login files, and you reconnect each service in 0tan. See [Import a bot](/docs/bots/import).
 
 ## Next steps
 

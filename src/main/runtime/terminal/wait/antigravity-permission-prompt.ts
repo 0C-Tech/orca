@@ -228,7 +228,7 @@ export function parseAntigravityPermissionPrompt(
     questionIndex,
     rowMeta
   )
-  // Allowing a request Orca cannot show whole is a person's call, in the worker's terminal.
+  // Allowing a request 0tan cannot show whole is a person's call, in the worker's terminal.
   const allow =
     startUnsure || ELEVATION_QUESTION_RE.test(title)
       ? null

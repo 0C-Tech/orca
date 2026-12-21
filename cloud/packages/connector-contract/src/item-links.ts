@@ -3,7 +3,7 @@
 // CommonMark tree, so code, images and escaped brackets are never touched. The machine imports this
 // file as is (src/main/connector-cloud/connector-item-links.ts); both run test-fixtures/item-links.json.
 
-/** Listed by a cloud that signs item links into Open in Orca links, and by a machine that sends
+/** Listed by a cloud that signs item links into Open in 0tan links, and by a machine that sends
  *  only the ones it can open. Kept out of CONNECTOR_CLOUD_FEATURES: only the code that signs lists it. */
 export const ITEM_LINKS_FEATURE = 'answers.itemLinks'
 

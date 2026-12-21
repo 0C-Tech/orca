@@ -5,7 +5,7 @@ import {
 } from '../../../../shared/browser/automation/browser-wait-timeout'
 import { AGENT_BROWSER_EXEC_TIMEOUT_MS } from '../helper-process/agent-browser-exec-options'
 
-// Lets agent-browser report its own wait timeout before Orca kills the process.
+// Lets agent-browser report its own wait timeout before 0tan kills the process.
 const WAIT_PROCESS_TIMEOUT_GRACE_MS = 5_000
 
 export type AgentBrowserWaitOptions = {
@@ -53,7 +53,7 @@ export function agentBrowserWaitArguments(options: AgentBrowserWaitOptions): {
       args.push(flag, value)
     }
   }
-  // Why: without --timeout agent-browser stops at its own default, whatever Orca was asked for.
+  // Why: without --timeout agent-browser stops at its own default, whatever 0tan was asked for.
   const conditionTimeoutMs = options.timeout ?? BROWSER_WAIT_DEFAULT_TIMEOUT_MS
   args.push('--timeout', String(conditionTimeoutMs))
   return {

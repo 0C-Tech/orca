@@ -6,7 +6,7 @@ import {
 import type { AgentSessionUserNameExpectation } from '../records/agent-session-record-conversation-name'
 import type { AgentSessionRecordStore } from '../records/agent-session-record-store'
 
-/** A rename made with Claude's own command names the chat as an Orca rename would. Takes the
+/** A rename made with Claude's own command names the chat as a 0tan rename would. Takes the
  *  unwrapped naming: Claude already holds the name, so nothing is pushed back to echo again. */
 export function nameChatFromClaudeRename(deps: {
   naming: StructuredAgentSessionConversationNaming | undefined

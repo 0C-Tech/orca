@@ -29,7 +29,7 @@ export type LegacySessionHold = {
 
 /**
  * `identity` is what a person made in it (a name they set, options, permission mode, waiting text),
- * so bookkeeping an older Orca rewrites on every launch never keeps another copy.
+ * so bookkeeping an older 0tan rewrites on every launch never keeps another copy.
  */
 export type LegacyOriginal = { value: string; identity: string }
 
@@ -70,7 +70,7 @@ export function legacySessionHold(
     )
     .get(sessionId)
   const converted = here?.epoch !== null && here?.epoch !== undefined
-  // Converting never replaces a chat already converted here, so text an older Orca queued in it
+  // Converting never replaces a chat already converted here, so text an older 0tan queued in it
   // since is kept with the original's version.
   // A converted chat's queue is compared card by card; it is measured in SQL first, so an
   // outsized one keeps the original before any of its rows is read.
@@ -90,16 +90,16 @@ export function legacySessionHold(
   }
   if (!here?.recorded && !here?.cataloged) {
     // Deleted here after reading this revision (its revision key stays): the person's choice. No
-    // content says whether an older Orca renamed it or queued text in it since, so the original's
+    // content says whether an older 0tan renamed it or queued text in it since, so the original's
     // version is kept.
     if (shown === revision || empty) {
       return { convert: false, original: originalVersion(source, sessionId, true) }
     }
     throw new JournalLegacyRetentionError('an original chat is not in this store yet')
   }
-  // The reconcile hasn't read what an older Orca wrote since; the next launch's pass will.
+  // The reconcile hasn't read what an older 0tan wrote since; the next launch's pass will.
   if (shown !== revision) {
-    throw new JournalLegacyRetentionError('older Orca writes to a chat are not absorbed yet')
+    throw new JournalLegacyRetentionError('older 0tan writes to a chat are not absorbed yet')
   }
   // A chat not converted yet takes its queue from the original as it is now when it converts.
   return {
@@ -125,7 +125,7 @@ export function legacyRecordOnlyHold(
   const recorded = store
     .prepare('SELECT 1 FROM agent_session_records WHERE session_id=?')
     .get(sessionId)
-  // Deleted here, or a draft an older Orca made that this store never showed: kept as the original's.
+  // Deleted here, or a draft an older 0tan made that this store never showed: kept as the original's.
   return {
     convert: false,
     original:

@@ -2,7 +2,7 @@ import { refuseWslHostWindowsDrivePath } from '../terminal/launch/wsl-host-windo
 
 /**
  * A WSL host's Windows-drive refusal for a project path, with its one exemption: an agents-only
- * folder the user chose explicitly. Orca runs no Git in a folder, so drvfs's Git problems never arise.
+ * folder the user chose explicitly. 0tan runs no Git in a folder, so drvfs's Git problems never arise.
  */
 export async function refuseWindowsDriveProject(
   path: string,

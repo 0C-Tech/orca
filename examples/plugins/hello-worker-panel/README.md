@@ -2,7 +2,7 @@
 
 A components panel written in TSX with no build step, and the plugin's own worker. Start from
 [hello-tsx](../hello-tsx) for a panel alone; this one adds everything a panel can reach beyond its
-own UI, so it runs as a full-access (`trusted-worker`) plugin. Orca transpiles `src/*.tsx` and
+own UI, so it runs as a full-access (`trusted-worker`) plugin. 0tan transpiles `src/*.tsx` and
 `src/*.ts` when the panel loads (types stripped, JSX compiled for `orca`, relative imports such as
 `./todos` resolved to their files).
 
@@ -24,7 +24,7 @@ It shows one of each part of the API:
 - **Shared storage**: the task list is `atom('todos', ..., { persist: 'storage' })`, so the
   worker reads the same value with `orca.storage.get('todos')` and hears each change.
 - **Settings**: `contributes.settings` declares `celebrate`, `suggestions` and `suggestionOrder` (a switch, a text box and a picker); change them under
-  the plugin in Orca's Settings and the worker reads them with `orca.settings.get`.
+  the plugin in 0tan's Settings and the worker reads them with `orca.settings.get`.
 - **Events**: `on('agent.status.changed')` counts working agents (the `agent:read` capability).
 - **One typed contract**: `src/protocol.ts` declares `PluginRequests` and `PluginPanelEvents` in
   `declare module 'orca'`, so both sides type-check against it.

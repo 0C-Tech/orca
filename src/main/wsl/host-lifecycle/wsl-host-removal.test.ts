@@ -57,7 +57,7 @@ function unreachableConnector(): WslHostConnector & { stopCalls: number } {
 }
 
 // #49180: a host whose server can't be reached must never be stuck listed.
-describe('removing a WSL host whose server Orca cannot reach', () => {
+describe('removing a WSL host whose server 0tan cannot reach', () => {
   let userDataPath: string
   beforeEach(() => {
     userDataPath = mkdtempSync(join(tmpdir(), 'orca-wsl-removal-'))

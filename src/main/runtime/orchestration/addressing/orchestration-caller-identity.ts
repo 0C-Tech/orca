@@ -14,7 +14,7 @@ export type OrchestrationCoordinatorKey = Pick<
   'terminalHandle' | 'paneKey' | 'orcaSessionId'
 >
 
-/** A caller the dispatch entry resolved from the Orca session id in its injected environment. */
+/** A caller the dispatch entry resolved from the 0tan session id in its injected environment. */
 export type OrchestrationSessionCaller = OrchestrationCallerIdentity &
   Readonly<{
     kind?: undefined
@@ -25,7 +25,7 @@ export type OrchestrationSessionCaller = OrchestrationCallerIdentity &
     workspaceId: string
   }>
 
-/** A paired Orca acting as the coordinator of its Run here, as its authenticated frame names it.
+/** A paired 0tan acting as the coordinator of its Run here, as its authenticated frame names it.
  *  Its handle and binding key are its address, which no terminal or session here can have. */
 export type OrchestrationPeerCaller = OrchestrationCallerIdentity &
   Readonly<{
@@ -38,10 +38,10 @@ export type OrchestrationPeerCaller = OrchestrationCallerIdentity &
   }>
 
 /** The caller the dispatch entry resolved, which wins over any declared handle: a session from
- *  its environment, or a paired Orca from its pairing. */
+ *  its environment, or a paired 0tan from its pairing. */
 export type OrchestrationEntryCaller = OrchestrationSessionCaller | OrchestrationPeerCaller
 
-/** The address, and Run binding key, of the paired Orca coordinating a conversation's Run here. */
+/** The address, and Run binding key, of the paired 0tan coordinating a conversation's Run here. */
 export function peerCoordinatorAddress(conversationId: string): string {
   return `${PEER_ADDRESS_PREFIX}${conversationId}`
 }
@@ -74,14 +74,14 @@ export function isPeerCaller(
   return !!caller && 'kind' in caller && caller.kind === 'peer'
 }
 
-/** The chat session behind a caller; a paired Orca has none here. */
+/** The chat session behind a caller; a paired 0tan has none here. */
 export function sessionCallerOf(
   caller: OrchestrationEntryCaller | undefined
 ): OrchestrationSessionCaller | undefined {
   return caller?.kind === 'peer' ? undefined : caller
 }
 
-/** A caller with neither a pane nor an Orca session id can never be bound to a Run. */
+/** A caller with neither a pane nor a 0tan session id can never be bound to a Run. */
 export function hasRunBindingKey(caller: OrchestrationCoordinatorKey): boolean {
   return caller.paneKey !== null || caller.orcaSessionId !== null
 }
@@ -97,7 +97,7 @@ export function mailboxAddressOf(
   return party.orcaSessionId === null ? null : formatOrcaSessionAddress(party.orcaSessionId)
 }
 
-/** Who a Run's binding names now; an Orca session id an older binding left behind is not part of it. */
+/** Who a Run's binding names now; a 0tan session id an older binding left behind is not part of it. */
 export function runCoordinatorKey(run: RunRow): OrchestrationCoordinatorKey {
   return {
     terminalHandle: run.coordinator_handle,

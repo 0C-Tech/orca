@@ -56,7 +56,7 @@ afterEach(async () => {
   await rm(data, { recursive: true, force: true })
 })
 
-// Recording began in an earlier boot, so no older Orca's processes remain.
+// Recording began in an earlier boot, so no older 0tan's processes remain.
 async function seedRestartedBaseline() {
   await mkdir(join(data, 'agent-runtimes'), { recursive: true })
   await writeFile(
@@ -65,7 +65,7 @@ async function seedRestartedBaseline() {
   )
 }
 
-/** An Orca-published release, as an earlier build's Install left it. */
+/** A 0tan-published release, as an earlier build's Install left it. */
 async function seedRelease({ pin, bytes }: { pin: ManagedRuntimePin; bytes: Buffer }) {
   const folder = join(root, pin.version)
   await mkdir(folder, { recursive: true })
@@ -152,7 +152,7 @@ async function runningId(subject: ManagedRuntimeInstallation): Promise<string> {
   return operation?.id ?? ''
 }
 
-it('updates an older Orca install to the pinned release without a click', async () => {
+it('updates an older 0tan install to the pinned release without a click', async () => {
   await seedRelease(OLD)
   const fetcher = serve()
   const subject = installation(fetcher)
@@ -164,7 +164,7 @@ it('updates an older Orca install to the pinned release without a click', async 
   expect(fetcher).toHaveBeenCalledTimes(1)
 })
 
-it('keeps the release running chats use until Orca next starts', async () => {
+it('keeps the release running chats use until 0tan next starts', async () => {
   await seedRelease(OLD)
   const subject = installation(serve())
   await subject.updateIfBehind()
@@ -263,7 +263,7 @@ it('honors the kill switch', async () => {
   expect(launches()).toMatchObject({ version: '1.5.0' })
 })
 
-it('installs nothing where Orca has no release', async () => {
+it('installs nothing where 0tan has no release', async () => {
   const fetcher = serve()
   await installation(fetcher).updateIfBehind()
   expect(fetcher).not.toHaveBeenCalled()
@@ -331,7 +331,7 @@ it('keeps its backoff across host restarts, so a failing update is not fetched o
   expect(await readdir(join(data, 'agent-runtimes'))).toContain('.server-auto-update.json')
 })
 
-it('remembers a Cancel across restarts until Orca pins another release', async () => {
+it('remembers a Cancel across restarts until 0tan pins another release', async () => {
   vi.useFakeTimers({ toFake: ['Date'] })
   await seedRelease(OLD)
   const held = heldServe()
@@ -425,7 +425,7 @@ it("leaves a user's Update alone when the kill switch is turned off", async () =
 describe('the managed CLI, which follows its latest release', () => {
   const cli = () => runtime({ updatesToPin: undefined, refreshPin: async () => undefined })
 
-  it('asks the release server nothing while Orca has no copy installed', async () => {
+  it('asks the release server nothing while 0tan has no copy installed', async () => {
     const refreshPin = vi.fn(async () => undefined)
     const subject = installation(serve(), {
       runtime: runtime({ updatesToPin: undefined, refreshPin, pin: () => null })

@@ -82,7 +82,7 @@ describe('Store', () => {
     rmSync(testState.dir, { recursive: true, force: true })
   })
 
-  it('keeps Orca cleanup off after a failed opt-in, another save and a restart', async () => {
+  it('keeps 0tan cleanup off after a failed opt-in, another save and a restart', async () => {
     writeDataFile({
       settings: {
         deleteOrcaChatsWithWorkspace: false,

@@ -36,7 +36,7 @@ type LinkedLinearWorktreeFields = Pick<Worktree, 'linkedLinearIssue'> &
     >
   >
 
-// Why: Has Workspace is an Orca workspace view, not a Linear API filter.
+// Why: Has Workspace is a 0tan workspace view, not a Linear API filter.
 export function collectLinkedLinearIssueRefsFromWorktrees(
   worktrees: readonly LinkedLinearWorktreeFields[],
   options?: {

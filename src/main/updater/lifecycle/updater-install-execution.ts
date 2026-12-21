@@ -189,7 +189,7 @@ export abstract class UpdaterInstallExecution extends UpdaterMacInstallPreflight
             this.sendInstallFailureStatus({
               state: 'error',
               message:
-                'macOS has not finished preparing the update. Orca keeps serving and installs it once ready; restart the Orca service if it never does.',
+                'macOS has not finished preparing the update. 0tan keeps serving and installs it once ready; restart the 0tan service if it never does.',
               ...(pendingVersion ? { version: pendingVersion } : {}),
               retryable: false
             })

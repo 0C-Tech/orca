@@ -67,7 +67,7 @@ const defaultLookups: StoreSenderLookups = {
 }
 
 /**
- * The caller must be the top frame of an Orca browser tab, in a session that runs
+ * The caller must be the top frame of a 0tan browser tab, in a session that runs
  * extensions, whose document is exactly https://chromewebstore.google.com.
  */
 export function resolveChromeWebStoreFrame(
@@ -149,7 +149,7 @@ async function dispatch(
       // Why: the store only asks to enable; turning extensions on or off stays in Settings.
       return enabled && isBrowserExtensionEnabledInProfile(frame.profileId, extensionId)
         ? {}
-        : { error: 'Turn extensions on or off in Orca Settings' }
+        : { error: 'Turn extensions on or off in 0tan Settings' }
     }
   }
 }

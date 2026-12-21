@@ -27,10 +27,10 @@ export async function answerConversation(
   if (botRefusal) {
     return refused(botRefusal)
   }
-  // The cloud knows of its own answer, so it is never told as answered in Orca. Taken before the
+  // The cloud knows of its own answer, so it is never told as answered in 0tan. Taken before the
   // agent hears it: the agent may work on before the answer settles.
   let keep: (() => void) | undefined
-  // Kept unless it surely landed: an unproven one at worst reads answered in Orca, as before.
+  // Kept unless it surely landed: an unproven one at worst reads answered in 0tan, as before.
   let outcome: Delivery | null = null
   try {
     outcome = await answerChatPrompt(currentChat(host.chat), link, answer, (promptId) => {

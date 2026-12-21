@@ -19,7 +19,7 @@ description = "RFC 6455 example Sec-WebSocket-Key in upgrade tests"
 regexTarget = "secret"
 regexes = ['''^dGhlIHNhbXBsZSBub25jZQ==$''']
 
-# The Orca Cloud connector service moved out of this repo; these stay because the history scan still reads its old files.
+# The 0tan Cloud connector service moved out of this repo; these stay because the history scan still reads its old files.
 # The Discord client-secret rule reads a connector env var name in a config error as the secret.
 [[allowlists]]
 description = "Connector Discord env var names"

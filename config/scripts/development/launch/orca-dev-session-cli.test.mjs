@@ -37,7 +37,7 @@ function setupFakeCheckout(dir, checkoutLabel) {
   return path.join(dir, launcherFile)
 }
 
-// Inside an Orca session ORCA_CLI_COMMAND names the session's own (possibly real) app; orca-dev must never run it.
+// Inside a 0tan session ORCA_CLI_COMMAND names the session's own (possibly real) app; orca-dev must never run it.
 describe.skipIf(process.platform === 'win32')(
   'orca-dev inside a session',
   { timeout: 60_000 },

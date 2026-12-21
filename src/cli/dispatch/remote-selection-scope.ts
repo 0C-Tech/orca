@@ -17,7 +17,7 @@ export function ignoresRemoteSelection(
     (commandPath[0] === 'open' && flags?.get('new-window') === true) ||
     // `agent hooks` configures this machine; launch and the ID commands act on the selected host.
     (commandPath[0] === 'agent' && commandPath[1] === 'hooks') ||
-    // The bridge reaches the Orca its entry pins; an agent's inherited selection must not reroute it.
+    // The bridge reaches the 0tan its entry pins; an agent's inherited selection must not reroute it.
     (commandPath[0] === 'mcp' && commandPath[1] !== 'list') ||
     commandPath[0] === 'vm' ||
     commandPath[0] === 'window' ||

@@ -74,7 +74,7 @@ export function automationScheduleText(
   t: Translate,
   locale: string
 ): string {
-  // A wait or an events-only automation keeps a schedule no Orca reaches; it isn't its cadence.
+  // A wait or an events-only automation keeps a schedule no 0tan reaches; it isn't its cadence.
   if (!hasAutomationSchedule(automation)) {
     return automation.once
       ? t('automations.mobile.once', 'Once')

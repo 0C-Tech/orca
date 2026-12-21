@@ -91,7 +91,7 @@ function tryUnsealBlobs(blobs: readonly string[]): UnsealBlobsResult {
 }
 
 /**
- * A missing file reads as no saved cookies, and so does one that isn't JSON: no key or later Orca
+ * A missing file reads as no saved cookies, and so does one that isn't JSON: no key or later 0tan
  * can read those bytes, so live cookies may replace them. null means a file that might read on a
  * later launch (an I/O error, a newer format, mixed/unusable rows, a decrypt refused for now): it
  * must be kept. A file sealed only by other keychains starts a fresh slot when a real OS keychain

@@ -1,4 +1,4 @@
-// What a bot chat's agent was given, as far as Orca knows: per session, in memory.
+// What a bot chat's agent was given, as far as 0tan knows: per session, in memory.
 import { botContextNoteBody, type BotContextChange } from '../../shared/bots/bot-context-note'
 import type { BotMemoryTopics } from './bot-turn-memory-update'
 import {
@@ -42,7 +42,7 @@ export type BotTurnGiven = BotTurnSkills & {
   receiptAtStart: BotTurnMemorySnapshot | null
   /** The journal read through at the last turn end; null before the first. */
   scannedThrough: number | null
-  /** Orca's Tools and Rules: the host's now, and what the agent holds. */
+  /** 0tan's Tools and Rules: the host's now, and what the agent holds. */
   orcaRules: BotTurnRules
 }
 

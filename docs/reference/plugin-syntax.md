@@ -23,31 +23,31 @@ A plugin adds highlighting for a language through `contributes.syntaxes` in `orc
 - `configuration` (optional, at most 64 KiB) sets comment markers, brackets, auto-closing and
   surrounding pairs. Every marker is printable text on one line. Auto-closing and surrounding
   pairs are at most 8 characters, because the editor types them as you type. Comment markers and
-  brackets can be up to 128. `validate:plugin` refuses an entry that breaks these limits; Orca
-  skips just that entry and loads the rest. Without `autoClosingPairs`, Orca auto-closes only the
+  brackets can be up to 128. `validate:plugin` refuses an entry that breaks these limits; 0tan
+  skips just that entry and loads the rest. Without `autoClosingPairs`, 0tan auto-closes only the
   brackets that fit in 8 characters.
 - A plugin can contribute up to 16 syntaxes. Scope names must be unique within the plugin.
 
-## How Orca uses it
+## How 0tan uses it
 
 - While a plugin is enabled, its syntax colors every file whose name or extension it declares,
-  replacing Orca's own guess for that file. For example, a MATLAB plugin that claims `.m` wins
-  over Orca's Objective-C, an OCaml plugin that claims `.ml` wins over F#, a Julia plugin wins
-  over Orca's basic Julia colors, and a Haskell or Erlang plugin colors `.hs` or `.erl` files that
-  Orca maps but has no grammar for.
-- The exception is a file Orca opens as TypeScript, JavaScript, JSON, CSS, SCSS, Less, HTML or
-  Markdown: those keep Orca's language, because it also drives completions, diagnostics, or
+  replacing 0tan's own guess for that file. For example, a MATLAB plugin that claims `.m` wins
+  over 0tan's Objective-C, an OCaml plugin that claims `.ml` wins over F#, a Julia plugin wins
+  over 0tan's basic Julia colors, and a Haskell or Erlang plugin colors `.hs` or `.erl` files that
+  0tan maps but has no grammar for.
+- The exception is a file 0tan opens as TypeScript, JavaScript, JSON, CSS, SCSS, Less, HTML or
+  Markdown: those keep 0tan's language, because it also drives completions, diagnostics, or
   Markdown features. A plugin can supply colors for a more specific compound extension such
-  as `.component.ts` or `.component.html` while Orca keeps the underlying language and its editing
+  as `.component.ts` or `.component.html` while 0tan keeps the underlying language and its editing
   rules. Broad extensions and exact names cannot override these languages. JSP (`.jsp`, `.jspf`)
-  still allows full replacement because Orca shows it as HTML only until a grammar is available.
+  still allows full replacement because 0tan shows it as HTML only until a grammar is available.
 - When several enabled syntaxes claim a file, an exact file name wins over an extension, a longer
   extension wins over a shorter one, and an exact tie goes to the lower syntax id
   (`plugin:...`), so the winner does not depend on load order. There is no per-file language
   picker yet, so a plugin that claims a broad extension such as `.txt` highlights every such file
-  while it is enabled; disable the plugin to get Orca's own colors back.
+  while it is enabled; disable the plugin to get 0tan's own colors back.
 - Grammars load when a matching file opens, compile once in a worker, and stay warm while you
-  type. Each line has the same limits as Orca's own grammars (1,000 characters, 50 ms); from a
+  type. Each line has the same limits as 0tan's own grammars (1,000 characters, 50 ms); from a
   line that exceeds them, the rest of the file stays plain.
 - Highlighting is applied as Monaco semantic tokens, so while a new pass runs the previous colors
   stay in place, shifted by your edits.

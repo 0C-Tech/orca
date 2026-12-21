@@ -93,7 +93,7 @@ async function applyToConfigDir(
     if (entry?.userChangedTheme) {
       return
     }
-    // Why sync reads and writes: Orca's in-process hook installer edits this file synchronously.
+    // Why sync reads and writes: 0tan's in-process hook installer edits this file synchronously.
     const settings = readHooksJson(settingsPath)
     if (!settings) {
       return
@@ -107,7 +107,7 @@ async function applyToConfigDir(
     if (!isReplaceableTheme(settings.theme)) {
       return
     }
-    // Under the lock, so another Orca's restore cannot leave its look in the file Orca now selects.
+    // Under the lock, so another 0tan's restore cannot leave its look in the file 0tan now selects.
     replaced.push(...(await writeThemeFile(configDir, theme)))
     // The record lands first: a crash between the two writes must still leave a way back.
     await save({
@@ -128,17 +128,17 @@ async function applyToConfigDir(
       throw error
     }
   }).catch((error: unknown) => {
-    console.warn(`[claude-theme] Could not select the Orca theme in ${settingsPath}:`, error)
+    console.warn(`[claude-theme] Could not select the 0tan theme in ${settingsPath}:`, error)
   })
   return replaced
 }
 
-/** The look Orca's theme file takes on once released, so running sessions show the restored theme. */
+/** The look 0tan's theme file takes on once released, so running sessions show the restored theme. */
 function releasedTheme(previousTheme: string | null, terminalBase: string): ClaudeCodeTheme {
   // Claude Code's own default is dark; `auto` follows the terminal background.
   const base =
     previousTheme === null ? 'dark' : previousTheme === 'auto' ? terminalBase : previousTheme
-  return { name: 'Orca', base, overrides: {} }
+  return { name: '0tan', base, overrides: {} }
 }
 
 /** Writes the replaced theme back into settings.json; the theme to show running sessions, if it reverted. */
@@ -194,7 +194,7 @@ async function restoreConfigDir(
     let replaced: string[] = []
     if (reverted.previousTheme !== undefined && !publishedThemeFiles.has(themeFile)) {
       // Under the lock and before the record goes, so a failed write is retried and cannot
-      // overwrite the theme another Orca selects right after.
+      // overwrite the theme another 0tan selects right after.
       replaced = await writeThemeFile(
         configDir,
         releasedTheme(reverted.previousTheme, terminalBase)
@@ -209,7 +209,7 @@ async function restoreConfigDir(
   })
 }
 
-/** Where Claude Code runs from Orca: the user's own folder, account homes, and folders hooks reported. */
+/** Where Claude Code runs from 0tan: the user's own folder, account homes, and folders hooks reported. */
 async function claudeConfigDirs(userDataPath: string): Promise<string[]> {
   const router = getClaudeProfileRouter()
   return [
@@ -225,7 +225,7 @@ export type ClaudeCodeThemeSyncResult = {
   restorePending: boolean
 }
 
-/** One pass over every Claude Code config dir Orca's terminals can launch with. */
+/** One pass over every Claude Code config dir 0tan's terminals can launch with. */
 export async function syncClaudeCodeThemeConfigDirs(
   target: ClaudeCodeThemeSyncTarget,
   userDataPath: string
@@ -233,7 +233,7 @@ export async function syncClaudeCodeThemeConfigDirs(
   const result: ClaudeCodeThemeSyncResult = { replaced: [], restorePending: false }
   const owned = await readClaudeThemeOwnership()
   if (!owned) {
-    console.warn('[claude-theme] Skipping sync: Orca cannot read its record of replaced themes')
+    console.warn('[claude-theme] Skipping sync: 0tan cannot read its record of replaced themes')
     return { ...result, restorePending: !target.enabled }
   }
   if (target.enabled) {

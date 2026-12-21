@@ -26,7 +26,7 @@ export function PairedServerAgentAccessSwitch({
   platform?: string | null
   checked: boolean
   onCheckedChange: (allowed: boolean) => void
-  /** The server's Orca can't send these messages: the switch can't turn on until its update, but a
+  /** The server's 0tan can't send these messages: the switch can't turn on until its update, but a
    *  saved allowance still shows on and can be turned off. */
   unsupported?: boolean
   /** A shared agent's host: the agent, named in place of the platform. */
@@ -41,7 +41,7 @@ export function PairedServerAgentAccessSwitch({
       title={server}
       detail={
         unsupported
-          ? t('settings.pairedServerAccess.updateServer', 'Update Orca on {{server}}', { server })
+          ? t('settings.pairedServerAccess.updateServer', 'Update 0tan on {{server}}', { server })
           : sharedAgentName
             ? t('settings.pairedServerAccess.sharedAgent', '{{agent}} (shared)', {
                 agent: sharedAgentName
@@ -79,7 +79,7 @@ export function PairedServerAgentAccessSection({
   }
   const tooltip = t(
     'settings.pairedServerAccess.tooltip',
-    'Always allow agents on a computer to message bots here without asking. When off, Orca asks each time.'
+    'Always allow agents on a computer to message bots here without asking. When off, 0tan asks each time.'
   )
   return (
     <SettingsInsetGroup

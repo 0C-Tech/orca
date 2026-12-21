@@ -1,4 +1,4 @@
-// Find minimal copied run-as-node Orca files for real ConPTY without install-dir handles; Windows packaged build required.
+// Find minimal copied run-as-node 0tan files for real ConPTY without install-dir handles; Windows packaged build required.
 
 import { randomUUID } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs'

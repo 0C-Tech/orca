@@ -42,10 +42,10 @@ describe("orcad's staged registry binding", () => {
 
 describe("the desktop app's registry package", () => {
   // Launched through a junction: resourcesPath is the link, the resolver returns the real path.
-  const real = join('/', 'real', 'Orca', 'resources')
+  const real = join('/', 'real', '0tan', 'resources')
   const roots = windowsRegistryAppRoots(
     join(real, 'app.asar', 'out', 'main', 'chunks'),
-    join('/', 'link', 'Orca', 'resources')
+    join('/', 'link', '0tan', 'resources')
   )
 
   it('loads from the real resources dir when the app was launched through a link', () => {

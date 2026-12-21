@@ -109,7 +109,7 @@ async function hasAnyReclaimingSibling(
   }
 }
 
-/** Reclaims orphaned dead-PID `.orca-preparing/<pid>-<uuid>` checkouts backed by a durable Orca ownership marker. */
+/** Reclaims orphaned dead-PID `.orca-preparing/<pid>-<uuid>` checkouts backed by a durable 0tan ownership marker. */
 export async function reclaimOrphanedPreparationDirectories(
   repoPath: string,
   workspaceRoot: string,

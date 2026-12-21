@@ -5,7 +5,7 @@ export type ProjectCloudSecretProviderMode = 'cloud-vault' | 'external-vault' | 
 export type ProjectCloudExternalVaultConfig =
   | {
       provider: 'aws-secrets-manager'
-      /** IAM role ARN assumed via OIDC in Orca Cloud (no static AWS keys stored). */
+      /** IAM role ARN assumed via OIDC in 0tan Cloud (no static AWS keys stored). */
       roleArn: string
       region: string
     }

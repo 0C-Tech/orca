@@ -1,5 +1,5 @@
 // 0C login worker. The panel has no network: it asks this worker over `plugin.request`.
-// The JWT 0C returns is kept only in Orca's encrypted plugin secrets; the panel never sees it.
+// The JWT 0C returns is kept only in 0tan's encrypted plugin secrets; the panel never sees it.
 import { readFileSync } from 'node:fs'
 import {
   JWT_SECRET_KEY,

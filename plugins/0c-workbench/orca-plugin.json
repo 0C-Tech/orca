@@ -4,7 +4,7 @@
   "id": "0c-workbench",
   "name": "0C 工作台",
   "version": "0.1.0",
-  "description": "登录 0C（基础业务平台）。登录后 JWT 只保存在本机 Orca 的加密凭据里，有效期 10 天。",
+  "description": "登录 0C（基础业务平台）。登录后 JWT 只保存在本机 0tan 的加密凭据里，有效期 10 天。",
   "engines": {
     "orca": ">=1.4.246"
   },

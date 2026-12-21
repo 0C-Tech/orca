@@ -20,7 +20,7 @@ export type TerminalAdapterLimitMatch = {
   limit: AutomaticSwitchTerminalLimit
 }
 
-/** The typed failure a terminal agent's turn ended on; null when it named none Orca words. */
+/** The typed failure a terminal agent's turn ended on; null when it named none 0tan words. */
 export function terminalRequestError(
   row: AgentStatusIpcPayload,
   options?: { adapterLimit?: TerminalAdapterLimitMatch | null; reasonText?: string }

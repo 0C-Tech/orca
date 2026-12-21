@@ -93,7 +93,7 @@ export async function pruneStaleMacMainCompileCaches(
       }
       await rm(target, { recursive: true, force: true })
     } catch {
-      // Another Orca instance may hold or have already removed the stale entry.
+      // Another 0tan instance may hold or have already removed the stale entry.
     }
   }
 }
