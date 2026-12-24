@@ -20,8 +20,12 @@ import {
   type DingdingCredential,
   type DingdingCredentialPatch
 } from './dingding-credential-store'
+import { buildDingdingAppStatuses } from './dingding-app-status'
+import { DINGDING_MAX_API_ERRORS, DingdingConnectionLog } from './dingding-connection-log'
 import { DingdingBridge } from './dingding-bridge'
+import type { DingdingFetchJson } from './dingding-http'
 import type { DingdingInboundMessage } from './dingding-message-parse'
+import { DingdingReplyHost } from './dingding-reply-host'
 import { DingdingRouter, type DingdingRoutedInbound } from './dingding-router'
 import { DingdingStateStore } from './dingding-state-store'
 import { DingdingStreamManager } from './dingding-stream-manager'
@@ -29,7 +33,7 @@ import type { DingdingStreamClientOptions } from './dingding-stream-client'
 import { dingdingConnectorOn } from './dingding-switch'
 
 /** How many recent connection changes / API errors a status row keeps. */
-export const DINGDING_STATUS_HISTORY_LIMIT = 20
+export const DINGDING_STATUS_HISTORY_LIMIT = DINGDING_MAX_API_ERRORS
 
 export type DingdingHostServiceDeps = {
   userDataPath: string
@@ -54,11 +58,9 @@ export type DingdingHostServiceDeps = {
   sendNotice?: (event: DingdingInboundMessage, text: string) => Promise<boolean | void>
   stateStore?: DingdingStateStore
   streamClientOptions?: DingdingStreamClientOptions
-}
-
-type AppConnection = {
-  apiErrors: DingdingApiErrorRecord[]
-  lastInboundMessageAt?: number
+  /** Transport for token/robot calls (tests pass a fake; production uses fetch). */
+  fetchJson?: DingdingFetchJson
+  outboxRetryBaseMs?: number
 }
 
 export class DingdingHostService {
@@ -68,9 +70,10 @@ export class DingdingHostService {
   readonly router: DingdingRouter
   readonly bridge: DingdingBridge
   private readonly deps: DingdingHostServiceDeps
+  private readonly replies: DingdingReplyHost
   private readonly isEnabled: () => boolean
   private readonly appsCache = new Map<string, DingdingCredential>()
-  private readonly connections = new Map<string, AppConnection>()
+  private readonly connectionLog = new DingdingConnectionLog()
   private stateLoaded = false
   private started = false
   private closed = false
@@ -94,6 +97,19 @@ export class DingdingHostService {
       ...(deps.sendNotice ? { sendNotice: deps.sendNotice } : {}),
       ...(deps.now ? { now: deps.now } : {})
     })
+    this.replies = new DingdingReplyHost({
+      stateStore: this.stateStore,
+      credentialStore: this.credentialStore,
+      apps: this.appsCache,
+      getBots: deps.getBots,
+      seam: deps.seam,
+      host: deps.host,
+      replyJournal: deps.replyJournal,
+      now: deps.now,
+      fetchJson: deps.fetchJson,
+      retryBaseMs: deps.outboxRetryBaseMs,
+      onApiError: (appKey, record) => this.recordApiError(appKey, record)
+    })
     this.router = new DingdingRouter({
       stateStore: this.stateStore,
       getApp: (appKey) => this.appsCache.get(appKey) ?? null,
@@ -115,7 +131,10 @@ export class DingdingHostService {
         onCallback: async (appKey, _topic, rawData) => {
           await this.router.handleInbound(appKey, rawData)
         },
-        onStateChange: () => {
+        onStateChange: (appKey, state) => {
+          if (state === 'connected') {
+            this.replies.drain(appKey)
+          }
           this.deps.onStateChanged?.()
         }
       }
@@ -133,6 +152,7 @@ export class DingdingHostService {
         await this.stateStore.load()
       }
       await this.syncSavedApps()
+      this.replies.startWatching()
     }
   }
 
@@ -142,14 +162,17 @@ export class DingdingHostService {
       this.closed = true
     }
     this.wsManager.stopAll()
+    this.replies.stop()
     this.stateStore.close()
-    this.connections.clear()
+    this.connectionLog.clear()
     this.appsCache.clear()
   }
 
-  /** The reply outbox asks every connector host to drain; the DingTalk drainer is layered later. */
+  /** The reply outbox asks every connector host to drain the rows its fill just queued. */
   repliesFilled(): void {
-    // Filled replies stay in the shared journal until the reply-delivery subitem drains them.
+    if (this.isEnabled()) {
+      this.replies.repliesFilled()
+    }
   }
 
   /** Loads stored apps and activates those that still belong to a bot on this host. */
@@ -208,11 +231,12 @@ export class DingdingHostService {
   ): Promise<void> {
     this.appsCache.delete(appKey)
     this.bridge.clearApp(appKey)
+    this.replies.clearApp(appKey)
     this.wsManager.syncApps(this.streamApps())
     this.wsManager.stop(appKey)
     if (options.deleteCredentials) {
       await this.credentialStore.deleteApp(appKey)
-      this.connections.delete(appKey)
+      this.connectionLog.delete(appKey)
       this.stateStore.purgeApp(appKey)
     }
     this.deps.onStateChanged?.()
@@ -229,8 +253,9 @@ export class DingdingHostService {
     } finally {
       for (const appKey of new Set([...activeIds, ...storedIds])) {
         this.wsManager.stop(appKey)
-        this.connections.delete(appKey)
+        this.connectionLog.delete(appKey)
         this.bridge.clearApp(appKey)
+        this.replies.clearApp(appKey)
         this.stateStore.purgeApp(appKey)
       }
       this.wsManager.syncApps(this.streamApps())
@@ -253,15 +278,11 @@ export class DingdingHostService {
 
   /** Records one failed DingTalk API call for the status/diagnostics (never request bodies). */
   recordApiError(appKey: string, error: DingdingApiErrorRecord): void {
-    const existing = this.connectionOf(appKey)
-    existing.apiErrors.push(error)
-    if (existing.apiErrors.length > DINGDING_STATUS_HISTORY_LIMIT) {
-      existing.apiErrors.splice(0, existing.apiErrors.length - DINGDING_STATUS_HISTORY_LIMIT)
-    }
+    this.connectionLog.recordApiError(appKey, error)
   }
 
   noteInboundMessage(appKey: string, at?: number): void {
-    this.connectionOf(appKey).lastInboundMessageAt = at ?? this.deps.now?.() ?? Date.now()
+    this.connectionLog.noteInbound(appKey, at ?? this.deps.now?.() ?? Date.now())
   }
 
   async updateAppMetadata(
@@ -284,28 +305,11 @@ export class DingdingHostService {
     const stored = botId
       ? await this.credentialStore.getAppsForBot(botId)
       : await this.credentialStore.listApps()
-    return stored.map(
-      ({ appSecret: _secret, updatedAt: _updatedAt, installationId: _id, ...meta }) => {
-        const connection = this.connections.get(meta.appKey)
-        const wsState = this.wsManager.stateOf(meta.appKey)
-        const wsFailureReason =
-          wsState === 'failed' ? this.wsManager.failureReasonOf(meta.appKey) : undefined
-        const pairingCode = meta.ownerStaffId
-          ? undefined
-          : this.bridge.ensurePairingCode(meta.appKey)
-        return {
-          ...meta,
-          ...(pairingCode ? { pairingCode } : {}),
-          wsState,
-          ...(wsFailureReason ? { wsFailureReason } : {}),
-          wsHistory: this.wsManager.historyOf(meta.appKey),
-          apiErrors: connection?.apiErrors ?? [],
-          ...(connection?.lastInboundMessageAt !== undefined
-            ? { lastInboundMessageAt: connection.lastInboundMessageAt }
-            : {})
-        }
-      }
-    )
+    return buildDingdingAppStatuses(stored, {
+      connections: this.connectionLog.appConnections,
+      ws: this.wsManager,
+      pairingCodeOf: (appKey) => this.bridge.ensurePairingCode(appKey)
+    })
   }
 
   private streamApps(): {
@@ -322,14 +326,5 @@ export class DingdingHostService {
 
   private syncStreamApps(): void {
     this.wsManager.syncApps(this.streamApps())
-  }
-
-  private connectionOf(appKey: string): AppConnection {
-    let existing = this.connections.get(appKey)
-    if (!existing) {
-      existing = { apiErrors: [] }
-      this.connections.set(appKey, existing)
-    }
-    return existing
   }
 }
