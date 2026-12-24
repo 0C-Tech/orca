@@ -31334,7 +31334,8 @@
       "needYou_many": "{{count}} te necesitan",
       "addAnotherServer": "Agregar otro servidor",
       "telegram": "Chatea con el bot desde grupos de Telegram, temas de foros y mensajes directos.",
-      "lark": "Chatea con el bot desde grupos y mensajes directos de Feishu o Lark."
+      "lark": "Chatea con el bot desde grupos y mensajes directos de Feishu o Lark.",
+      "dingding": "Chatea con el bot desde grupos y mensajes directos de DingTalk."
     },
     "files": {
       "tab": "Archivos"
@@ -32538,7 +32539,8 @@
         "intercom": "Busca conversaciones, contactos y artículos",
         "discord": "Canales, hilos y mensajes directos",
         "telegram": "Grupos, temas y mensajes directos",
-        "lark": "Grupos, hilos y mensajes directos"
+        "lark": "Grupos, hilos y mensajes directos",
+        "dingding": "Grupos y mensajes directos"
       },
       "composioLine": {
         "outlook": "Correo, calendario y contactos",

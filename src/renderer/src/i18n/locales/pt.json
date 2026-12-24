@@ -31240,7 +31240,8 @@
       "add": "Adicionar",
       "addAnotherServer": "Adicionar outro servidor",
       "telegram": "Converse com o bot em grupos do Telegram, tópicos de fórum e mensagens diretas.",
-      "lark": "Converse com o bot em grupos e mensagens diretas do Feishu ou Lark."
+      "lark": "Converse com o bot em grupos e mensagens diretas do Feishu ou Lark.",
+      "dingding": "Converse com o bot em grupos e mensagens diretas do DingTalk."
     },
     "files": {
       "tab": "Arquivos"
@@ -32208,7 +32209,8 @@
         "intercom": "Pesquise conversas, contatos e artigos",
         "discord": "Canais, tópicos e mensagens diretas",
         "telegram": "Grupos, tópicos e mensagens diretas",
-        "lark": "Grupos, threads e mensagens diretas"
+        "lark": "Grupos, threads e mensagens diretas",
+        "dingding": "Grupos e mensagens diretas"
       },
       "composioLine": {
         "outlook": "E-mail, agenda e contatos",

@@ -30515,7 +30515,8 @@
       "add": "Ekle",
       "addAnotherServer": "Başka bir sunucu ekle",
       "telegram": "Telegram gruplarından, forum konularından ve doğrudan mesajlardan botla sohbet edin.",
-      "lark": "Feishu veya Lark gruplarından ve doğrudan mesajlardan botla sohbet edin."
+      "lark": "Feishu veya Lark gruplarından ve doğrudan mesajlardan botla sohbet edin.",
+      "dingding": "DingTalk gruplarından ve doğrudan mesajlardan botla sohbet edin."
     },
     "files": {
       "tab": "Dosyalar"
@@ -31209,7 +31210,8 @@
         "intercom": "Konuşmalarda, kişilerde ve makalelerde ara",
         "discord": "Kanallar, ileti dizileri ve doğrudan mesajlar",
         "telegram": "Gruplar, konular ve doğrudan mesajlar",
-        "lark": "Gruplar, ileti dizileri ve doğrudan mesajlar"
+        "lark": "Gruplar, ileti dizileri ve doğrudan mesajlar",
+        "dingding": "Gruplar ve doğrudan mesajlar"
       },
       "composioLine": {
         "outlook": "Posta, takvim ve kişiler",

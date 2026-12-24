@@ -30764,7 +30764,8 @@
       "needYou_one": "{{count}}개 확인 필요",
       "addAnotherServer": "다른 서버 추가",
       "telegram": "Telegram 그룹, 포럼 토픽 및 다이렉트 메시지에서 봇과 채팅하세요.",
-      "lark": "Feishu 또는 Lark 그룹 및 다이렉트 메시지에서 봇과 채팅하세요."
+      "lark": "Feishu 또는 Lark 그룹 및 다이렉트 메시지에서 봇과 채팅하세요.",
+      "dingding": "DingTalk 그룹 및 다이렉트 메시지에서 봇과 채팅하세요."
     },
     "files": {
       "tab": "파일"
@@ -31957,7 +31958,8 @@
         "intercom": "대화, 연락처, 문서 검색",
         "discord": "채널, 스레드 및 다이렉트 메시지",
         "telegram": "그룹, 토픽 및 다이렉트 메시지",
-        "lark": "그룹, 스레드 및 다이렉트 메시지"
+        "lark": "그룹, 스레드 및 다이렉트 메시지",
+        "dingding": "그룹 및 다이렉트 메시지"
       },
       "composioLine": {
         "outlook": "메일, 캘린더, 연락처",

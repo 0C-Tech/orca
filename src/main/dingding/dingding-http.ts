@@ -53,7 +53,8 @@ export class DingdingApiError extends Error {
 
 export function asDingdingRecord(value: unknown): Record<string, unknown> | null {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
+    ? // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the typeof/Array guard narrows to a string-keyed record.
+      (value as Record<string, unknown>)
     : null
 }
 

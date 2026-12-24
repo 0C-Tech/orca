@@ -2,8 +2,8 @@
 import {
   BOT_DINGDING_OFF,
   type ConnectorDingdingAppStatus,
-  type ConnectorDingdingPeopleResult,
   type ConnectorDingdingDiagnosticsResult,
+  type ConnectorDingdingPeopleResult,
   type ConnectorDingdingResult,
   type ConnectorDingdingState
 } from '../../../../shared/connector-bot-dingding-contract'
