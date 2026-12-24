@@ -81,6 +81,7 @@ describe('bots.dingding.state switch gate', () => {
 const exportMethod = BOT_DINGDING_METHODS.find(
   (entry) => entry.name === 'bots.dingding.exportDiagnostics'
 )!
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: invokes the registered handler directly like the state test above.
 const callExport = exportMethod.handler as unknown as (
   params: { botId: string; appKey: string },
   ctx: RpcContext
@@ -98,7 +99,9 @@ describe('bots.dingding.exportDiagnostics', () => {
         { at: 2, path: '/v1.0/robot/oToMessages/batchSend', httpStatus: 500, code: '500' }
       ]
     }
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the fake only needs listAppStates.
     const fakeHost = { listAppStates: async () => [app] } as unknown as DingdingHostService
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: handler only reads the result shape asserted here.
     const result = (await callExport(
       { botId: 'bot-scout', appKey: 'ding1234567890abcdef' },
       stateContext(fakeHost, null)
@@ -111,7 +114,7 @@ describe('bots.dingding.exportDiagnostics', () => {
       wsHistory: { at: number; state: string }[]
       apiErrors: { at: number; path: string; httpStatus: number; code: string }[]
     }
-    const bundle = JSON.parse(result.value.json) as Bundle
+    const bundle: Bundle = JSON.parse(result.value.json)
     expect(bundle.connector).toBe('dingding')
     expect(bundle.appKey).toBe('ding****cdef')
     expect(bundle.wsState).toBe('connected')
@@ -121,6 +124,7 @@ describe('bots.dingding.exportDiagnostics', () => {
   })
 
   it('answers app_not_found when the app is not part of that bot', async () => {
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the fake only needs listAppStates.
     const fakeHost = { listAppStates: async () => [] } as unknown as DingdingHostService
     expect(
       await callExport({ botId: 'bot-scout', appKey: 'missing' }, stateContext(fakeHost, null))

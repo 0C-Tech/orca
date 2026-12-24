@@ -90,6 +90,7 @@ function makeBridge(store: AgentSessionAttachmentStore | null) {
     })
   ]
   const deliveries: { text: string; images?: readonly string[] }[] = []
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test seam implements the start/send surface used here.
   const seam = {
     linkedChat: () => null,
     start: async (
@@ -127,6 +128,7 @@ function makeBridge(store: AgentSessionAttachmentStore | null) {
     stateStore: new DingdingStateStore(':memory:'),
     seam: () => seam,
     host: () =>
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only chat.ensure is exercised to initialize the attachment store.
       (store ? { chat: { ensure: async () => store } } : {}) as unknown as ExternalConversationHost,
     updateAppMetadata: async () => credential,
     sendNotice: async (_event, text) => {
@@ -150,6 +152,7 @@ async function routedEvent(raw: Record<string, unknown>) {
   }
   return {
     appKey: APP_KEY,
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the literal carries every field of DingdingCredential.
     app: {
       appKey: APP_KEY,
       appSecret: 'ding-secret-1',
@@ -235,6 +238,7 @@ describe('DingdingBridge inbound attachments', () => {
     const router = new DingdingRouter({
       stateStore,
       getApp: () =>
+        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the literal carries every field of DingdingCredential.
         ({
           appKey: APP_KEY,
           appSecret: 's',
