@@ -5,8 +5,7 @@ export function dingdingConversationExternalId(conversationId: string): string {
 }
 
 /** The reply outbox account a DingTalk conversation's answers drain under. */
-export const dingdingReplyAccount = (conversationId: string): string =>
-  `dingding:${conversationId}`
+export const dingdingReplyAccount = (conversationId: string): string => `dingding:${conversationId}`
 
 export function parseDingdingReplyAccount(account: string): string | null {
   const prefix = 'dingding:'

@@ -232,19 +232,21 @@ export class DingdingHostService {
     const stored = botId
       ? await this.credentialStore.getAppsForBot(botId)
       : await this.credentialStore.listApps()
-    return stored.map(({ appSecret: _secret, updatedAt: _updatedAt, installationId: _id, ...meta }) => {
-      const connection = this.connections.get(meta.appKey)
-      return {
-        ...meta,
-        wsState: connection?.wsState ?? 'disconnected',
-        ...(connection?.wsFailureReason ? { wsFailureReason: connection.wsFailureReason } : {}),
-        wsHistory: connection?.wsHistory ?? [],
-        apiErrors: connection?.apiErrors ?? [],
-        ...(connection?.lastInboundMessageAt !== undefined
-          ? { lastInboundMessageAt: connection.lastInboundMessageAt }
-          : {})
+    return stored.map(
+      ({ appSecret: _secret, updatedAt: _updatedAt, installationId: _id, ...meta }) => {
+        const connection = this.connections.get(meta.appKey)
+        return {
+          ...meta,
+          wsState: connection?.wsState ?? 'disconnected',
+          ...(connection?.wsFailureReason ? { wsFailureReason: connection.wsFailureReason } : {}),
+          wsHistory: connection?.wsHistory ?? [],
+          apiErrors: connection?.apiErrors ?? [],
+          ...(connection?.lastInboundMessageAt !== undefined
+            ? { lastInboundMessageAt: connection.lastInboundMessageAt }
+            : {})
+        }
       }
-    })
+    )
   }
 
   private connectionOf(appKey: string): AppConnection {

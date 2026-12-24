@@ -205,9 +205,7 @@ export async function connectDingdingManual(
   }
   if (
     bots.some(
-      (bot) =>
-        bot.id !== params.botId &&
-        botDingdingApps(bot).some((app) => app.appKey === appKey)
+      (bot) => bot.id !== params.botId && botDingdingApps(bot).some((app) => app.appKey === appKey)
     )
   ) {
     return fail('app_key_owned')
