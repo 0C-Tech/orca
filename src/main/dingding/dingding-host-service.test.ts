@@ -140,3 +140,94 @@ describe('DingdingHostService Stream inbound', () => {
     host2.stop()
   })
 })
+
+describe('DingdingHostService disconnect and forgetBot', () => {
+  const dirs: string[] = []
+
+  afterEach(async () => {
+    for (const dir of dirs.splice(0)) {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
+  async function startHostWithApp(dir: string, bots: ReturnType<typeof makeTestBot>[]) {
+    const credentialStore = new DingdingCredentialStore(defaultDingdingCredentialStorePath(dir))
+    await credentialStore.saveApp({
+      appKey: APP_KEY,
+      appSecret: 'ding-secret-1',
+      robotCode: 'robot-1',
+      botId: 'bot-scout'
+    })
+    const wires: FakeDingdingWire[] = []
+    const fetchFn: typeof fetch = async () =>
+      new Response(JSON.stringify({ endpoint: 'wss://api.dingtalk.com/connect', ticket: 't1' }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' }
+      })
+    const host = new DingdingHostService({
+      userDataPath: dir,
+      getBots: () => bots,
+      seam: () => null,
+      host: () => ({}),
+      credentialStore,
+      now: () => NOW,
+      streamClientOptions: {
+        fetchFn,
+        makeSocket: () => {
+          const wire = new FakeDingdingWire()
+          wires.push(wire)
+          return wire
+        },
+        pingIntervalMs: 24 * 60 * 60 * 1_000
+      }
+    })
+    await host.start()
+    await vi.waitFor(() => expect(wires).toHaveLength(1))
+    wires[0]!.open()
+    await vi.waitFor(() => expect(host.getConnectionState(APP_KEY)).toBe('connected'))
+    host.stateStore.recordSeenPerson(APP_KEY, 'staff-1', '张三', NOW)
+    host.stateStore.saveLink({
+      appKey: APP_KEY,
+      conversationId: 'cid-group-1',
+      conversationType: '2',
+      botId: 'bot-scout',
+      senderStaffId: 'staff-1',
+      robotCode: 'robot-1',
+      updatedAt: NOW
+    })
+    return { host, credentialStore }
+  }
+
+  it('closes the Stream and removes credentials, links and seen people when an app is disconnected', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'dingding-host-'))
+    dirs.push(dir)
+    const bots = [makeTestBot({ id: 'bot-scout', name: 'Scout' })]
+    const { host, credentialStore } = await startHostWithApp(dir, bots)
+
+    expect(host.stateStore.listSeenPeople(APP_KEY)).toHaveLength(1)
+    expect(host.stateStore.getLink(APP_KEY, 'cid-group-1')).toBeDefined()
+
+    await host.disconnectApp(APP_KEY, { deleteCredentials: true })
+
+    expect(host.getConnectionState(APP_KEY)).toBe('disconnected')
+    expect(await credentialStore.getApp(APP_KEY)).toBeNull()
+    expect(host.stateStore.listSeenPeople(APP_KEY)).toEqual([])
+    expect(host.stateStore.getLink(APP_KEY, 'cid-group-1')).toBeUndefined()
+    host.stop()
+  })
+
+  it('removes every app a deleted bot owned, with no credential or state left behind', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'dingding-host-'))
+    dirs.push(dir)
+    const bots = [makeTestBot({ id: 'bot-scout', name: 'Scout' })]
+    const { host, credentialStore } = await startHostWithApp(dir, bots)
+
+    const removed = await host.forgetBot('bot-scout')
+
+    expect(removed).toEqual([APP_KEY])
+    expect(await credentialStore.getApp(APP_KEY)).toBeNull()
+    expect(host.stateStore.listSeenPeople(APP_KEY)).toEqual([])
+    expect(host.stateStore.getLink(APP_KEY, 'cid-group-1')).toBeUndefined()
+    host.stop()
+  })
+})

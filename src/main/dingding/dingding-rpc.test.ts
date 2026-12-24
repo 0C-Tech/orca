@@ -77,3 +77,47 @@ describe('bots.dingding.state switch gate', () => {
     expect(await callState(undefined, ctx)).toEqual({ ok: true, value: { apps } })
   })
 })
+
+const peopleMethod = BOT_DINGDING_METHODS.find((entry) => entry.name === 'bots.dingding.people')!
+const callPeople = peopleMethod.handler as unknown as (
+  params: { botId: string; appKey: string; query: string },
+  ctx: RpcContext
+) => Promise<unknown>
+
+describe('bots.dingding.people', () => {
+  const seen = [
+    { appKey: 'ding-key-1', staffId: 'staff-1', name: '张三', lastSeenAt: 1 },
+    { appKey: 'ding-key-1', staffId: 'staff-2', name: '李四', lastSeenAt: 2 }
+  ]
+  const host = {
+    stateStore: { listSeenPeople: (appKey: string) => (appKey === 'ding-key-1' ? seen : []) }
+  } as unknown as DingdingHostService
+  const bots = [
+    { id: 'bot-scout', dingdingApps: [{ appKey: 'ding-key-1', robotCode: 'ding-key-1' }] }
+  ]
+  const ctx = {
+    runtime: {
+      dingdingHost: host,
+      dingdingHostLifecycle: null,
+      bots: { list: () => bots }
+    }
+  } as unknown as RpcContext
+
+  it('lists senders this app has heard from, filtered by name or staffId', async () => {
+    expect(
+      await callPeople({ botId: 'bot-scout', appKey: 'ding-key-1', query: '张' }, ctx)
+    ).toEqual({ ok: true, value: { people: [{ staffId: 'staff-1', name: '张三' }] } })
+    const all = (await callPeople(
+      { botId: 'bot-scout', appKey: 'ding-key-1', query: '' },
+      ctx
+    )) as { ok: true; value: { people: unknown[] } }
+    expect(all.value.people).toHaveLength(2)
+  })
+
+  it('refuses an app the bot does not own', async () => {
+    expect(await callPeople({ botId: 'bot-scout', appKey: 'ding-other', query: '' }, ctx)).toEqual({
+      ok: false,
+      error: 'app_not_found'
+    })
+  })
+})
