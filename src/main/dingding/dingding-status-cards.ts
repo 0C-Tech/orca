@@ -144,7 +144,7 @@ export class DingdingStatusCards {
   }
 
   clearApp(appKey: string): void {
-    for (const [key, card] of [...this.active.entries()]) {
+    for (const [key, card] of this.active.entries()) {
       if (card.appKey === appKey) {
         this.active.delete(key)
       }

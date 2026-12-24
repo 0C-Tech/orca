@@ -79,7 +79,7 @@ export class DingdingReactions {
   }
 
   clearApp(appKey: string): void {
-    for (const key of [...this.active.keys()]) {
+    for (const key of this.active.keys()) {
       if (key.startsWith(`${appKey}\0`)) {
         this.active.delete(key)
       }
