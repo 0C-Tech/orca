@@ -136,7 +136,7 @@ export function dingdingCardFace(app: BotDingdingApp, view: BotDingdingView): Di
       live
     }
   }
-  if (!live.ownerStaffId) {
+  if (!live.ownerStaffId && !app.ownerStaffId) {
     return {
       kind: 'pairing-needed',
       description: desc,
