@@ -91,7 +91,7 @@ export class DingdingRouter {
     if (parsed.createAt > 0 && now - parsed.createAt > DINGDING_OLD_MESSAGE_MS) {
       return false
     }
-    if (!parsed.text.trim()) {
+    if (!parsed.text.trim() && !(parsed.attachments?.length ?? 0)) {
       return false
     }
     if (!this.deps.stateStore.markMessageSeen(appKey, parsed.msgId, now)) {
@@ -101,7 +101,7 @@ export class DingdingRouter {
       return false
     }
     const text = isGroup ? stripDingdingAt(parsed.text, parsed.atUsers) : parsed.text.trim()
-    if (!text) {
+    if (!text && !(parsed.attachments?.length ?? 0)) {
       return false
     }
     const event: DingdingInboundMessage = { ...parsed, text }

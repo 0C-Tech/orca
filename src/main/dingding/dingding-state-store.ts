@@ -6,14 +6,21 @@ import {
   serializeDingdingSnapshot,
   writeDingdingSnapshotFile,
   type DingdingLinkRecord,
-  type DingdingSeenPerson
+  type DingdingSeenPerson,
+  type DingdingSentReply
 } from './dingding-state-codec'
 
 export const DINGDING_SEEN_MESSAGE_TTL_MS = 7 * 24 * 60 * 60 * 1_000
 export const DINGDING_MAX_SEEN_MESSAGES = 50_000
 export const DINGDING_MAX_SEEN_PEOPLE_PER_APP = 2_000
+export const DINGDING_SENT_REPLY_TTL_MS = 7 * 24 * 60 * 60 * 1_000
+export const DINGDING_MAX_SENT_REPLIES = 10_000
 const PRUNE_EVERY_INSERTS = 100
 const DEFAULT_PERSIST_DEBOUNCE_MS = 50
+
+function sentReplyKey(appKey: string, deliveryId: string, partIndex: number): string {
+  return `${appKey}\0${deliveryId}\0${partIndex}`
+}
 
 export class DingdingStateStore {
   private readonly filePath: string
@@ -23,7 +30,7 @@ export class DingdingStateStore {
   >()
   private readonly seenPeople = new Map<string, DingdingSeenPerson>()
   private readonly links = new Map<string, DingdingLinkRecord>()
-  private sentReplies: unknown[] = []
+  private readonly sentReplies = new Map<string, DingdingSentReply>()
   private insertsSincePrune = 0
   private dirty = false
   private closed = false
@@ -68,7 +75,9 @@ export class DingdingStateStore {
       for (const link of res.snapshot.links ?? []) {
         this.links.set(pairKey(link.appKey, link.conversationId), link)
       }
-      this.sentReplies = res.snapshot.sentReplies ?? []
+      for (const sent of res.snapshot.sentReplies ?? []) {
+        this.sentReplies.set(sentReplyKey(sent.appKey, sent.deliveryId, sent.partIndex), sent)
+      }
     }
     this.loaded = true
   }
@@ -162,6 +171,58 @@ export class DingdingStateStore {
     return this.links.get(pairKey(appKey, conversationId))
   }
 
+  /** The conversations this app has a reply target for; reply delivery only drains these. */
+  listLinks(appKey: string): DingdingLinkRecord[] {
+    return [...this.links.values()].filter((link) => link.appKey === appKey)
+  }
+
+  /** True while this reply part's delivery is still remembered (7-day TTL). */
+  isReplyPartSent(
+    appKey: string,
+    deliveryId: string,
+    partIndex: number,
+    now: number = Date.now()
+  ): boolean {
+    const entry = this.sentReplies.get(sentReplyKey(appKey, deliveryId, partIndex))
+    return entry !== undefined && entry.sentAt >= now - DINGDING_SENT_REPLY_TTL_MS
+  }
+
+  /** Remembers a part only after DingTalk accepted it, so a retry skips the parts already sent. */
+  markReplyPartSent(
+    appKey: string,
+    deliveryId: string,
+    partIndex: number,
+    now: number = Date.now()
+  ): void {
+    this.pruneSentReplies(now)
+    const key = sentReplyKey(appKey, deliveryId, partIndex)
+    const sent: DingdingSentReply = { appKey, deliveryId, partIndex, sentAt: now }
+    this.sentReplies.delete(key)
+    this.sentReplies.set(key, sent)
+    for (const oldest of this.sentReplies.keys()) {
+      if (this.sentReplies.size <= DINGDING_MAX_SENT_REPLIES) {
+        break
+      }
+      this.sentReplies.delete(oldest)
+    }
+    this.schedulePersist()
+  }
+
+  pruneSentReplies(now: number = Date.now()): number {
+    const cutoff = now - DINGDING_SENT_REPLY_TTL_MS
+    let removed = 0
+    for (const [key, entry] of this.sentReplies) {
+      if (entry.sentAt < cutoff) {
+        this.sentReplies.delete(key)
+        removed += 1
+      }
+    }
+    if (removed > 0) {
+      this.schedulePersist()
+    }
+    return removed
+  }
+
   purgeApp(appKey: string): void {
     let changed = false
     for (const [key, entry] of this.seenMessages) {
@@ -179,6 +240,12 @@ export class DingdingStateStore {
     for (const [key, link] of this.links) {
       if (link.appKey === appKey) {
         this.links.delete(key)
+        changed = true
+      }
+    }
+    for (const [key, sent] of this.sentReplies) {
+      if (sent.appKey === appKey) {
+        this.sentReplies.delete(key)
         changed = true
       }
     }
@@ -258,7 +325,7 @@ export class DingdingStateStore {
         seenMessages: [...this.seenMessages.values()],
         seenPeople: [...this.seenPeople.values()],
         links: [...this.links.values()],
-        ...(this.sentReplies.length > 0 ? { sentReplies: this.sentReplies } : {})
+        ...(this.sentReplies.size > 0 ? { sentReplies: [...this.sentReplies.values()] } : {})
       })
     )
   }

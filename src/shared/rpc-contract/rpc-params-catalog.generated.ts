@@ -204,6 +204,7 @@ import {
   ComposioStartSetup
 } from './bots-composio-params'
 import {
+  BotDingdingAppKey,
   BotDingdingConnectManual,
   BotDingdingDisconnect,
   BotDingdingPeople,
@@ -1522,6 +1523,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'bots.delete': BotDelete,
   'bots.dingding.connectManual': BotDingdingConnectManual,
   'bots.dingding.disconnect': BotDingdingDisconnect,
+  'bots.dingding.exportDiagnostics': BotDingdingAppKey,
   'bots.dingding.people': BotDingdingPeople,
   'bots.dingding.state': null,
   'bots.discord.disconnect': BotDiscordGuild,

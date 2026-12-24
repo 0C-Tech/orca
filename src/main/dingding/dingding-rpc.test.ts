@@ -121,3 +121,57 @@ describe('bots.dingding.people', () => {
     })
   })
 })
+
+const exportMethod = BOT_DINGDING_METHODS.find(
+  (entry) => entry.name === 'bots.dingding.exportDiagnostics'
+)!
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: invokes the registered handler directly like the state test above.
+const callExport = exportMethod.handler as unknown as (
+  params: { botId: string; appKey: string },
+  ctx: RpcContext
+) => Promise<unknown>
+
+describe('bots.dingding.exportDiagnostics', () => {
+  it('answers the redacted diagnostics JSON for the app named by botId + appKey', async () => {
+    const app = {
+      appKey: 'ding1234567890abcdef',
+      robotCode: 'robot-1',
+      botId: 'bot-scout',
+      wsState: 'connected' as const,
+      wsHistory: [{ at: 1, state: 'connected' as const }],
+      apiErrors: [
+        { at: 2, path: '/v1.0/robot/oToMessages/batchSend', httpStatus: 500, code: '500' }
+      ]
+    }
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the fake only needs listAppStates.
+    const fakeHost = { listAppStates: async () => [app] } as unknown as DingdingHostService
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: handler only reads the result shape asserted here.
+    const result = (await callExport(
+      { botId: 'bot-scout', appKey: 'ding1234567890abcdef' },
+      stateContext(fakeHost, null)
+    )) as { ok: true; value: { json: string } }
+    expect(result.ok).toBe(true)
+    type Bundle = {
+      connector: string
+      appKey: string
+      wsState: string
+      wsHistory: { at: number; state: string }[]
+      apiErrors: { at: number; path: string; httpStatus: number; code: string }[]
+    }
+    const bundle: Bundle = JSON.parse(result.value.json)
+    expect(bundle.connector).toBe('dingding')
+    expect(bundle.appKey).toBe('ding****cdef')
+    expect(bundle.wsState).toBe('connected')
+    expect(bundle.apiErrors).toEqual([
+      { at: 2, path: '/v1.0/robot/oToMessages/batchSend', httpStatus: 500, code: '500' }
+    ])
+  })
+
+  it('answers app_not_found when the app is not part of that bot', async () => {
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the fake only needs listAppStates.
+    const fakeHost = { listAppStates: async () => [] } as unknown as DingdingHostService
+    expect(
+      await callExport({ botId: 'bot-scout', appKey: 'missing' }, stateContext(fakeHost, null))
+    ).toEqual({ ok: false, error: 'app_not_found' })
+  })
+})
