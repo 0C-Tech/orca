@@ -112,8 +112,11 @@ export type ConnectorDingdingPeopleResult = {
   people: ConnectorDingdingPerson[]
 }
 
+/** The redacted diagnostics JSON the settings page downloads. */
+export type ConnectorDingdingDiagnosticsResult = { json: string }
+
 /** Never log or show an AppKey whole; keep the first and last four characters. */
 export function maskDingdingAppKey(appKey: string): string {
-  const value = String(appKey ?? '')
-  return `${value.slice(0, 4)}****${value.slice(-4)}`
+  const value = String(appKey ?? '').trim()
+  return value.length > 8 ? `${value.slice(0, 4)}****${value.slice(-4)}` : 'ding_****'
 }

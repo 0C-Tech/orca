@@ -1,47 +1,61 @@
 // Per-app runtime facts the DingTalk host exposes in status (never any secret): the recent API
 // errors ring and the last inbound-message timestamp.
 import type { DingdingApiErrorRecord } from '../../shared/connector-bot-dingding-contract'
+import {
+  DingdingApiErrorLog,
+  MAX_API_ERRORS,
+  type DingdingApiErrorEntry
+} from './dingding-api-errors'
 
-export const DINGDING_MAX_API_ERRORS = 20
+export const DINGDING_MAX_API_ERRORS = MAX_API_ERRORS
 
 export type DingdingAppConnection = {
-  apiErrors: DingdingApiErrorRecord[]
+  apiErrors: DingdingApiErrorEntry[]
   lastInboundMessageAt?: number
 }
 
 export class DingdingConnectionLog {
-  private readonly connections = new Map<string, DingdingAppConnection>()
+  private readonly errorLogs = new Map<string, DingdingApiErrorLog>()
+  private readonly lastInbound = new Map<string, number>()
 
   get appConnections(): ReadonlyMap<string, DingdingAppConnection> {
-    return this.connections
+    const connections = new Map<string, DingdingAppConnection>()
+    for (const [appKey, log] of this.errorLogs) {
+      connections.set(appKey, {
+        apiErrors: log.list(),
+        ...(this.lastInbound.has(appKey)
+          ? { lastInboundMessageAt: this.lastInbound.get(appKey) }
+          : {})
+      })
+    }
+    for (const [appKey, at] of this.lastInbound) {
+      if (!connections.has(appKey)) {
+        connections.set(appKey, { apiErrors: [], lastInboundMessageAt: at })
+      }
+    }
+    return connections
   }
 
   recordApiError(appKey: string, error: DingdingApiErrorRecord): void {
-    const entry = this.ensure(appKey)
-    entry.apiErrors.push(error)
-    if (entry.apiErrors.length > DINGDING_MAX_API_ERRORS) {
-      entry.apiErrors.splice(0, entry.apiErrors.length - DINGDING_MAX_API_ERRORS)
+    let log = this.errorLogs.get(appKey)
+    if (!log) {
+      log = new DingdingApiErrorLog(appKey)
+      this.errorLogs.set(appKey, log)
     }
+    log.push(error)
   }
 
   noteInbound(appKey: string, at: number): void {
-    this.ensure(appKey).lastInboundMessageAt = at
+    this.lastInbound.set(appKey, at)
   }
 
   delete(appKey: string): void {
-    this.connections.delete(appKey)
+    this.errorLogs.delete(appKey)
+    this.lastInbound.delete(appKey)
   }
 
   clear(): void {
-    this.connections.clear()
-  }
-
-  private ensure(appKey: string): DingdingAppConnection {
-    let existing = this.connections.get(appKey)
-    if (!existing) {
-      existing = { apiErrors: [] }
-      this.connections.set(appKey, existing)
-    }
-    return existing
+    this.errorLogs.clear()
+    this.lastInbound.clear()
   }
 }
