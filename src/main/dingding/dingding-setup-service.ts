@@ -5,6 +5,7 @@ import { botDingdingApps } from '../../shared/bot-types'
 import {
   DINGDING_API_BASE,
   DINGDING_BOT_MESSAGE_TOPIC,
+  DINGDING_CARD_CALLBACK_TOPIC,
   DINGDING_STREAM_OPEN_PATH,
   DINGDING_TOKEN_PATH,
   type ConnectorDingdingAppStatus,
@@ -146,7 +147,10 @@ export async function verifyDingdingCredentials(
       {
         clientId: appKey,
         clientSecret: appSecret,
-        subscriptions: [{ topic: DINGDING_BOT_MESSAGE_TOPIC, type: 'kCallback' }],
+        subscriptions: [
+          { topic: DINGDING_BOT_MESSAGE_TOPIC, type: 'kCallback' },
+          { topic: DINGDING_CARD_CALLBACK_TOPIC, type: 'kCallback' }
+        ],
         ua: 'orca-dingding/1'
       },
       timeoutMs

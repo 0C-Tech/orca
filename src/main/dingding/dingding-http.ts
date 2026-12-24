@@ -6,7 +6,7 @@ export type DingdingHttpResponse = { status: number; body: unknown }
 
 export type DingdingFetchJson = (request: {
   url: string
-  method: 'GET' | 'POST'
+  method: 'GET' | 'POST' | 'PUT'
   headers?: Record<string, string>
   body?: unknown
   timeoutMs?: number

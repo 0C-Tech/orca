@@ -6,6 +6,7 @@ import {
   serializeDingdingSnapshot,
   writeDingdingSnapshotFile,
   type DingdingLinkRecord,
+  type DingdingPendingCard,
   type DingdingSeenPerson,
   type DingdingSentReply
 } from './dingding-state-codec'
@@ -31,6 +32,7 @@ export class DingdingStateStore {
   private readonly seenPeople = new Map<string, DingdingSeenPerson>()
   private readonly links = new Map<string, DingdingLinkRecord>()
   private readonly sentReplies = new Map<string, DingdingSentReply>()
+  private readonly pendingCards = new Map<string, DingdingPendingCard>()
   private insertsSincePrune = 0
   private dirty = false
   private closed = false
@@ -77,6 +79,9 @@ export class DingdingStateStore {
       }
       for (const sent of res.snapshot.sentReplies ?? []) {
         this.sentReplies.set(sentReplyKey(sent.appKey, sent.deliveryId, sent.partIndex), sent)
+      }
+      for (const card of res.snapshot.pendingCards ?? []) {
+        this.pendingCards.set(card.outTrackId, card)
       }
     }
     this.loaded = true
@@ -223,6 +228,27 @@ export class DingdingStateStore {
     return removed
   }
 
+  /** Remembers a delivered prompt card so a restart can retire it instead of leaving live buttons. */
+  addPendingCard(card: DingdingPendingCard): void {
+    this.pendingCards.set(card.outTrackId, card)
+    this.schedulePersist()
+  }
+
+  getPendingCard(outTrackId: string): DingdingPendingCard | undefined {
+    return this.pendingCards.get(outTrackId)
+  }
+
+  removePendingCard(outTrackId: string): void {
+    if (this.pendingCards.delete(outTrackId)) {
+      this.schedulePersist()
+    }
+  }
+
+  listPendingCards(appKey?: string): DingdingPendingCard[] {
+    const cards = [...this.pendingCards.values()]
+    return appKey === undefined ? cards : cards.filter((card) => card.appKey === appKey)
+  }
+
   purgeApp(appKey: string): void {
     let changed = false
     for (const [key, entry] of this.seenMessages) {
@@ -246,6 +272,12 @@ export class DingdingStateStore {
     for (const [key, sent] of this.sentReplies) {
       if (sent.appKey === appKey) {
         this.sentReplies.delete(key)
+        changed = true
+      }
+    }
+    for (const card of this.pendingCards.values()) {
+      if (card.appKey === appKey) {
+        this.pendingCards.delete(card.outTrackId)
         changed = true
       }
     }
@@ -325,7 +357,8 @@ export class DingdingStateStore {
         seenMessages: [...this.seenMessages.values()],
         seenPeople: [...this.seenPeople.values()],
         links: [...this.links.values()],
-        ...(this.sentReplies.size > 0 ? { sentReplies: [...this.sentReplies.values()] } : {})
+        ...(this.sentReplies.size > 0 ? { sentReplies: [...this.sentReplies.values()] } : {}),
+        ...(this.pendingCards.size > 0 ? { pendingCards: [...this.pendingCards.values()] } : {})
       })
     )
   }

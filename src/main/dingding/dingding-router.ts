@@ -29,6 +29,8 @@ export type DingdingRouterDeps = {
   getApp: (appKey: string) => DingdingCredential | null | undefined
   onAuthorizedMessage: (routed: DingdingRoutedInbound) => void | Promise<void>
   onInboundAccepted?: (appKey: string, event: DingdingInboundMessage) => void
+  /** Interactive-card button tap (topic /v1.0/card/instances/callback). */
+  onCardAction?: (appKey: string, raw: unknown) => boolean | void | Promise<boolean>
   now?: () => number
 }
 
@@ -69,6 +71,17 @@ export class DingdingRouter {
   constructor(deps: DingdingRouterDeps) {
     this.deps = deps
     this.now = deps.now ?? Date.now
+  }
+
+  /**
+   * Handles one interactive-card callback payload (a button tap). The host's card handler decides
+   * authorization and idempotency; false means the callback was refused or ignored.
+   */
+  async handleCardAction(appKey: string, raw: unknown): Promise<boolean> {
+    if (!this.deps.onCardAction) {
+      return false
+    }
+    return (await this.deps.onCardAction(appKey, raw)) === true
   }
 
   /**
