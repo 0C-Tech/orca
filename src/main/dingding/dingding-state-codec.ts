@@ -63,6 +63,23 @@ const DingdingLinkRecordSchema = lazyZodSchema(() =>
   })
 )
 
+/** One reply part already delivered, so a restart or retry never sends it twice. */
+export type DingdingSentReply = {
+  appKey: string
+  deliveryId: string
+  partIndex: number
+  sentAt: number
+}
+
+const DingdingSentReplySchema = lazyZodSchema(() =>
+  z.object({
+    appKey: z.string(),
+    deliveryId: z.string(),
+    partIndex: z.number(),
+    sentAt: z.number()
+  })
+)
+
 /** seenPeople / links belong to admission; sentReplies to reply delivery. All share this file. */
 const DingdingStateSnapshotSchema = lazyZodSchema(() =>
   z.object({
@@ -70,7 +87,7 @@ const DingdingStateSnapshotSchema = lazyZodSchema(() =>
     seenMessages: z.array(DingdingSeenMessageSchema),
     seenPeople: z.array(DingdingSeenPersonSchema).optional().catch(undefined),
     links: z.array(DingdingLinkRecordSchema).optional().catch(undefined),
-    sentReplies: z.array(z.unknown()).optional()
+    sentReplies: z.array(DingdingSentReplySchema).optional().catch(undefined)
   })
 )
 
@@ -79,7 +96,7 @@ export type DingdingStateSnapshot = {
   seenMessages: DingdingSeenMessage[]
   seenPeople?: DingdingSeenPerson[]
   links?: DingdingLinkRecord[]
-  sentReplies?: unknown[]
+  sentReplies?: DingdingSentReply[]
 }
 
 export function pairKey(appKey: string, id: string): string {
