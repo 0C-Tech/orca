@@ -30671,7 +30671,8 @@
       "needYou_one": "{{count}} 個需要你",
       "addAnotherServer": "新增另一個伺服器",
       "telegram": "在 Telegram 群組、論壇主題與私訊中與機器人聊天。",
-      "lark": "在 Feishu 或 Lark 群組與私訊中與機器人聊天。"
+      "lark": "在 Feishu 或 Lark 群組與私訊中與機器人聊天。",
+      "dingding": "在釘釘群組與私訊中與機器人聊天。"
     },
     "files": {
       "tab": "檔案"
@@ -31759,7 +31760,8 @@
         "intercom": "搜尋對話、聯絡人和文章",
         "discord": "頻道、討論串與私訊",
         "telegram": "群組、主題與私訊",
-        "lark": "群組、討論串與私訊"
+        "lark": "群組、討論串與私訊",
+        "dingding": "群組與私訊"
       },
       "composioLine": {
         "outlook": "郵件、行事曆和聯絡人",
