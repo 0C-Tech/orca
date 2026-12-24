@@ -2,10 +2,12 @@
 import {
   BOT_DINGDING_OFF,
   type ConnectorDingdingAppStatus,
+  type ConnectorDingdingDiagnosticsResult,
   type ConnectorDingdingResult,
   type ConnectorDingdingState
 } from '../../../../shared/connector-bot-dingding-contract'
 import {
+  BotDingdingAppKey,
   BotDingdingConnectManual,
   BotDingdingDisconnect
 } from '../../../../shared/rpc-contract/bots-connector-setup-params'
@@ -16,6 +18,7 @@ import {
   type DingdingCredentialInput
 } from '../../../dingding/dingding-credential-store'
 import type { DingdingHostService } from '../../../dingding/dingding-host-service'
+import { buildDingdingDiagnosticsBundle } from '../../../dingding/dingding-diagnostics'
 import { connectDingdingManual } from '../../../dingding/dingding-setup-service'
 import type { RpcContext } from '../core'
 import { defineMethod } from '../core'
@@ -43,11 +46,9 @@ export const BOT_DINGDING_METHODS = [
     share: 'not-shared',
     params: null,
     handler: (_params, ctx): Promise<ConnectorDingdingResult<ConnectorDingdingState>> =>
-      dingdingRpc.readState(
-        ctx,
-        async (host) => ({ apps: await host.listAppStates() }),
-        { apps: [] }
-      )
+      dingdingRpc.readState(ctx, async (host) => ({ apps: await host.listAppStates() }), {
+        apps: []
+      })
   }),
   defineMethod({
     name: 'bots.dingding.connectManual',
@@ -96,6 +97,34 @@ export const BOT_DINGDING_METHODS = [
             }
           })
         return ok(undefined)
+      })
+  }),
+  defineMethod({
+    name: 'bots.dingding.exportDiagnostics',
+    permission: 'accounts-admin',
+    share: 'not-shared',
+    params: BotDingdingAppKey,
+    handler: (
+      { botId, appKey },
+      ctx
+    ): Promise<ConnectorDingdingResult<ConnectorDingdingDiagnosticsResult>> =>
+      dingdingRpc.withHost(ctx, async (host) => {
+        const app = (await host.listAppStates(botId)).find((entry) => entry.appKey === appKey)
+        if (!app) {
+          return fail('app_not_found')
+        }
+        return ok({
+          json: JSON.stringify(
+            buildDingdingDiagnosticsBundle({
+              appKey: app.appKey,
+              wsState: app.wsState,
+              wsHistory: app.wsHistory,
+              apiErrors: app.apiErrors
+            }),
+            null,
+            2
+          )
+        })
       })
   })
 ]

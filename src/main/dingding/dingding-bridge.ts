@@ -24,6 +24,11 @@ import type { DingdingInboundMessage } from './dingding-message-parse'
 import { DingdingPairingCodeBook } from './dingding-pairing-codes'
 import type { DingdingRoutedInbound } from './dingding-router'
 import type { DingdingStateStore } from './dingding-state-store'
+import { downloadDingdingAttachment } from './dingding-attachments'
+import {
+  formatInboundPromptWithAttachments,
+  resolveInboundAttachments
+} from '../external-conversations/connector-inbound-attachments'
 
 const NOTICE_COOLDOWN_MS = 60 * 60 * 1_000
 const OWNER_PAIRED_TEXT = 'Owner linked. You can message me here anytime.'
@@ -59,6 +64,8 @@ export type DingdingBridgeDeps = {
   ) => Promise<void> | void
   /** Test seam: the default posts a markdown message to the callback's sessionWebhook. */
   sendNotice?: (event: DingdingInboundMessage, text: string) => Promise<boolean | void>
+  /** Resolves a callback downloadCode through the host's DingTalk REST client (messageFiles/download). */
+  downloadMessageFile?: (appKey: string, robotCode: string, downloadCode: string) => Promise<string>
   fetchFn?: typeof fetch
   now?: () => number
 }
@@ -173,10 +180,12 @@ export class DingdingBridge {
       text: event.text,
       context: []
     }
+    const prepared = await this.prepareInboundAttachments(routed, bot)
     const delivery = await deliverLocalMessage(seam, this.deps.host(), key, event.msgId, {
       agent: bot.agent,
       target: { kind: 'bot', botId: bot.id },
-      prompt: event.text,
+      prompt: prepared.text,
+      ...(prepared.images.length > 0 ? { images: prepared.images } : {}),
       asker,
       reply: { account: dingdingReplyAccount(event.conversationId) }
     })
@@ -219,6 +228,55 @@ export class DingdingBridge {
       optionId
     )
     return delivery.outcome === 'accepted'
+  }
+
+  /**
+   * Downloads picture/file attachments through the shared inbound pipeline (caps, sniffing, store)
+   * and returns the prompt enriched with attachment lines. A failed download leaves the text intact
+   * and only adds the shared notice; it never fails the message.
+   */
+  private async prepareInboundAttachments(
+    routed: DingdingRoutedInbound,
+    bot: Bot
+  ): Promise<{ text: string; images: string[] }> {
+    const { appKey, app, event } = routed
+    const attachments = event.attachments ?? []
+    const download = this.deps.downloadMessageFile
+    if (attachments.length === 0 || !download) {
+      return { text: event.text, images: [] }
+    }
+    try {
+      const resolved = await resolveInboundAttachments(
+        {
+          listAttachments: () => attachments,
+          downloadAttachment: (item, options) =>
+            downloadDingdingAttachment(item, options, {
+              robotCode: app.robotCode ?? appKey,
+              downloadMessageFile: (robotCode, downloadCode) =>
+                download(appKey, robotCode, downloadCode),
+              ...(this.deps.fetchFn ? { fetchFn: this.deps.fetchFn } : {})
+            })
+        },
+        event,
+        {
+          agent: bot.agent,
+          ensureChat: () => this.deps.host().chat?.ensure()
+        }
+      )
+      if (resolved.notice) {
+        await this.deliverNotice(event, resolved.notice)
+      }
+      return {
+        text: formatInboundPromptWithAttachments([event.text], resolved.promptLines),
+        images: resolved.inlineImagePaths
+      }
+    } catch {
+      await this.deliverNotice(
+        event,
+        'Could not download an attachment; please resend it or paste its text.'
+      ).catch(() => false)
+      return { text: event.text, images: [] }
+    }
   }
 
   private async tryPairOwner(

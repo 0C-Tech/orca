@@ -103,6 +103,15 @@ export class DingdingReplyHost {
     this.restClients.clear()
   }
 
+  /** Attachment downloads share this host's per-app REST client (token cache + error recording). */
+  downloadMessageFile(appKey: string, robotCode: string, downloadCode: string): Promise<string> {
+    const client = this.getRestClient(appKey)
+    if (!client) {
+      throw new Error('dingding_app_not_connected')
+    }
+    return client.downloadMessageFile(robotCode, downloadCode)
+  }
+
   private getRestClient(appKey: string): DingdingRestClient | null {
     if (!this.deps.apps.has(appKey)) {
       return null

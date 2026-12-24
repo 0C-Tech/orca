@@ -79,14 +79,8 @@ export function readDingdingNumber(
   return undefined
 }
 
-/** Query strings carry session/pairing capabilities: only the API path is ever recorded. */
-export function sanitizeDingdingPath(url: string): string {
-  try {
-    return new URL(url).pathname
-  } catch {
-    return url.split('?')[0] ?? 'unknown'
-  }
-}
+// Path sanitization lives with the error history; re-exported here for the transport's callers.
+export { sanitizeDingdingPath } from './dingding-api-errors'
 
 /** Reads `code`/`message` from a DingTalk response without echoing the request. */
 export function dingdingErrorFromResponse(

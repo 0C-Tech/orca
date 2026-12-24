@@ -95,6 +95,8 @@ export class DingdingHostService {
         this.updateAppMetadata(appKey, patch, expected),
       ...(deps.onOwnerPaired ? { onOwnerPaired: deps.onOwnerPaired } : {}),
       ...(deps.sendNotice ? { sendNotice: deps.sendNotice } : {}),
+      downloadMessageFile: (appKey, robotCode, downloadCode) =>
+        this.replies.downloadMessageFile(appKey, robotCode, downloadCode),
       ...(deps.now ? { now: deps.now } : {})
     })
     this.replies = new DingdingReplyHost({

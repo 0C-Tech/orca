@@ -1,5 +1,8 @@
 // Raw DingTalk robot-message callback parsing. Every field is read from the raw JSON: a typed SDK
 // model drops text.isReplyMsg / text.repliedMsg, and those carry quoted replies.
+import type { InboundAttachmentItem } from '../external-conversations/connector-inbound-attachments'
+import { listDingdingAttachments } from './dingding-attachments'
+
 export const DINGDING_OLD_MESSAGE_MS = 5 * 60 * 1_000
 
 export type DingdingAtUser = { dingtalkId?: string; staffId?: string }
@@ -28,6 +31,8 @@ export type DingdingInboundMessage = {
   isInAtList?: boolean
   isReplyMsg?: boolean
   repliedMsg?: DingdingRepliedMessage
+  /** Picture/file attachments carried by the callback (downloadCode etc.), ready for the shared pipeline. */
+  attachments?: InboundAttachmentItem[]
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -138,6 +143,7 @@ export function parseDingdingBotMessage(raw: unknown): DingdingInboundMessage | 
   }
   const msgtype = nonEmptyString(record.msgtype) ?? ''
   const textField = asRecord(record.text)
+  const attachments = listDingdingAttachments(record)
   let text: string
   if (msgtype === 'text') {
     if (!textField || typeof textField.content !== 'string') {
@@ -150,6 +156,8 @@ export function parseDingdingBotMessage(raw: unknown): DingdingInboundMessage | 
       return null
     }
     text = plain
+  } else if (attachments.length > 0) {
+    text = ''
   } else {
     return null
   }
@@ -174,6 +182,7 @@ export function parseDingdingBotMessage(raw: unknown): DingdingInboundMessage | 
     atUsers: atUsersOf(record.atUsers),
     isInAtList: asBoolean(record.isInAtList),
     isReplyMsg,
-    repliedMsg
+    repliedMsg,
+    ...(attachments.length > 0 ? { attachments } : {})
   }
 }
