@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import * as z from 'zod'
 import type { Bot } from '../../shared/bot-types'
 import type { ConnectorPrompt } from '../../shared/connectors/connector-cloud-contract'
 import { makeTestBot } from '../bots/bot.test-fixture'
@@ -96,7 +97,7 @@ function createHarness() {
     apps: new Map([[APP_KEY, credential]]),
     getBots: () => bots,
     seam: () => seam,
-    host: () => ({}) as never,
+    host: () => ({}),
     replyJournal: () => null,
     now: () => NOW,
     fetchJson,
@@ -132,6 +133,11 @@ function cardCreates(requests: CapturedRequest[]): CapturedRequest[] {
   return requests.filter((request) => request.url.endsWith('/v1.0/card/instances/createAndDeliver'))
 }
 
+function firstCardId(requests: CapturedRequest[]): string {
+  const create = cardCreates(requests)[0]!
+  return z.object({ outTrackId: z.string() }).parse(create.body).outTrackId
+}
+
 function cardUpdates(requests: CapturedRequest[]): CapturedRequest[] {
   return requests.filter((request) => request.url.endsWith('/v1.0/card/instances'))
 }
@@ -143,15 +149,16 @@ describe('Dingding prompt cards', () => {
     await vi.waitFor(() => expect(cardCreates(harness.requests)).toHaveLength(1))
 
     const create = cardCreates(harness.requests)[0]!
-    const body = create.body as Record<string, unknown>
-    expect(body.cardTemplateId).toBe('tpl-prompt')
-    expect(body.callbackType).toBe('STREAM')
-    expect(body.openSpaceId).toBe(`dtv1.card//IM_ROBOT.${OWNER}`)
-    const outTrackId = String(body.outTrackId)
+    expect(create.body).toMatchObject({
+      cardTemplateId: 'tpl-prompt',
+      callbackType: 'STREAM',
+      openSpaceId: `dtv1.card//IM_ROBOT.${OWNER}`,
+      cardData: {
+        cardParamMap: { promptId: 'p1', optionsJson: expect.stringContaining('Plan A') }
+      }
+    })
+    const outTrackId = firstCardId(harness.requests)
     expect(outTrackId).toMatch(/^ddpc_/)
-    const cardParamMap = (body.cardData as { cardParamMap: Record<string, string> }).cardParamMap
-    expect(cardParamMap.promptId).toBe('p1')
-    expect(cardParamMap.optionsJson).toContain('Plan A')
 
     const accepted = await harness.host.handleCardAction(
       APP_KEY,
@@ -167,9 +174,7 @@ describe('Dingding prompt cards', () => {
     const harness = createHarness()
     harness.emit({ ...dmPane, kind: 'prompt', prompt: prompt('p1') })
     await vi.waitFor(() => expect(cardCreates(harness.requests)).toHaveLength(1))
-    const outTrackId = String(
-      (cardCreates(harness.requests)[0]!.body as Record<string, unknown>).outTrackId
-    )
+    const outTrackId = firstCardId(harness.requests)
     const updatesBefore = cardUpdates(harness.requests).length
 
     expect(
@@ -199,9 +204,7 @@ describe('Dingding prompt cards', () => {
     const harness = createHarness()
     harness.emit({ ...dmPane, kind: 'prompt', prompt: prompt('p1') })
     await vi.waitFor(() => expect(cardCreates(harness.requests)).toHaveLength(1))
-    const firstId = String(
-      (cardCreates(harness.requests)[0]!.body as Record<string, unknown>).outTrackId
-    )
+    const firstId = firstCardId(harness.requests)
 
     harness.emit({
       ...dmPane,
@@ -265,9 +268,7 @@ describe('Dingding prompt cards', () => {
     const harness = createHarness()
     harness.emit({ ...dmPane, kind: 'prompt', prompt: prompt('p1') })
     await vi.waitFor(() => expect(cardCreates(harness.requests)).toHaveLength(1))
-    const outTrackId = String(
-      (cardCreates(harness.requests)[0]!.body as Record<string, unknown>).outTrackId
-    )
+    const outTrackId = firstCardId(harness.requests)
     expect(
       await harness.host.handleCardAction(
         APP_KEY,

@@ -24,11 +24,7 @@ import type { DingdingInboundMessage } from './dingding-message-parse'
 import { DingdingPairingCodeBook } from './dingding-pairing-codes'
 import type { DingdingRoutedInbound } from './dingding-router'
 import type { DingdingStateStore } from './dingding-state-store'
-import { downloadDingdingAttachment } from './dingding-attachments'
-import {
-  formatInboundPromptWithAttachments,
-  resolveInboundAttachments
-} from '../external-conversations/connector-inbound-attachments'
+import { prepareDingdingAttachments, type DingdingAttachmentSource } from './dingding-attachments'
 
 const NOTICE_COOLDOWN_MS = 60 * 60 * 1_000
 const OWNER_PAIRED_TEXT = 'Owner linked. You can message me here anytime.'
@@ -46,7 +42,7 @@ export type DingdingPromptRef = {
   promptId: string
 }
 
-export type DingdingBridgeDeps = {
+export type DingdingBridgeDeps = DingdingAttachmentSource & {
   getBots: () => readonly Bot[]
   stateStore: DingdingBridgeStateStore
   seam: () => ExternalConversationSeam | null
@@ -56,6 +52,7 @@ export type DingdingBridgeDeps = {
     patch: DingdingCredentialPatch,
     expected?: (existing: DingdingCredential) => boolean
   ) => Promise<DingdingCredential | null>
+  /** Mirror the paired owner onto the bot's dingdingApps entry. */
   onOwnerPaired?: (
     botId: string,
     appKey: string,
@@ -64,9 +61,6 @@ export type DingdingBridgeDeps = {
   ) => Promise<void> | void
   /** Test seam: the default posts a markdown message to the callback's sessionWebhook. */
   sendNotice?: (event: DingdingInboundMessage, text: string) => Promise<boolean | void>
-  /** Resolves a callback downloadCode through the host's DingTalk REST client (messageFiles/download). */
-  downloadMessageFile?: (appKey: string, robotCode: string, downloadCode: string) => Promise<string>
-  fetchFn?: typeof fetch
   now?: () => number
 }
 
@@ -181,7 +175,11 @@ export class DingdingBridge {
       text: event.text,
       context: []
     }
-    const prepared = await this.prepareInboundAttachments(routed, bot)
+    const prepared = await prepareDingdingAttachments(routed, this.deps, {
+      agent: bot.agent,
+      ensureChat: () => this.deps.host().chat?.ensure(),
+      notify: (text) => this.deliverNotice(event, text)
+    })
     const delivery = await deliverLocalMessage(seam, this.deps.host(), key, event.msgId, {
       agent: bot.agent,
       target: { kind: 'bot', botId: bot.id },
@@ -206,19 +204,7 @@ export class DingdingBridge {
     optionId: string,
     actorStaffId: string
   ): Promise<boolean> {
-    const bot = this.deps
-      .getBots()
-      .find((candidate) =>
-        botDingdingApps(candidate).some((entry) => entry.appKey === prompt.appKey)
-      )
-    if (!bot) {
-      return false
-    }
-    const ownerStaffId = dingdingOwnerStaffId(bot, prompt.appKey)
-    if (!canActOnLocalConversation(bot, 'dingding', prompt.appKey, ownerStaffId, actorStaffId)) {
-      return false
-    }
-    const seam = this.deps.seam()
+    const seam = this.authorizedSeam(prompt.appKey, actorStaffId)
     if (!seam) {
       return false
     }
@@ -233,17 +219,7 @@ export class DingdingBridge {
 
   /** The Stop button on a prompt card: only an authorized actor cancels the conversation's turn. */
   async stopByDingding(appKey: string, externalId: string, actorStaffId: string): Promise<boolean> {
-    const bot = this.deps
-      .getBots()
-      .find((candidate) => botDingdingApps(candidate).some((entry) => entry.appKey === appKey))
-    if (!bot) {
-      return false
-    }
-    const ownerStaffId = dingdingOwnerStaffId(bot, appKey)
-    if (!canActOnLocalConversation(bot, 'dingding', appKey, ownerStaffId, actorStaffId)) {
-      return false
-    }
-    const seam = this.deps.seam()
+    const seam = this.authorizedSeam(appKey, actorStaffId)
     if (!seam) {
       return false
     }
@@ -255,53 +231,18 @@ export class DingdingBridge {
     return delivery.outcome === 'accepted'
   }
 
-  /**
-   * Downloads picture/file attachments through the shared inbound pipeline (caps, sniffing, store)
-   * and returns the prompt enriched with attachment lines. A failed download leaves the text intact
-   * and only adds the shared notice; it never fails the message.
-   */
-  private async prepareInboundAttachments(
-    routed: DingdingRoutedInbound,
-    bot: Bot
-  ): Promise<{ text: string; images: string[] }> {
-    const { appKey, app, event } = routed
-    const attachments = event.attachments ?? []
-    const download = this.deps.downloadMessageFile
-    if (attachments.length === 0 || !download) {
-      return { text: event.text, images: [] }
+  private authorizedSeam(appKey: string, actorStaffId: string): ExternalConversationSeam | null {
+    const bot = this.deps
+      .getBots()
+      .find((candidate) => botDingdingApps(candidate).some((entry) => entry.appKey === appKey))
+    if (!bot) {
+      return null
     }
-    try {
-      const resolved = await resolveInboundAttachments(
-        {
-          listAttachments: () => attachments,
-          downloadAttachment: (item, options) =>
-            downloadDingdingAttachment(item, options, {
-              robotCode: app.robotCode ?? appKey,
-              downloadMessageFile: (robotCode, downloadCode) =>
-                download(appKey, robotCode, downloadCode),
-              ...(this.deps.fetchFn ? { fetchFn: this.deps.fetchFn } : {})
-            })
-        },
-        event,
-        {
-          agent: bot.agent,
-          ensureChat: () => this.deps.host().chat?.ensure()
-        }
-      )
-      if (resolved.notice) {
-        await this.deliverNotice(event, resolved.notice)
-      }
-      return {
-        text: formatInboundPromptWithAttachments([event.text], resolved.promptLines),
-        images: resolved.inlineImagePaths
-      }
-    } catch {
-      await this.deliverNotice(
-        event,
-        'Could not download an attachment; please resend it or paste its text.'
-      ).catch(() => false)
-      return { text: event.text, images: [] }
+    const ownerStaffId = dingdingOwnerStaffId(bot, appKey)
+    if (!canActOnLocalConversation(bot, 'dingding', appKey, ownerStaffId, actorStaffId)) {
+      return null
     }
+    return this.deps.seam()
   }
 
   private async tryPairOwner(

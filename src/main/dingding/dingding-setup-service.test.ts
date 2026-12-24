@@ -57,7 +57,9 @@ describe('dingding connect verification and saving', () => {
       updater: (saved: Bot) => { dingdingApps: NonNullable<Bot['dingdingApps']> }
     ): Promise<unknown> => {
       const index = bots.findIndex((bot) => bot.id === botId)
-      if (index === -1) throw new Error('bot_not_found')
+      if (index === -1) {
+        throw new Error('bot_not_found')
+      }
       bots[index] = { ...bots[index]!, ...updater(bots[index]!) }
       return bots[index]
     }
@@ -91,9 +93,9 @@ describe('dingding connect verification and saving', () => {
       clientId: 'ding-key-1',
       clientSecret: SECRET,
       subscriptions: [
-          { topic: '/v1.0/im/bot/messages/get', type: 'kCallback' },
-          { topic: '/v1.0/card/instances/callback', type: 'kCallback' }
-        ]
+        { topic: '/v1.0/im/bot/messages/get', type: 'kCallback' },
+        { topic: '/v1.0/card/instances/callback', type: 'kCallback' }
+      ]
     })
 
     expect((await credentialStore.getApp('ding-key-1'))?.appSecret).toBe(SECRET)

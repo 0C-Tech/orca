@@ -82,8 +82,10 @@ describe('DingdingAccessTokenCache', () => {
     }))
     const error = await failing.cache.get(APP).catch((err: unknown) => err)
     expect(error).toBeInstanceOf(DingdingApiError)
-    expect((error as DingdingApiError).code).toBe('InvalidAuthentication')
-    expect((error as DingdingApiError).message).toContain('invalid appSecret')
+    expect(error).toMatchObject({
+      code: 'InvalidAuthentication',
+      message: expect.stringContaining('invalid appSecret')
+    })
     expect(JSON.stringify(error)).not.toContain('app-secret')
   })
 })

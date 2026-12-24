@@ -10,6 +10,7 @@ import {
   type DingdingSeenPerson,
   type DingdingSentReply
 } from './dingding-state-codec'
+import { rememberLatest, removeMatching } from './dingding-state-retention'
 
 export const DINGDING_SEEN_MESSAGE_TTL_MS = 7 * 24 * 60 * 60 * 1_000
 export const DINGDING_MAX_SEEN_MESSAGES = 50_000
@@ -95,14 +96,12 @@ export class DingdingStateStore {
     if (existing && existing.seenAt >= cutoff) {
       return false
     }
-    this.seenMessages.delete(key)
-    this.seenMessages.set(key, { appKey, msgId, seenAt: now })
-    for (const oldest of this.seenMessages.keys()) {
-      if (this.seenMessages.size <= DINGDING_MAX_SEEN_MESSAGES) {
-        break
-      }
-      this.seenMessages.delete(oldest)
-    }
+    rememberLatest(
+      this.seenMessages,
+      key,
+      { appKey, msgId, seenAt: now },
+      DINGDING_MAX_SEEN_MESSAGES
+    )
     this.insertsSincePrune += 1
     this.schedulePersist()
     if (this.insertsSincePrune >= PRUNE_EVERY_INSERTS) {
@@ -124,13 +123,7 @@ export class DingdingStateStore {
 
   pruneSeenMessages(now: number = Date.now()): number {
     const cutoff = now - DINGDING_SEEN_MESSAGE_TTL_MS
-    let removed = 0
-    for (const [key, entry] of this.seenMessages) {
-      if (entry.seenAt < cutoff) {
-        this.seenMessages.delete(key)
-        removed += 1
-      }
-    }
+    const removed = removeMatching(this.seenMessages, (entry) => entry.seenAt < cutoff)
     if (removed > 0) {
       this.schedulePersist()
     }
@@ -202,26 +195,13 @@ export class DingdingStateStore {
     this.pruneSentReplies(now)
     const key = sentReplyKey(appKey, deliveryId, partIndex)
     const sent: DingdingSentReply = { appKey, deliveryId, partIndex, sentAt: now }
-    this.sentReplies.delete(key)
-    this.sentReplies.set(key, sent)
-    for (const oldest of this.sentReplies.keys()) {
-      if (this.sentReplies.size <= DINGDING_MAX_SENT_REPLIES) {
-        break
-      }
-      this.sentReplies.delete(oldest)
-    }
+    rememberLatest(this.sentReplies, key, sent, DINGDING_MAX_SENT_REPLIES)
     this.schedulePersist()
   }
 
   pruneSentReplies(now: number = Date.now()): number {
     const cutoff = now - DINGDING_SENT_REPLY_TTL_MS
-    let removed = 0
-    for (const [key, entry] of this.sentReplies) {
-      if (entry.sentAt < cutoff) {
-        this.sentReplies.delete(key)
-        removed += 1
-      }
-    }
+    const removed = removeMatching(this.sentReplies, (entry) => entry.sentAt < cutoff)
     if (removed > 0) {
       this.schedulePersist()
     }
@@ -250,38 +230,18 @@ export class DingdingStateStore {
   }
 
   purgeApp(appKey: string): void {
-    let changed = false
-    for (const [key, entry] of this.seenMessages) {
-      if (entry.appKey === appKey) {
-        this.seenMessages.delete(key)
-        changed = true
-      }
+    const groups = [
+      this.seenMessages,
+      this.seenPeople,
+      this.links,
+      this.sentReplies,
+      this.pendingCards
+    ]
+    let removed = 0
+    for (const group of groups) {
+      removed += removeMatching<{ appKey: string }>(group, (entry) => entry.appKey === appKey)
     }
-    for (const [key, person] of this.seenPeople) {
-      if (person.appKey === appKey) {
-        this.seenPeople.delete(key)
-        changed = true
-      }
-    }
-    for (const [key, link] of this.links) {
-      if (link.appKey === appKey) {
-        this.links.delete(key)
-        changed = true
-      }
-    }
-    for (const [key, sent] of this.sentReplies) {
-      if (sent.appKey === appKey) {
-        this.sentReplies.delete(key)
-        changed = true
-      }
-    }
-    for (const card of this.pendingCards.values()) {
-      if (card.appKey === appKey) {
-        this.pendingCards.delete(card.outTrackId)
-        changed = true
-      }
-    }
-    if (changed) {
+    if (removed > 0) {
       this.schedulePersist()
     }
   }

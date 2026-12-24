@@ -2,7 +2,6 @@
 // serve / orcad. The foundation activates stored credentials and keeps their public status; the
 // Stream transport, router and reply drainer are layered on top by the DingTalk connector subitems.
 import { join } from 'node:path'
-import type { Bot } from '../../shared/bot-types'
 import {
   DINGDING_CARD_CALLBACK_TOPIC,
   maskDingdingAppKey,
@@ -13,8 +12,6 @@ import {
   type DingdingWsHistoryEntry
 } from '../../shared/connector-bot-dingding-contract'
 import type { ConnectorReplyJournal } from '../connector-cloud/connector-reply-outbox'
-import type { ExternalConversationHost } from '../external-conversations/external-conversation-host'
-import type { ExternalConversationSeam } from '../external-conversations/external-conversation-seam'
 import {
   defaultDingdingCredentialStorePath,
   DingdingCredentialStore,
@@ -23,9 +20,8 @@ import {
 } from './dingding-credential-store'
 import { buildDingdingAppStatuses } from './dingding-app-status'
 import { DINGDING_MAX_API_ERRORS, DingdingConnectionLog } from './dingding-connection-log'
-import { DingdingBridge } from './dingding-bridge'
+import { DingdingBridge, type DingdingBridgeDeps } from './dingding-bridge'
 import type { DingdingFetchJson } from './dingding-http'
-import type { DingdingInboundMessage } from './dingding-message-parse'
 import { DingdingReplyHost } from './dingding-reply-host'
 import { DingdingRouter, type DingdingRoutedInbound } from './dingding-router'
 import { DingdingStateStore } from './dingding-state-store'
@@ -36,27 +32,17 @@ import { dingdingConnectorOn } from './dingding-switch'
 /** How many recent connection changes / API errors a status row keeps. */
 export const DINGDING_STATUS_HISTORY_LIMIT = DINGDING_MAX_API_ERRORS
 
-export type DingdingHostServiceDeps = {
+export type DingdingHostServiceDeps = Pick<
+  DingdingBridgeDeps,
+  'getBots' | 'seam' | 'host' | 'now' | 'onOwnerPaired' | 'sendNotice'
+> & {
   userDataPath: string
-  getBots: () => readonly Bot[]
-  seam: () => ExternalConversationSeam | null
-  host: () => ExternalConversationHost
   replyJournal?: () => ConnectorReplyJournal | null
   credentialStore?: DingdingCredentialStore
   isEnabled?: () => boolean
-  now?: () => number
   onStateChanged?: () => void
   /** Replaces the built-in admission bridge (Stream tests observe routed messages through it). */
   onAuthorizedMessage?: (routed: DingdingRoutedInbound) => void | Promise<void>
-  /** Owner pairing mirrors the owner onto the bot's `dingdingApps[]` entry (the caller owns the store). */
-  onOwnerPaired?: (
-    botId: string,
-    appKey: string,
-    ownerStaffId: string,
-    ownerName?: string
-  ) => Promise<void> | void
-  /** Test seam for the notices admission sends (pairing confirmation / turn-away). */
-  sendNotice?: (event: DingdingInboundMessage, text: string) => Promise<boolean | void>
   stateStore?: DingdingStateStore
   streamClientOptions?: DingdingStreamClientOptions
   /** Transport for token/robot calls (tests pass a fake; production uses fetch). */
@@ -245,7 +231,7 @@ export class DingdingHostService {
     this.appsCache.delete(appKey)
     this.bridge.clearApp(appKey)
     this.replies.clearApp(appKey)
-    this.wsManager.syncApps(this.streamApps())
+    this.syncStreamApps()
     this.wsManager.stop(appKey)
     if (options.deleteCredentials) {
       await this.credentialStore.deleteApp(appKey)
@@ -271,7 +257,7 @@ export class DingdingHostService {
         this.replies.clearApp(appKey)
         this.stateStore.purgeApp(appKey)
       }
-      this.wsManager.syncApps(this.streamApps())
+      this.syncStreamApps()
       this.deps.onStateChanged?.()
     }
     return [...new Set([...activeIds, ...storedIds])]
@@ -325,19 +311,12 @@ export class DingdingHostService {
     })
   }
 
-  private streamApps(): {
-    appKey: string
-    appSecret: string
-    robotCode?: string
-  }[] {
-    return [...this.appsCache.values()].map((credential) => ({
-      appKey: credential.appKey,
-      appSecret: credential.appSecret,
-      robotCode: credential.robotCode
-    }))
-  }
-
   private syncStreamApps(): void {
-    this.wsManager.syncApps(this.streamApps())
+    const apps = [...this.appsCache.values()].map(({ appKey, appSecret, robotCode }) => ({
+      appKey,
+      appSecret,
+      robotCode
+    }))
+    this.wsManager.syncApps(apps)
   }
 }

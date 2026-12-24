@@ -6,6 +6,8 @@ import {
   readFetchResponseBytesWithinLimit
 } from '../../shared/network/fetch-response-body'
 import {
+  formatInboundPromptWithAttachments,
+  resolveInboundAttachments,
   InboundAttachmentError,
   type InboundAttachmentItem,
   type PlatformAttachmentAdapter
@@ -16,6 +18,7 @@ import {
   readDingdingNumber,
   readDingdingString
 } from './dingding-http'
+import type { DingdingRoutedInbound } from './dingding-router'
 import type { DingdingInboundMessage } from './dingding-message-parse'
 
 /** All attachments a raw robot callback carries, in the order the shared pipeline should try them. */
@@ -156,5 +159,64 @@ export function createDingdingAttachmentAdapter(
   return {
     listAttachments: (message) => message.attachments ?? [],
     downloadAttachment: (item, options) => downloadDingdingAttachment(item, options, deps)
+  }
+}
+
+export type DingdingAttachmentSource = {
+  /** Resolves a callback downloadCode through the host's DingTalk REST client (messageFiles/download). */
+  downloadMessageFile?: (appKey: string, robotCode: string, downloadCode: string) => Promise<string>
+  fetchFn?: typeof fetch
+}
+
+/**
+ * Downloads picture/file attachments through the shared inbound pipeline (caps, sniffing, store)
+ * and returns the prompt enriched with attachment lines. A failed download leaves the text intact
+ * and only adds the shared notice; it never fails the message.
+ */
+export async function prepareDingdingAttachments(
+  routed: DingdingRoutedInbound,
+  source: DingdingAttachmentSource,
+  context: {
+    agent: string
+    ensureChat: () => Promise<unknown> | undefined
+    notify: (text: string) => Promise<boolean>
+  }
+): Promise<{ text: string; images: string[] }> {
+  const { appKey, app, event } = routed
+  const attachments = event.attachments ?? []
+  const download = source.downloadMessageFile
+  if (attachments.length === 0 || !download) {
+    return { text: event.text, images: [] }
+  }
+  try {
+    const resolved = await resolveInboundAttachments(
+      {
+        listAttachments: () => attachments,
+        downloadAttachment: (item, options) =>
+          downloadDingdingAttachment(item, options, {
+            robotCode: app.robotCode ?? appKey,
+            downloadMessageFile: (robotCode, downloadCode) =>
+              download(appKey, robotCode, downloadCode),
+            ...(source.fetchFn ? { fetchFn: source.fetchFn } : {})
+          })
+      },
+      event,
+      {
+        agent: context.agent,
+        ensureChat: context.ensureChat
+      }
+    )
+    if (resolved.notice) {
+      await context.notify(resolved.notice)
+    }
+    return {
+      text: formatInboundPromptWithAttachments([event.text], resolved.promptLines),
+      images: resolved.inlineImagePaths
+    }
+  } catch {
+    await context
+      .notify('Could not download an attachment; please resend it or paste its text.')
+      .catch(() => false)
+    return { text: event.text, images: [] }
   }
 }

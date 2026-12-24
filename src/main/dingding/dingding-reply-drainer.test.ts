@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import * as z from 'zod'
 import type { JournalConnectorReplyRow } from '../../shared/agent-session/journal/journal-connector-reply'
 import type { ConnectorReplyJournal } from '../connector-cloud/connector-reply-outbox'
 import { DingdingAccessTokenCache } from './dingding-access-token'
@@ -17,6 +18,15 @@ const NOW = 1_700_000_000_000
 const WEBHOOK = 'https://oapi.dingtalk.com/robot/sendBySession?session=secret-session'
 
 type Recorded = { url: string; body?: unknown; headers?: Record<string, string>; ok?: boolean }
+
+const markdown = z.object({ text: z.string() })
+const webhookBody = z.object({ markdown })
+const proactiveBody = z.object({ msgParam: z.string() })
+
+function proactiveText(send: Recorded): string {
+  const { msgParam } = proactiveBody.parse(send.body)
+  return markdown.parse(JSON.parse(msgParam)).text
+}
 
 function answeredRow(
   index: number,
@@ -153,7 +163,7 @@ describe('DingdingReplyDrainer', () => {
       userIds: ['staff-1'],
       msgKey: 'sampleMarkdown'
     })
-    expect(JSON.parse((send.body as { msgParam: string }).msgParam).text).toBe('hello direct')
+    expect(proactiveText(send)).toBe('hello direct')
     h.restore()
   })
 
@@ -183,7 +193,7 @@ describe('DingdingReplyDrainer', () => {
     await h.drainer.drain(APP)
     const sends = h.apiSends()
     expect(sends.length).toBeGreaterThan(1)
-    const texts = sends.map((send) => (send.body as { markdown: { text: string } }).markdown.text)
+    const texts = sends.map((send) => webhookBody.parse(send.body).markdown.text)
     expect(texts.join('')).toBe(prose.trimEnd())
     expect(texts.some((text) => text.includes(url))).toBe(true)
     expect(h.sent.has('d0001')).toBe(true)
@@ -213,8 +223,8 @@ describe('DingdingReplyDrainer', () => {
       .apiSends()
       .filter((send) => send.ok !== false)
       .map((send) => {
-        const body = send.body as { msgParam?: string; markdown?: { text: string } }
-        return body.markdown ? body.markdown.text : JSON.parse(body.msgParam!).text
+        const webhook = webhookBody.safeParse(send.body)
+        return webhook.success ? webhook.data.markdown.text : proactiveText(send)
       })
     expect(allTexts.join('')).toBe(prose.trimEnd())
     expect(h.sent.has('d0001')).toBe(true)

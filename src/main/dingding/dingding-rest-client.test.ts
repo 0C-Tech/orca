@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import * as z from 'zod'
 import { DingdingAccessTokenCache } from './dingding-access-token'
 import { dingdingMarkdown } from './dingding-format'
 import { DingdingApiError, type DingdingFetchJson } from './dingding-http'
@@ -11,6 +12,11 @@ import {
 const APP = 'dingding-app-key'
 
 type Recorded = { url: string; method: string; headers?: Record<string, string>; body?: unknown }
+
+function proactiveMessage(request: Recorded): unknown {
+  const { msgParam } = z.object({ msgParam: z.string() }).parse(request.body)
+  return JSON.parse(msgParam)
+}
 
 function harness(apiResponder?: (request: Recorded) => { status: number; body: unknown }) {
   let now = 1_700_000_000_000
@@ -69,7 +75,7 @@ describe('DingdingRestClient', () => {
       userIds: ['staff-1'],
       msgKey: 'sampleMarkdown'
     })
-    expect(JSON.parse((send.body as { msgParam: string }).msgParam)).toEqual({
+    expect(proactiveMessage(send)).toEqual({
       title: '回复',
       text: 'hi there'
     })
@@ -85,7 +91,7 @@ describe('DingdingRestClient', () => {
       openConversationId: 'cid-group-1',
       msgKey: 'sampleMarkdown'
     })
-    expect(JSON.parse((send.body as { msgParam: string }).msgParam).text).toBe('hello group')
+    expect(proactiveMessage(send)).toMatchObject({ text: 'hello group' })
   })
 
   it('drops a rejected token, fetches a new one once, and retries the same call once', async () => {
@@ -116,7 +122,7 @@ describe('DingdingRestClient', () => {
       })
       .catch((err: unknown) => err)
     expect(error).toBeInstanceOf(DingdingApiError)
-    expect((error as DingdingApiError).code).toBe('310000')
+    expect(error).toMatchObject({ code: '310000' })
     expect(h.errors).toHaveLength(1)
     expect(h.errors[0]).toMatchObject({
       path: '/robot/sendBySession',
