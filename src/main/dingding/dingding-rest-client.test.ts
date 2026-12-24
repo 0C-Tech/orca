@@ -69,6 +69,7 @@ describe('DingdingRestClient', () => {
       userIds: ['staff-1'],
       msgKey: 'sampleMarkdown'
     })
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test inspects the fake request body shaped by the production client.
     expect(JSON.parse((send.body as { msgParam: string }).msgParam)).toEqual({
       title: '回复',
       text: 'hi there'
@@ -85,6 +86,7 @@ describe('DingdingRestClient', () => {
       openConversationId: 'cid-group-1',
       msgKey: 'sampleMarkdown'
     })
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test inspects the fake request body shaped by the production client.
     expect(JSON.parse((send.body as { msgParam: string }).msgParam).text).toBe('hello group')
   })
 
@@ -116,6 +118,7 @@ describe('DingdingRestClient', () => {
       })
       .catch((err: unknown) => err)
     expect(error).toBeInstanceOf(DingdingApiError)
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: asserted to be a DingdingApiError on the line above.
     expect((error as DingdingApiError).code).toBe('310000')
     expect(h.errors).toHaveLength(1)
     expect(h.errors[0]).toMatchObject({

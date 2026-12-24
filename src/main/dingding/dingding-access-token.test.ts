@@ -82,7 +82,9 @@ describe('DingdingAccessTokenCache', () => {
     }))
     const error = await failing.cache.get(APP).catch((err: unknown) => err)
     expect(error).toBeInstanceOf(DingdingApiError)
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: asserted to be a DingdingApiError on the line above.
     expect((error as DingdingApiError).code).toBe('InvalidAuthentication')
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: asserted to be a DingdingApiError on the line above.
     expect((error as DingdingApiError).message).toContain('invalid appSecret')
     expect(JSON.stringify(error)).not.toContain('app-secret')
   })

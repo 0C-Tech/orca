@@ -153,6 +153,7 @@ describe('DingdingReplyDrainer', () => {
       userIds: ['staff-1'],
       msgKey: 'sampleMarkdown'
     })
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test inspects the fake request body shaped by the production client.
     expect(JSON.parse((send.body as { msgParam: string }).msgParam).text).toBe('hello direct')
     h.restore()
   })
@@ -183,6 +184,7 @@ describe('DingdingReplyDrainer', () => {
     await h.drainer.drain(APP)
     const sends = h.apiSends()
     expect(sends.length).toBeGreaterThan(1)
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test inspects the fake request body shaped by the production client.
     const texts = sends.map((send) => (send.body as { markdown: { text: string } }).markdown.text)
     expect(texts.join('')).toBe(prose.trimEnd())
     expect(texts.some((text) => text.includes(url))).toBe(true)
@@ -213,6 +215,7 @@ describe('DingdingReplyDrainer', () => {
       .apiSends()
       .filter((send) => send.ok !== false)
       .map((send) => {
+        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test inspects the fake request body shaped by the production client.
         const body = send.body as { msgParam?: string; markdown?: { text: string } }
         return body.markdown ? body.markdown.text : JSON.parse(body.msgParam!).text
       })
