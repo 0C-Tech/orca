@@ -15,10 +15,11 @@ const NOW = 1_700_000_500_000
 const CONVERSATION_ID = 'cid-private-1'
 
 type SeamCall = {
-  kind: 'start' | 'send' | 'cancel'
+  kind: 'start' | 'send' | 'cancel' | 'answer'
   key: ConversationKey
   id: string
   input?: unknown
+  optionId?: string
 }
 
 function fakeSeam(existing: boolean) {
@@ -35,6 +36,10 @@ function fakeSeam(existing: boolean) {
     },
     cancel: async (_host: unknown, key: ConversationKey, id: string) => {
       calls.push({ kind: 'cancel', key, id })
+      return { outcome: 'accepted' }
+    },
+    answer: async (_host: unknown, key: ConversationKey, promptId: string, optionId: string) => {
+      calls.push({ kind: 'answer', key, id: promptId, optionId })
       return { outcome: 'accepted' }
     }
   } as unknown as ExternalConversationSeam
@@ -154,6 +159,7 @@ describe('DingdingBridge admission', () => {
     ).toBeNull()
     expect(t.credential().ownerStaffId).toBeUndefined()
     expect(t.calls).toHaveLength(0)
+    expect(t.notices).toHaveLength(1)
 
     expect(
       await t.bridge.dispatchInbound(
@@ -181,6 +187,29 @@ describe('DingdingBridge admission', () => {
     expect(input.asker.userId).toBe('staff-1')
     expect(input.asker.name).toBe('张三')
     expect(input.asker.role).toBe('owner')
+  })
+
+  it('answers a pending prompt only for the owner or a Who-can-ask member through seam.answer', async () => {
+    const bot = makeTestBot({
+      id: 'bot-scout',
+      name: 'Scout',
+      dingdingApps: [{ appKey: APP_KEY, robotCode: 'robot-1', ownerStaffId: 'staff-owner' }]
+    })
+    const t = makeBridge({ bot })
+    const prompt = { appKey: APP_KEY, externalId: 'cid-42', promptId: 'prompt-1' }
+    expect(await t.bridge.answerPromptByDingding(prompt, 'opt-1', 'staff-stranger')).toBe(false)
+    expect(t.calls).toHaveLength(0)
+    expect(await t.bridge.answerPromptByDingding(prompt, 'opt-1', 'staff-owner')).toBe(true)
+    expect(t.calls).toHaveLength(1)
+    expect(t.calls[0]).toMatchObject({
+      kind: 'answer',
+      key: { source: 'dingding', externalId: 'cid-42' },
+      id: 'prompt-1',
+      optionId: 'opt-1'
+    })
+    bot.members.push({ id: 'staff-1', name: '张三', source: 'dingding', workspaceId: APP_KEY })
+    expect(await t.bridge.answerPromptByDingding(prompt, 'opt-2', 'staff-1')).toBe(true)
+    expect(t.calls).toHaveLength(2)
   })
 
   it('continues the same externalId through seam.send and passes senderStaffId/senderNick as the asker', async () => {
