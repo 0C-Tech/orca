@@ -2,12 +2,14 @@
 import {
   BOT_DINGDING_OFF,
   type ConnectorDingdingAppStatus,
+  type ConnectorDingdingPeopleResult,
   type ConnectorDingdingResult,
   type ConnectorDingdingState
 } from '../../../../shared/connector-bot-dingding-contract'
 import {
   BotDingdingConnectManual,
-  BotDingdingDisconnect
+  BotDingdingDisconnect,
+  BotDingdingPeople
 } from '../../../../shared/rpc-contract/bots-connector-setup-params'
 import { createLocalConnectorRpc } from '../../../connector-cloud/local-connector-host-rpc'
 import { dingdingConnectorOn } from '../../../dingding/dingding-switch'
@@ -43,11 +45,9 @@ export const BOT_DINGDING_METHODS = [
     share: 'not-shared',
     params: null,
     handler: (_params, ctx): Promise<ConnectorDingdingResult<ConnectorDingdingState>> =>
-      dingdingRpc.readState(
-        ctx,
-        async (host) => ({ apps: await host.listAppStates() }),
-        { apps: [] }
-      )
+      dingdingRpc.readState(ctx, async (host) => ({ apps: await host.listAppStates() }), {
+        apps: []
+      })
   }),
   defineMethod({
     name: 'bots.dingding.connectManual',
@@ -96,6 +96,42 @@ export const BOT_DINGDING_METHODS = [
             }
           })
         return ok(undefined)
+      })
+  }),
+  defineMethod({
+    name: 'bots.dingding.people',
+    permission: 'accounts-admin',
+    share: 'not-shared',
+    params: BotDingdingPeople,
+    handler: (
+      { botId, appKey, query },
+      ctx
+    ): Promise<ConnectorDingdingResult<ConnectorDingdingPeopleResult>> =>
+      dingdingRpc.withHost(ctx, async (host) => {
+        const bots = ctx.runtime.bots.list()
+        const bot = bots.find((entry) => entry.id === botId)
+        if (!bot) {
+          return fail('bot_not_found')
+        }
+        const owned = (bot.dingdingApps ?? []).some((entry) => entry.appKey === appKey)
+        if (!owned) {
+          return fail('app_not_found')
+        }
+        const needle = query.trim().toLowerCase()
+        const seen = host.stateStore.listSeenPeople(appKey)
+        return ok({
+          people: seen
+            .map((person) => ({
+              staffId: person.staffId,
+              name: person.name || person.staffId
+            }))
+            .filter(
+              (person) =>
+                !needle ||
+                person.name.toLowerCase().includes(needle) ||
+                person.staffId.toLowerCase().includes(needle)
+            )
+        })
       })
   })
 ]

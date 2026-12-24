@@ -20,6 +20,7 @@ import { BotGitHubCard } from '@/components/bots/github/BotGitHubCard'
 import { BotTelegramCard } from '@/components/bots/telegram/BotTelegramCard'
 import { BotGoogleCard } from '@/components/bots/google/BotGoogleCard'
 import { BotLarkCard } from '@/components/bots/lark/BotLarkCard'
+import { BotDingdingCard } from '@/components/bots/dingding/BotDingdingCard'
 import { BotLinearCard } from '@/components/bots/linear/BotLinearCard'
 import { BotSlackCard } from '@/components/bots/slack/BotSlackCard'
 import { BotWebhooksCard } from '@/components/bots/webhooks/BotWebhooksCard'
@@ -73,8 +74,7 @@ function BotConnectorEntryCard({
     case 'lark':
       return <BotLarkCard bot={bot} app={entry.lark} title={title} />
     case 'dingding':
-      // The DingTalk card and setup dialog are delivered by the dingding-settings-i18n-docs subitem.
-      return null
+      return <BotDingdingCard bot={bot} app={entry.dingding} title={title} />
     case 'github':
       return <BotGitHubCard bot={bot} installation={entry.installation} title={title} />
     case 'google':

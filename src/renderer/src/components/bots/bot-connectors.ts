@@ -160,14 +160,19 @@ export function connectorAdded(
 }
 
 /** A computer's line for a connector whose links live on its bots. */
-export function botsLinkSummary(bots: readonly Bot[], id: 'discord' | 'telegram' | 'lark'): string {
+export function botsLinkSummary(
+  bots: readonly Bot[],
+  id: 'discord' | 'telegram' | 'lark' | 'dingding'
+): string {
   return bots.some((bot) => connectorAdded(bot, id))
     ? translate('settings.bots.slackConnected', 'Connected')
     : id === 'discord'
       ? translate('settings.bots.noDiscordBots', 'No bots on Discord yet')
       : id === 'telegram'
         ? translate('settings.bots.noTelegramBots', 'No bots on Telegram yet')
-        : translate('settings.bots.noLarkBots', 'No bots on Feishu / Lark yet')
+        : id === 'dingding'
+          ? translate('settings.bots.noDingdingBots', 'No bots on DingTalk yet')
+          : translate('settings.bots.noLarkBots', 'No bots on Feishu / Lark yet')
 }
 
 /**

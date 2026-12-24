@@ -206,6 +206,7 @@ import {
 import {
   BotDingdingConnectManual,
   BotDingdingDisconnect,
+  BotDingdingPeople,
   BotDiscordDefaultBot,
   BotDiscordGuild,
   BotDiscordPeople,
@@ -1521,6 +1522,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'bots.delete': BotDelete,
   'bots.dingding.connectManual': BotDingdingConnectManual,
   'bots.dingding.disconnect': BotDingdingDisconnect,
+  'bots.dingding.people': BotDingdingPeople,
   'bots.dingding.state': null,
   'bots.discord.disconnect': BotDiscordGuild,
   'bots.discord.guilds': null,

@@ -40,9 +40,7 @@ export const DINGDING_CONNECTION_STATES = [
   'failed'
 ] as const
 export type DingdingConnectionState = (typeof DINGDING_CONNECTION_STATES)[number]
-export const DingdingConnectionStateSchema = lazyZodSchema(() =>
-  z.enum(DINGDING_CONNECTION_STATES)
-)
+export const DingdingConnectionStateSchema = lazyZodSchema(() => z.enum(DINGDING_CONNECTION_STATES))
 
 export type DingdingWsFailureReason = 'auth_error' | 'other'
 
@@ -86,6 +84,17 @@ export type ConnectorDingdingAppStatus = {
 
 export type ConnectorDingdingState = {
   apps: ConnectorDingdingAppStatus[]
+}
+
+/** One sender a DingTalk app has already heard from (staffId is the Who-can-ask member id). */
+export type ConnectorDingdingPerson = {
+  staffId: string
+  name: string
+}
+
+/** What `bots.dingding.people` answers: senders seen by this app, never a contacts sync. */
+export type ConnectorDingdingPeopleResult = {
+  people: ConnectorDingdingPerson[]
 }
 
 /** Never log or show an AppKey whole; keep the first and last four characters. */

@@ -10,10 +10,7 @@ import { GITHUB_ID_PATTERN, GITHUB_LOGIN_PATTERN } from '../connector-bot-github
 import { DISCORD_SNOWFLAKE_PATTERN } from '../connector-bot-discord-contract'
 import { TELEGRAM_NUMERIC_ID_PATTERN } from '../connector-bot-telegram-contract'
 import { LarkRegionSchema } from '../connector-bot-lark-contract'
-import {
-  DingdingAppKeySchema,
-  DingdingRobotCodeSchema
-} from '../connector-bot-dingding-contract'
+import { DingdingAppKeySchema, DingdingRobotCodeSchema } from '../connector-bot-dingding-contract'
 import { CONNECTOR_CONNECT_SOURCES } from '../connectors/connector-cloud-contract'
 import { CONNECTOR_LINK_SOURCES } from '../connectors/connector-links-contract'
 
@@ -113,8 +110,10 @@ export const BotDingdingConnectManual = lazyZodSchema(() =>
 export const BotDingdingAppKey = lazyZodSchema(() =>
   z.object({ botId: Id, appKey: DingdingAppKeySchema })
 )
-export const BotDingdingDisconnect = lazyZodSchema(() =>
-  z.object({ botId: Id, appKey: Id })
+export const BotDingdingDisconnect = lazyZodSchema(() => z.object({ botId: Id, appKey: Id }))
+/** Senders a DingTalk app has heard from; the picker filters them by name or staffId. */
+export const BotDingdingPeople = lazyZodSchema(() =>
+  z.object({ botId: Id, appKey: DingdingAppKeySchema, query: Query })
 )
 
 const Source = lazyZodSchema(() => z.enum(CONNECTOR_CONNECT_SOURCES))
