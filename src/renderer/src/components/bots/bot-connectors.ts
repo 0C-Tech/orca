@@ -17,11 +17,13 @@ import { translate } from '@/i18n/i18n'
 import { useBotDiscord } from '@/lib/bot-discord-state'
 import { useBotGitHub } from '@/lib/bot-github-state'
 import { useBotLark } from '@/lib/bot-lark-state'
+import { useBotDingding } from '@/lib/bot-dingding-state'
 import { useBotLinear } from '@/lib/bot-linear-state'
 import { imessageState } from '@/lib/bot-imessage-state'
 import { useBotTelegram } from '@/lib/bot-telegram-state'
 import {
   botDiscordServers,
+  botDingdingApps,
   botLarkApps,
   botLinearWorkspaces,
   botSlackApps,
@@ -33,6 +35,7 @@ import { DiscordIcon } from '../icons/DiscordIcon'
 import { GitHubIcon } from '../icons/GitHubIcon'
 import { GoogleIcon } from '../icons/GoogleIcon'
 import { LarkIcon } from '../icons/LarkIcon'
+import { DingtalkIcon } from '../icons/DingtalkIcon'
 import { LinearIcon } from '../icons/LinearIcon'
 import { SlackIcon } from '../icons/SlackIcon'
 import { TelegramIcon } from '../icons/TelegramIcon'
@@ -45,6 +48,7 @@ export type BotConnector = {
     | 'discord'
     | 'telegram'
     | 'lark'
+    | 'dingding'
     | 'google'
     | 'linear'
     | 'github'
@@ -79,6 +83,15 @@ export const BOT_CONNECTORS: readonly BotConnector[] = [
     available: true,
     add: 'link'
   },
+  {
+    id: 'dingding',
+    get label() {
+      return translate('bots.dingding.serviceName', '钉钉')
+    },
+    Icon: DingtalkIcon,
+    available: true,
+    add: 'link'
+  },
   { id: 'google', label: 'Google', Icon: GoogleIcon, available: true, add: 'link' },
   { id: 'linear', label: 'Linear', Icon: LinearIcon, available: true, add: 'link' },
   { id: 'github', label: 'GitHub', Icon: GitHubIcon, available: true, add: 'link' },
@@ -105,12 +118,14 @@ export function useBotConnectorAvailable(
   const discord = useBotDiscord(hostId)
   const telegram = useBotTelegram(hostId)
   const lark = useBotLark(hostId)
+  const dingding = useBotDingding(hostId)
   const cloudOn = {
     linear: cloudHasIt(linear.status),
     github: cloudHasIt(github.status),
     discord: discord.status === 'ready' && discord.discord.allowed,
     telegram: localConnectorAvailable(telegram),
-    lark: localConnectorAvailable(lark)
+    lark: localConnectorAvailable(lark),
+    dingding: localConnectorAvailable(dingding)
   }
   return (connector) =>
     connector.available &&
@@ -119,7 +134,8 @@ export function useBotConnectorAvailable(
     connector.id === 'github' ||
     connector.id === 'discord' ||
     connector.id === 'telegram' ||
-    connector.id === 'lark'
+    connector.id === 'lark' ||
+    connector.id === 'dingding'
       ? cloudOn[connector.id]
       : true)
 }
@@ -136,6 +152,7 @@ export function connectorAdded(
     (id === 'discord' && botDiscordServers(bot).length > 0) ||
     (id === 'telegram' && botTelegramBots(bot).length > 0) ||
     (id === 'lark' && botLarkApps(bot).length > 0) ||
+    (id === 'dingding' && botDingdingApps(bot).length > 0) ||
     (id === 'linear' && botLinearWorkspaces(bot).length > 0) ||
     (id === 'github' && bot.github !== null) ||
     (id === 'google' && bot.google === true)
@@ -187,7 +204,8 @@ export function useBotConnectorState(bot: Bot): {
       (connector) =>
         (connector.id !== 'webhooks' || webhooks !== null) &&
         (connector.id !== 'telegram' || accountAvailable(connector)) &&
-        (connector.id !== 'lark' || accountAvailable(connector))
+        (connector.id !== 'lark' || accountAvailable(connector)) &&
+        (connector.id !== 'dingding' || accountAvailable(connector))
     ),
     available: (connector) =>
       connector.id === 'webhooks'

@@ -31208,6 +31208,9 @@
     "openDiff": "Abrir diff"
   },
   "bots": {
+    "dingding": {
+      "serviceName": "钉钉"
+    },
     "deepLink": {
       "missing": "Esa conversación no está abierta en este equipo.",
       "unreachable": "No se pudo conectar con {{hosts}}. Puede que el bot esté ahí. Vuelve a abrir el enlace cuando se restablezca la conexión.",
@@ -33423,6 +33426,7 @@
       "confirmRoleWarning": "Cualquier persona con los roles {{roles}} en {{server}} —incluidas las que se agreguen más adelante— puede hacerle peticiones a {{name}} y usar sus herramientas. Las aprobaciones siguen dependiendo de ti.",
       "reachDiscord": "Publicar en Discord como {{name}}",
       "reachTelegram": "Publicar en Telegram como {{name}}",
+      "reachDingding": "Publicar en DingTalk como {{name}}",
       "reachLark": "Publicar en Feishu / Lark como {{name}}"
     },
     "accessRequest": {

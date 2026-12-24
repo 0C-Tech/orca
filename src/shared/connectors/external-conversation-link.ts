@@ -8,6 +8,7 @@ export const CONNECTOR_SOURCES = [
   'discord',
   'telegram',
   'lark',
+  'dingding',
   'imessage'
 ] as const
 export type ConnectorSource = (typeof CONNECTOR_SOURCES)[number]
@@ -20,6 +21,7 @@ export const CONNECTOR_SOURCE_NAMES: Record<ConnectorSource, string> = {
   discord: 'Discord',
   telegram: 'Telegram',
   lark: 'Feishu / Lark',
+  dingding: '钉钉',
   imessage: 'iMessage'
 }
 
@@ -28,6 +30,10 @@ export function conversationPlaceText(link: { source: ConnectorSource; place?: s
   const source = CONNECTOR_SOURCE_NAMES[link.source]
   if (!link.place) {
     return `the ${source} conversation that woke you`
+  }
+  // DingTalk has no threads: a group or DM is one conversation, worded the way DingTalk users read it.
+  if (link.source === 'dingding') {
+    return `钉钉会话「${link.place}」`
   }
   return link.source === 'slack' ||
     link.source === 'discord' ||

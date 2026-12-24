@@ -21,6 +21,7 @@ import { DISCORD_SNOWFLAKE_PATTERN } from '../connector-bot-discord-contract'
 import { BOT_AGENTS } from './bot-agents'
 import { TELEGRAM_NUMERIC_ID_PATTERN } from '../connector-bot-telegram-contract'
 import { LarkRegionSchema } from '../connector-bot-lark-contract'
+import { DingdingAppKeySchema, DingdingRobotCodeSchema } from '../connector-bot-dingding-contract'
 
 export { BOT_AGENTS, BOT_HELD_BACK_AGENTS } from './bot-agents'
 
@@ -127,6 +128,19 @@ export const BotLarkAppSchema = lazyZodSchema(() =>
   })
 )
 
+/** A local DingTalk app robot bound to this bot (contains zero secrets; the AppSecret stays in
+ *  the host's encrypted credential store). One bot may hold several. */
+export const BotDingdingAppSchema = lazyZodSchema(() =>
+  z.object({
+    appKey: DingdingAppKeySchema,
+    robotCode: DingdingRobotCodeSchema,
+    appName: z.string().optional(),
+    botName: z.string().optional(),
+    ownerStaffId: z.string().min(1).optional(),
+    ownerName: z.string().optional()
+  })
+)
+
 /** The account a link was made under; absent on links made before owners were recorded. */
 const createBotLinkOwner = () => ({ ownerUserId: z.string().min(1).optional() })
 
@@ -142,6 +156,7 @@ const BotDiscordLinkSchema = lazyZodSchema(() =>
 )
 const BotTelegramLinkSchema = lazyZodSchema(() => BotTelegramBotSchema.extend(createBotLinkOwner()))
 const BotLarkLinkSchema = lazyZodSchema(() => BotLarkAppSchema.extend(createBotLinkOwner()))
+const BotDingdingLinkSchema = lazyZodSchema(() => BotDingdingAppSchema.extend(createBotLinkOwner()))
 
 /** Its choices in order, as Settings offers them. */
 export const BOT_ITEMS_STALE_CHOICES = [3, 5, 7, 14, 'never'] as const
@@ -215,6 +230,12 @@ export const BotSchema = lazyZodSchema(() =>
     /** Connected local Feishu/Lark apps; absent on older records, dropped cleanly if malformed. */
     larkApps: z
       .array(BotLarkLinkSchema)
+      .max(BOT_MAX_CONNECTOR_WORKSPACES)
+      .optional()
+      .catch(undefined),
+    /** Connected local DingTalk apps; absent on older records, dropped cleanly if malformed. */
+    dingdingApps: z
+      .array(BotDingdingLinkSchema)
       .max(BOT_MAX_CONNECTOR_WORKSPACES)
       .optional()
       .catch(undefined),
@@ -309,9 +330,11 @@ export type BotGitHub = z.infer<typeof BotGitHubSchema>
 export type BotDiscordServer = z.infer<typeof BotDiscordServerSchema>
 export type BotTelegramBot = z.infer<typeof BotTelegramBotSchema>
 export type BotLarkApp = z.infer<typeof BotLarkAppSchema>
+export type BotDingdingApp = z.infer<typeof BotDingdingAppSchema>
 export type Bot = z.infer<typeof BotSchema>
 export type BotSlackLink = z.infer<typeof BotSlackLinkSchema>
 export type BotLinearLink = z.infer<typeof BotLinearLinkSchema>
 export type BotDiscordLink = z.infer<typeof BotDiscordLinkSchema>
 export type BotTelegramLink = z.infer<typeof BotTelegramLinkSchema>
 export type BotLarkLink = z.infer<typeof BotLarkLinkSchema>
+export type BotDingdingLink = z.infer<typeof BotDingdingLinkSchema>

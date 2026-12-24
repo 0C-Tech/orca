@@ -30628,6 +30628,9 @@
     }
   },
   "bots": {
+    "dingding": {
+      "serviceName": "钉钉"
+    },
     "sharedAgents": {
       "ownerOffline": "{{ownerName}}’s computer is offline",
       "unshared": "This agent is no longer shared."
@@ -31124,7 +31127,8 @@
       "needYou_other": "{{count}} need you",
       "addAnotherServer": "Add another server",
       "telegram": "Chat with the bot from Telegram groups, forum topics, and direct messages.",
-      "lark": "Chat with the bot from Feishu or Lark groups and direct messages."
+      "lark": "Chat with the bot from Feishu or Lark groups and direct messages.",
+      "dingding": "Chat with the bot from DingTalk groups and direct messages."
     },
     "files": {
       "tab": "Files"
@@ -31507,6 +31511,7 @@
       "reachSlack": "Post in Slack as {{name}}",
       "reachDiscord": "Post in Discord as {{name}}",
       "reachTelegram": "Post in Telegram as {{name}}",
+      "reachDingding": "Post in DingTalk as {{name}}",
       "reachLark": "Post in Feishu / Lark as {{name}}",
       "reachGitHub": "Comment, review and push on GitHub as you",
       "trust": "Add only people you’d trust at your keyboard.",
@@ -33126,7 +33131,8 @@
         "intercom": "Search conversations, contacts and articles",
         "discord": "Channels, threads, and direct messages",
         "telegram": "Groups, topics, and direct messages",
-        "lark": "Groups, threads, and direct messages"
+        "lark": "Groups, threads, and direct messages",
+        "dingding": "Groups and direct messages"
       },
       "mcp": {
         "adding": "Adding {{app}}…",

@@ -30640,6 +30640,9 @@
     "openDiff": "차이 열기"
   },
   "bots": {
+    "dingding": {
+      "serviceName": "钉钉"
+    },
     "deepLink": {
       "missing": "이 대화는 이 컴퓨터에서 열려 있지 않습니다.",
       "unreachable": "{{hosts}}에 연결할 수 없습니다. 봇이 그곳에 있을 수 있으니 다시 연결되면 링크를 다시 여세요.",
@@ -32828,6 +32831,7 @@
       "confirmRoleWarning": "{{server}}에서 {{roles}} 역할이 있는 사람은 나중에 추가되더라도 {{name}}에 요청하고 해당 도구를 사용할 수 있습니다. 승인에는 여전히 사용자의 허가가 필요합니다.",
       "reachDiscord": "{{name}} 이름으로 Discord에 게시",
       "reachTelegram": "{{name}} 이름으로 Telegram에 게시",
+      "reachDingding": "{{name}} 이름으로 DingTalk에 게시",
       "reachLark": "{{name}} 이름으로 Feishu / Lark에 게시"
     },
     "accessRequest": {

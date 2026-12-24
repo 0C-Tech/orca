@@ -10,6 +10,10 @@ import { GITHUB_ID_PATTERN, GITHUB_LOGIN_PATTERN } from '../connector-bot-github
 import { DISCORD_SNOWFLAKE_PATTERN } from '../connector-bot-discord-contract'
 import { TELEGRAM_NUMERIC_ID_PATTERN } from '../connector-bot-telegram-contract'
 import { LarkRegionSchema } from '../connector-bot-lark-contract'
+import {
+  DingdingAppKeySchema,
+  DingdingRobotCodeSchema
+} from '../connector-bot-dingding-contract'
 import { CONNECTOR_CONNECT_SOURCES } from '../connectors/connector-cloud-contract'
 import { CONNECTOR_LINK_SOURCES } from '../connectors/connector-links-contract'
 
@@ -92,6 +96,26 @@ export const BotLarkConnectManual = lazyZodSchema(() =>
 export const BotLarkAppId = lazyZodSchema(() => z.object({ appId: Id }))
 export const BotLarkPeople = lazyZodSchema(() => z.object({ appId: Id, query: Query }))
 export const BotLarkDisconnect = lazyZodSchema(() => z.object({ botId: Id, appId: Id }))
+
+/** AppKey + AppSecret from the DingTalk developer console; the secret goes only to the host's
+ *  encrypted credential store and DingTalk itself. `robotCode` defaults to `appKey`. */
+export const BotDingdingConnectManual = lazyZodSchema(() =>
+  z.object({
+    botId: Id,
+    appKey: DingdingAppKeySchema,
+    appSecret: z.string().trim().min(1).max(256),
+    robotCode: DingdingRobotCodeSchema.optional(),
+    appName: z.string().trim().min(1).max(128).optional(),
+    /** Rotate an existing app's secret in place; must equal appKey and belong to this bot. */
+    replaceAppKey: DingdingAppKeySchema.optional()
+  })
+)
+export const BotDingdingAppKey = lazyZodSchema(() =>
+  z.object({ botId: Id, appKey: DingdingAppKeySchema })
+)
+export const BotDingdingDisconnect = lazyZodSchema(() =>
+  z.object({ botId: Id, appKey: Id })
+)
 
 const Source = lazyZodSchema(() => z.enum(CONNECTOR_CONNECT_SOURCES))
 /** `switchAccount` is "Not you?", which lets the person pick another account. `addAccess` (GitHub):

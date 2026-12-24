@@ -30505,6 +30505,9 @@
     }
   },
   "bots": {
+    "dingding": {
+      "serviceName": "釘釘"
+    },
     "sharedAgents": {
       "ownerOffline": "{{ownerName}} 的電腦已離線",
       "unshared": "此代理程式已不再分享。"
@@ -32592,6 +32595,7 @@
       "confirmRoleWarning": "在 {{server}} 中擁有 {{roles}} 身分組的任何人（包括日後加入的人），都可以向 {{name}} 提出要求並使用其工具。核准仍須由你確認。",
       "reachDiscord": "以 {{name}} 的身分在 Discord 發文",
       "reachTelegram": "以 {{name}} 的身分在 Telegram 發文",
+      "reachDingding": "以 {{name}} 的身分在釘釘發文",
       "reachLark": "以 {{name}} 的身分在 Feishu / Lark 發文"
     },
     "accessRequest": {

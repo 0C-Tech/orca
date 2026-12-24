@@ -22,6 +22,8 @@ import { sameBotAgentSetup } from '../../../../shared/bots/bot-agent-setup'
 import type { Bot } from '../../../../shared/bot-types'
 import { BOT_TELEGRAM_OFF } from '../../../../shared/connector-bot-telegram-contract'
 import { telegramConnectorOn } from '../../../telegram/telegram-switch'
+import { BOT_DINGDING_OFF } from '../../../../shared/connector-bot-dingding-contract'
+import { dingdingConnectorOn } from '../../../dingding/dingding-switch'
 
 export async function updateBot(params: BotUpdateParams, context: RpcContext) {
   const u = params.updates
@@ -42,6 +44,9 @@ export async function updateBot(params: BotUpdateParams, context: RpcContext) {
   }
   if ((u.telegramBots !== undefined || u.telegramMirror !== undefined) && !telegramConnectorOn()) {
     throw new Error(BOT_TELEGRAM_OFF)
+  }
+  if (u.dingdingApps !== undefined && !dingdingConnectorOn()) {
+    throw new Error(BOT_DINGDING_OFF)
   }
   if (
     u.members !== undefined ||
@@ -68,7 +73,8 @@ export async function updateBot(params: BotUpdateParams, context: RpcContext) {
       u.github !== undefined ||
       u.discordServers !== undefined ||
       u.telegramBots !== undefined ||
-      u.larkApps !== undefined)
+      u.larkApps !== undefined ||
+      u.dingdingApps !== undefined)
   ) {
     throw new InvalidArgumentError(
       'Only the owner can change connector bindings through bots.update.'

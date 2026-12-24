@@ -7,6 +7,7 @@ import type { ConnectorGitHubInstallations } from '../connector-cloud/connector-
 import type { InstalledTelegramHost, TelegramHostService } from '../telegram/telegram-host-install'
 import type { IMessageHost } from '../imessage/imessage-host'
 import type { InstalledLarkHost, LarkHostService } from '../lark/lark-host-install'
+import type { InstalledDingdingHost, DingdingHostService } from '../dingding/dingding-host-install'
 import { BotChangeNotices } from '../bots/bot-change-notices'
 import { deleteAutomationsOfBot } from '../bots/bot-automations-removal'
 import { syncBotAutomationAgents, type BotAutomationSync } from '../bots/bot-automation-agent-sync'
@@ -66,6 +67,9 @@ export abstract class OrcaRuntimeWithBots extends OrcaRuntimeWithBotTeamShare {
   /** Local Feishu/Lark host lifecycle manager; lazily initialized once a bot has a Lark app or setup starts. */
   larkHost: LarkHostService | null = null
   larkHostLifecycle: Omit<InstalledLarkHost, 'stop'> | null = null
+  /** Local DingTalk host lifecycle manager; lazily initialized once a bot has a DingTalk app or setup starts. */
+  dingdingHost: DingdingHostService | null = null
+  dingdingHostLifecycle: Omit<InstalledDingdingHost, 'stop'> | null = null
   imessageHost: IMessageHost | null = null
 
   private readonly botWriteListeners = new Set<() => void>()
@@ -142,6 +146,11 @@ export abstract class OrcaRuntimeWithBots extends OrcaRuntimeWithBotTeamShare {
           : this.telegramHostLifecycle?.startIfConfigured().then((h) => h?.forgetBot(botId))
       )?.catch(() => undefined)
       void this.larkHost?.forgetBot(botId).catch(() => undefined)
+      void (
+        this.dingdingHost
+          ? this.dingdingHost.forgetBot(botId)
+          : this.dingdingHostLifecycle?.startIfConfigured().then((h) => h?.forgetBot(botId))
+      )?.catch(() => undefined)
       void this.bots.slackIcons.forget(botId).catch(() => undefined)
     }
   })

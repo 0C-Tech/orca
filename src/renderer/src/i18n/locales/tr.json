@@ -30421,6 +30421,9 @@
     "terminalUnverifiable": "0tan, WSL dağıtımı {{distro}} öğesinin çalışıp çalışmadığını denetleyemediği için bu terminali başlatmadı. Dağıtımı başlatıp yeniden deneyin."
   },
   "bots": {
+    "dingding": {
+      "serviceName": "钉钉"
+    },
     "activity": {
       "title": "Etkinlik",
       "completed": "Tamamlandı",
@@ -31791,6 +31794,7 @@
       "confirmRoleWarning": "{{server}} sunucusunda {{roles}} rollerine sahip herkes — sonradan eklenenler dahil — {{name}} adlı bota istek gönderebilir ve araçlarını kullanabilir. Onaylar için yine sizin izniniz gerekir.",
       "reachDiscord": "Discord'da {{name}} olarak paylaşım yap",
       "reachTelegram": "Telegram'da {{name}} olarak paylaşım yap",
+      "reachDingding": "DingTalk üzerinde {{name}} olarak paylaşım yap",
       "reachLark": "Feishu / Lark üzerinde {{name}} olarak paylaşım yap"
     },
     "automations": {

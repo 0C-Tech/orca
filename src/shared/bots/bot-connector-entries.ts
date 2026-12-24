@@ -4,6 +4,7 @@ import type { IMessageCard } from '../connector-imessage-contract'
 // desktop and the phone both list these rows, each from what its own reads say of every service.
 import {
   botDiscordServers,
+  botDingdingApps,
   botLarkApps,
   botLinearWorkspaces,
   botMembersFrom,
@@ -11,6 +12,7 @@ import {
   botTelegramBots,
   type Bot,
   type BotDiscordServer,
+  type BotDingdingApp,
   type BotLarkApp,
   type BotLinear,
   type BotTelegramLink
@@ -61,6 +63,7 @@ type UntitledEntry<Connection, Tool extends AppTool> = { key: string; needsOwner
   | { kind: 'imessage'; imessage: IMessageCard }
   | { kind: 'telegram'; telegram: BotTelegramLink }
   | { kind: 'lark'; lark: BotLarkApp }
+  | { kind: 'dingding'; dingding: BotDingdingApp }
   | {
       kind: 'github'
       /** None: GitHub as a whole, until it is linked and installed. */ installation?: ConnectorGitHubInstallation
@@ -91,6 +94,7 @@ export type BotConnectorFacts<Connection extends ComposioSignIn, Tool extends Ap
   discordNeedsOwner?: (server: BotDiscordServer) => boolean
   telegramNeedsOwner?: (tg: BotTelegramLink) => boolean
   larkNeedsOwner?: (app: BotLarkApp) => boolean
+  dingdingNeedsOwner?: (app: BotDingdingApp) => boolean
   github: {
     /** The orgs 0tan is installed in where the host is linked; none until read. */
     installations: readonly ConnectorGitHubInstallation[]
@@ -122,6 +126,7 @@ type ConnectorBot = Pick<
   | 'discordServers'
   | 'telegramBots'
   | 'larkApps'
+  | 'dingdingApps'
   | 'members'
   | 'github'
   | 'google'
@@ -241,6 +246,21 @@ export function botConnectorEntries<Connection extends ComposioSignIn, Tool exte
         service: app.region === 'feishu' ? 'Feishu' : 'Lark',
         place: app.tenantName ?? null,
         hints: [app.botName, app.appId]
+      }
+    )
+  }
+  for (const app of botDingdingApps(bot)) {
+    add(
+      {
+        kind: 'dingding',
+        key: `dingding:${app.appKey}`,
+        dingding: app,
+        needsOwner: facts.dingdingNeedsOwner?.(app) ?? false
+      },
+      {
+        service: '钉钉',
+        place: app.appName ?? null,
+        hints: [app.botName, app.appKey]
       }
     )
   }

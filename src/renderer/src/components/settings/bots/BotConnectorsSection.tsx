@@ -72,6 +72,9 @@ function BotConnectorEntryCard({
       return <BotTelegramCard bot={bot} link={entry.telegram} title={title} />
     case 'lark':
       return <BotLarkCard bot={bot} app={entry.lark} title={title} />
+    case 'dingding':
+      // The DingTalk card and setup dialog are delivered by the dingding-settings-i18n-docs subitem.
+      return null
     case 'github':
       return <BotGitHubCard bot={bot} installation={entry.installation} title={title} />
     case 'google':

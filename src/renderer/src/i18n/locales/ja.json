@@ -30698,6 +30698,9 @@
     "openDiff": "差分を開く"
   },
   "bots": {
+    "dingding": {
+      "serviceName": "钉钉"
+    },
     "deepLink": {
       "missing": "その会話はこのコンピューターで開かれていません。",
       "unreachable": "{{hosts}} に接続できませんでした。ボットはそこにある可能性があります。復旧したら、もう一度リンクを開いてください。",
@@ -32886,6 +32889,7 @@
       "confirmRoleWarning": "{{server}} で {{roles}} のロールを持つ人は、後から追加された人も含め、{{name}} に依頼してそのツールを利用できます。承認には引き続き本人の許可が必要です。",
       "reachDiscord": "{{name}} として Discord に投稿",
       "reachTelegram": "{{name}} として Telegram に投稿",
+      "reachDingding": "{{name}} として DingTalk に投稿",
       "reachLark": "{{name}} として Feishu / Lark に投稿"
     },
     "accessRequest": {

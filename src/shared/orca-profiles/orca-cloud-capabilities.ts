@@ -26,3 +26,6 @@ export const ORCA_CLOUD_LARK_CONNECTOR_FLAG = 'bots.larkConnector'
 
 /** Telegram connector off switch: on when absent, off for an account 0tan Cloud sends false to. */
 export const ORCA_CLOUD_TELEGRAM_CONNECTOR_FLAG = 'bots.telegramConnector'
+
+/** DingTalk connector off switch: on when absent, off for an account 0tan Cloud sends false to. */
+export const ORCA_CLOUD_DINGDING_CONNECTOR_FLAG = 'bots.dingdingConnector'

@@ -13,6 +13,7 @@ import { connectorPostAttempts } from './connector-post-attempts'
 import { parseTelegramConversationExternalId } from '../telegram/telegram-addressing'
 import { telegramReplyAccount } from '../telegram/telegram-bridge-delivery'
 import { larkReplyAccount, parseLarkConversationExternalId } from '../lark/lark-message-text'
+import { dingdingReplyAccount } from '../dingding/dingding-addressing'
 
 type Filled = JournalConnectorReplyRow & { fill: NonNullable<JournalConnectorReplyRow['fill']> }
 
@@ -46,6 +47,9 @@ const LOCAL_REPLY_ACCOUNTS: Record<string, (externalId: string) => string | null
     const parsed = parseLarkConversationExternalId(id)
     return parsed ? larkReplyAccount(parsed.appId) : null
   },
+  // DingTalk's external id is the bare conversationId (no thread); the reply drainer resolves the
+  // appKey from the persisted conversation link.
+  dingding: (id) => (id ? dingdingReplyAccount(id) : null),
   // A binding's conversation id is its outbox account.
   imessage: (id) => (id.startsWith('imessage:') ? id : null)
 }

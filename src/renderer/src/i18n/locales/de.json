@@ -30497,6 +30497,9 @@
     "terminalUnverifiable": "0tan konnte nicht prüfen, ob die WSL-Distribution {{distro}} läuft, und hat dieses Terminal daher nicht gestartet. Starte die Distribution und versuche es dann erneut."
   },
   "bots": {
+    "dingding": {
+      "serviceName": "钉钉"
+    },
     "activity": {
       "title": "Aktivität",
       "completed": "Abgeschlossen",
@@ -32580,6 +32583,7 @@
       "confirmRoleWarning": "Alle mit den Rollen {{roles}} auf {{server}} können {{name}} Anfragen stellen und dessen Tools verwenden. Das gilt auch für Personen, die später hinzugefügt werden. Genehmigungen erfordern weiterhin deine Zustimmung.",
       "reachDiscord": "Als {{name}} in Discord posten",
       "reachTelegram": "Als {{name}} in Telegram posten",
+      "reachDingding": "Als {{name}} in DingTalk posten",
       "reachLark": "Als {{name}} in Feishu / Lark posten"
     },
     "accessRequest": {
