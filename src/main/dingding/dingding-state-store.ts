@@ -5,15 +5,15 @@ import {
   readDingdingSnapshotFile,
   serializeDingdingSnapshot,
   writeDingdingSnapshotFile,
-  type DingdingStateSnapshot
+  type DingdingLinkRecord,
+  type DingdingSeenPerson
 } from './dingding-state-codec'
 
 export const DINGDING_SEEN_MESSAGE_TTL_MS = 7 * 24 * 60 * 60 * 1_000
 export const DINGDING_MAX_SEEN_MESSAGES = 50_000
+export const DINGDING_MAX_SEEN_PEOPLE_PER_APP = 2_000
 const PRUNE_EVERY_INSERTS = 100
 const DEFAULT_PERSIST_DEBOUNCE_MS = 50
-
-type ExtraSnapshotFields = Pick<DingdingStateSnapshot, 'seenPeople' | 'links' | 'sentReplies'>
 
 export class DingdingStateStore {
   private readonly filePath: string
@@ -21,7 +21,9 @@ export class DingdingStateStore {
     string,
     { appKey: string; msgId: string; seenAt: number }
   >()
-  private extras: ExtraSnapshotFields = {}
+  private readonly seenPeople = new Map<string, DingdingSeenPerson>()
+  private readonly links = new Map<string, DingdingLinkRecord>()
+  private sentReplies: unknown[] = []
   private insertsSincePrune = 0
   private dirty = false
   private closed = false
@@ -60,11 +62,13 @@ export class DingdingStateStore {
       for (const seen of res.snapshot.seenMessages) {
         this.seenMessages.set(pairKey(seen.appKey, seen.msgId), seen)
       }
-      this.extras = {
-        ...(res.snapshot.seenPeople !== undefined ? { seenPeople: res.snapshot.seenPeople } : {}),
-        ...(res.snapshot.links !== undefined ? { links: res.snapshot.links } : {}),
-        ...(res.snapshot.sentReplies !== undefined ? { sentReplies: res.snapshot.sentReplies } : {})
+      for (const person of res.snapshot.seenPeople ?? []) {
+        this.seenPeople.set(pairKey(person.appKey, person.staffId), person)
       }
+      for (const link of res.snapshot.links ?? []) {
+        this.links.set(pairKey(link.appKey, link.conversationId), link)
+      }
+      this.sentReplies = res.snapshot.sentReplies ?? []
     }
     this.loaded = true
   }
@@ -119,6 +123,45 @@ export class DingdingStateStore {
     return removed
   }
 
+  /** Remembers a sender so Who-can-ask can offer the people this app has already heard from. */
+  recordSeenPerson(
+    appKey: string,
+    staffId: string,
+    name: string = '',
+    now: number = Date.now()
+  ): void {
+    const key = pairKey(appKey, staffId)
+    const existing = this.seenPeople.get(key)
+    this.seenPeople.set(key, {
+      appKey,
+      staffId,
+      name: name !== '' ? name : (existing?.name ?? ''),
+      lastSeenAt: now
+    })
+    this.capSeenPeople(appKey)
+    this.schedulePersist()
+  }
+
+  listSeenPeople(appKey: string): DingdingSeenPerson[] {
+    return [...this.seenPeople.values()]
+      .filter((person) => person.appKey === appKey)
+      .sort((a, b) => b.lastSeenAt - a.lastSeenAt)
+  }
+
+  /** Upserts the reply target of a conversation; the latest callback's webhook wins. */
+  saveLink(
+    input: Omit<DingdingLinkRecord, 'updatedAt'> & { updatedAt?: number }
+  ): DingdingLinkRecord {
+    const saved: DingdingLinkRecord = { ...input, updatedAt: input.updatedAt ?? Date.now() }
+    this.links.set(pairKey(saved.appKey, saved.conversationId), saved)
+    this.schedulePersist()
+    return saved
+  }
+
+  getLink(appKey: string, conversationId: string): DingdingLinkRecord | undefined {
+    return this.links.get(pairKey(appKey, conversationId))
+  }
+
   purgeApp(appKey: string): void {
     let changed = false
     for (const [key, entry] of this.seenMessages) {
@@ -127,8 +170,27 @@ export class DingdingStateStore {
         changed = true
       }
     }
+    for (const [key, person] of this.seenPeople) {
+      if (person.appKey === appKey) {
+        this.seenPeople.delete(key)
+        changed = true
+      }
+    }
+    for (const [key, link] of this.links) {
+      if (link.appKey === appKey) {
+        this.links.delete(key)
+        changed = true
+      }
+    }
     if (changed) {
       this.schedulePersist()
+    }
+  }
+
+  private capSeenPeople(appKey: string): void {
+    const people = this.listSeenPeople(appKey)
+    for (const person of people.slice(DINGDING_MAX_SEEN_PEOPLE_PER_APP)) {
+      this.seenPeople.delete(pairKey(appKey, person.staffId))
     }
   }
 
@@ -194,7 +256,9 @@ export class DingdingStateStore {
       serializeDingdingSnapshot({
         version: 1,
         seenMessages: [...this.seenMessages.values()],
-        ...this.extras
+        seenPeople: [...this.seenPeople.values()],
+        links: [...this.links.values()],
+        ...(this.sentReplies.length > 0 ? { sentReplies: this.sentReplies } : {})
       })
     )
   }

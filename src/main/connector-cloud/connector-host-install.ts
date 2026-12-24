@@ -279,7 +279,22 @@ export function installConnectorHost({
       getBots: () => store.getBots(),
       seam: () => runtime.getExternalConversationSeam(),
       host: () => runtimeConversationHost(runtime),
-      onStateChanged: () => runtime.notifyBotsChanged({ kinds: ['settings'] })
+      onStateChanged: () => runtime.notifyBotsChanged({ kinds: ['settings'] }),
+      onOwnerPaired: async (botId, appKey, ownerStaffId, ownerName) => {
+        await runtime.bots
+          .update(botId, (saved) => ({
+            dingdingApps: (saved.dingdingApps ?? []).map((entry) =>
+              entry.appKey === appKey
+                ? {
+                    ...entry,
+                    ownerStaffId,
+                    ...(ownerName ? { ownerName } : {})
+                  }
+                : entry
+            )
+          }))
+          .catch(() => undefined)
+      }
     },
     onInstance: (service) => {
       runtime.dingdingHost = service

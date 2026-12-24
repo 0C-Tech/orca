@@ -20,6 +20,8 @@ import {
   type DingdingCredential,
   type DingdingCredentialPatch
 } from './dingding-credential-store'
+import { DingdingBridge } from './dingding-bridge'
+import type { DingdingInboundMessage } from './dingding-message-parse'
 import { DingdingRouter, type DingdingRoutedInbound } from './dingding-router'
 import { DingdingStateStore } from './dingding-state-store'
 import { DingdingStreamManager } from './dingding-stream-manager'
@@ -39,8 +41,17 @@ export type DingdingHostServiceDeps = {
   isEnabled?: () => boolean
   now?: () => number
   onStateChanged?: () => void
-  /** Admission bridge hook: pair / Who-can-ask / the shared seam live behind it. */
+  /** Replaces the built-in admission bridge (Stream tests observe routed messages through it). */
   onAuthorizedMessage?: (routed: DingdingRoutedInbound) => void | Promise<void>
+  /** Owner pairing mirrors the owner onto the bot's `dingdingApps[]` entry (the caller owns the store). */
+  onOwnerPaired?: (
+    botId: string,
+    appKey: string,
+    ownerStaffId: string,
+    ownerName?: string
+  ) => Promise<void> | void
+  /** Test seam for the notices admission sends (pairing confirmation / turn-away). */
+  sendNotice?: (event: DingdingInboundMessage, text: string) => Promise<boolean | void>
   stateStore?: DingdingStateStore
   streamClientOptions?: DingdingStreamClientOptions
 }
@@ -55,6 +66,7 @@ export class DingdingHostService {
   readonly stateStore: DingdingStateStore
   readonly wsManager: DingdingStreamManager
   readonly router: DingdingRouter
+  readonly bridge: DingdingBridge
   private readonly deps: DingdingHostServiceDeps
   private readonly isEnabled: () => boolean
   private readonly appsCache = new Map<string, DingdingCredential>()
@@ -71,11 +83,26 @@ export class DingdingHostService {
       new DingdingCredentialStore(defaultDingdingCredentialStorePath(deps.userDataPath))
     this.stateStore =
       deps.stateStore ?? new DingdingStateStore(join(deps.userDataPath, 'dingding-state.json'))
+    this.bridge = new DingdingBridge({
+      getBots: deps.getBots,
+      stateStore: this.stateStore,
+      seam: deps.seam,
+      host: deps.host,
+      updateAppMetadata: (appKey, patch, expected) =>
+        this.updateAppMetadata(appKey, patch, expected),
+      ...(deps.onOwnerPaired ? { onOwnerPaired: deps.onOwnerPaired } : {}),
+      ...(deps.sendNotice ? { sendNotice: deps.sendNotice } : {}),
+      ...(deps.now ? { now: deps.now } : {})
+    })
     this.router = new DingdingRouter({
       stateStore: this.stateStore,
       getApp: (appKey) => this.appsCache.get(appKey) ?? null,
       onAuthorizedMessage: async (routed) => {
-        await this.deps.onAuthorizedMessage?.(routed)
+        if (this.deps.onAuthorizedMessage) {
+          await this.deps.onAuthorizedMessage(routed)
+          return
+        }
+        await this.bridge.dispatchInbound(routed)
       },
       onInboundAccepted: (appKey) => this.noteInboundMessage(appKey),
       ...(deps.now ? { now: deps.now } : {})
@@ -180,6 +207,7 @@ export class DingdingHostService {
     options: { deleteCredentials?: boolean } = {}
   ): Promise<void> {
     this.appsCache.delete(appKey)
+    this.bridge.clearApp(appKey)
     this.wsManager.syncApps(this.streamApps())
     this.wsManager.stop(appKey)
     if (options.deleteCredentials) {
@@ -202,6 +230,7 @@ export class DingdingHostService {
       for (const appKey of new Set([...activeIds, ...storedIds])) {
         this.wsManager.stop(appKey)
         this.connections.delete(appKey)
+        this.bridge.clearApp(appKey)
         this.stateStore.purgeApp(appKey)
       }
       this.wsManager.syncApps(this.streamApps())
@@ -261,8 +290,12 @@ export class DingdingHostService {
         const wsState = this.wsManager.stateOf(meta.appKey)
         const wsFailureReason =
           wsState === 'failed' ? this.wsManager.failureReasonOf(meta.appKey) : undefined
+        const pairingCode = meta.ownerStaffId
+          ? undefined
+          : this.bridge.ensurePairingCode(meta.appKey)
         return {
           ...meta,
+          ...(pairingCode ? { pairingCode } : {}),
           wsState,
           ...(wsFailureReason ? { wsFailureReason } : {}),
           wsHistory: this.wsManager.historyOf(meta.appKey),

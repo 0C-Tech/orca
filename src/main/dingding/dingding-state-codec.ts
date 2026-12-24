@@ -15,13 +15,61 @@ const DingdingSeenMessageSchema = lazyZodSchema(() =>
   })
 )
 
-/** Other connector subitems add seenPeople / links / sentReplies to the same file; keep them intact. */
+/** Someone Who-can-ask first saw in this app; admission records every inbound sender. */
+export type DingdingSeenPerson = {
+  appKey: string
+  staffId: string
+  name: string
+  lastSeenAt: number
+}
+
+const DingdingSeenPersonSchema = lazyZodSchema(() =>
+  z.object({
+    appKey: z.string(),
+    staffId: z.string(),
+    name: z.string(),
+    lastSeenAt: z.number()
+  })
+)
+
+/** Where the replies of one DingTalk conversation go (written by admission, drained by reply delivery). */
+export type DingdingLinkRecord = {
+  appKey: string
+  conversationId: string
+  conversationType: '1' | '2'
+  botId: string
+  title?: string
+  senderStaffId: string
+  senderNick?: string
+  robotCode: string
+  sessionWebhook?: string
+  sessionWebhookExpiredTime?: number
+  updatedAt: number
+}
+
+const DingdingLinkRecordSchema = lazyZodSchema(() =>
+  z.object({
+    appKey: z.string(),
+    conversationId: z.string(),
+    conversationType: z.union([z.literal('1'), z.literal('2')]),
+    botId: z.string(),
+    title: z.string().optional(),
+    senderStaffId: z.string(),
+    senderNick: z.string().optional(),
+    robotCode: z.string(),
+    sessionWebhook: z.string().optional(),
+    sessionWebhookExpiredTime: z.number().optional(),
+    updatedAt: z.number()
+  })
+)
+
+/** seenPeople / links belong to admission; sentReplies to reply delivery. All share this file. */
 const DingdingStateSnapshotSchema = lazyZodSchema(() =>
   z.object({
     version: z.literal(1),
     seenMessages: z.array(DingdingSeenMessageSchema),
-    seenPeople: z.array(z.unknown()).optional(),
-    links: z.array(z.unknown()).optional(),
+    seenPeople: z.array(DingdingSeenPersonSchema).optional().catch(undefined),
+    links: z.array(DingdingLinkRecordSchema).optional().catch(undefined),
     sentReplies: z.array(z.unknown()).optional()
   })
 )
@@ -29,8 +77,8 @@ const DingdingStateSnapshotSchema = lazyZodSchema(() =>
 export type DingdingStateSnapshot = {
   version: 1
   seenMessages: DingdingSeenMessage[]
-  seenPeople?: unknown[]
-  links?: unknown[]
+  seenPeople?: DingdingSeenPerson[]
+  links?: DingdingLinkRecord[]
   sentReplies?: unknown[]
 }
 
