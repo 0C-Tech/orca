@@ -63,27 +63,30 @@ export function BotDingdingSetupDialog(p: {
     }
     setBusy(true)
     setError(null)
-    try {
-      const res = await botDingdingCalls(bot.hostId).connectManual({
+    const res = await botDingdingCalls(bot.hostId)
+      .connectManual({
         botId: bot.id,
         appKey: trimmedKey,
         appSecret: trimmedSecret,
         ...(trimmedRobot ? { robotCode: trimmedRobot } : {}),
         ...(replaceApp ? { replaceAppKey: replaceApp.appKey } : {})
       })
-      if (!res.ok) {
-        setError(res.error)
-        return
-      }
-      setAppSecret('')
-      void refreshBotHost(bot.hostId)
-      void refreshBotDingding(bot.hostId)
-      onOpenChange(false)
-    } catch (err: unknown) {
-      setError(botErrorMessage(err))
-    } finally {
-      setBusy(false)
+      .catch((err: unknown) => {
+        setError(botErrorMessage(err))
+        return null
+      })
+    setBusy(false)
+    if (!res) {
+      return
     }
+    if (!res.ok) {
+      setError(res.error)
+      return
+    }
+    setAppSecret('')
+    void refreshBotHost(bot.hostId)
+    void refreshBotDingding(bot.hostId)
+    onOpenChange(false)
   }
 
   return (

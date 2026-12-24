@@ -149,3 +149,5 @@ export function dingdingCardFace(app: BotDingdingApp, view: BotDingdingView): Di
   }
   return { kind: 'connected', description: desc, status: null, live }
 }
+
+export const formatDingdingPairingCommand = (code: string): string => `pair ${code}`

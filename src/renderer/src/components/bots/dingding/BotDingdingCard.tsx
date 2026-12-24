@@ -21,7 +21,7 @@ import { BotWhoCanAskInsetList } from '../BotWhoCanAskInsetList'
 import type { BotWhoCanAskService } from '../BotWhoCanAskList'
 import { useBotComputerLabel } from '../use-bot-host-label'
 import { botErrorMessage } from '../bot-presentation'
-import { dingdingCardFace } from './bot-dingding-card-face'
+import { dingdingCardFace, formatDingdingPairingCommand } from './bot-dingding-card-face'
 
 const BotDingdingSetupDialog = lazyWithRetry(() =>
   import('./BotDingdingSetupDialog').then((module) => ({
@@ -243,7 +243,7 @@ export function BotDingdingCard(p: {
         }
       >
         <CopyFieldRow
-          text={`pair ${pairingCode}`}
+          text={formatDingdingPairingCommand(pairingCode)}
           label={t('bots.dingding.connection.copyPairingCode', 'Copy pairing message')}
         />
       </DingdingCallout>
