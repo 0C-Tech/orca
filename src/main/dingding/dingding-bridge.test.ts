@@ -320,4 +320,24 @@ describe('DingdingBridge admission', () => {
     expect(stranger.calls).toHaveLength(0)
     expect(stranger.notices).toHaveLength(1)
   })
+
+  it('stops the turn through the shared seam.cancel only for the owner or a Who-can-ask member', async () => {
+    const bot = makeTestBot({
+      id: 'bot-scout',
+      name: 'Scout',
+      dingdingApps: [{ appKey: APP_KEY, robotCode: 'robot-1', ownerStaffId: 'staff-owner' }]
+    })
+    const t = makeBridge({ bot })
+    expect(await t.bridge.stopByDingding(APP_KEY, 'cid-42', 'staff-stranger')).toBe(false)
+    expect(t.calls).toHaveLength(0)
+    expect(await t.bridge.stopByDingding(APP_KEY, 'cid-42', 'staff-owner')).toBe(true)
+    expect(t.calls).toHaveLength(1)
+    expect(t.calls[0]).toMatchObject({
+      kind: 'cancel',
+      key: { source: 'dingding', externalId: 'cid-42' }
+    })
+    bot.members.push({ id: 'staff-1', name: '张三', source: 'dingding', workspaceId: APP_KEY })
+    expect(await t.bridge.stopByDingding(APP_KEY, 'cid-42', 'staff-1')).toBe(true)
+    expect(t.calls).toHaveLength(2)
+  })
 })
