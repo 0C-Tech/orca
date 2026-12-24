@@ -1,6 +1,7 @@
 // Host lifecycle coordinator for the local DingTalk connector. Runs on Desktop and paired orca
 // serve / orcad. The foundation activates stored credentials and keeps their public status; the
 // Stream transport, router and reply drainer are layered on top by the DingTalk connector subitems.
+import { join } from 'node:path'
 import type { Bot } from '../../shared/bot-types'
 import {
   maskDingdingAppKey,
@@ -19,6 +20,10 @@ import {
   type DingdingCredential,
   type DingdingCredentialPatch
 } from './dingding-credential-store'
+import { DingdingRouter, type DingdingRoutedInbound } from './dingding-router'
+import { DingdingStateStore } from './dingding-state-store'
+import { DingdingStreamManager } from './dingding-stream-manager'
+import type { DingdingStreamClientOptions } from './dingding-stream-client'
 import { dingdingConnectorOn } from './dingding-switch'
 
 /** How many recent connection changes / API errors a status row keeps. */
@@ -34,22 +39,27 @@ export type DingdingHostServiceDeps = {
   isEnabled?: () => boolean
   now?: () => number
   onStateChanged?: () => void
+  /** Admission bridge hook: pair / Who-can-ask / the shared seam live behind it. */
+  onAuthorizedMessage?: (routed: DingdingRoutedInbound) => void | Promise<void>
+  stateStore?: DingdingStateStore
+  streamClientOptions?: DingdingStreamClientOptions
 }
 
 type AppConnection = {
-  wsState: DingdingConnectionState
-  wsFailureReason?: DingdingWsFailureReason
-  wsHistory: DingdingWsHistoryEntry[]
   apiErrors: DingdingApiErrorRecord[]
   lastInboundMessageAt?: number
 }
 
 export class DingdingHostService {
   readonly credentialStore: DingdingCredentialStore
+  readonly stateStore: DingdingStateStore
+  readonly wsManager: DingdingStreamManager
+  readonly router: DingdingRouter
   private readonly deps: DingdingHostServiceDeps
   private readonly isEnabled: () => boolean
   private readonly appsCache = new Map<string, DingdingCredential>()
   private readonly connections = new Map<string, AppConnection>()
+  private stateLoaded = false
   private started = false
   private closed = false
 
@@ -59,6 +69,30 @@ export class DingdingHostService {
     this.credentialStore =
       deps.credentialStore ??
       new DingdingCredentialStore(defaultDingdingCredentialStorePath(deps.userDataPath))
+    this.stateStore =
+      deps.stateStore ?? new DingdingStateStore(join(deps.userDataPath, 'dingding-state.json'))
+    this.router = new DingdingRouter({
+      stateStore: this.stateStore,
+      getApp: (appKey) => this.appsCache.get(appKey) ?? null,
+      onAuthorizedMessage: async (routed) => {
+        await this.deps.onAuthorizedMessage?.(routed)
+      },
+      onInboundAccepted: (appKey) => this.noteInboundMessage(appKey),
+      ...(deps.now ? { now: deps.now } : {})
+    })
+    this.wsManager = new DingdingStreamManager({
+      isEnabled: this.isEnabled,
+      ...(deps.now ? { now: deps.now } : {}),
+      ...(deps.streamClientOptions ? { clientOptions: deps.streamClientOptions } : {}),
+      handlers: {
+        onCallback: async (appKey, _topic, rawData) => {
+          await this.router.handleInbound(appKey, rawData)
+        },
+        onStateChange: () => {
+          this.deps.onStateChanged?.()
+        }
+      }
+    })
   }
 
   async start(): Promise<void> {
@@ -67,6 +101,10 @@ export class DingdingHostService {
     }
     this.started = true
     if (this.isEnabled()) {
+      if (!this.stateLoaded) {
+        this.stateLoaded = true
+        await this.stateStore.load()
+      }
       await this.syncSavedApps()
     }
   }
@@ -76,15 +114,15 @@ export class DingdingHostService {
     if (!this.closed) {
       this.closed = true
     }
+    this.wsManager.stopAll()
+    this.stateStore.close()
     this.connections.clear()
     this.appsCache.clear()
   }
 
   /** The reply outbox asks every connector host to drain; the DingTalk drainer is layered later. */
   repliesFilled(): void {
-    if (!this.isEnabled()) {
-      return
-    }
+    // Filled replies stay in the shared journal until the reply-delivery subitem drains them.
   }
 
   /** Loads stored apps and activates those that still belong to a bot on this host. */
@@ -121,7 +159,11 @@ export class DingdingHostService {
       return false
     }
     this.appsCache.set(credential.appKey, credential)
-    return true
+    if (!this.started) {
+      return true
+    }
+    this.syncStreamApps()
+    return this.wsManager.start(credential.appKey)
   }
 
   /** Re-activates an app after `connectManual` validated and saved its credentials. */
@@ -138,10 +180,12 @@ export class DingdingHostService {
     options: { deleteCredentials?: boolean } = {}
   ): Promise<void> {
     this.appsCache.delete(appKey)
-    this.recordConnectionState(appKey, 'disconnected')
+    this.wsManager.syncApps(this.streamApps())
+    this.wsManager.stop(appKey)
     if (options.deleteCredentials) {
       await this.credentialStore.deleteApp(appKey)
       this.connections.delete(appKey)
+      this.stateStore.purgeApp(appKey)
     }
     this.deps.onStateChanged?.()
   }
@@ -156,47 +200,26 @@ export class DingdingHostService {
       storedIds = await this.credentialStore.deleteAppsForBot(botId)
     } finally {
       for (const appKey of new Set([...activeIds, ...storedIds])) {
+        this.wsManager.stop(appKey)
         this.connections.delete(appKey)
+        this.stateStore.purgeApp(appKey)
       }
+      this.wsManager.syncApps(this.streamApps())
       this.deps.onStateChanged?.()
     }
     return [...new Set([...activeIds, ...storedIds])]
   }
 
   getConnectionState(appKey: string): DingdingConnectionState {
-    return this.connections.get(appKey)?.wsState ?? 'disconnected'
+    return this.wsManager.stateOf(appKey)
   }
 
   getConnectionHistory(appKey: string): DingdingWsHistoryEntry[] {
-    return this.connections.get(appKey)?.wsHistory ?? []
+    return this.wsManager.historyOf(appKey)
   }
 
   getFailureReason(appKey: string): DingdingWsFailureReason | undefined {
-    return this.connections.get(appKey)?.wsFailureReason
-  }
-
-  /** Records one connection state change (kept newest-last, capped at 20). */
-  recordConnectionState(
-    appKey: string,
-    state: DingdingConnectionState,
-    detail?: string,
-    failureReason?: DingdingWsFailureReason
-  ): void {
-    const existing = this.connectionOf(appKey)
-    existing.wsState = state
-    if (failureReason) {
-      existing.wsFailureReason = failureReason
-    } else if (state !== 'failed') {
-      delete existing.wsFailureReason
-    }
-    existing.wsHistory.push({
-      at: this.deps.now?.() ?? Date.now(),
-      state,
-      ...(detail ? { detail } : {})
-    })
-    if (existing.wsHistory.length > DINGDING_STATUS_HISTORY_LIMIT) {
-      existing.wsHistory.splice(0, existing.wsHistory.length - DINGDING_STATUS_HISTORY_LIMIT)
-    }
+    return this.wsManager.failureReasonOf(appKey)
   }
 
   /** Records one failed DingTalk API call for the status/diagnostics (never request bodies). */
@@ -235,11 +258,14 @@ export class DingdingHostService {
     return stored.map(
       ({ appSecret: _secret, updatedAt: _updatedAt, installationId: _id, ...meta }) => {
         const connection = this.connections.get(meta.appKey)
+        const wsState = this.wsManager.stateOf(meta.appKey)
+        const wsFailureReason =
+          wsState === 'failed' ? this.wsManager.failureReasonOf(meta.appKey) : undefined
         return {
           ...meta,
-          wsState: connection?.wsState ?? 'disconnected',
-          ...(connection?.wsFailureReason ? { wsFailureReason: connection.wsFailureReason } : {}),
-          wsHistory: connection?.wsHistory ?? [],
+          wsState,
+          ...(wsFailureReason ? { wsFailureReason } : {}),
+          wsHistory: this.wsManager.historyOf(meta.appKey),
           apiErrors: connection?.apiErrors ?? [],
           ...(connection?.lastInboundMessageAt !== undefined
             ? { lastInboundMessageAt: connection.lastInboundMessageAt }
@@ -249,10 +275,26 @@ export class DingdingHostService {
     )
   }
 
+  private streamApps(): {
+    appKey: string
+    appSecret: string
+    robotCode?: string
+  }[] {
+    return [...this.appsCache.values()].map((credential) => ({
+      appKey: credential.appKey,
+      appSecret: credential.appSecret,
+      robotCode: credential.robotCode
+    }))
+  }
+
+  private syncStreamApps(): void {
+    this.wsManager.syncApps(this.streamApps())
+  }
+
   private connectionOf(appKey: string): AppConnection {
     let existing = this.connections.get(appKey)
     if (!existing) {
-      existing = { wsState: 'disconnected', wsHistory: [], apiErrors: [] }
+      existing = { apiErrors: [] }
       this.connections.set(appKey, existing)
     }
     return existing
