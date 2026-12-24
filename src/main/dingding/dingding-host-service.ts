@@ -4,6 +4,7 @@
 import { join } from 'node:path'
 import type { Bot } from '../../shared/bot-types'
 import {
+  DINGDING_CARD_CALLBACK_TOPIC,
   maskDingdingAppKey,
   type ConnectorDingdingAppStatus,
   type DingdingApiErrorRecord,
@@ -108,7 +109,11 @@ export class DingdingHostService {
       now: deps.now,
       fetchJson: deps.fetchJson,
       retryBaseMs: deps.outboxRetryBaseMs,
-      onApiError: (appKey, record) => this.recordApiError(appKey, record)
+      onApiError: (appKey, record) => this.recordApiError(appKey, record),
+      answerPrompt: (prompt, optionId, actorStaffId) =>
+        this.bridge.answerPromptByDingding(prompt, optionId, actorStaffId),
+      stopTurn: (appKey, externalId, actorStaffId) =>
+        this.bridge.stopByDingding(appKey, externalId, actorStaffId)
     })
     this.router = new DingdingRouter({
       stateStore: this.stateStore,
@@ -121,6 +126,8 @@ export class DingdingHostService {
         await this.bridge.dispatchInbound(routed)
       },
       onInboundAccepted: (appKey) => this.noteInboundMessage(appKey),
+      onCardAction: (appKey, raw) =>
+        this.isEnabled() ? this.replies.handleCardAction(appKey, raw) : false,
       ...(deps.now ? { now: deps.now } : {})
     })
     this.wsManager = new DingdingStreamManager({
@@ -128,7 +135,11 @@ export class DingdingHostService {
       ...(deps.now ? { now: deps.now } : {}),
       ...(deps.streamClientOptions ? { clientOptions: deps.streamClientOptions } : {}),
       handlers: {
-        onCallback: async (appKey, _topic, rawData) => {
+        onCallback: async (appKey, topic, rawData) => {
+          if (topic === DINGDING_CARD_CALLBACK_TOPIC) {
+            await this.router.handleCardAction(appKey, rawData)
+            return
+          }
           await this.router.handleInbound(appKey, rawData)
         },
         onStateChange: (appKey, state) => {

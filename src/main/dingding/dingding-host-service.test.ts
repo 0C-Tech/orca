@@ -108,7 +108,10 @@ describe('DingdingHostService Stream inbound', () => {
       {
         clientId: APP_KEY,
         clientSecret: 'ding-secret-1',
-        subscriptions: [{ topic: '/v1.0/im/bot/messages/get', type: 'kCallback' }],
+        subscriptions: [
+          { topic: '/v1.0/im/bot/messages/get', type: 'kCallback' },
+          { topic: '/v1.0/card/instances/callback', type: 'kCallback' }
+        ],
         ua: 'orca-dingding/1'
       }
     ])

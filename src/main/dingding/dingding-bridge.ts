@@ -155,6 +155,7 @@ export class DingdingBridge {
       senderStaffId,
       ...(event.senderNick ? { senderNick: event.senderNick } : {}),
       robotCode: app.robotCode,
+      lastMessageId: event.msgId,
       ...(event.sessionWebhook ? { sessionWebhook: event.sessionWebhook } : {}),
       ...(event.sessionWebhookExpiredTime !== undefined
         ? { sessionWebhookExpiredTime: event.sessionWebhookExpiredTime }
@@ -217,6 +218,30 @@ export class DingdingBridge {
       { source: 'dingding', externalId: prompt.externalId },
       prompt.promptId,
       optionId
+    )
+    return delivery.outcome === 'accepted'
+  }
+
+  /** The Stop button on a prompt card: only an authorized actor cancels the conversation's turn. */
+  async stopByDingding(appKey: string, externalId: string, actorStaffId: string): Promise<boolean> {
+    const bot = this.deps
+      .getBots()
+      .find((candidate) => botDingdingApps(candidate).some((entry) => entry.appKey === appKey))
+    if (!bot) {
+      return false
+    }
+    const ownerStaffId = dingdingOwnerStaffId(bot, appKey)
+    if (!canActOnLocalConversation(bot, 'dingding', appKey, ownerStaffId, actorStaffId)) {
+      return false
+    }
+    const seam = this.deps.seam()
+    if (!seam) {
+      return false
+    }
+    const delivery = await seam.cancel(
+      this.deps.host(),
+      { source: 'dingding', externalId },
+      `stop_${appKey}_${this.now()}`
     )
     return delivery.outcome === 'accepted'
   }

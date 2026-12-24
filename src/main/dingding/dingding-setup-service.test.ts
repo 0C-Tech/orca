@@ -90,7 +90,10 @@ describe('dingding connect verification and saving', () => {
     expect(calls[1]!.body).toMatchObject({
       clientId: 'ding-key-1',
       clientSecret: SECRET,
-      subscriptions: [{ topic: '/v1.0/im/bot/messages/get', type: 'kCallback' }]
+      subscriptions: [
+          { topic: '/v1.0/im/bot/messages/get', type: 'kCallback' },
+          { topic: '/v1.0/card/instances/callback', type: 'kCallback' }
+        ]
     })
 
     expect((await credentialStore.getApp('ding-key-1'))?.appSecret).toBe(SECRET)

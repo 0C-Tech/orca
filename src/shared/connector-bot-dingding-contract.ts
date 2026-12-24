@@ -13,6 +13,21 @@ export const DINGDING_API_BASE = 'https://api.dingtalk.com'
 /** The robot message topic a Stream connection subscribes to. */
 export const DINGDING_BOT_MESSAGE_TOPIC = '/v1.0/im/bot/messages/get'
 
+/** The interactive-card callback topic a Stream connection subscribes to for button taps. */
+export const DINGDING_CARD_CALLBACK_TOPIC = '/v1.0/card/instances/callback'
+
+/** Console-built prompt-card template; an empty id leaves cards off (text only). */
+export const DINGDING_PROMPT_CARD_TEMPLATE_ID = ''
+
+/** Console-built per-turn streaming status card template; empty leaves status cards off. */
+export const DINGDING_STATUS_CARD_TEMPLATE_ID = ''
+
+/** The cardParamMap/stream key a status card renders; the console template binds it. */
+export const DINGDING_STATUS_CARD_CONTENT_KEY = 'content'
+
+/** The textEmotion vocabulary DingTalk's robot emotion API accepts for a custom text reaction. */
+export const DINGDING_THINKING_EMOTION = '🤔Thinking'
+
 /** Exchange an app's AppKey/AppSecret for an access token. */
 export const DINGDING_TOKEN_PATH = '/v1.0/oauth2/accessToken'
 

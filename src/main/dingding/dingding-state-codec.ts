@@ -44,6 +44,8 @@ export type DingdingLinkRecord = {
   robotCode: string
   sessionWebhook?: string
   sessionWebhookExpiredTime?: number
+  /** The msgId of the last admitted inbound message, the target of a Thinking reaction. */
+  lastMessageId?: string
   updatedAt: number
 }
 
@@ -59,6 +61,7 @@ const DingdingLinkRecordSchema = lazyZodSchema(() =>
     robotCode: z.string(),
     sessionWebhook: z.string().optional(),
     sessionWebhookExpiredTime: z.number().optional(),
+    lastMessageId: z.string().optional(),
     updatedAt: z.number()
   })
 )
@@ -80,6 +83,23 @@ const DingdingSentReplySchema = lazyZodSchema(() =>
   })
 )
 
+/** One posted interactive prompt card, kept so a restart can settle it (retire its buttons). */
+export type DingdingPendingCard = {
+  outTrackId: string
+  appKey: string
+  externalId: string
+  promptId: string
+}
+
+const DingdingPendingCardSchema = lazyZodSchema(() =>
+  z.object({
+    outTrackId: z.string(),
+    appKey: z.string(),
+    externalId: z.string(),
+    promptId: z.string()
+  })
+)
+
 /** seenPeople / links belong to admission; sentReplies to reply delivery. All share this file. */
 const DingdingStateSnapshotSchema = lazyZodSchema(() =>
   z.object({
@@ -87,7 +107,8 @@ const DingdingStateSnapshotSchema = lazyZodSchema(() =>
     seenMessages: z.array(DingdingSeenMessageSchema),
     seenPeople: z.array(DingdingSeenPersonSchema).optional().catch(undefined),
     links: z.array(DingdingLinkRecordSchema).optional().catch(undefined),
-    sentReplies: z.array(DingdingSentReplySchema).optional().catch(undefined)
+    sentReplies: z.array(DingdingSentReplySchema).optional().catch(undefined),
+    pendingCards: z.array(DingdingPendingCardSchema).optional().catch(undefined)
   })
 )
 
@@ -97,6 +118,7 @@ export type DingdingStateSnapshot = {
   seenPeople?: DingdingSeenPerson[]
   links?: DingdingLinkRecord[]
   sentReplies?: DingdingSentReply[]
+  pendingCards?: DingdingPendingCard[]
 }
 
 export function pairKey(appKey: string, id: string): string {
@@ -128,7 +150,8 @@ export function serializeDingdingSnapshot(snapshot: DingdingStateSnapshot): stri
     seenMessages: snapshot.seenMessages,
     ...(snapshot.seenPeople !== undefined ? { seenPeople: snapshot.seenPeople } : {}),
     ...(snapshot.links !== undefined ? { links: snapshot.links } : {}),
-    ...(snapshot.sentReplies !== undefined ? { sentReplies: snapshot.sentReplies } : {})
+    ...(snapshot.sentReplies !== undefined ? { sentReplies: snapshot.sentReplies } : {}),
+    ...(snapshot.pendingCards !== undefined ? { pendingCards: snapshot.pendingCards } : {})
   })
 }
 

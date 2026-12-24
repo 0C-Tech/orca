@@ -23,6 +23,7 @@ export const DINGDING_DOWNLOAD_FILE_PATH = '/v1.0/robot/messageFiles/download'
 export const DINGDING_EMOTION_REPLY_PATH = '/v1.0/robot/emotion/reply'
 export const DINGDING_EMOTION_RECALL_PATH = '/v1.0/robot/emotion/recall'
 export const DINGDING_CARD_CREATE_AND_DELIVER_PATH = '/v1.0/card/instances/createAndDeliver'
+export const DINGDING_CARD_INSTANCE_PATH = '/v1.0/card/instances'
 export const DINGDING_CARD_STREAMING_PATH = '/v1.0/card/streaming'
 
 /** Errors kept for the diagnostics endpoint (latest last). */
@@ -129,16 +130,29 @@ export class DingdingRestClient {
     return this.postAuthed(DINGDING_CARD_CREATE_AND_DELIVER_PATH, body)
   }
 
+  /** Replace a delivered card's content through DingTalk's card-instance update API. */
+  async updateCardInstance(body: Record<string, unknown>): Promise<void> {
+    await this.authedRequest('PUT', DINGDING_CARD_INSTANCE_PATH, body)
+  }
+
   async streamCard(body: Record<string, unknown>): Promise<void> {
-    await this.postAuthed(DINGDING_CARD_STREAMING_PATH, body)
+    await this.authedRequest('PUT', DINGDING_CARD_STREAMING_PATH, body)
   }
 
   private async postAuthed(path: string, body: unknown): Promise<unknown> {
+    return this.authedRequest('POST', path, body)
+  }
+
+  private async authedRequest(
+    method: 'POST' | 'PUT',
+    path: string,
+    body: unknown
+  ): Promise<unknown> {
     return this.track(path, async () => {
       let token = await this.tokenCache.get(this.appKey)
       let response = await this.fetchJson({
         url: `${this.apiBase}${path}`,
-        method: 'POST',
+        method,
         headers: { 'x-acs-dingtalk-access-token': token },
         body
       })
@@ -148,7 +162,7 @@ export class DingdingRestClient {
         token = await this.tokenCache.get(this.appKey, { force: true })
         response = await this.fetchJson({
           url: `${this.apiBase}${path}`,
-          method: 'POST',
+          method,
           headers: { 'x-acs-dingtalk-access-token': token },
           body
         })

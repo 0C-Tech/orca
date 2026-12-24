@@ -3,6 +3,7 @@
 import {
   DINGDING_API_BASE,
   DINGDING_BOT_MESSAGE_TOPIC,
+  DINGDING_CARD_CALLBACK_TOPIC,
   DINGDING_STREAM_OPEN_PATH
 } from '../../shared/connector-bot-dingding-contract'
 
@@ -89,7 +90,9 @@ export function parseDingdingStreamFrame(raw: string): DingdingParsedFrame | nul
     messageType,
     topic,
     data,
-    isCallback: isDingdingCallback(messageType, topic) && topic === DINGDING_BOT_MESSAGE_TOPIC
+    isCallback:
+      isDingdingCallback(messageType, topic) &&
+      (topic === DINGDING_BOT_MESSAGE_TOPIC || topic === DINGDING_CARD_CALLBACK_TOPIC)
   }
 }
 
@@ -128,7 +131,10 @@ export async function openDingdingStreamGateway(
       body: JSON.stringify({
         clientId: config.appKey,
         clientSecret: config.appSecret,
-        subscriptions: [{ topic: DINGDING_BOT_MESSAGE_TOPIC, type: 'kCallback' }],
+        subscriptions: [
+          { topic: DINGDING_BOT_MESSAGE_TOPIC, type: 'kCallback' },
+          { topic: DINGDING_CARD_CALLBACK_TOPIC, type: 'kCallback' }
+        ],
         ua: 'orca-dingding/1'
       }),
       signal: controller.signal
