@@ -82,10 +82,10 @@ export function BotDingdingCard(p: {
   const hostLabel = useBotComputerLabel(bot.hostId) ?? t('bots.host.thisComputer', 'this computer')
   const service = t('bots.dingding.serviceName', '钉钉')
   const place = face.live?.appName || app.appName || service
-  const ownerStaffId = face.live?.ownerStaffId ?? app.ownerStaffId ?? null
-  const ownerName = face.live?.ownerName ?? app.ownerName ?? null
 
   const people = useMemo((): BotWhoCanAskService => {
+    const ownerId = face.live?.ownerStaffId ?? app.ownerStaffId ?? null
+    const liveOwnerName = face.live?.ownerName ?? app.ownerName ?? null
     return {
       listed: (members) => dingdingMembersOf(members, app.appKey),
       stamp: { source: 'dingding', workspaceId: app.appKey },
@@ -131,8 +131,8 @@ export function BotDingdingCard(p: {
           { name: bot.name, org: place }
         )
       }),
-      ownerId: ownerStaffId,
-      ownerName,
+      ownerId,
+      ownerName: liveOwnerName,
       kind: 'dingding',
       connector: service,
       workspace: place,
@@ -145,7 +145,18 @@ export function BotDingdingCard(p: {
       }),
       accessRequests: null
     }
-  }, [app.appKey, bot.hostId, bot.id, bot.name, ownerStaffId, ownerName, place, service, t])
+  }, [
+    app.appKey,
+    app.ownerName,
+    app.ownerStaffId,
+    bot.hostId,
+    bot.id,
+    bot.name,
+    face.live,
+    place,
+    service,
+    t
+  ])
 
   const disconnect = async (): Promise<void> => {
     const ok = await confirm({
