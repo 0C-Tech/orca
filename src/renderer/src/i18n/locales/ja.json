@@ -1559,7 +1559,8 @@
       "queueFollowUps": "ボットの作業中は追加メッセージをキューに入れる",
       "queueFollowUpsDescription": "オンにすると、ボットは作業を終えてから新しいメッセージを処理します。オフにすると、次のステップで処理します。Slack のメッセージには影響しません。",
       "askAgentSwitch": "ボットの Agent を切り替える前に確認する",
-      "askAgentSwitchDescription": "ボットのホームチャットで Agent を切り替える前に確認します。この操作ではボットのデフォルト Agent も変更されます。"
+      "askAgentSwitchDescription": "ボットのホームチャットで Agent を切り替える前に確認します。この操作ではボットのデフォルト Agent も変更されます。",
+      "noDingdingBots": "DingTalk にボットはまだありません"
     },
     "sharedLinks": {
       "bots": "Bots",
@@ -30699,7 +30700,48 @@
   },
   "bots": {
     "dingding": {
-      "serviceName": "钉钉"
+      "serviceName": "钉钉",
+      "whoCanAsk": {
+        "loadFailed": "{{service}} からユーザーを読み込めませんでした。もう一度お試しください。",
+        "searchIn": "{{org}} のユーザーを検索",
+        "peopleIn": "{{org}} のユーザー",
+        "noMatch": "「{{query}}」に一致するユーザーが見つかりません",
+        "noMatchDetail": "{{name}} が {{org}} で確認したユーザーがここに表示されます。",
+        "outsiders": "Everyone else is told that only the owner or invited people can ask.",
+        "notYet": "Reconnect {{service}} to add people."
+      },
+      "connection": {
+        "disconnectTitle": "{{name}} との接続を解除しますか？",
+        "disconnectNote": "This closes the DingTalk Stream, removes the saved credentials from {{host}}, and clears its links and Who-can-ask members.",
+        "disconnect": "接続を解除",
+        "disconnectFailed": "{{service}} を削除できませんでした。もう一度お試しください。",
+        "howToAsk": "Send a direct message to <code>{{name}}</code>, or mention <code>@{{name}}</code> in a group. Each DingTalk conversation keeps its own context.",
+        "updateCredentials": "認証情報を更新",
+        "credentialsUnreadableDetail": "Couldn’t read the saved {{service}} credentials on {{host}}. Setting it up again replaces its saved DingTalk apps for all agents here.",
+        "hostStartFailedDetail": "{{host}} で {{service}} を起動できませんでした。ファイルの権限を確認するか、0tan を再起動してください。",
+        "disconnected": "未接続",
+        "failedDetail": "保存された認証情報が {{service}} に拒否されました。アプリが削除されたか、App Secret が変更された可能性があります。",
+        "pairingNeeded": "ペアリングが必要",
+        "pairingPrompt": "アプリの所有者であることを確認するため、{{service}} で {{name}} にこのメッセージをダイレクトメッセージで送信してください。",
+        "checkAgain": "再確認",
+        "copyPairingCode": "ペアリングメッセージをコピー",
+        "listensLocal": "{{host}} が起動している間、待機します。",
+        "listensServer": "{{host}} が稼働している間、待機します。",
+        "installedBy": "{{name}} がインストール",
+        "disconnectedRetrying": "切断されました・再試行中",
+        "connecting": "Connecting…"
+      },
+      "setup": {
+        "title": "Connect {{name}} to DingTalk",
+        "intro": "Create an internal app with a robot in the DingTalk developer console, enable Stream mode, then paste its AppKey and AppSecret.",
+        "appKey": "AppKey",
+        "appSecret": "App Secret",
+        "robotCode": "Robot code (optional)",
+        "placeholderRobotCode": "Defaults to the AppKey",
+        "connecting": "Connecting…",
+        "update": "Update connection",
+        "connect": "接続"
+      }
     },
     "deepLink": {
       "missing": "その会話はこのコンピューターで開かれていません。",

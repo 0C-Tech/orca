@@ -1357,7 +1357,8 @@
       "queueFollowUps": "봇이 작업하는 동안 후속 메시지를 대기열에 추가",
       "queueFollowUpsDescription": "켜면 봇이 현재 작업을 마친 후 새 메시지를 처리합니다. 끄면 다음 단계에서 처리합니다. Slack 메시지에는 영향을 주지 않습니다.",
       "askAgentSwitch": "봇의 에이전트를 전환하기 전에 확인",
-      "askAgentSwitchDescription": "봇의 홈 채팅에서 에이전트를 전환하기 전에 확인합니다. 이 작업은 봇의 기본 에이전트도 변경합니다."
+      "askAgentSwitchDescription": "봇의 홈 채팅에서 에이전트를 전환하기 전에 확인합니다. 이 작업은 봇의 기본 에이전트도 변경합니다.",
+      "noDingdingBots": "DingTalk에 아직 봇이 없습니다"
     },
     "windowMaterial": {
       "description": "반투명 터미널 뒤에 보이는 것을 정합니다. 다시 시작해야 합니다.",
@@ -30641,7 +30642,48 @@
   },
   "bots": {
     "dingding": {
-      "serviceName": "钉钉"
+      "serviceName": "钉钉",
+      "whoCanAsk": {
+        "loadFailed": "{{service}}에서 사람을 불러오지 못했습니다. 다시 시도하세요.",
+        "searchIn": "{{org}}에서 사람 검색",
+        "peopleIn": "{{org}}의 사람",
+        "noMatch": "“{{query}}”와(과) 일치하는 사람이 없습니다",
+        "noMatchDetail": "{{name}}이(가) {{org}}에서 확인한 사람이 여기에 표시됩니다.",
+        "outsiders": "Everyone else is told that only the owner or invited people can ask.",
+        "notYet": "Reconnect {{service}} to add people."
+      },
+      "connection": {
+        "disconnectTitle": "{{name}} 연결을 해제할까요?",
+        "disconnectNote": "This closes the DingTalk Stream, removes the saved credentials from {{host}}, and clears its links and Who-can-ask members.",
+        "disconnect": "연결 해제",
+        "disconnectFailed": "{{service}}을(를) 제거하지 못했습니다. 다시 시도하세요.",
+        "howToAsk": "Send a direct message to <code>{{name}}</code>, or mention <code>@{{name}}</code> in a group. Each DingTalk conversation keeps its own context.",
+        "updateCredentials": "자격 증명 업데이트",
+        "credentialsUnreadableDetail": "Couldn’t read the saved {{service}} credentials on {{host}}. Setting it up again replaces its saved DingTalk apps for all agents here.",
+        "hostStartFailedDetail": "{{host}}에서 {{service}}을(를) 시작할 수 없습니다. 파일 권한을 확인하거나 Orca를 다시 시작하세요.",
+        "disconnected": "연결 끊김",
+        "failedDetail": "{{service}}에서 저장된 자격 증명을 거부했습니다. 앱이 삭제되었거나 App Secret이 변경되었을 수 있습니다.",
+        "pairingNeeded": "페어링 필요",
+        "pairingPrompt": "Orca가 앱 소유자임을 확인할 수 있도록 {{service}}에서 {{name}}에게 다이렉트 메시지로 이 메시지를 보내세요.",
+        "checkAgain": "다시 확인",
+        "copyPairingCode": "페어링 메시지 복사",
+        "listensLocal": "{{host}}이(가) 깨어 있는 동안 수신 대기합니다.",
+        "listensServer": "{{host}}이(가) 실행 중인 동안 수신 대기합니다.",
+        "installedBy": "설치한 사람: {{name}}",
+        "disconnectedRetrying": "연결 끊김, 재시도 중",
+        "connecting": "Connecting…"
+      },
+      "setup": {
+        "title": "Connect {{name}} to DingTalk",
+        "intro": "Create an internal app with a robot in the DingTalk developer console, enable Stream mode, then paste its AppKey and AppSecret.",
+        "appKey": "AppKey",
+        "appSecret": "App Secret",
+        "robotCode": "Robot code (optional)",
+        "placeholderRobotCode": "Defaults to the AppKey",
+        "connecting": "Connecting…",
+        "update": "Update connection",
+        "connect": "연결"
+      }
     },
     "deepLink": {
       "missing": "이 대화는 이 컴퓨터에서 열려 있지 않습니다.",

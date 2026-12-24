@@ -1408,7 +1408,8 @@
       "queueFollowUps": "Poner los mensajes en cola mientras el bot trabaja",
       "queueFollowUpsDescription": "Si activas esta opción, el mensaje espera a que el bot termine. Si la desactivas, el bot lo lee en el siguiente paso. No afecta a los mensajes de Slack.",
       "askAgentSwitch": "Preguntar antes de cambiar el agente de un bot",
-      "askAgentSwitchDescription": "Confirmar antes de cambiar el agente en el Home Chat de un bot, lo que también cambia el agente predeterminado del bot."
+      "askAgentSwitchDescription": "Confirmar antes de cambiar el agente en el Home Chat de un bot, lo que también cambia el agente predeterminado del bot.",
+      "noDingdingBots": "Aún no hay bots en DingTalk"
     },
     "windowMaterial": {
       "description": "Lo que se ve detrás de los terminales translúcidos. Requiere reiniciar.",
@@ -31209,7 +31210,48 @@
   },
   "bots": {
     "dingding": {
-      "serviceName": "钉钉"
+      "serviceName": "钉钉",
+      "whoCanAsk": {
+        "loadFailed": "No se pudieron cargar las personas de {{service}}. Inténtalo de nuevo.",
+        "searchIn": "Buscar personas en {{org}}",
+        "peopleIn": "Personas en {{org}}",
+        "noMatch": "Ninguna persona coincide con «{{query}}»",
+        "noMatchDetail": "Las personas que {{name}} ha visto en {{org}} aparecen aquí.",
+        "outsiders": "Everyone else is told that only the owner or invited people can ask.",
+        "notYet": "Reconnect {{service}} to add people."
+      },
+      "connection": {
+        "disconnectTitle": "¿Desconectar {{name}}?",
+        "disconnectNote": "This closes the DingTalk Stream, removes the saved credentials from {{host}}, and clears its links and Who-can-ask members.",
+        "disconnect": "Desconectar",
+        "disconnectFailed": "No se pudo quitar {{service}}. Inténtalo de nuevo.",
+        "howToAsk": "Send a direct message to <code>{{name}}</code>, or mention <code>@{{name}}</code> in a group. Each DingTalk conversation keeps its own context.",
+        "updateCredentials": "Actualizar credenciales",
+        "credentialsUnreadableDetail": "Couldn’t read the saved {{service}} credentials on {{host}}. Setting it up again replaces its saved DingTalk apps for all agents here.",
+        "hostStartFailedDetail": "No se pudo iniciar {{service}} en {{host}}. Revisa los permisos de archivo o reinicia 0tan.",
+        "disconnected": "Desconectado",
+        "failedDetail": "{{service}} rechazó las credenciales guardadas. Es posible que se haya eliminado la app o cambiado su App Secret.",
+        "pairingNeeded": "Emparejamiento necesario",
+        "pairingPrompt": "Envía este mensaje por mensaje directo a {{name}} en {{service}} para que 0tan sepa que eres el propietario de la aplicación.",
+        "checkAgain": "Comprobar de nuevo",
+        "copyPairingCode": "Copiar mensaje de emparejamiento",
+        "listensLocal": "Escucha mientras {{host}} está despierto.",
+        "listensServer": "Escucha mientras {{host}} está en ejecución.",
+        "installedBy": "instalado por {{name}}",
+        "disconnectedRetrying": "Desconectado, reintentando",
+        "connecting": "Connecting…"
+      },
+      "setup": {
+        "title": "Connect {{name}} to DingTalk",
+        "intro": "Create an internal app with a robot in the DingTalk developer console, enable Stream mode, then paste its AppKey and AppSecret.",
+        "appKey": "AppKey",
+        "appSecret": "App Secret",
+        "robotCode": "Robot code (optional)",
+        "placeholderRobotCode": "Defaults to the AppKey",
+        "connecting": "Connecting…",
+        "update": "Update connection",
+        "connect": "Conectar"
+      }
     },
     "deepLink": {
       "missing": "Esa conversación no está abierta en este equipo.",

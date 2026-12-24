@@ -2272,7 +2272,8 @@
       "queueFollowUps": "機器人工作時將後續訊息排入佇列",
       "queueFollowUpsDescription": "開啟後，機器人會等目前的工作完成再處理新訊息。關閉後，機器人會在下一步處理新訊息。Slack 訊息不受影響。",
       "askAgentSwitch": "切換機器人的代理程式前先詢問",
-      "askAgentSwitchDescription": "在機器人的 Home Chat 中切換代理程式前先確認，這也會變更該機器人的預設代理程式。"
+      "askAgentSwitchDescription": "在機器人的 Home Chat 中切換代理程式前先確認，這也會變更該機器人的預設代理程式。",
+      "noDingdingBots": "還沒有綁定釘釘的 bot"
     },
     "windowMaterial": {
       "description": "半透明終端機後方顯示的內容。需要重新啟動。",
@@ -30506,7 +30507,48 @@
   },
   "bots": {
     "dingding": {
-      "serviceName": "釘釘"
+      "serviceName": "釘釘",
+      "whoCanAsk": {
+        "loadFailed": "無法從 {{service}} 載入成員。請重試。",
+        "searchIn": "在 {{org}} 中搜尋成員",
+        "peopleIn": "{{org}} 中的成員",
+        "noMatch": "沒有符合「{{query}}」的成員",
+        "noMatchDetail": "{{name}} 在 {{org}} 中見過的成員會顯示在這裡。",
+        "outsiders": "其他人會被告知只有主人或被邀請的人可以提問。",
+        "notYet": "重新連接 {{service}} 以新增成員。"
+      },
+      "connection": {
+        "disconnectTitle": "中斷 {{name}}？",
+        "disconnectNote": "這將關閉釘釘 Stream、從 {{host}} 刪除已儲存的憑證，並清除該應用的連結與 Who-can-ask 成員。",
+        "disconnect": "中斷連線",
+        "disconnectFailed": "無法中斷 {{service}}。請重試。",
+        "howToAsk": "在釘釘裡私訊 <code>{{name}}</code>，或在群組中 <code>@{{name}}</code> 提問。每個釘釘對話各自保留上下文。",
+        "updateCredentials": "更新憑證",
+        "credentialsUnreadableDetail": "無法讀取 {{host}} 上已儲存的 {{service}} 憑證。重新設定將取代本機所有 agent 已儲存的釘釘應用。",
+        "hostStartFailedDetail": "無法在 {{host}} 上啟動 {{service}}。請檢查檔案權限或重新啟動 0tan。",
+        "disconnected": "已中斷",
+        "failedDetail": "{{service}} 拒絕了已儲存的憑證。應用可能已被刪除，或其 AppSecret 已變更。",
+        "pairingNeeded": "需要配對",
+        "pairingPrompt": "在 {{service}} 中給 {{name}} 私訊傳送這則訊息，以便 0tan 確認你擁有該應用。",
+        "checkAgain": "重新檢查",
+        "copyPairingCode": "複製配對訊息",
+        "listensLocal": "在 {{host}} 喚醒時監聽。",
+        "listensServer": "在 {{host}} 執行期間監聽。",
+        "installedBy": "由 {{name}} 安裝",
+        "disconnectedRetrying": "已中斷，正在重試",
+        "connecting": "連線中…"
+      },
+      "setup": {
+        "title": "將 {{name}} 連接到釘釘",
+        "intro": "在釘釘開發者控制台建立帶機器人的企業內部應用，開啟 Stream 模式，然後貼上 AppKey 與 AppSecret。",
+        "appKey": "AppKey",
+        "appSecret": "AppSecret",
+        "robotCode": "Robot code（選填）",
+        "placeholderRobotCode": "預設為 AppKey",
+        "connecting": "連線中…",
+        "update": "更新連線",
+        "connect": "連線"
+      }
     },
     "sharedAgents": {
       "ownerOffline": "{{ownerName}} 的電腦已離線",

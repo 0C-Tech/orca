@@ -2577,7 +2577,8 @@
       "queueFollowUps": "Bot çalışırken takip mesajlarını sıraya al",
       "queueFollowUpsDescription": "Açıksa mesajınız botun işini bitirmesini bekler. Kapalıysa bot mesajı bir sonraki adımda okur. Slack mesajları etkilenmez.",
       "askAgentSwitch": "Bir botun ajanını değiştirmeden önce sor",
-      "askAgentSwitchDescription": "Bir botun Ana sohbetinde ajanı değiştirmeden önce onay iste; bu işlem botun varsayılan ajanını da değiştirir."
+      "askAgentSwitchDescription": "Bir botun Ana sohbetinde ajanı değiştirmeden önce onay iste; bu işlem botun varsayılan ajanını da değiştirir.",
+      "noDingdingBots": "DingTalk üzerinde henüz bot yok"
     },
     "automaticUpdates": {
       "title": "Güncelleme davranışı",
@@ -30422,7 +30423,48 @@
   },
   "bots": {
     "dingding": {
-      "serviceName": "钉钉"
+      "serviceName": "钉钉",
+      "whoCanAsk": {
+        "loadFailed": "{{service}} kişileri yüklenemedi. Yeniden deneyin.",
+        "searchIn": "{{org}} içinde kişi ara",
+        "peopleIn": "{{org}} içindeki kişiler",
+        "noMatch": "“{{query}}” ile eşleşen kişi yok",
+        "noMatchDetail": "{{name}} adlı botun {{org}} içinde gördüğü kişiler burada görünür.",
+        "outsiders": "Everyone else is told that only the owner or invited people can ask.",
+        "notYet": "Reconnect {{service}} to add people."
+      },
+      "connection": {
+        "disconnectTitle": "{{name}} bağlantısı kesilsin mi?",
+        "disconnectNote": "This closes the DingTalk Stream, removes the saved credentials from {{host}}, and clears its links and Who-can-ask members.",
+        "disconnect": "Bağlantıyı kes",
+        "disconnectFailed": "{{service}} kaldırılamadı. Yeniden deneyin.",
+        "howToAsk": "Send a direct message to <code>{{name}}</code>, or mention <code>@{{name}}</code> in a group. Each DingTalk conversation keeps its own context.",
+        "updateCredentials": "Kimlik bilgilerini güncelle",
+        "credentialsUnreadableDetail": "Couldn’t read the saved {{service}} credentials on {{host}}. Setting it up again replaces its saved DingTalk apps for all agents here.",
+        "hostStartFailedDetail": "{{host}} üzerinde {{service}} başlatılamadı. Dosya izinlerini kontrol edin veya 0tan’yı yeniden başlatın.",
+        "disconnected": "Bağlantı kesildi",
+        "failedDetail": "{{service}} kayıtlı kimlik bilgilerini reddetti. Uygulama silinmiş veya App Secret değiştirilmiş olabilir.",
+        "pairingNeeded": "Eşleştirme gerekli",
+        "pairingPrompt": "Uygulamanın size ait olduğunu 0tan'nın bilmesi için {{service}} içinde {{name}} adlı bota bu mesajı doğrudan mesaj olarak gönderin.",
+        "checkAgain": "Yeniden kontrol et",
+        "copyPairingCode": "Eşleştirme mesajını kopyala",
+        "listensLocal": "{{host}} uyanıkken dinler.",
+        "listensServer": "{{host}} çalışırken dinler.",
+        "installedBy": "yükleyen: {{name}}",
+        "disconnectedRetrying": "Bağlantı kesildi, yeniden deneniyor",
+        "connecting": "Connecting…"
+      },
+      "setup": {
+        "title": "Connect {{name}} to DingTalk",
+        "intro": "Create an internal app with a robot in the DingTalk developer console, enable Stream mode, then paste its AppKey and AppSecret.",
+        "appKey": "AppKey",
+        "appSecret": "App Secret",
+        "robotCode": "Robot code (optional)",
+        "placeholderRobotCode": "Defaults to the AppKey",
+        "connecting": "Connecting…",
+        "update": "Update connection",
+        "connect": "Bağlan"
+      }
     },
     "activity": {
       "title": "Etkinlik",

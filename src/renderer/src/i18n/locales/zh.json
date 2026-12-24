@@ -1568,7 +1568,8 @@
       "queueFollowUps": "bot 工作时将后续消息排队",
       "queueFollowUpsDescription": "开启后，机器人会等当前任务完成再处理新消息。关闭后，机器人会在下一步处理新消息。Slack 消息不受影响。",
       "askAgentSwitch": "切换 bot 的智能体前询问",
-      "askAgentSwitchDescription": "在 bot 的主聊天中切换智能体前先确认，这也会更改该 bot 的默认智能体。"
+      "askAgentSwitchDescription": "在 bot 的主聊天中切换智能体前先确认，这也会更改该 bot 的默认智能体。",
+      "noDingdingBots": "还没有绑定钉钉的 bot"
     },
     "automaticUpdates": {
       "title": "更新方式",
@@ -30562,7 +30563,48 @@
   },
   "bots": {
     "dingding": {
-      "serviceName": "钉钉"
+      "serviceName": "钉钉",
+      "whoCanAsk": {
+        "loadFailed": "无法从 {{service}} 加载成员。请重试。",
+        "searchIn": "在 {{org}} 中搜索成员",
+        "peopleIn": "{{org}} 中的成员",
+        "noMatch": "没有匹配“{{query}}”的成员",
+        "noMatchDetail": "{{name}} 在 {{org}} 中见过的成员会显示在这里。",
+        "outsiders": "其他人会被告知只有主人或被邀请的人可以提问。",
+        "notYet": "重新连接 {{service}} 以添加成员。"
+      },
+      "connection": {
+        "disconnectTitle": "断开 {{name}}？",
+        "disconnectNote": "这将关闭钉钉 Stream、从 {{host}} 删除已保存的凭据，并清除该应用的链接与 Who-can-ask 成员。",
+        "disconnect": "断开连接",
+        "disconnectFailed": "无法断开 {{service}}。请重试。",
+        "howToAsk": "在钉钉里私聊 <code>{{name}}</code>，或在群聊中 <code>@{{name}}</code> 提问。每个钉钉会话各自保留上下文。",
+        "updateCredentials": "更新凭据",
+        "credentialsUnreadableDetail": "无法读取 {{host}} 上已保存的 {{service}} 凭据。重新设置将替换本机所有 agent 已保存的钉钉应用。",
+        "hostStartFailedDetail": "无法在 {{host}} 上启动 {{service}}。请检查文件权限或重启 0tan。",
+        "disconnected": "已断开",
+        "failedDetail": "{{service}} 拒绝了已保存的凭据。应用可能已被删除，或其 AppSecret 已变更。",
+        "pairingNeeded": "需要配对",
+        "pairingPrompt": "在 {{service}} 中给 {{name}} 私聊发送这条消息，以便 0tan 确认你拥有该应用。",
+        "checkAgain": "重新检查",
+        "copyPairingCode": "复制配对消息",
+        "listensLocal": "在 {{host}} 唤醒时监听。",
+        "listensServer": "在 {{host}} 运行期间监听。",
+        "installedBy": "由 {{name}} 安装",
+        "disconnectedRetrying": "已断开，正在重试",
+        "connecting": "连接中…"
+      },
+      "setup": {
+        "title": "将 {{name}} 连接到钉钉",
+        "intro": "在钉钉开发者控制台创建带机器人的企业内部应用，开启 Stream 模式，然后粘贴 AppKey 与 AppSecret。",
+        "appKey": "AppKey",
+        "appSecret": "AppSecret",
+        "robotCode": "Robot code（可选）",
+        "placeholderRobotCode": "默认为 AppKey",
+        "connecting": "连接中…",
+        "update": "更新连接",
+        "connect": "连接"
+      }
     },
     "connectorBrowser": {
       "openIn": "打开方式…",
