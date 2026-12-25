@@ -8,6 +8,28 @@
 - A DingTalk organization where you can create an **internal enterprise app** (`企业内部应用`). Custom group-robot webhooks **cannot** be used: they only send messages and never receive them.
 - At least one test group (to check `@mention`), optionally a teammate to verify **Who can ask**.
 
+## Create the app with the DingTalk CLI (dws)
+
+DingTalk's official **dws** CLI can create the robot app without the developer console. The 0tan setup dialog shows the same commands with copy buttons.
+
+```bash
+# macOS / Linux (Gitee mirror; the installer also looks for DWS_GITEE_REPO)
+curl -fsSL https://gitee.com/DingTalk-Real-AI/dingtalk-workspace-cli/raw/main/scripts/install.sh | DWS_GITEE_REPO=DingTalk-Real-AI/dingtalk-workspace-cli sh
+# Windows PowerShell
+$env:DWS_GITEE_REPO='DingTalk-Real-AI/dingtalk-workspace-cli'; irm https://gitee.com/DingTalk-Real-AI/dingtalk-workspace-cli/raw/main/scripts/install.ps1 | iex
+
+dws auth login --device                      # scan the QR code, pick the organization
+dws dev app robot submit --name 我的机器人 --robot-name 我的机器人 --desc "钉钉机器人" --yes --format json
+# -> taskId. Poll until status is SUCCESS; the reply has unifiedAppId.
+dws dev app robot result --task-id <taskId> --format json
+# clientId = AppKey, clientSecret = AppSecret
+dws dev app credentials get --unified-app-id <unifiedAppId> --format json
+```
+
+`--name` (the app name) accepts only Chinese/English letters and digits — no spaces; `--robot-name` is the display name people see in DingTalk. The robot app is created in **Stream** mode and its first version is auto-released, so pasting the credentials into 0tan connects right away.
+
+After **Connect**, the connector asks for pairing: open the robot's direct chat in DingTalk and send `pair <code>` (the code is on the card, good for 10 minutes). The card polls the host and flips to Connected on its own once the message arrives — no need to click **Check again**. The robot must receive the message through its **CALLBACK** Stream subscription; 0tan's gateway request uses `CALLBACK` (not the `kCallback` spelling) because DingTalk silently delivers no robot messages to the latter.
+
 ## Create the DingTalk app
 
 1. Open the [DingTalk developer console](https://open.dingtalk.com) → **应用开发 → 企业内部应用** and create an app (use your 0tan bot's name).
