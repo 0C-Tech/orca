@@ -93,8 +93,8 @@ describe('dingding connect verification and saving', () => {
       clientId: 'ding-key-1',
       clientSecret: SECRET,
       subscriptions: [
-        { topic: '/v1.0/im/bot/messages/get', type: 'kCallback' },
-        { topic: '/v1.0/card/instances/callback', type: 'kCallback' }
+        { topic: '/v1.0/im/bot/messages/get', type: 'CALLBACK' },
+        { topic: '/v1.0/card/instances/callback', type: 'CALLBACK' }
       ]
     })
 

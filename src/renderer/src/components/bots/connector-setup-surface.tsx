@@ -123,6 +123,7 @@ export function ConnectorSetupDialog({
   pillResumeLabel,
   pillAboveWorkspace = false,
   contentClassName,
+  scrollable,
   onOpenAutoFocus,
   children
 }: {
@@ -138,6 +139,8 @@ export function ConnectorSetupDialog({
   pillResumeLabel?: string
   pillAboveWorkspace?: boolean
   contentClassName?: string
+  /** The whole dialog scrolls within the viewport instead of growing past it. */
+  scrollable?: boolean
   onOpenAutoFocus?: React.ComponentProps<typeof DialogContent>['onOpenAutoFocus']
   children: React.ReactNode
 }): React.JSX.Element {
@@ -169,6 +172,7 @@ export function ConnectorSetupDialog({
       {/* It ends on who signed in and who gets access: a trust decision. */}
       <DialogContent
         surface="security"
+        scrollable={scrollable}
         className={cn('sm:max-w-lg', contentClassName, aside.away && 'hidden')}
         onOpenAutoFocus={onOpenAutoFocus}
       >

@@ -65,8 +65,8 @@ describe('DingdingStreamClient', () => {
       clientId: 'ding-key-1',
       clientSecret: 'ding-secret-1',
       subscriptions: [
-        { topic: '/v1.0/im/bot/messages/get', type: 'kCallback' },
-        { topic: '/v1.0/card/instances/callback', type: 'kCallback' }
+        { topic: '/v1.0/im/bot/messages/get', type: 'CALLBACK' },
+        { topic: '/v1.0/card/instances/callback', type: 'CALLBACK' }
       ],
       ua: 'orca-dingding/1'
     })

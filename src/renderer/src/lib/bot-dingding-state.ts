@@ -58,4 +58,7 @@ const dingding = createConnectorHostState<BotDingdingView>({
 export const readBotDingding = dingding.read
 export const refreshBotDingding = dingding.refresh
 export const subscribeBotDingding = dingding.subscribe
+export const awaitDingdingChange = dingding.awaitChange
+export const stopAwaitingDingding = dingding.stopAwaiting
+export const useDingdingAwait = dingding.useAwait
 export const useBotDingding = dingding.useView

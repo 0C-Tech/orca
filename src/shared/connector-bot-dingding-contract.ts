@@ -34,6 +34,12 @@ export const DINGDING_TOKEN_PATH = '/v1.0/oauth2/accessToken'
 /** Open a Stream WebSocket connection with an app's clientId/clientSecret. */
 export const DINGDING_STREAM_OPEN_PATH = '/v1.0/gateway/connections/open'
 
+/**
+ * Subscription type the Stream gateway requires to deliver robot callbacks. The gateway accepts
+ * `kCallback` too but never routes robot messages to it; DingTalk's own SDKs send `CALLBACK`.
+ */
+export const DINGDING_STREAM_CALLBACK_TYPE = 'CALLBACK'
+
 /** Fields are bounded, but not pattern-checked: DingTalk has changed key formats before. */
 export const DINGDING_APP_KEY_MAX_LENGTH = 256
 export const DINGDING_ROBOT_CODE_MAX_LENGTH = 256

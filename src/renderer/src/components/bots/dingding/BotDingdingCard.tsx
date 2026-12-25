@@ -1,4 +1,4 @@
-import React, { Suspense, useMemo, useState } from 'react'
+import React, { Suspense, useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
@@ -8,7 +8,12 @@ import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { refreshBotHost } from '@/lib/bot-catalog'
 import { botDingdingCalls } from '@/lib/bot-dingding-calls'
-import { refreshBotDingding, useBotDingding } from '@/lib/bot-dingding-state'
+import {
+  awaitDingdingChange,
+  refreshBotDingding,
+  stopAwaitingDingding,
+  useBotDingding
+} from '@/lib/bot-dingding-state'
 import { dingdingMembersOf, type Bot, type BotDingdingApp } from '../../../../../shared/bot-types'
 import { CONNECTOR_CLIENT_LIMITS } from '../../../../../shared/connectors/connector-cloud-contract'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
@@ -203,6 +208,14 @@ export function BotDingdingCard(p: {
     { name: appName, ...HOW_TO_ASK_ESCAPED }
   )
   const pairingCode = face.kind === 'pairing-needed' ? face.live?.pairingCode : undefined
+  // Pairing finishes in DingTalk, so the card follows the host read while the prompt is shown.
+  useEffect(() => {
+    if (!pairingCode) {
+      return
+    }
+    const wait = awaitDingdingChange(bot.hostId)
+    return () => stopAwaitingDingding(bot.hostId, wait)
+  }, [bot.hostId, pairingCode])
   const updateButton = (
     <Button size="xs" variant="outline" onClick={() => setUpdatingCredentials(true)}>
       {t('bots.dingding.connection.updateCredentials', 'Update credentials')}
@@ -244,7 +257,7 @@ export function BotDingdingCard(p: {
         title={t('bots.dingding.connection.pairingNeeded', 'Pairing needed')}
         detail={t(
           'bots.dingding.connection.pairingPrompt',
-          'Send this message in a direct message to {{name}} in {{service}} so 0tan knows you own the app.',
+          '0tan only takes messages from the app owner. Find the robot you created for this app in {{service}} — it serves {{name}} in 0tan — and send the pairing message below.',
           { name: appName, service }
         )}
         action={
@@ -253,10 +266,35 @@ export function BotDingdingCard(p: {
           </Button>
         }
       >
-        <CopyFieldRow
-          text={formatDingdingPairingCommand(pairingCode)}
-          label={t('bots.dingding.connection.copyPairingCode', 'Copy pairing message')}
-        />
+        <ol className="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-muted-foreground">
+          <li>
+            {t(
+              'bots.dingding.connection.pairStep1',
+              'Open DingTalk and the direct chat with the robot you created for this app (its name is the one you set when creating it).'
+            )}
+          </li>
+          <li>
+            {t('bots.dingding.connection.pairStep2', 'Open its direct chat and send this message:')}
+            <div className="mt-1.5">
+              <CopyFieldRow
+                text={formatDingdingPairingCommand(pairingCode)}
+                label={t('bots.dingding.connection.copyPairingCode', 'Copy pairing message')}
+              />
+            </div>
+          </li>
+          <li>
+            {t(
+              'bots.dingding.connection.pairStep3',
+              '0tan checks by itself and switches this card to Connected once the message arrives.'
+            )}
+          </li>
+        </ol>
+        <p className="text-2xs leading-relaxed text-muted-foreground">
+          {t(
+            'bots.dingding.connection.pairNote',
+            'The code is good for 10 minutes; after that this card shows a new one.'
+          )}
+        </p>
       </DingdingCallout>
     ) : null
 
