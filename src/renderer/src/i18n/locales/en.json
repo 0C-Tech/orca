@@ -1543,7 +1543,7 @@
       },
       "customCli": {
         "hookHintOsc": "Emit OSC 7501 with app={{id}} to report live working/idle status to 0tan.",
-        "hookHintHttpStatus": "POST JSON { \"paneKey\": \"$ORCA_PANE_KEY\", \"status\": \"working\" | \"waiting\" | \"done\" | \"stopped\" | \"error\" } to http://127.0.0.1:$ORCA_AGENT_HOOK_PORT$ORCA_CUSTOM_HOOK_PATH with header X-0tan-Agent-Hook-Token: $ORCA_AGENT_HOOK_TOKEN.",
+        "hookHintHttpStatus": "POST JSON { \"paneKey\": \"$ORCA_PANE_KEY\", \"status\": \"working\" | \"waiting\" | \"done\" | \"stopped\" | \"error\" } to http://127.0.0.1:$ORCA_AGENT_HOOK_PORT$ORCA_CUSTOM_HOOK_PATH with header X-Orca-Agent-Hook-Token: $ORCA_AGENT_HOOK_TOKEN.",
         "hookHintClaude": "0tan injects its Claude-compatible hook plugin and routes /hook/custom/claude/{{id}}.",
         "hookHintPi": "0tan installs its Pi status extension into PI_CODING_AGENT_DIR and routes /hook/custom/pi/{{id}}.",
         "hookPresetLabel": "Status hooks",

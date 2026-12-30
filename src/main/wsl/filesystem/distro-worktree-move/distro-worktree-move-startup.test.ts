@@ -472,7 +472,7 @@ it('changes nothing saved for a move that was taken back but left a folder', asy
 it('opens no terminal in the old or the new folder until saved state follows', () => {
   loadWslMoveFence(userDataPath)
   writeDistroWorktreeMove(userDataPath, move)
-  const inFolders = ['/home/dev/feat/src', 'c:\\0tan\\app\\feat', 'C:/orca/app/feat/src']
+  const inFolders = ['/home/dev/feat/src', 'c:\\Orca\\app\\feat', 'C:/orca/app/feat/src']
   expect(inFolders.map(isWslMoveCwdFenced)).toEqual([true, true, true])
   expect(['C:\\orca\\app', 'C:\\orca\\app\\feat2'].map(isWslMoveCwdFenced)).toEqual([false, false])
   writeDistroWorktreeMove(userDataPath, { ...move, phase: 'profile-rewritten' })

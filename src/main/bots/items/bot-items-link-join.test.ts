@@ -49,7 +49,7 @@ it('preserves a resting follow-up across the item wire without settling its disp
 })
 
 it('matches a pr link to its cached PR when the repository casing differs', () => {
-  const url = 'https://github.com/StablyAI/0tan/pull/42'
+  const url = 'https://github.com/StablyAI/Orca/pull/42'
   const join = new BotItemLinkJoin(
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: PR links read no worker state.
     {} as never,
@@ -85,7 +85,7 @@ it('matches a pr link to its cached PR when the repository casing differs', () =
 })
 
 it('matches a www.github.com issue link to its cached issue', () => {
-  const url = 'https://github.com/StablyAI/0tan/issues/42'
+  const url = 'https://github.com/StablyAI/Orca/issues/42'
   const join = new BotItemLinkJoin(
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: URL links read no worker state.
     {} as never,

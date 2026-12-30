@@ -45,7 +45,10 @@ export function isRecoverableRemoteRuntimeConnectionError(
   if (error.code) {
     return RECOVERABLE_CODES.has(error.code)
   }
-  const message = error.message.toLowerCase()
+  // Code-less IPC errors can come from either 0tan or an upstream Orca host.
+  const message = error.message
+    .toLowerCase()
+    .replaceAll('remote 0tan runtime', 'remote orca runtime')
   return RECOVERABLE_MESSAGE_FRAGMENTS.some((fragment) => message.includes(fragment))
 }
 

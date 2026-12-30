@@ -323,6 +323,10 @@ const windowsRuntimeResources = existsSync(
   ? createPackagedRuntimeNodeModuleResources('win32')
   : []
 
+// Use the 0tan .icns until Icon Composer builds the matching layered catalog.
+const macIconCatalog = 'resources/build/Assets.car'
+const hasMacIconCatalog = existsSync(resolve(__dirname, '..', macIconCatalog))
+
 // Shared with the terminal host helper so its purpose strings cannot drift from the app's.
 const macUsageDescriptions = {
   NSAppleEventsUsageDescription:
@@ -1048,14 +1052,16 @@ module.exports = {
       ...macTerminalHostSignIgnore
     ],
     // Assets.car lets macOS 26+ render the layered icon; icon.icns alone freezes in an old bevel.
-    extendInfo: { ...macUsageDescriptions, CFBundleIconName: 'icon' },
+    extendInfo: hasMacIconCatalog
+      ? { ...macUsageDescriptions, CFBundleIconName: 'icon' }
+      : macUsageDescriptions,
     // Local macOS builds need no release credentials; hardening/notarization stay on explicit release paths.
     hardenedRuntime: isMacRelease,
     // Dev notarization preserves TCC identifier/team identity across cdhash changes; unticketed hourly updates otherwise lose folder grants with EPERM and no prompt.
     notarize: isMacRelease,
     extraResources: [
       ...commonExtraResources,
-      { from: 'resources/build/Assets.car', to: 'Assets.car' },
+      ...(hasMacIconCatalog ? [{ from: macIconCatalog, to: 'Assets.car' }] : []),
       browserRelayResource,
       worktreeCowCloneExtraResource,
       ...createPlatformRustHelperResources('darwin'),

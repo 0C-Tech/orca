@@ -295,7 +295,7 @@ export function getPiAgentStatusExtensionSource(kind: PiAgentKind = 'pi'): strin
     '      postToOrca(url, {',
     '        headers: {',
     "          'Content-Type': 'application/json',",
-    "          'X-0tan-Agent-Hook-Token': coords.token,",
+    "          'X-Orca-Agent-Hook-Token': coords.token,",
     '        },',
     '        body,',
     '        ...(controller ? { signal: controller.signal } : {}),',

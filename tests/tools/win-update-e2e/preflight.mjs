@@ -9,7 +9,7 @@ import { findDaemonProcesses } from './daemon-processes.mjs'
 import { discoverInstallRegistryState } from './registry-shortcut-backup.mjs'
 
 // Sync with the taskkill /IM names in customUnInstall, config/nsis/orca-installer-hooks.nsh.
-const UNINSTALLER_KILLED_IMAGES = new Set(['orca.exe', 'orca-terminal-daemon.exe'])
+const UNINSTALLER_KILLED_IMAGES = new Set(['0tan.exe', 'orca-terminal-daemon.exe'])
 
 // Find app processes by excluding daemon-entry.js from 0tan.exe command lines.
 export function findAppProcesses() {

@@ -34,7 +34,7 @@ export function getStatusPluginPostSource(hookPathname: string): string[] {
     '    const response = await postToOrca(url, {',
     '      headers: {',
     '        "Content-Type": "application/json",',
-    '        "X-0tan-Agent-Hook-Token": coords.token,',
+    '        "X-Orca-Agent-Hook-Token": coords.token,',
     '      },',
     '      body,',
     '      signal: controller.signal,',

@@ -307,10 +307,10 @@ describe('agent hook token auth and argv isolation', () => {
       ).toString('base64')
       writeFileSync(
         join(endpointDir, AGENT_HOOK_CURL_CONFIG_FILE_NAME),
-        'header = "X-0tan-Agent-Hook-Token: stale-token"\n',
+        'header = "X-Orca-Agent-Hook-Token: stale-token"\n',
         { mode: 0o600 }
       )
-      writeFileSync(paneCurlPath, `header = "X-0tan-Agent-Hook-Meta: ${staleMetaB64}"\n`, {
+      writeFileSync(paneCurlPath, `header = "X-Orca-Agent-Hook-Meta: ${staleMetaB64}"\n`, {
         mode: 0o600
       })
       writeFileSync(argvLog, '')

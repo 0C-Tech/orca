@@ -226,7 +226,7 @@ describe.skipIf(process.platform !== 'win32')('Windows batch hook delivery', () 
         '      headers: {',
         "        'Content-Type': 'application/x-www-form-urlencoded',",
         "        'Content-Length': Buffer.byteLength(form),",
-        "        'X-0tan-Agent-Hook-Token': process.env.ORCA_AGENT_HOOK_TOKEN || ''",
+        "        'X-Orca-Agent-Hook-Token': process.env.ORCA_AGENT_HOOK_TOKEN || ''",
         '      }',
         '    },',
         '    (res) => {',

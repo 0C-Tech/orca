@@ -118,7 +118,7 @@ describe('/hook-late', () => {
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
           Connection: 'close',
-          'X-0tan-Agent-Hook-Token': token
+          'X-Orca-Agent-Hook-Token': token
         },
         body
       })
@@ -143,7 +143,7 @@ describe('/hook-late', () => {
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
           Connection: 'close',
-          'X-0tan-Agent-Hook-Token': env.ORCA_AGENT_HOOK_TOKEN
+          'X-Orca-Agent-Hook-Token': env.ORCA_AGENT_HOOK_TOKEN
         },
         body
       })
@@ -272,7 +272,7 @@ describe('/hook/custom multi-step transitions', () => {
         headers: {
           'Content-Type': 'application/json',
           Connection: 'close',
-          'X-0tan-Agent-Hook-Token': env.ORCA_AGENT_HOOK_TOKEN
+          'X-Orca-Agent-Hook-Token': env.ORCA_AGENT_HOOK_TOKEN
         },
         body: JSON.stringify({ env: 'production', paneKey: PANE, tabId: 'tab-1', ...body })
       })

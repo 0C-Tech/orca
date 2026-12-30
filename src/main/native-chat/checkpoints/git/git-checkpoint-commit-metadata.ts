@@ -2,8 +2,8 @@ import { runCheckpointGit, type CheckpointGitTarget } from './git-checkpoint-env
 import { isValidLfsFilterName } from './git-checkpoint-lfs-filters'
 
 const CHECKPOINT_MESSAGE_PREFIX = 'orca checkpoint ref='
-const CHECKPOINT_LFS_FILTERS_TRAILER = '0tan-Checkpoint-Lfs-Filters: '
-const CHECKPOINT_UNOPENED_FOLDERS_TRAILER = '0tan-Checkpoint-Unopened-Folders: '
+const CHECKPOINT_LFS_FILTERS_TRAILER = 'Orca-Checkpoint-Lfs-Filters: '
+const CHECKPOINT_UNOPENED_FOLDERS_TRAILER = 'Orca-Checkpoint-Unopened-Folders: '
 const COMMIT_OID_RE = /^[0-9a-f]{40,64}$/
 const CHECK_ATTR_SENTINELS = new Set(['unspecified', 'unset', 'set'])
 
@@ -41,7 +41,7 @@ export function extractCommitMessageFromCatFile(rawCommit: string): string {
   return rawCommit.slice(separator.index + separator[0].length)
 }
 
-function parseTrailer(commitMessage: string, trailer: string): string[] {
+function parseTrailer(commitMessage: string, ...trailers: string[]): string[] {
   const lines = commitMessage.split(/\r?\n/)
   if (!lines[0]?.startsWith(CHECKPOINT_MESSAGE_PREFIX)) {
     return []
@@ -56,7 +56,8 @@ function parseTrailer(commitMessage: string, trailer: string): string[] {
       }
       continue
     }
-    if (line.startsWith(trailer)) {
+    const trailer = trailers.find((key) => line.startsWith(key))
+    if (trailer) {
       rawPayload = line.slice(trailer.length)
     }
   }
@@ -76,9 +77,12 @@ function parseTrailer(commitMessage: string, trailer: string): string[] {
 
 /** Parse capture-time LFS filter names from a 0tan checkpoint commit message, returning `[]` if absent or malformed. */
 export function parseCheckpointLfsFilters(commitMessage: string): string[] {
-  return parseTrailer(commitMessage, CHECKPOINT_LFS_FILTERS_TRAILER).filter(
-    isRecordableLfsFilterName
-  )
+  // Earlier ERX builds wrote the branded key. New checkpoints use the upstream format.
+  return parseTrailer(
+    commitMessage,
+    CHECKPOINT_LFS_FILTERS_TRAILER,
+    '0tan-Checkpoint-Lfs-Filters: '
+  ).filter(isRecordableLfsFilterName)
 }
 
 /** Read what `commitOid`'s checkpoint commit message recorded at capture (fails closed on Git errors). */

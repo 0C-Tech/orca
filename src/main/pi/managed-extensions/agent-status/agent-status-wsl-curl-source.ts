@@ -67,7 +67,7 @@ export function getPiAgentStatusWslCurlSourceLines(): string[] {
     "  const fs = require('fs')",
     "  const path = require('path')",
     "  const os = require('os')",
-    '  const expectedLine = `header = "X-0tan-Agent-Hook-Token: ${escapeCurlConfigToken(windowsToken)}"`',
+    '  const expectedLine = `header = "X-Orca-Agent-Hook-Token: ${escapeCurlConfigToken(windowsToken)}"`',
     '  const endpoint = process.env.ORCA_AGENT_HOOK_ENDPOINT',
     '  if (endpoint && /^\\/mnt\\/[a-zA-Z]\\//.test(endpoint)) {',
     "    const sibling = path.join(path.dirname(endpoint), 'endpoint.curl')",
