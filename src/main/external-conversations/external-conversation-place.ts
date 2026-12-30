@@ -73,7 +73,8 @@ export function conversationPlaceLabel(
       return null
     case 'dingding':
       return cleanPlaceLabel(place.id)
-    case 'telegram': {
+    case 'telegram':
+    case 'plugin': {
       if (place.kind === 'direct_message') {
         const name = cleanPlaceLabel(asker?.name)
         return name && name !== 'Someone' ? name : null

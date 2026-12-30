@@ -55,6 +55,7 @@ function needPage(entry: PhoneConnectorEntry): ConnectorPage | null {
     case 'imessage':
     case 'dingding':
     case 'lark':
+    case 'plugin':
     case 'webhooks':
       return null
   }

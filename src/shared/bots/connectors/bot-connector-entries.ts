@@ -9,6 +9,7 @@ import {
   botLarkApps,
   botLarkServiceName,
   botLinearWorkspaces,
+  botPluginAccounts,
   botTeamsCompanies,
   botTelegramBots,
   botTelegramHandle,
@@ -17,6 +18,7 @@ import {
   type BotDingdingApp,
   type BotLarkApp,
   type BotLinear,
+  type BotPluginAccount,
   type BotTeamsLink,
   type BotTelegramLink
 } from '../../bot-types'
@@ -69,6 +71,7 @@ type UntitledEntry<Connection, Tool extends AppTool> = { key: string; needsOwner
   | { kind: 'telegram'; telegram: BotTelegramLink }
   | { kind: 'lark'; lark: BotLarkApp }
   | { kind: 'dingding'; dingding: BotDingdingApp }
+  | { kind: 'plugin'; account: BotPluginAccount }
   | {
       kind: 'github'
       /** None: GitHub as a whole, until it is linked and installed. */ installation?: ConnectorGitHubInstallation
@@ -137,6 +140,7 @@ type ConnectorBot = Pick<
   | 'telegramBots'
   | 'larkApps'
   | 'dingdingApps'
+  | 'pluginAccounts'
   | 'members'
   | 'github'
   | 'google'
@@ -289,6 +293,12 @@ export function botConnectorEntries<Connection extends ComposioSignIn, Tool exte
         place: app.appName ?? null,
         hints: [app.botName, app.appKey]
       }
+    )
+  }
+  for (const account of botPluginAccounts(bot)) {
+    add(
+      { kind: 'plugin', key: `plugin:${account.id}`, account, needsOwner: false },
+      { service: account.appName, place: account.name ?? null, hints: [account.pluginKey] }
     )
   }
   if (bot.github) {

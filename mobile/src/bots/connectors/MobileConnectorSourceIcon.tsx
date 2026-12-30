@@ -40,7 +40,10 @@ const SOURCE_PATHS: Record<ConnectorSource, string> = {
     'M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.316 4.725c.462 0 .666-.212.925-.462l2.221-2.16 4.62 3.413c.852.47 1.464.228 1.676-.789l3.035-14.303c.312-1.247-.475-1.812-1.24-1.391z',
   dingding:
     'M4.1 5.4C8.4 7.6 14.9 9.0 20.2 8.2C18.8 10.7 16.8 12.6 14.1 13.9L15.6 17.9L10.9 15.6L6.1 18.7C6.9 16.8 7.6 15.2 8.2 13.6C6.5 12.2 5.1 9.9 4.1 5.4Z',
-  lark: 'M4.2 5.2L12.8 11.1L9.2 14.3L3.5 9.1C3.1 8.7 3.1 7.9 3.4 7.3L4.2 5.2ZM12.8 11.1L20.6 7.4C20.2 10.7 18.6 13.7 16.0 15.8L9.2 14.3L12.8 11.1ZM4.2 5.2L12.8 11.1L15.4 8.8L7.6 3.7C6.4 2.9 4.8 3.6 4.2 5.2ZM9.2 14.3L16.0 15.8C13.3 18.0 9.8 19.3 6.2 19.5C7.0 17.5 8.0 15.7 9.2 14.3Z'
+  lark: 'M4.2 5.2L12.8 11.1L9.2 14.3L3.5 9.1C3.1 8.7 3.1 7.9 3.4 7.3L4.2 5.2ZM12.8 11.1L20.6 7.4C20.2 10.7 18.6 13.7 16.0 15.8L9.2 14.3L12.8 11.1ZM4.2 5.2L12.8 11.1L15.4 8.8L7.6 3.7C6.4 2.9 4.8 3.6 4.2 5.2ZM9.2 14.3L16.0 15.8C13.3 18.0 9.8 19.3 6.2 19.5C7.0 17.5 8.0 15.7 9.2 14.3Z',
+  // A chat app that a plugin connects: a plain plug.
+  plugin:
+    'M8 2a1 1 0 0 1 1 1v4h6V3a1 1 0 1 1 2 0v4h1a1 1 0 1 1 0 2v3a6 6 0 0 1-5 5.92V22a1 1 0 1 1-2 0v-4.08A6 6 0 0 1 6 12V9a1 1 0 0 1 0-2h1V3a1 1 0 0 1 1-1z'
 }
 
 // GitHub's mark is drawn on a 16-unit grid, Discord's on 20, the others on 24.
@@ -53,7 +56,8 @@ export const SOURCE_ICON_VIEW_BOX: Record<ConnectorSource, number> = {
   imessage: 24,
   telegram: 24,
   dingding: 24,
-  lark: 24
+  lark: 24,
+  plugin: 24
 }
 
 /** `mask` and `children` (its defs) let a row cut a badge's gap out of the mark. */
@@ -130,7 +134,7 @@ export function MobileConnectorLogo({
   }
   const side = SOURCE_ICON_VIEW_BOX[source]
   const fill =
-    source === 'github'
+    source === 'github' || source === 'plugin'
       ? colors.textPrimary
       : source === 'linear'
         ? '#5E6AD2'

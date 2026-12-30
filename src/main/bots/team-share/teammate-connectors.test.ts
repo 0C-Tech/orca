@@ -556,7 +556,8 @@ const LINKS: { [Field in BotWakeConnectionField]-?: Bot[Field] } = {
   larkApps: [{ appId: 'cli_shared', region: 'lark', ownerUserId: 'SECRET' }],
   dingdingApps: [
     { appKey: 'ding_shared', robotCode: 'robot', ownerStaffId: 'SECRET', ownerName: 'SECRET' }
-  ]
+  ],
+  pluginAccounts: [{ id: 'acme.my-app/my-app//7', pluginKey: 'acme.my-app', appName: 'My App' }]
 }
 const OTHER: Bot = makeTestBot({
   id: 'owners-other-agent',
@@ -619,8 +620,10 @@ it('shows a teammate every connector the shared agent has, so a new one can’t 
   for (const field of BOT_WAKE_CONNECTION_FIELDS) {
     expect([field, bots[0]?.[field]]).toEqual([field, expect.anything()])
   }
-  // iMessage answers only the owner's own phone number, so it has no teammate view.
-  for (const source of CONNECTOR_SOURCES.filter((entry) => entry !== 'imessage')) {
+  // iMessage answers only the owner's own phone number, so it has no teammate view; the accounts of
+  // plugins have no state that anybody can read yet.
+  const unread = ['imessage', 'plugin']
+  for (const source of CONNECTOR_SOURCES.filter((entry) => !unread.includes(entry))) {
     const method = `bots.${source}.state`
     const params = ['slack', 'teams'].includes(source) ? { botId: LINKED.id } : null
     // DingTalk exposes the linked bot in bots.list, but only the owner can read live host state.

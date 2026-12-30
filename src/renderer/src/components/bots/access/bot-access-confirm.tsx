@@ -136,6 +136,11 @@ function connectorRow(
         text: t('bots.access.reachDingding', BOT_ACCESS_COPY.reachDingding, { name }),
         Icon: MessageSquare
       }
+    case 'plugin':
+      return {
+        text: t('bots.access.reachChatApp', BOT_ACCESS_COPY.reachChatApp, { name }),
+        Icon: MessageSquare
+      }
     case 'github':
       return {
         text: t('bots.access.confirmGitHub', BOT_ACCESS_COPY.confirmGitHub),

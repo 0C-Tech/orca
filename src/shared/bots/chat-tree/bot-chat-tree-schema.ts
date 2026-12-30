@@ -43,6 +43,7 @@ const ORIGINS = hostUnionArms<BotChatOrigin>({
   lark: true,
   dingding: true,
   imessage: true,
+  plugin: true,
   automation: true,
   side: true
 })

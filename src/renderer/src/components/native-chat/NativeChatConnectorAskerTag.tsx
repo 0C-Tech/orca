@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { Plug } from 'lucide-react'
 import { ConnectorAvatar } from '@/components/ConnectorAvatar'
 import { Badge } from '@/components/ui/badge'
 import { useTranslate } from '@/i18n/use-translate'
@@ -27,7 +28,8 @@ export const CONNECTOR_SOURCE_ICONS: Record<
   telegram: TelegramIcon,
   lark: LarkIcon,
   dingding: DingtalkIcon,
-  imessage: IMessageIcon
+  imessage: IMessageIcon,
+  plugin: Plug
 }
 
 /** "Sam Lee · Slack" over a message 0tan delivered from a connector; opens where it was written. */

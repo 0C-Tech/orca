@@ -6,12 +6,14 @@ import {
   type BotDiscordLink,
   type BotDingdingLink,
   type BotLarkLink,
+  type BotPluginAccount,
   type BotLinearLink,
   type BotMember,
   type BotSlackLink,
   type BotTeamsLink,
   type BotTelegramLink
 } from './bots/core/bot-record-schemas'
+import { overOlderBuildLimits } from './bots/sharing/bot-older-build-support'
 import { normalizeTelegramUsername } from './connector-bot-telegram-contract'
 
 export {
@@ -55,7 +57,8 @@ export {
   type BotTeamsLink,
   type BotTelegramLink,
   type BotLarkLink,
-  type BotDingdingLink
+  type BotDingdingLink,
+  type BotPluginAccount
 } from './bots/core/bot-record-schemas'
 
 export function isBotAgent(agent: string): agent is BotAgent {
@@ -119,6 +122,11 @@ export function botDingdingApps(bot: Pick<Bot, 'dingdingApps'>): BotDingdingLink
   return bot.dingdingApps ?? []
 }
 
+/** Accounts of chat apps that plugins connect, in saved order. */
+export function botPluginAccounts(bot: Partial<Pick<Bot, 'pluginAccounts'>>): BotPluginAccount[] {
+  return bot.pluginAccounts ?? []
+}
+
 /** "@name" for a linked Telegram bot. */
 export function botTelegramHandle(tg: Pick<BotTelegramLink, 'botUsername'>): string {
   return `@${normalizeTelegramUsername(tg.botUsername)}`
@@ -162,7 +170,8 @@ export const BOT_WAKE_CONNECTION_FIELDS = [
   'teamsCompanies',
   'telegramBots',
   'larkApps',
-  'dingdingApps'
+  'dingdingApps',
+  'pluginAccounts'
 ] as const satisfies readonly (keyof Bot)[]
 
 export type BotWakeConnectionField = (typeof BOT_WAKE_CONNECTION_FIELDS)[number]
@@ -179,7 +188,8 @@ export function botHasWakeConnection(bot: BotWakeConnectionOwner): boolean {
     botTeamsCompanies({ teamsCompanies: bot.teamsCompanies }).length > 0 ||
     botTelegramBots({ telegramBots: bot.telegramBots }).length > 0 ||
     botLarkApps({ larkApps: bot.larkApps }).length > 0 ||
-    botDingdingApps({ dingdingApps: bot.dingdingApps }).length > 0
+    botDingdingApps({ dingdingApps: bot.dingdingApps }).length > 0 ||
+    botPluginAccounts(bot).length > 0
   )
 }
 
@@ -325,10 +335,19 @@ export function partitionPersistedBots(
   const unreadable: unknown[] = []
   const seen = new Set<string>()
   for (const source of [records, retry]) {
-    for (const candidate of source) {
-      const parsed = BotSchema.safeParse(candidate)
+    const rows = source.map((candidate) => ({ candidate, parsed: BotSchema.safeParse(candidate) }))
+    const withinLimits = new Set(
+      rows.flatMap(({ parsed }) =>
+        parsed.success && !overOlderBuildLimits(parsed.data) ? [parsed.data.id] : []
+      )
+    )
+    for (const { candidate, parsed } of rows) {
       if (!parsed.success) {
         unreadable.push(candidate)
+        continue
+      }
+      // Builds with the limits refused this copy, so it can hold people and shares removed since.
+      if (withinLimits.has(parsed.data.id) && overOlderBuildLimits(parsed.data)) {
         continue
       }
       const duplicate = seen.has(parsed.data.id)

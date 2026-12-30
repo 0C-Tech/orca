@@ -1,12 +1,14 @@
 // Shared desktop connector admission: authorization, paused/not-allowed cooldowns, teammate buffer, and mention/thread rules.
 import type { Bot } from '../../shared/bot-types'
+import type { LocalChatAppSource } from '#shared/connectors/chat-app-registry'
 import type { ConnectorContextItem } from '../../shared/connectors/connector-cloud-contract'
 import { botPausedSentence } from '../../shared/connectors/connector-failure-copy'
 import { threadMuteSaving } from '../connector-cloud/connector-thread-mute-saves'
 import { LocalBotAsks } from './bot-asks'
 import { localGroupAllowed, localSenderRole, refusedText, type SenderRole } from './sender-role'
 
-export type LocalConnectorSource = 'lark' | 'telegram' | 'imessage'
+// DingTalk replies on its own bridge and has no local actions or owner-post adapter.
+export type LocalConnectorSource = Exclude<LocalChatAppSource, 'dingding'>
 export type AdmissionNoticeKind = 'not_allowed' | 'bot_paused'
 export type ChatBot = Pick<Bot, 'name' | 'paused' | 'members'>
 export type ChatPlace = {

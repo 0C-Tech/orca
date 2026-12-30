@@ -106,10 +106,12 @@ export const BotLinearSchema = lazyZodSchema(() =>
   })
 )
 
+export const BOT_MAX_REMOVED_INSTALLATIONS = 100
+
 /** The bot answers on GitHub, in every installation of 0tan's one shared GitHub app the owner's link can see but the removed ones. */
 export const BotGitHubSchema = lazyZodSchema(() =>
   z.object({
-    removedInstallationIds: z.array(z.string().min(1)).max(100).optional()
+    removedInstallationIds: z.array(z.string().min(1)).max(BOT_MAX_REMOVED_INSTALLATIONS).optional()
   })
 )
 
@@ -158,6 +160,19 @@ export const BotDingdingAppSchema = lazyZodSchema(() =>
   })
 )
 
+/** An account of a chat app that a plugin connects on this computer (contains zero secrets). */
+const BotPluginAccountSchema = lazyZodSchema(() =>
+  z.object({
+    /** `pluginAccountId`. */
+    id: z.string().min(1),
+    pluginKey: z.string().min(1),
+    /** The app's own name, also for when the plugin is gone. */
+    appName: z.string().min(1),
+    /** What the account is called there. */
+    name: z.string().optional()
+  })
+)
+
 /** A Microsoft company the bot's own Teams app is in or being set up in, as the cloud last said. */
 const BotTeamsCompanySchema = lazyZodSchema(() =>
   z.object({
@@ -196,6 +211,7 @@ export const BotItemsStaleSchema = lazyZodSchema(() =>
 )
 export type BotItemsStale = z.infer<typeof BotItemsStaleSchema>
 
+/** A saved bot. Its lists take any length, since one over a limit would lose the whole bot; the limits are on what users send. */
 export const BotSchema = lazyZodSchema(() =>
   z.object({
     id: z.string().min(1),
@@ -236,18 +252,23 @@ export const BotSchema = lazyZodSchema(() =>
     launch: BotLaunchSchema.optional().catch(undefined),
     launchRevision: z.number().int().nonnegative().optional().catch(undefined),
     notifications: BotNotificationsSchema,
-    members: z.array(BotMemberSchema).max(BOT_MAX_MEMBERS),
+    members: z.array(BotMemberSchema),
     shares: BotSharesSchema.optional().catch(undefined), // 0tan accounts and invites; members: Slack/GitHub/Linear-only
     /** The first of slackApps, kept for readers that know one workspace (older Orcas, the phone). */
     slack: BotSlackLinkSchema.nullable(),
     /** Every Slack workspace the bot is in, first one first; absent on bots saved before several. */
-    slackApps: z.array(BotSlackLinkSchema).max(BOT_MAX_CONNECTOR_WORKSPACES).optional(),
+    slackApps: z.array(BotSlackLinkSchema).optional(),
     /** The workspace whose approval of 0tan its Slack setup waits for. Host-only; older hosts drop it. */
     slackPending: z.string().min(1).optional().catch(undefined),
     /** The first of linearWorkspaces, as `slack` is of slackApps. */
     linear: BotLinearLinkSchema.nullable().default(null),
-    linearWorkspaces: z.array(BotLinearLinkSchema).max(BOT_MAX_CONNECTOR_WORKSPACES).optional(),
-    github: BotGitHubSchema.extend(createBotLinkOwner()).nullable().default(null),
+    linearWorkspaces: z.array(BotLinearLinkSchema).optional(),
+    github: BotGitHubSchema.extend({
+      ...createBotLinkOwner(),
+      removedInstallationIds: z.array(z.string().min(1)).optional()
+    })
+      .nullable()
+      .default(null),
     /** Connected Discord servers; absent on older records, dropped cleanly if malformed. */
     discordServers: z
       .array(BotDiscordLinkSchema)
@@ -277,6 +298,8 @@ export const BotSchema = lazyZodSchema(() =>
       .max(BOT_MAX_CONNECTOR_WORKSPACES)
       .optional()
       .catch(undefined),
+    /** Accounts connected through plugins; absent on older records. Only the host writes them. */
+    pluginAccounts: salvagingArray(BotPluginAccountSchema).optional().catch(undefined),
     /** Whether a new Slack thread's chat posts the owner's 0tan messages back to it; absent is on.
      *  Teammates' DMs and group DMs start off whatever this says. */
     slackMirror: z.boolean().optional().catch(undefined),
@@ -289,7 +312,7 @@ export const BotSchema = lazyZodSchema(() =>
      *  bots.tools.setHostMcpServers sets it, never the bot itself. Older hosts drop it. */
     hostMcpServers: z.boolean().optional().catch(undefined),
     /** Projects (repo ids) whose skills the bot loads when a chat starts; absent is none. */
-    skillProjects: z.array(z.string().min(1)).max(BOT_MAX_SKILL_PROJECTS).optional(),
+    skillProjects: z.array(z.string().min(1)).optional(),
     /** Optional bound Project id; absent keeps the bot as a standalone folder bot. Older hosts drop it. */
     projectId: z.string().min(1).max(256).optional().catch(undefined),
     /** Explicit owner-approved subset of the bound Project's declared secret names this bot may use.
@@ -380,3 +403,4 @@ export type BotTeamsLink = z.infer<typeof BotTeamsLinkSchema>
 export type BotTelegramLink = z.infer<typeof BotTelegramLinkSchema>
 export type BotLarkLink = z.infer<typeof BotLarkLinkSchema>
 export type BotDingdingLink = z.infer<typeof BotDingdingLinkSchema>
+export type BotPluginAccount = z.infer<typeof BotPluginAccountSchema>

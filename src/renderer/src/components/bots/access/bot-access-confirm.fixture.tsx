@@ -30,7 +30,8 @@ const PLACES: Record<BotAccessConnector, { connector: string; workspace: string 
   teams: { connector: 'Microsoft Teams', workspace: 'acme.example' },
   telegram: { connector: 'Telegram', workspace: '@scout_a8f29c10fe_bot' },
   lark: { connector: 'Feishu', workspace: 'Northstar Labs' },
-  dingding: { connector: '钉钉', workspace: '环兴制造' }
+  dingding: { connector: '钉钉', workspace: '环兴制造' },
+  plugin: { connector: 'Acme Chat', workspace: 'Scout' }
 }
 
 function Open({ grant }: { grant: BotAccessConfirm }): null {

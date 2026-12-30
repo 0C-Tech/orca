@@ -153,7 +153,8 @@ const CONNECTOR_ICON: Record<BotAccessConnector, React.ElementType> = {
   teams: MessageSquare,
   telegram: MessageSquare,
   lark: MessageSquare,
-  dingding: MessageSquare
+  dingding: MessageSquare,
+  plugin: MessageSquare
 }
 
 function reachWords(
