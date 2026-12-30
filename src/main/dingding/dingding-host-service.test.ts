@@ -2,7 +2,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { makeTestBot } from '../bots/bot.test-fixture'
+import { makeTestBot } from '../bots/core/bot.test-fixture'
 import { FakeDingdingWire } from './__tests__/fake-dingding-stream'
 import {
   defaultDingdingCredentialStorePath,

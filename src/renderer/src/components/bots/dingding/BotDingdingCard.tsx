@@ -1,27 +1,26 @@
-import React, { Suspense, useMemo, useState } from 'react'
+import React, { Suspense, useState } from 'react'
 import { toast } from 'sonner'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
-import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
+import { useConfirmationDialog } from '@/lib/confirmation/confirmation-dialog-context'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
 import { DingtalkIcon } from '@/components/icons/DingtalkIcon'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { refreshBotHost } from '@/lib/bot-catalog'
 import { botDingdingCalls } from '@/lib/bot-dingding-calls'
-import { refreshBotDingding, useBotDingding } from '@/lib/bot-dingding-state'
-import { dingdingMembersOf, type Bot, type BotDingdingApp } from '../../../../../shared/bot-types'
-import { CONNECTOR_CLIENT_LIMITS } from '../../../../../shared/connectors/connector-cloud-contract'
-import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
-import { AttentionDot } from '../AttentionDot'
-import { BotConnectorRow } from '../BotConnectorRow'
-import { BotHowToAsk, HOW_TO_ASK_ESCAPED } from '../BotHowToAsk'
-import { BotConnectorSection } from '../bot-connector-people'
-import type { BotConnectorTitle } from '../bot-connector-titles'
-import { BotWhoCanAskInsetList } from '../BotWhoCanAskInsetList'
-import type { BotWhoCanAskService } from '../BotWhoCanAskList'
-import { useBotComputerLabel } from '../use-bot-host-label'
-import { botErrorMessage } from '../bot-presentation'
-import { dingdingCardFace, formatDingdingPairingCommand } from './bot-dingding-card-face'
+import { refreshBotDingding } from '@/lib/bot-dingding-state'
+import type { Bot, BotDingdingApp } from '#shared/bot-types'
+import { LOCAL_EXECUTION_HOST_ID } from '#shared/execution-host/execution-host'
+import { AttentionDot } from '../needs-you/AttentionDot'
+import { BotConnectorRow } from '../connectors/BotConnectorRow'
+import { BotHowToAsk, HOW_TO_ASK_ESCAPED } from '../connectors/BotHowToAsk'
+import { BotConnectorSection } from '../connectors/bot-connector-people'
+import type { BotConnectorTitle } from '../connectors/bot-connector-titles'
+import { BotWhoCanAskInsetList } from '../access/BotWhoCanAskInsetList'
+import { useBotComputerLabel } from '../hosts/use-bot-host-label'
+import { botErrorMessage } from '../core/bot-presentation'
+import { useDingdingCard } from './use-dingding-card'
+import { formatDingdingPairingCommand } from './bot-dingding-card-face'
 
 const BotDingdingSetupDialog = lazyWithRetry(() =>
   import('./BotDingdingSetupDialog').then((module) => ({
@@ -75,88 +74,10 @@ export function BotDingdingCard(p: {
   const { bot, app, title, defaultOpen } = p
   const t = useTranslate()
   const confirm = useConfirmationDialog()
-  const view = useBotDingding(bot.hostId)
-  const face = dingdingCardFace(app, view)
+  const { view, face, service, place, people } = useDingdingCard(bot, app)
   const [updatingCredentials, setUpdatingCredentials] = useState(false)
   const isLocal = bot.hostId === LOCAL_EXECUTION_HOST_ID
   const hostLabel = useBotComputerLabel(bot.hostId) ?? t('bots.host.thisComputer', 'this computer')
-  const service = t('bots.dingding.serviceName', '钉钉')
-  const place = face.live?.appName || app.appName || service
-
-  const people = useMemo((): BotWhoCanAskService => {
-    const ownerId = face.live?.ownerStaffId ?? app.ownerStaffId ?? null
-    const liveOwnerName = face.live?.ownerName ?? app.ownerName ?? null
-    return {
-      listed: (members) => dingdingMembersOf(members, app.appKey),
-      stamp: { source: 'dingding', workspaceId: app.appKey },
-      max: CONNECTOR_CLIENT_LIMITS.maxBotWorkspaceMembers,
-      search: async (query) => {
-        const res = await botDingdingCalls(bot.hostId).people({
-          botId: bot.id,
-          appKey: app.appKey,
-          query
-        })
-        if (!res.ok) {
-          return res
-        }
-        return {
-          ok: true,
-          value: {
-            members: res.value.people.map((person) => ({
-              id: person.staffId,
-              name: person.name || person.staffId
-            })),
-            complete: true
-          }
-        }
-      },
-      errorMessage: () =>
-        t(
-          'bots.dingding.whoCanAsk.loadFailed',
-          'Could not load people from {{service}}. Try again.',
-          {
-            service
-          }
-        ),
-      searchPlaceholder: t('bots.dingding.whoCanAsk.searchIn', 'Search people in {{org}}', {
-        org: place
-      }),
-      peopleHeading: t('bots.dingding.whoCanAsk.peopleIn', 'People in {{org}}', { org: place }),
-      addLabel: t('bots.whoCanAsk.addPeople', 'Add people'),
-      noMatch: (query) => ({
-        title: t('bots.dingding.whoCanAsk.noMatch', 'No person matching “{{query}}”', { query }),
-        detail: t(
-          'bots.dingding.whoCanAsk.noMatchDetail',
-          'People {{name}} has seen in {{org}} appear here.',
-          { name: bot.name, org: place }
-        )
-      }),
-      ownerId,
-      ownerName: liveOwnerName,
-      kind: 'dingding',
-      connector: service,
-      workspace: place,
-      outsiders: t(
-        'bots.dingding.whoCanAsk.outsiders',
-        'Everyone else is told that only the owner or invited people can ask.'
-      ),
-      notYet: t('bots.dingding.whoCanAsk.notYet', 'Reconnect {{service}} to add people.', {
-        service
-      }),
-      accessRequests: null
-    }
-  }, [
-    app.appKey,
-    app.ownerName,
-    app.ownerStaffId,
-    bot.hostId,
-    bot.id,
-    bot.name,
-    face.live,
-    place,
-    service,
-    t
-  ])
 
   const disconnect = async (): Promise<void> => {
     const ok = await confirm({

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import type { JournalConnectorReplyRow } from '../../shared/agent-session/journal/journal-connector-reply'
+import type { JournalConnectorReplyRow } from '#shared/agent-session/journal/journal-connector-reply'
 import type { ConnectorReplyJournal } from '../connector-cloud/connector-reply-outbox'
 import { DingdingAccessTokenCache } from './dingding-access-token'
-import { dingdingReplyAccount } from './dingding-addressing'
+import { dingdingReplyAccount } from '../external-conversations/dingding-addressing'
 import type { DingdingFetchJson } from './dingding-http'
 import { DingdingReplyDrainer } from './dingding-reply-drainer'
 import {

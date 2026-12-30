@@ -4,12 +4,13 @@ import { randomUUID } from 'node:crypto'
 import { chmod, mkdir, readFile, unlink } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import * as z from 'zod'
+import { isFileMissing } from '#shared/errors/errno-code'
 import {
   DingdingAppKeySchema,
   DingdingRobotCodeSchema
-} from '../../shared/connector-bot-dingding-contract'
-import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
-import { connectorStateFolder } from '../bots/profile-state-root'
+} from '#shared/connector-bot-dingding-contract'
+import { lazyZodSchema } from '#shared/schema/lazy-zod-schema'
+import { connectorStateFolder } from '../bots/core/profile-state-root'
 import { writeSealedConnectorCredentials } from '../connector-cloud/local-connector-host-lifecycle'
 import { credentialFileExists, inCredentialFileOrder } from '../credentials/credential-file-io'
 import {
@@ -65,10 +66,6 @@ export type DingdingCredentialPatch = Partial<Omit<DingdingCredential, 'appKey' 
 
 export function defaultDingdingCredentialStorePath(userDataPath?: string): string {
   return join(connectorStateFolder('dingding', userDataPath), 'apps.enc')
-}
-
-function isEnoentError(error: unknown): boolean {
-  return typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT'
 }
 
 export class DingdingCredentialStore {
@@ -213,7 +210,7 @@ export class DingdingCredentialStore {
       try {
         await unlink(this.filePath)
       } catch (error) {
-        if (!isEnoentError(error)) {
+        if (!isFileMissing(error)) {
           throw error
         }
       }

@@ -1,17 +1,21 @@
+import { loadHeadlessEmulator } from '../../emulation/headless-emulator-loader'
 import { ColdRestoreReplayWriter } from '../../history/restoration/cold-restore-replay-writer'
 import { DESKTOP_TERMINAL_SCROLLBACK_ROWS_DEFAULT as DAEMON_RESTORE_SCROLLBACK_ROWS } from '../../../../shared/terminal/replay/terminal-scrollback-policy'
 import {
   DAEMON_HISTORY_RESIZE_MODEL,
   historyReplayWindowsPty
 } from '../../protocol/daemon-history-replay-pty'
-import {
-  DurableHistoryReplayEmulator,
-  type NormalBufferHead
-} from '../../history/restoration/durable-history-replay-emulator'
+import type { DurableHistoryReplayEmulator } from '../../history/restoration/durable-history-replay-emulator'
 import { isValidTerminalHistorySize } from '../../history/restoration/terminal-history-dimensions'
 import { getRecoveredHistorySeedSegments } from '../../history/seed-transfer/terminal-history-seed-segments'
 import { replayTerminalSnapshot } from '../../history/restoration/terminal-checkpoint-serializer'
-import { RESET_GRAPHIC_RENDITION } from '../../../../shared/terminal/protocol/input-modes/terminal-mode-reset-profiles'
+import { asStartedInAlternate, readDrainedOutputScreen } from './daemon-drained-output-screen'
+import {
+  joinLiveOnReplay,
+  readLiveRows,
+  rebaseOnOlderRows,
+  restoreSegments
+} from './daemon-history-row-join'
 import type {
   ColdRestoreInfo,
   IncrementalLogReplay
@@ -19,9 +23,6 @@ import type {
 import type { HistoryReader } from '../../history/restoration/history-reader'
 import type { PendingOutputRecord } from '../../protocol/daemon-rpc-contract'
 import type { TerminalSnapshot } from '../../protocol/terminal-snapshot'
-
-// Reset the older-row serializer's pen and hyperlink before appending live content.
-const OLDER_ROWS_SEAM = `${RESET_GRAPHIC_RENDITION}\x1b]8;;\x1b\\`
 
 /** Rebase live on disk history, replaying checkpoint, log and pending records through one emulator when it can. */
 export async function foldDurableHistorySnapshot(opts: {
@@ -33,6 +34,8 @@ export async function foldDurableHistorySnapshot(opts: {
   requiredPreviousPendingOutputSeq?: number
   wslDistro?: string
   resizeModel?: string | null
+  /** Output between the files and live is missing: keep both, instead of live alone. */
+  joinsOverGap?: boolean
 }): Promise<TerminalSnapshot> {
   const { liveSnapshot, pendingRecords } = opts
   const requiredSeq = opts.requiredPreviousPendingOutputSeq
@@ -42,6 +45,9 @@ export async function foldDurableHistorySnapshot(opts: {
     pendingRecords.length > 0 && !opts.isFirstTake
       ? async (replayed: IncrementalLogReplay): Promise<boolean> => {
           if (requiredSeq !== undefined && replayed.lastBatchSeq !== requiredSeq) {
+            if (opts.joinsOverGap) {
+              return false
+            }
             console.warn(
               '[history] durable continuity unproven; using live snapshot:',
               opts.sessionId
@@ -69,16 +75,15 @@ export async function foldDurableHistorySnapshot(opts: {
       : undefined
   const restoreInfo = await opts.historyReader.detectColdRestore(opts.sessionId, {
     ignoreCleanEnd: true,
+    throwIfLocked: true,
     wslDistro: opts.wslDistro,
     ...(continueLogReplay ? { continueLogReplay } : {})
   })
   if (folded.snapshot) {
     return folded.snapshot
   }
-  if (
-    (!restoreInfo && !opts.isFirstTake) ||
-    (requiredSeq !== undefined && restoreInfo?.pendingOutputSeq !== requiredSeq)
-  ) {
+  const hasGap = requiredSeq !== undefined && restoreInfo?.pendingOutputSeq !== requiredSeq
+  if ((!restoreInfo && !opts.isFirstTake) || (hasGap && !opts.joinsOverGap)) {
     console.warn('[history] durable continuity unproven; using live snapshot:', opts.sessionId)
     return liveSnapshot
   }
@@ -88,7 +93,8 @@ export async function foldDurableHistorySnapshot(opts: {
     restoreInfo,
     pendingRecords,
     isFirstTake: opts.isFirstTake,
-    resizeModel: opts.resizeModel
+    resizeModel: opts.resizeModel,
+    hasGap
   })
 }
 
@@ -106,6 +112,8 @@ export async function buildDurableCheckpointSnapshot(opts: {
   isFirstTake: boolean
   /** The hosting daemon's, which recorded pendingRecords; absent or null means xterm's. */
   resizeModel?: string | null
+  /** pendingRecords do not follow restoreInfo. */
+  hasGap?: boolean
 }): Promise<TerminalSnapshot> {
   const { liveSnapshot, restoreInfo, pendingRecords } = opts
   if (!restoreInfo && pendingRecords.length === 0) {
@@ -116,20 +124,23 @@ export async function buildDurableCheckpointSnapshot(opts: {
     restoreInfo &&
     pendingRecords.length === 0 &&
     !opts.isFirstTake &&
+    !opts.hasGap &&
     diskCheckpointAgreesWithLive(restoreInfo, liveSnapshot)
   ) {
     return diskCheckpointWithLiveIdentity(restoreInfo, liveSnapshot)
   }
 
-  // Replay from the dimensions used to seed the live session.
-  const emulator = new DurableHistoryReplayEmulator({
-    cols: restoreInfo?.cols ?? liveSnapshot.cols,
-    rows: restoreInfo?.rows ?? liveSnapshot.rows,
-    scrollback: DAEMON_RESTORE_SCROLLBACK_ROWS,
-    windowsPty: historyReplayWindowsPty(opts.resizeModel)
-  })
-  const replay = new ColdRestoreReplayWriter(emulator)
+  let emulator: DurableHistoryReplayEmulator | undefined
+  let replay: ColdRestoreReplayWriter | undefined
   try {
+    const { DurableHistoryReplayEmulator } = await loadHeadlessEmulator()
+    emulator = new DurableHistoryReplayEmulator({
+      cols: restoreInfo?.cols ?? liveSnapshot.cols,
+      rows: restoreInfo?.rows ?? liveSnapshot.rows,
+      scrollback: DAEMON_RESTORE_SCROLLBACK_ROWS,
+      windowsPty: historyReplayWindowsPty(opts.resizeModel)
+    })
+    replay = new ColdRestoreReplayWriter(emulator)
     if (restoreInfo) {
       // Match the live seed even when the original checkpoint held a dead TUI's alternate screen.
       const segments = opts.isFirstTake
@@ -140,6 +151,12 @@ export async function buildDurableCheckpointSnapshot(opts: {
           return liveSnapshot
         }
       }
+    }
+    if (opts.hasGap) {
+      return await joinDrainedOnReplay(emulator, replay, {
+        ...opts,
+        baseCwd: restoreInfo?.cwd
+      })
     }
     return await rebaseLiveOnReplay(
       emulator,
@@ -152,13 +169,74 @@ export async function buildDurableCheckpointSnapshot(opts: {
     console.warn('[history] durable snapshot rebuild failed:', error)
     return liveSnapshot
   } finally {
-    replay.reportIfSlow(opts.sessionId)
+    replay?.reportIfSlow(opts.sessionId)
+    emulator?.dispose()
+  }
+}
+
+/** Like joinLiveOnReplay, with the output drained for this save: live may no longer hold all of it. */
+export async function joinDrainedOnReplay(
+  emulator: DurableHistoryReplayEmulator,
+  replay: ColdRestoreReplayWriter,
+  opts: {
+    sessionId: string
+    liveSnapshot: TerminalSnapshot
+    pendingRecords: readonly PendingOutputRecord[]
+    resizeModel?: string | null
+    baseCwd: string | null | undefined
+  }
+): Promise<TerminalSnapshot> {
+  const { liveSnapshot, baseCwd } = opts
+  const { startsInAlternate, clearsNormal } = await readDrainedOutputScreen(
+    opts.pendingRecords,
+    {
+      inAlternate: liveSnapshot.modes.alternateScreen,
+      readRows: () => readLiveRows(liveSnapshot)
+    },
+    (records) => replayNormalRows(records, liveSnapshot, opts.resizeModel)
+  )
+  const newer = await buildDurableCheckpointSnapshot({
+    ...opts,
+    pendingRecords: startsInAlternate
+      ? asStartedInAlternate(opts.pendingRecords)
+      : opts.pendingRecords,
+    restoreInfo: null,
+    isFirstTake: false,
+    hasGap: false
+  })
+  if (clearsNormal) {
+    return { ...newer, cwd: newer.cwd ?? baseCwd ?? null }
+  }
+  const startsAfterGap = newer.scrollbackLines > liveSnapshot.scrollbackLines
+  return await joinLiveOnReplay(emulator, replay, newer, baseCwd, !startsAfterGap)
+}
+
+async function replayNormalRows(
+  records: readonly PendingOutputRecord[],
+  live: TerminalSnapshot,
+  resizeModel: string | null | undefined
+): Promise<string[]> {
+  const { DurableHistoryReplayEmulator } = await loadHeadlessEmulator()
+  const emulator = new DurableHistoryReplayEmulator({
+    cols: live.cols,
+    rows: live.rows,
+    scrollback: DAEMON_RESTORE_SCROLLBACK_ROWS,
+    windowsPty: historyReplayWindowsPty(resizeModel)
+  })
+  try {
+    const replay = new ColdRestoreReplayWriter(emulator)
+    await replayPendingRecords(replay, records)
+    if (isValidTerminalHistorySize(live.cols, live.rows)) {
+      await replay.resize(live.cols, live.rows)
+    }
+    return emulator.readNormalBufferRows().rows
+  } finally {
     emulator.dispose()
   }
 }
 
 /** Finish a replay that holds the durable base; any failure yields live unchanged. */
-async function rebaseLiveOnReplay(
+export async function rebaseLiveOnReplay(
   emulator: DurableHistoryReplayEmulator,
   replay: ColdRestoreReplayWriter,
   liveSnapshot: TerminalSnapshot,
@@ -229,39 +307,7 @@ export async function boundSnapshot(
   }
 }
 
-function restoreSegments(restoreInfo: ColdRestoreInfo): string[] {
-  return [
-    // Normal-screen snapshotAnsi already includes scrollback.
-    restoreInfo.modes.alternateScreen ? restoreInfo.scrollbackAnsi : '',
-    restoreInfo.rehydrateSequences,
-    restoreInfo.snapshotAnsi,
-    restoreInfo.pendingEscapeTailAnsi ?? ''
-  ]
-}
-
-function rebaseOnOlderRows(live: TerminalSnapshot, head: NormalBufferHead): TerminalSnapshot {
-  if (head.rowCount === 0) {
-    return live
-  }
-  // Scroll older rows off-screen, then leave a blank, homed screen for live replay.
-  const prefix = `${head.ansi}${OLDER_ROWS_SEAM}${'\r\n'.repeat(live.rows)}\x1b[H`
-  const scrollbackLines = live.scrollbackLines + head.rowCount
-  if (live.modes.alternateScreen) {
-    // Alternate-screen links are unaffected by older normal-buffer rows.
-    return { ...live, scrollbackAnsi: prefix + live.scrollbackAnsi, scrollbackLines }
-  }
-  return {
-    ...live,
-    snapshotAnsi: prefix + live.snapshotAnsi,
-    oscLinks: [
-      ...head.oscLinks,
-      ...(live.oscLinks ?? []).map((link) => ({ ...link, row: link.row + head.rowCount }))
-    ],
-    scrollbackLines
-  }
-}
-
-async function replayPendingRecords(
+export async function replayPendingRecords(
   replay: ColdRestoreReplayWriter,
   records: readonly PendingOutputRecord[]
 ): Promise<boolean> {

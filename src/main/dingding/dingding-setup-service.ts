@@ -1,7 +1,7 @@
 // Host-side setup helpers for the local DingTalk connector RPCs: verify an AppKey/AppSecret with
 // DingTalk, then save the app locally and attach it to its bot record.
-import type { Bot } from '../../shared/bot-types'
-import { botDingdingApps } from '../../shared/bot-types'
+import type { Bot } from '#shared/bot-types'
+import { botDingdingApps } from '#shared/bot-types'
 import {
   DINGDING_API_BASE,
   DINGDING_BOT_MESSAGE_TOPIC,
@@ -9,7 +9,7 @@ import {
   DINGDING_TOKEN_PATH,
   type ConnectorDingdingAppStatus,
   type ConnectorDingdingResult
-} from '../../shared/connector-bot-dingding-contract'
+} from '#shared/connector-bot-dingding-contract'
 import type { DingdingCredentialInput } from './dingding-credential-store'
 import type { DingdingHostService } from './dingding-host-service'
 

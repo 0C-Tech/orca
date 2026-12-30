@@ -6,8 +6,13 @@ import {
   DINGDING_TOKEN_PATH,
   maskDingdingAppKey
 } from './connector-bot-dingding-contract'
-import { BotSchema, botDingdingApps } from './bot-types'
-import { stampBotLinkOwners } from './bot-link-owners'
+import { BotSchema, botDingdingApps, botHasWakeConnection } from './bot-types'
+import { botLinkOwners, stampBotLinkOwners } from './bot-link-owners'
+import {
+  botConnectedChatApps,
+  botResultApps,
+  isLocalChatAppSource
+} from './connectors/chat-app-registry'
 import { applyBotUpdates } from './rpc-contract/bots-params'
 import { BotUpdate } from './rpc-contract/bots-lifecycle-params'
 import { BotDingdingConnectManual } from './rpc-contract/bots-connector-setup-params'
@@ -101,6 +106,13 @@ describe('DingTalk contracts and bot schema', () => {
 
     const stamped = stampBotLinkOwners(existing, updated, () => 'orca_user_1')
     expect(botDingdingApps(stamped)[0]?.ownerUserId).toBe('orca_user_1')
+    // Its persisted owner never makes a local conversation a cloud link or a results target.
+    expect(botLinkOwners(stamped)).toEqual([])
+    expect(botConnectedChatApps(stamped)).toEqual(['dingding'])
+    expect(isLocalChatAppSource('dingding')).toBe(true)
+    expect(botResultApps(stamped)).toEqual([])
+    expect(botHasWakeConnection(stamped)).toBe(true)
+    expect(botHasWakeConnection(applyBotUpdates(stamped, { dingdingApps: [] }))).toBe(false)
   })
 
   it('validates DingTalk connect/update RPC params at the shared boundary', () => {

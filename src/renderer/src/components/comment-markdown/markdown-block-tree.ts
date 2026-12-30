@@ -1,4 +1,5 @@
 import type { Nodes } from 'mdast'
+import { parseCodexFileCitation } from '#shared/native-chat/file-access/codex-file-citation'
 import { ownRetainedString } from '../../../../shared/text/own-retained-string'
 
 export function hasLiteralMath(node: Nodes | undefined): boolean {
@@ -38,8 +39,17 @@ export function shiftMarkdownPositions(
 export function rereadMarkdownNode<T extends Nodes>(
   node: T,
   text: string,
-  allowLinks = true
+  mode: 'inline' | 'flatList' | 'list' = 'inline'
 ): T | undefined {
+  // The citation label is generated and has no source offsets of its own.
+  if (node.type === 'link' && node.data?.nativeChatDetectedPath) {
+    const start = node.position?.start.offset
+    const citation = start === undefined ? null : parseCodexFileCitation(text, start)
+    if (citation?.href !== node.url || citation.end !== node.position?.end.offset) {
+      return
+    }
+    return { ...node, url: citation.href, children: [{ type: 'text', value: citation.label }] }
+  }
   if (node.data && node.type !== 'listItem') {
     return
   }
@@ -51,10 +61,23 @@ export function rereadMarkdownNode<T extends Nodes>(
     }
     const pad = node.type === 'inlineCode' ? 1 : 0
     const value = text.slice(from + pad, to - pad)
-    return value === node.value ? { ...node, value } : undefined
+    if (value === node.value) {
+      return { ...node, value }
+    }
+    // The parser strips list indentation after a line break.
+    if (
+      node.type === 'text' &&
+      mode === 'list' &&
+      node.value.includes('\n') &&
+      value.replace(/\n +/g, '\n') === node.value
+    ) {
+      return { ...node, value: ownRetainedString(node.value) }
+    }
+    return
   }
   if (
-    (node.type !== 'link' || !allowLinks) &&
+    (node.type !== 'link' || mode === 'flatList') &&
+    (node.type !== 'list' || mode !== 'list') &&
     node.type !== 'listItem' &&
     node.type !== 'tableCell' &&
     node.type !== 'paragraph' &&
@@ -66,7 +89,7 @@ export function rereadMarkdownNode<T extends Nodes>(
   }
   const children: Nodes[] = []
   for (const child of node.children) {
-    const updated = rereadMarkdownNode(child, text, allowLinks)
+    const updated = rereadMarkdownNode(child, text, mode)
     if (!updated) {
       return
     }

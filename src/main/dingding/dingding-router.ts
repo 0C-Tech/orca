@@ -1,9 +1,9 @@
 // DingTalk inbound routing: parse → drop malformed / old / duplicate / unaddressed messages →
 // build the thread-less conversation identity. Admission (pair, Who-can-ask, seam) is layered on
 // the onAuthorizedMessage hook by the admission-bridge subitem.
-import { conversationPlaceText } from '../../shared/connectors/external-conversation-link'
+import { conversationPlaceText } from '#shared/connectors/external-conversation-link'
 import type { ConversationKey } from '../external-conversations/external-conversation-types'
-import { dingdingConversationExternalId } from './dingding-addressing'
+import { dingdingConversationExternalId } from '../external-conversations/dingding-addressing'
 import type { DingdingCredential } from './dingding-credential-store'
 import {
   DINGDING_OLD_MESSAGE_MS,

@@ -1,19 +1,28 @@
-// Only the signed-in desktop app registers 0tan cloud services; headless hosts refuse them by name (#33593).
+// A host without 0tan cloud services predates them; refuse by name so clients can say so (#33593).
 export const SHARING_UNAVAILABLE_ON_HOST_CODE = 'sharing_unavailable_on_host' as const
 
-export const SHARING_UNAVAILABLE_ON_HOST_MESSAGE =
-  "0tan cloud features like sharing aren't available on headless 0tan servers yet. Use the 0tan desktop app for this."
+const FEATURE_ACTION = { artifacts: 'publish artifacts', skills: 'share skills' } as const
+export type SharingFeature = keyof typeof FEATURE_ACTION
 
-export const SHARING_UNAVAILABLE_ON_HOST_NEXT_STEPS: readonly string[] = [
-  'Open the 0tan desktop app, sign in, and run the command from a 0tan terminal there.'
-]
+/** Older servers send their own text under this code, so the CLI rebuilds it with the host's name. */
+export function sharingUnavailableOnHostError(
+  feature: SharingFeature,
+  host: string
+): { message: string; nextSteps: string[] } {
+  return {
+    message: `${host} needs a newer 0tan to ${FEATURE_ACTION[feature]}.`,
+    nextSteps: [`Update 0tan on ${host}.`]
+  }
+}
 
 export class SharingUnavailableOnHostError extends Error {
   readonly code = SHARING_UNAVAILABLE_ON_HOST_CODE
-  readonly data = { nextSteps: [...SHARING_UNAVAILABLE_ON_HOST_NEXT_STEPS] }
+  readonly data: { nextSteps: string[] }
 
-  constructor() {
-    super(SHARING_UNAVAILABLE_ON_HOST_MESSAGE)
+  constructor(feature: SharingFeature) {
+    const { message, nextSteps } = sharingUnavailableOnHostError(feature, 'This host')
+    super(message)
+    this.data = { nextSteps }
     this.name = 'SharingUnavailableOnHostError'
   }
 }

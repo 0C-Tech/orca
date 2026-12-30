@@ -1,17 +1,43 @@
+import { BACKEND_TELEMETRY_MAIN_TRACK_CHANNEL } from './backend-telemetry-ipc-channels'
+import {
+  DesktopNoticeSchema,
+  NOTIFICATION_FACTS,
+  NotificationEventSchema
+} from './backend-notifications'
+import { CATALOG_BROADCASTS } from './backend-worktree-ipc-channels'
 import { z } from 'zod'
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
 import {
   RuntimeRpcEnvelopeSchema,
   type RuntimeRpcFailure
 } from '../remote-runtime/rpc/runtime-rpc-envelope'
-import { BACKEND_INTEGRATION_IPC_INVOKE_CHANNELS } from './backend-integration-ipc-channels'
 import {
   BACKEND_TERMINAL_INVOKE_CHANNELS,
   BACKEND_TERMINAL_NOTIFY_CHANNELS
 } from './backend-terminal-ipc-channels'
+import {
+  BACKEND_WINDOW_HOST_CORE_CHANNEL,
+  BackendWindowHostActionSchema
+} from './backend-window-host-contract'
+import {
+  BACKEND_DESKTOP_CORE_CHANNEL,
+  BACKEND_RENDERER_NOTIFY_CHANNELS,
+  BACKEND_RUNTIME_CONTROL_NOTIFY_CHANNELS,
+  BACKEND_SHUTDOWN_CHECKPOINT_CHANNEL,
+  backendIpcInvokeParamsSchema,
+  backendIpcNotifyParamsSchema,
+  isBackendRuntimeControlInvokeChannel
+} from './backend-control-lane'
+import {
+  BACKEND_CORE_IPC_HOST_SEND_CHANNELS,
+  BACKEND_CORE_IPC_INVOKE_CHANNELS
+} from './backend-runtime-ipc-channels'
 
-/** Single error code returned when a forwarded desktop runtime call or stream loses its backend. */
-export const BACKEND_RUNTIME_UNAVAILABLE_CODE = 'backend_unavailable'
+import { BACKEND_RUNTIME_UNAVAILABLE_CODE } from './backend-document-ipc'
+export {
+  BACKEND_RUNTIME_UNAVAILABLE_CODE,
+  BACKEND_RUNTIME_CORE_IPC_INVOKE_METHOD
+} from './backend-document-ipc'
 
 export const BACKEND_RUNTIME_CALL_METHOD = 'runtime-call.dispatch'
 export const BACKEND_RUNTIME_SUBSCRIBE_METHOD = 'runtime-subscribe.start'
@@ -19,9 +45,33 @@ export const BACKEND_RUNTIME_STREAM_EVENT_METHOD = 'runtime-stream.event'
 export const BACKEND_RUNTIME_CLEANUP_CONNECTION_METHOD = 'runtime-cleanup.connection'
 export const BACKEND_RUNTIME_TERMINAL_INVOKE_METHOD = 'runtime-terminal.invoke'
 export const BACKEND_RUNTIME_TERMINAL_NOTIFY_METHOD = 'runtime-terminal.notify'
-export const BACKEND_RUNTIME_CORE_IPC_INVOKE_METHOD = 'runtime-ipc.invoke'
-export const BACKEND_RUNTIME_CORE_IPC_NOTIFY_METHOD = 'runtime-ipc.notify'
+export const BACKEND_BROWSER_COMMAND = 'runtime-browser.command'
+export const BACKEND_BROWSER_ANSWER = 'runtime-browser-answer.command'
 export const BACKEND_RUNTIME_CORE_IPC_HOST_METHOD = 'runtime-ipc.host'
+export const BACKEND_HEAVY_WORKER_METHOD = 'runtime-worker.control'
+export const BackendHeavyWorkerRequestSchema = lazyZodSchema(() =>
+  z.discriminatedUnion('op', [
+    z.object({ op: z.literal('retry') }),
+    z.object({ op: z.literal('status') }),
+    z.object({
+      op: z.literal('spawn'),
+      id: z.number().int().positive(),
+      name: z.enum(['orca-claude-rewind-transcript', 'orca-workspace-space-scan']),
+      workerData: z.unknown().optional()
+    }),
+    z.object({
+      op: z.literal('ended'),
+      id: z.number().int().positive(),
+      reason: z.enum(['exit', 'lost', 'oom', 'start-failed'])
+    })
+  ])
+)
+
+export type BackendHeavyWorkerEndReason = Extract<
+  z.infer<typeof BackendHeavyWorkerRequestSchema>,
+  { op: 'ended' }
+>['reason']
+
 export const BACKEND_RUNTIME_JIRA_IMAGE_METHOD = 'runtime-ipc.jiraImage'
 
 export {
@@ -31,105 +81,34 @@ export {
   type BackendTerminalNotifyChannel
 } from './backend-terminal-ipc-channels'
 
-export const BACKEND_CATALOG_IPC_INVOKE_CHANNELS = (
-  [
-    ['repos:list', 'repos:listWslMoved', 'repos:listHostCatalogSnapshots'],
-    ['repos:add', 'repos:create', 'repos:update', 'repos:removeForHost'],
-    ['repos:reorder', 'repos:reorderForHost', 'repos:isGitAvailable'],
-    ['repos:clone', 'repos:checkCloneTarget', 'repos:cloneAbort'],
-    ['repos:getDefaultCreateProjectParent', 'repos:getBaseRefDefault'],
-    ['repos:searchBaseRefs', 'repos:searchBaseRefDetails'],
-    ['projects:list', 'projects:create', 'projects:deleteStandalone', 'projects:update'],
-    ['projects:getMultiRepoStatus', 'projects:getCompanionFileDiff', 'projects:probeMemberPath'],
-    ['projects:listSecretBindings', 'projects:checkSecretsReadiness'],
-    ['projects:setSecretBinding', 'projects:deleteSecretBinding'],
-    ['projects:commitCompanionMember', 'projects:pushCompanionMember'],
-    ['projectHostSetups:list', 'projectHostSetups:create', 'projectHostSetups:setupExistingFolder'],
-    ['projectHostSetups:update', 'projectHostSetups:delete'],
-    ['projectGroups:list', 'projectGroups:create', 'projectGroups:delete'],
-    ['projectGroups:update', 'projectGroups:updateMany', 'projectGroups:moveProject'],
-    ['projectGroups:scanNested', 'projectGroups:cancelNestedScan', 'projectGroups:importNested'],
-    ['projectGroups:checkHooks', 'projectGroups:upgradeToMultiRepoProject'],
-    ['folderWorkspaces:list', 'folderWorkspaces:get', 'folderWorkspaces:getPathStatus'],
-    ['folderWorkspaces:create', 'folderWorkspaces:update', 'folderWorkspaces:delete'],
-    ['sparsePresets:list', 'sparsePresets:save', 'sparsePresets:remove']
-  ] as const
-).flat()
+export {
+  BACKEND_CORE_IPC_HOST_SEND_CHANNELS,
+  BACKEND_CORE_IPC_INVOKE_CHANNELS,
+  type BackendCoreIpcHostSendChannel,
+  type BackendCoreIpcInvokeChannel
+} from './backend-runtime-ipc-channels'
 
-export const BACKEND_CORE_IPC_INVOKE_CHANNELS = [
-  ...BACKEND_CATALOG_IPC_INVOKE_CHANNELS,
-  'stats:summary',
-  'automations:listExternalManagerForOwner',
-  'automations:runExternalActionForOwner',
-  'automations:retainExternalScopes',
-  'automations:snapshotWorkspaceName',
-  'hooks:check',
-  'hooks:readIssueCommand',
-  'hooks:writeIssueCommand',
-  'hooks:inspectSetupScriptImports',
-  'aiVault:listSessions',
-  'aiVault:resolveSessionTitles',
-  'aiVault:cancelListSessions',
-  'aiVault:prepareSessionResume',
-  'aiVault:prepareSessionHandoff',
-  'aiVault:listSubagentSessions',
-  'aiVault:getFirstUserPrompt',
-  'aiVault:deleteSession',
-  'aiVault:searchSessions',
-  'aiVault:searchStatus',
-  'aiVault:setSearchEnabled',
-  'aiVault:clearSearchIndex',
-  'aiVault:getScanProgress',
-  'agentStatus:getSnapshot',
-  'agentStatus:inferInterrupt',
-  'agentStatus:inferQuestionAnswered',
-  'agentStatus:hasVerifiableAgentProcess',
-  'agentStatus:getMigrationUnsupportedSnapshot',
-  'agentStatus:hasRestartOffers',
-  ...BACKEND_INTEGRATION_IPC_INVOKE_CHANNELS
+/** Control-peer invoke channels accepted by the backend core IPC host (includes main-only channels). */
+export const BACKEND_CONTROL_IPC_INVOKE_CHANNELS = [
+  ...BACKEND_CORE_IPC_INVOKE_CHANNELS,
+  NOTIFICATION_FACTS,
+  BACKEND_WINDOW_HOST_CORE_CHANNEL,
+  BACKEND_DESKTOP_CORE_CHANNEL,
+  BACKEND_SHUTDOWN_CHECKPOINT_CHANNEL,
+  BACKEND_TELEMETRY_MAIN_TRACK_CHANNEL
 ] as const
 
-export type BackendCoreIpcInvokeChannel = (typeof BACKEND_CORE_IPC_INVOKE_CHANNELS)[number]
+export { BACKEND_RENDERER_NOTIFY_CHANNELS }
 
-/** One-way notify channels forwarded from Electron main to the desktop backend. */
-export const BACKEND_CORE_IPC_NOTIFY_CHANNELS = [
-  'agentStatus:drop',
-  'agentStatus:reconcileEndedProcess',
-  'agentStatus:dropByTabPrefix',
-  'agentStatus:retirePaneAuthority',
-  'agentStatus:restorePaneAuthority',
-  'agentStatus:transferPaneAuthority',
-  'agentStatus:listVerdicts'
-] as const
+export const BACKEND_CORE_IPC_NOTIFY_CHANNELS = BACKEND_RUNTIME_CONTROL_NOTIFY_CHANNELS
 
 export type BackendCoreIpcNotifyChannel = (typeof BACKEND_CORE_IPC_NOTIFY_CHANNELS)[number]
 
-const CATALOG_BROADCASTS = ['repos:changed', 'sparsePresets:changed', 'worktrees:changed'] as const
 export function isCatalogBroadcast(
   channel: string
 ): channel is (typeof CATALOG_BROADCASTS)[number] {
   return CATALOG_BROADCASTS.some((name) => name === channel)
 }
-
-/** Allow-listed renderer push channels the backend may ask main to deliver via `runtime-ipc.host`. */
-export const BACKEND_CORE_IPC_HOST_SEND_CHANNELS = [
-  ...CATALOG_BROADCASTS,
-  'repos:clone-progress',
-  'projectGroups:scanNestedProgress',
-  'aiVault:scanProgress',
-  'aiVault:scanPartialSessions',
-  'gh:prRefreshEvent',
-  'gh:workItemMutated',
-  'agentStatus:set',
-  'agentStatus:clear',
-  'agentStatus:migrationUnsupported',
-  'agentStatus:migrationUnsupportedClear',
-  'agentStatus:legacyWorkerTerminalRecovery',
-  'agentStatus:restartOffersChanged',
-  'agentStatus:awakeLease'
-] as const
-
-export type BackendCoreIpcHostSendChannel = (typeof BACKEND_CORE_IPC_HOST_SEND_CHANNELS)[number]
 
 export {
   BACKEND_DOCUMENT_RPC_LIMITS,
@@ -142,6 +121,7 @@ export const BackendRuntimeCallParamsSchema = lazyZodSchema(() =>
       method: z.string().min(1).max(256),
       params: z.unknown().optional(),
       connectionId: z.string().min(1).max(256),
+      windowKey: z.string().min(1).optional(),
       orchestration: z
         .object({
           contractVersion: z.number().int().nonnegative(),
@@ -158,14 +138,13 @@ export const BackendRuntimeSubscribeParamsSchema = lazyZodSchema(() =>
   z
     .object({
       subscriptionId: z.string().min(1).max(256),
+      windowKey: z.string().min(1).optional(),
       method: z.string().min(1).max(256),
       params: z.unknown().optional(),
       connectionId: z.string().min(1).max(256)
     })
     .strip()
 )
-export type BackendRuntimeSubscribeParams = z.infer<typeof BackendRuntimeSubscribeParamsSchema>
-
 export const BackendRuntimeStreamEventParamsSchema = lazyZodSchema(() =>
   z
     .object({
@@ -198,27 +177,24 @@ export type BackendRuntimeTerminalInvokeParams = z.infer<
   typeof BackendRuntimeTerminalInvokeParamsSchema
 >
 
-function ipcParams<const T extends readonly string[]>(channels: T) {
-  return lazyZodSchema(() =>
-    z.object({
-      channel: z.enum(channels),
-      args: z.array(z.unknown()).max(4),
-      senderId: z.number().int().nonnegative()
-    })
-  )
-}
-export const BackendRuntimeTerminalNotifyParamsSchema = ipcParams(BACKEND_TERMINAL_NOTIFY_CHANNELS)
+export const BackendRuntimeTerminalNotifyParamsSchema = backendIpcNotifyParamsSchema(
+  BACKEND_TERMINAL_NOTIFY_CHANNELS
+)
 export type BackendRuntimeTerminalNotifyParams = z.infer<
   typeof BackendRuntimeTerminalNotifyParamsSchema
 >
-export const BackendRuntimeCoreIpcInvokeParamsSchema = ipcParams(BACKEND_CORE_IPC_INVOKE_CHANNELS)
+export const BackendRuntimeCoreIpcInvokeParamsSchema = backendIpcInvokeParamsSchema(
+  BACKEND_CONTROL_IPC_INVOKE_CHANNELS,
+  (ch) => !isBackendRuntimeControlInvokeChannel(ch)
+)
 export type BackendRuntimeCoreIpcInvokeParams = z.infer<
   typeof BackendRuntimeCoreIpcInvokeParamsSchema
 >
-export const BackendRuntimeCoreIpcNotifyParamsSchema = ipcParams(BACKEND_CORE_IPC_NOTIFY_CHANNELS)
-export type BackendRuntimeCoreIpcNotifyParams = z.infer<
-  typeof BackendRuntimeCoreIpcNotifyParamsSchema
->
+export type BackendRuntimeCoreIpcNotifyParams = {
+  channel: BackendCoreIpcNotifyChannel
+  args: unknown[]
+  senderId: number
+}
 
 export const JiraImageGrantSnapshotSchema = lazyZodSchema(() =>
   z
@@ -256,8 +232,17 @@ export type BackendRuntimeJiraImageResult = z.infer<typeof BackendRuntimeJiraIma
 
 export const BackendRuntimeCoreIpcHostParamsSchema = lazyZodSchema(() =>
   z.discriminatedUnion('op', [
+    NotificationEventSchema,
+    DesktopNoticeSchema,
+    z.object({
+      op: z.literal('removeNotices'),
+      paneKey: z.string(),
+      ids: z.array(z.string()).readonly().optional()
+    }),
+    z.object({ op: z.literal('desktopAway') }),
     z.object({
       op: z.literal('send'),
+      documentId: z.string().optional(),
       senderId: z.number().int().nonnegative().nullable(),
       channel: z.enum(BACKEND_CORE_IPC_HOST_SEND_CHANNELS),
       args: z.array(z.unknown()).max(4)
@@ -271,6 +256,23 @@ export const BackendRuntimeCoreIpcHostParamsSchema = lazyZodSchema(() =>
       op: z.literal('proxySettings'),
       httpProxyUrl: z.string().max(2048).nullable().optional(),
       httpProxyBypassRules: z.string().max(16_384).nullable().optional()
+    }),
+    z.object({
+      op: z.literal('settingsSnapshot'),
+      settings: z.record(z.string(), z.unknown())
+    }),
+    z.object({ op: z.literal('clearSshBrowserStorage'), targetId: z.string().min(1) }),
+    z.object({ op: z.literal('profileSaveDelay'), delayed: z.boolean() }),
+    z.object({
+      op: z.literal('window'),
+      action: BackendWindowHostActionSchema
+    }),
+    z.object({ op: z.literal('raiseWindow'), windowKey: z.string().min(1) }),
+    z.object({ op: z.literal('shownVisibleWindow') }),
+    z.object({
+      op: z.literal('resetMacFolderAccess'),
+      cwdClass: z.enum(['documents', 'desktop', 'downloads']),
+      canonicalPath: z.string().min(1)
     })
   ])
 )

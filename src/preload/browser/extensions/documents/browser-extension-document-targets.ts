@@ -1,8 +1,5 @@
 import type { BrowserExtensionMainWorldBridge } from '../api/browser-extension-main-world'
 
-/** Main-only namespace listing a tab's frames with 0tan's documentIds; never on `chrome`. */
-export const PRELOAD_DOCUMENT_TARGETS_NAMESPACE = 'orcaDocumentTargets'
-
 type ApiObject = Record<string, unknown>
 type ExtensionCallable = (...args: unknown[]) => unknown
 

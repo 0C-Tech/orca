@@ -1,12 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { ORCA_CLOUD_DINGDING_CONNECTOR_FLAG } from '../../shared/orca-profiles/orca-cloud-capabilities'
-import { createDefaultLocalOrcaProfile } from '../../shared/orca-profiles/orca-profiles'
+import { ORCA_CLOUD_DINGDING_CONNECTOR_FLAG } from '#shared/orca-profiles/orca-cloud-capabilities'
+import { createDefaultLocalOrcaProfile } from '#shared/orca-profiles/orca-profiles'
 import {
   initializeActiveTeamProfile,
   observeActiveTeamSession
 } from '../orca-profiles/cloud-auth/active-team-capabilities'
+import { asRuntime } from '../bots/chats/bot-finished-chat-close.test-fixture'
 import type { RpcContext } from '../runtime/rpc/core'
-import { BOT_DINGDING_METHODS } from '../runtime/rpc/methods/bots-dingding'
+import { BOT_DINGDING_METHODS } from '../runtime/rpc/methods/bots/connectors/bots-dingding'
 import type { DingdingHostService } from './dingding-host-service'
 
 const identity = {
@@ -32,15 +33,17 @@ async function setFlag(flagValue: boolean | null): Promise<void> {
 }
 
 const stateMethod = BOT_DINGDING_METHODS.find((entry) => entry.name === 'bots.dingding.state')!
-const callState = stateMethod.handler as unknown as (
-  params: undefined,
-  ctx: RpcContext
-) => Promise<unknown>
+const callState = stateMethod.handler
 
-function stateContext(host: unknown, lifecycle: unknown): RpcContext {
+function stateContext(
+  host: Pick<DingdingHostService, 'listAppStates'> | null,
+  lifecycle: unknown
+): RpcContext {
   return {
-    runtime: { dingdingHost: host, dingdingHostLifecycle: lifecycle }
-  } as unknown as RpcContext
+    runtime: asRuntime({
+      parts: { bots: { dingdingHost: host, dingdingHostLifecycle: lifecycle } }
+    })
+  }
 }
 
 describe('bots.dingding.state switch gate', () => {
@@ -63,7 +66,7 @@ describe('bots.dingding.state switch gate', () => {
         apiErrors: []
       }
     ]
-    const fakeHost = { listAppStates: async () => apps } as unknown as DingdingHostService
+    const fakeHost = { listAppStates: async () => apps }
     const lifecycle = {
       ensureStarted: async () => ({ status: 'ready' as const, host: fakeHost }),
       ensureStartedCount: 0
@@ -79,10 +82,7 @@ describe('bots.dingding.state switch gate', () => {
 })
 
 const peopleMethod = BOT_DINGDING_METHODS.find((entry) => entry.name === 'bots.dingding.people')!
-const callPeople = peopleMethod.handler as unknown as (
-  params: { botId: string; appKey: string; query: string },
-  ctx: RpcContext
-) => Promise<unknown>
+const callPeople = peopleMethod.handler
 
 describe('bots.dingding.people', () => {
   const seen = [
@@ -91,26 +91,30 @@ describe('bots.dingding.people', () => {
   ]
   const host = {
     stateStore: { listSeenPeople: (appKey: string) => (appKey === 'ding-key-1' ? seen : []) }
-  } as unknown as DingdingHostService
+  }
   const bots = [
     { id: 'bot-scout', dingdingApps: [{ appKey: 'ding-key-1', robotCode: 'ding-key-1' }] }
   ]
-  const ctx = {
-    runtime: {
-      dingdingHost: host,
-      dingdingHostLifecycle: null,
-      bots: { list: () => bots }
-    }
-  } as unknown as RpcContext
+  const ctx: RpcContext = {
+    runtime: asRuntime({
+      parts: {
+        bots: {
+          dingdingHost: host,
+          dingdingHostLifecycle: null,
+          records: { list: () => bots }
+        }
+      }
+    })
+  }
 
   it('lists senders this app has heard from, filtered by name or staffId', async () => {
     expect(
       await callPeople({ botId: 'bot-scout', appKey: 'ding-key-1', query: '张' }, ctx)
     ).toEqual({ ok: true, value: { people: [{ staffId: 'staff-1', name: '张三' }] } })
-    const all = (await callPeople(
-      { botId: 'bot-scout', appKey: 'ding-key-1', query: '' },
-      ctx
-    )) as { ok: true; value: { people: unknown[] } }
+    const all = await callPeople({ botId: 'bot-scout', appKey: 'ding-key-1', query: '' }, ctx)
+    if (!all.ok) {
+      throw new Error(all.error)
+    }
     expect(all.value.people).toHaveLength(2)
   })
 
@@ -125,11 +129,7 @@ describe('bots.dingding.people', () => {
 const exportMethod = BOT_DINGDING_METHODS.find(
   (entry) => entry.name === 'bots.dingding.exportDiagnostics'
 )!
-// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: invokes the registered handler directly like the state test above.
-const callExport = exportMethod.handler as unknown as (
-  params: { botId: string; appKey: string },
-  ctx: RpcContext
-) => Promise<unknown>
+const callExport = exportMethod.handler
 
 describe('bots.dingding.exportDiagnostics', () => {
   it('answers the redacted diagnostics JSON for the app named by botId + appKey', async () => {
@@ -143,14 +143,14 @@ describe('bots.dingding.exportDiagnostics', () => {
         { at: 2, path: '/v1.0/robot/oToMessages/batchSend', httpStatus: 500, code: '500' }
       ]
     }
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the fake only needs listAppStates.
-    const fakeHost = { listAppStates: async () => [app] } as unknown as DingdingHostService
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: handler only reads the result shape asserted here.
-    const result = (await callExport(
+    const fakeHost = { listAppStates: async () => [app] }
+    const result = await callExport(
       { botId: 'bot-scout', appKey: 'ding1234567890abcdef' },
       stateContext(fakeHost, null)
-    )) as { ok: true; value: { json: string } }
-    expect(result.ok).toBe(true)
+    )
+    if (!result.ok) {
+      throw new Error(result.error)
+    }
     type Bundle = {
       connector: string
       appKey: string
@@ -168,8 +168,7 @@ describe('bots.dingding.exportDiagnostics', () => {
   })
 
   it('answers app_not_found when the app is not part of that bot', async () => {
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the fake only needs listAppStates.
-    const fakeHost = { listAppStates: async () => [] } as unknown as DingdingHostService
+    const fakeHost = { listAppStates: async () => [] }
     expect(
       await callExport({ botId: 'bot-scout', appKey: 'missing' }, stateContext(fakeHost, null))
     ).toEqual({ ok: false, error: 'app_not_found' })

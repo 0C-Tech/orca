@@ -3,7 +3,7 @@
     "NSCameraUsageDescription": "0tan'nın QR kodlarını taramak için kamerayı kullanmasına izin verin.",
     "NSLocalNetworkUsageDescription": "0tan, yerel ağınızdaki masaüstü uygulamasına bağlanır.",
     "NSMicrophoneUsageDescription": "0tan’nın sesli dikte için mikrofonunuzu kullanmasına izin verin; konuşma bu telefonda veya eşlenmiş bilgisayarınızda yazıya dökülür.",
-    "NSPhotoLibraryAddUsageDescription": "0tan'nın oturumlarınızdaki görselleri Fotoğraflar'a kaydetmesine izin verin.",
+    "NSPhotoLibraryAddUsageDescription": "0tan'nın görselleri ve videoları Fotoğraflar'a kaydetmesine izin verin.",
     "NSPhotoLibraryUsageDescription": "0tan'nın arşivinizdeki fotoğrafları eşleştirdiğiniz masaüstü bilgisayardaki bir terminal oturumuna eklemesine izin verin."
   }
 }

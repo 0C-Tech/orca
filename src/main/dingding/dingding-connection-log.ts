@@ -1,6 +1,6 @@
 // Per-app runtime facts the DingTalk host exposes in status (never any secret): the recent API
 // errors ring and the last inbound-message timestamp.
-import type { DingdingApiErrorRecord } from '../../shared/connector-bot-dingding-contract'
+import type { DingdingApiErrorRecord } from '#shared/connector-bot-dingding-contract'
 import {
   DingdingApiErrorLog,
   MAX_API_ERRORS,

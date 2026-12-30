@@ -2,10 +2,10 @@
 import {
   BOT_DINGDING_OFF,
   type ConnectorDingdingState
-} from '../../../shared/connector-bot-dingding-contract'
-import { BOT_SLACK_DESKTOP_ERRORS } from '../../../shared/connector-bot-slack-contract'
-import type { ExecutionHostId } from '../../../shared/execution-host/execution-host'
-import { connectorHostCall } from './bot-connector-host-calls'
+} from '#shared/connector-bot-dingding-contract'
+import { BOT_SLACK_DESKTOP_ERRORS } from '#shared/connector-bot-slack-contract'
+import type { ExecutionHostId } from '#shared/execution-host/execution-host'
+import { botDingdingCalls } from './bot-dingding-calls'
 import { createConnectorHostState } from './connector-host-state'
 
 export type BotDingdingView =
@@ -16,7 +16,7 @@ export type BotDingdingView =
 
 async function askDingding(hostId: ExecutionHostId): Promise<BotDingdingView> {
   try {
-    const result = await connectorHostCall<ConnectorDingdingState>(hostId, 'bots.dingding.state')
+    const result = await botDingdingCalls(hostId).state()
     return result.ok
       ? { status: 'ready', dingding: result.value }
       : result.error === BOT_DINGDING_OFF
@@ -57,5 +57,4 @@ const dingding = createConnectorHostState<BotDingdingView>({
 
 export const readBotDingding = dingding.read
 export const refreshBotDingding = dingding.refresh
-export const subscribeBotDingding = dingding.subscribe
 export const useBotDingding = dingding.useView

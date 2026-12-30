@@ -13,6 +13,7 @@ export type ChatWorkerUsageLimit = {
 
 /** What a report carries of a limit. `stalledSince`: 0tan's promised continue never came; when it stopped. */
 export type UsageLimitFacts = Partial<ChatWorkerUsageLimit> & {
+  mayContinue?: true
   stalledSince?: number
   /** When the first escalation said 0tan would continue it. */
   promisedAt?: number
@@ -43,7 +44,9 @@ export async function readChatWorkerUsageLimitAfterSwitch(
   sessionId: string,
   turnItemId: string
 ): Promise<ChatWorkerUsageLimit | 'moved' | null> {
-  if ((await awaitChatWorkerLimitSwitch(sessionId, turnItemId)) === 'moved') {
+  const verdict = await awaitChatWorkerLimitSwitch(sessionId, turnItemId)
+  console.info('[orchestration] worker usage-limit switch', { sessionId, verdict })
+  if (verdict === 'moved') {
     return 'moved'
   }
   return readChatWorkerUsageLimit(sessionId, turnItemId)

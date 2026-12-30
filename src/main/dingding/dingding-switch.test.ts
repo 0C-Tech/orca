@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { ORCA_CLOUD_DINGDING_CONNECTOR_FLAG } from '../../shared/orca-profiles/orca-cloud-capabilities'
-import { createDefaultLocalOrcaProfile } from '../../shared/orca-profiles/orca-profiles'
+import { ORCA_CLOUD_DINGDING_CONNECTOR_FLAG } from '#shared/orca-profiles/orca-cloud-capabilities'
+import { createDefaultLocalOrcaProfile } from '#shared/orca-profiles/orca-profiles'
 import {
   initializeActiveTeamProfile,
   observeActiveTeamSession

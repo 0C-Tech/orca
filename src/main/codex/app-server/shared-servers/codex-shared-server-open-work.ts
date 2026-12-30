@@ -1,4 +1,4 @@
-import { mapSettledWithConcurrency } from '../../../../shared/concurrency/map-with-concurrency'
+import { mapSettledWithConcurrency } from '#shared/concurrency/map-with-concurrency'
 import type { CodexAppServerConnection } from '../codex-app-server-connection-types'
 import { readRecord } from '../codex-item-field-readers'
 import { codexThreadIsActive } from '../codex-structured-thread-facts'
@@ -39,7 +39,7 @@ async function readPages(
       return items
     }
   }
-  throw new Error(`codex ${method} listed more pages tha 0tan reads`)
+  throw new Error(`codex ${method} listed more pages than 0tan reads`)
 }
 
 /** Every thread the server has loaded; throws when the listing fails. */

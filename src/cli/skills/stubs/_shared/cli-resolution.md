@@ -20,11 +20,11 @@ running anything; do not create a shell variable or run `ORCA` literally. This w
 same way in POSIX shells, PowerShell, and cmd.exe.
 
 If the selected executable cannot run, report its exact error and stop. Do not fall through
-to another executable, which could silently target a different 0tan build. Exception: on
-Windows, when `ORCA_CLI_COMMAND` or `ORCA_TERMINAL_HANDLE` is set (0tan supplied the
-executable), a sandboxed shell that reports it as not recognized or access denied before
-0tan itself runs cannot read 0tan's install. Re-run that command, and later 0tan commands,
-with escalated permissions before giving up.
+to another executable, which could silently target a different 0tan build. Exception: when
+`ORCA_CLI_COMMAND` or `ORCA_TERMINAL_HANDLE` is set (0tan supplied the executable), a
+sandboxed shell that reports it as not found (`No such file or directory`, exit 127), not
+recognized or access denied before 0tan itself runs cannot read 0tan's install. Re-run that
+command, and later 0tan commands, with escalated permissions before giving up.
 
 <!-- block: no-guessing -->
 

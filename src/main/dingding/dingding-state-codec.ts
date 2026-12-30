@@ -3,7 +3,8 @@ import { randomUUID } from 'node:crypto'
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import * as z from 'zod'
-import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
+import { isFileMissing } from '#shared/errors/errno-code'
+import { lazyZodSchema } from '#shared/schema/lazy-zod-schema'
 
 export type DingdingSeenMessage = { appKey: string; msgId: string; seenAt: number }
 
@@ -103,10 +104,6 @@ export function pairKey(appKey: string, id: string): string {
   return `${appKey}\0${id}`
 }
 
-function isEnoent(error: unknown): boolean {
-  return typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT'
-}
-
 export function parseDingdingSnapshot(raw: string): DingdingStateSnapshot | 'corrupt' | 'newer' {
   let json: unknown
   try {
@@ -141,7 +138,7 @@ export async function readDingdingSnapshotFile(
   try {
     raw = await readFile(filePath, 'utf8')
   } catch (error) {
-    if (isEnoent(error)) {
+    if (isFileMissing(error)) {
       return { status: 'missing' }
     }
     console.warn('[dingding] Failed to read state file; keeping it untouched:', error)

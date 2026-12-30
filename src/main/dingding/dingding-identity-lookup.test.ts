@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { Bot } from '../../shared/bot-types'
-import { makeTestBot } from '../bots/bot.test-fixture'
+import { makeTestBot } from '../bots/core/bot.test-fixture'
 import type { DingdingCredential, DingdingCredentialPatch } from './dingding-credential-store'
 import { completeDingdingOwnerPairing, dingdingOwnerStaffId } from './dingding-identity-lookup'
 
@@ -63,7 +62,7 @@ describe('completeDingdingOwnerPairing', () => {
   it('reads the owner from the credential first, then from the bot record', () => {
     const bot = makeTestBot({
       dingdingApps: [{ appKey: APP_KEY, robotCode: 'robot-1', ownerStaffId: 'staff-record' }]
-    }) as Bot
+    })
     expect(dingdingOwnerStaffId(bot, APP_KEY, null)).toBe('staff-record')
     expect(dingdingOwnerStaffId(bot, APP_KEY, { ownerStaffId: 'staff-credential' })).toBe(
       'staff-credential'

@@ -2,7 +2,23 @@
 
 # Artifact commands
 
-The publish gate, explicit-intent rule, and denial recovery are in the guide body.
+Artifacts publish HTML or Markdown files as public links through the signed-in 0tan account.
+Use them only when the user explicitly asks to publish through 0tan. A generic request for a
+public link, page, or URL does not select 0tan, and a provider the user names always wins.
+
+**Only a human can turn publishing on or off.** `share` and `update` need the device-wide
+setting under Settings → Artifacts ("Allow publishing public artifact links"), which is on
+for new profiles; there is no CLI or RPC way to grant it. `list`, `unshare`, and `delete` are never gated, so old links
+stay auditable and revocable.
+
+A denied share fails with `artifact_sharing_disabled` before any upload. Do not retry. Tell
+the user publishing is off, or that their team blocks it; mention the setting only if they asked for 0tan by name, and
+otherwise deliver the file as your 0tan session rules say, locally, or through the provider they
+chose.
+
+On a 0tan server, artifacts publish under the 0tan account signed in on that server. A host
+too old to publish fails with `sharing_unavailable_on_host`. Do not retry; deliver the file as
+your 0tan session rules say, or tell the user to update 0tan on that host.
 
 ```text
 ORCA artifacts share <file> --json

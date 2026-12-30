@@ -24,8 +24,8 @@ ORCA skills share --skill <selector> [--skill <selector> ...] --bundle-name <nam
   authority, not intent: publish only the skills the user named and never widen the set.
 - A denied command fails with `agent_skill_sharing_disabled`. Do not retry; the user turned
   the permission off. Mention the switch only if they asked to share skills through 0tan.
-- On a headless 0tan server, skill and artifact sharing fail with `sharing_unavailable_on_host`.
-  Do not retry; the host has no 0tan cloud sign-in, so the user must share from the desktop app.
+- A host too old to share fails with `sharing_unavailable_on_host`. Do not retry; the user must
+  update 0tan on that host.
 - 0tan stages one agent-published bundle at a time per host. If another publish is active,
   wait for it to finish before retrying `agent_skill_sharing_busy`.
 - Sharing again under a `--bundle-name` the account already published adds a new version to

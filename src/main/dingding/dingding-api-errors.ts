@@ -1,6 +1,6 @@
 // Bounded, redacted DingTalk API-error history for status and diagnostics: at most the latest 20
 // entries, each reduced to the status code, the error code and the sanitized API path.
-import type { DingdingApiErrorRecord } from '../../shared/connector-bot-dingding-contract'
+import type { DingdingApiErrorRecord } from '#shared/connector-bot-dingding-contract'
 
 export const MAX_API_ERRORS = 20
 

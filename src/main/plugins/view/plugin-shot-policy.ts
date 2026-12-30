@@ -1,4 +1,4 @@
-import type { PluginViewColorScheme } from '../../../shared/plugins/view/plugin-view-protocol'
+import type { PluginViewColorScheme } from '#shared/plugins/view/plugin-view-protocol'
 
 export const PLUGIN_SHOT_VISIBLE_THEME_REASON =
   'the 0tan window is visible; capturing in the current theme so the app is not repainted'

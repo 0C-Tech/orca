@@ -4,11 +4,10 @@
 import {
   FetchResponseBodyTooLargeError,
   readFetchResponseBytesWithinLimit
-} from '../../shared/network/fetch-response-body'
+} from '#shared/network/fetch-response-body'
 import {
   InboundAttachmentError,
-  type InboundAttachmentItem,
-  type PlatformAttachmentAdapter
+  type InboundAttachmentItem
 } from '../external-conversations/connector-inbound-attachments'
 import {
   asDingdingRecord,
@@ -16,7 +15,6 @@ import {
   readDingdingNumber,
   readDingdingString
 } from './dingding-http'
-import type { DingdingInboundMessage } from './dingding-message-parse'
 
 /** All attachments a raw robot callback carries, in the order the shared pipeline should try them. */
 export function listDingdingAttachments(raw: unknown): InboundAttachmentItem[] {
@@ -147,14 +145,5 @@ export async function downloadDingdingAttachment(
     return Buffer.from(bytes)
   } catch (error) {
     throw mapDownloadError(error)
-  }
-}
-
-export function createDingdingAttachmentAdapter(
-  deps: DingdingAttachmentDeps
-): PlatformAttachmentAdapter<DingdingInboundMessage> {
-  return {
-    listAttachments: (message) => message.attachments ?? [],
-    downloadAttachment: (item, options) => downloadDingdingAttachment(item, options, deps)
   }
 }

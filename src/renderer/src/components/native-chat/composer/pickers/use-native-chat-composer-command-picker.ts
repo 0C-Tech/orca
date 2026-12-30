@@ -28,7 +28,10 @@ export function useNativeChatComposerCommandPicker(
     | 'onPickerOpened'
     | 'onPickerDemand'
     | 'skillsChecking'
+    | 'persistSkillOrigin'
     | 'launchWorktreeId'
+    | 'launchHostId'
+    | 'launchRepoId'
     | 'mentionNameMatches'
     | keyof ResumeArgs['editor']
   > &
@@ -91,7 +94,13 @@ export function useNativeChatComposerCommandPicker(
   const listed = useNativeChatPickerState({
     ...pickerArgs,
     agent: menuAgent,
-    ...(mode === 'launch' ? { launchWorktreeId: structuredTransport?.worktreeId } : {}),
+    ...(mode === 'launch'
+      ? {
+          launchWorktreeId: structuredTransport?.worktreeId,
+          launchHostId: structuredTransport?.skillHostId,
+          launchRepoId: structuredTransport?.skillRepoId
+        }
+      : {}),
     ...editor,
     agentCommands,
     commandAvailable,
@@ -99,6 +108,7 @@ export function useNativeChatComposerCommandPicker(
     mentionNameMatches: useNativeChatMentionNameMatches(room),
     onPickerDemand,
     onPickerOpened: onPickerDemand ? undefined : structuredTransport?.refreshCommands,
+    persistSkillOrigin: mode !== 'edit',
     skillsChecking: pickedAgent
       ? pickedMenu.checking
       : structuredTransport?.commandsChecking === true

@@ -4,8 +4,8 @@ import type {
   DingdingApiErrorRecord,
   DingdingConnectionState,
   DingdingWsHistoryEntry
-} from '../../shared/connector-bot-dingding-contract'
-import { maskDingdingAppKey } from '../../shared/connector-bot-dingding-contract'
+} from '#shared/connector-bot-dingding-contract'
+import { maskDingdingAppKey } from '#shared/connector-bot-dingding-contract'
 import { sanitizeDingdingPath } from './dingding-api-errors'
 
 export { maskDingdingAppKey }

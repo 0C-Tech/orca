@@ -2,13 +2,13 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { Bot } from '../../shared/bot-types'
-import { makeTestBot } from '../bots/bot.test-fixture'
+import type { Bot } from '#shared/bot-types'
+import { makeTestBot } from '../bots/core/bot.test-fixture'
 import {
   defaultDingdingCredentialStorePath,
   DingdingCredentialStore
 } from './dingding-credential-store'
-import type { DingdingHostService, DingdingHostServiceDeps } from './dingding-host-service'
+import type { DingdingHostServiceDeps } from './dingding-host-service'
 import { DingdingHostService as HostService } from './dingding-host-service'
 import { connectDingdingManual, verifyDingdingCredentials } from './dingding-setup-service'
 
@@ -22,13 +22,13 @@ function jsonResponse(body: unknown, status = 200): Response {
 }
 
 function fakeFetch(onToken: () => Response, onGateway: () => Response) {
-  const calls: { url: string; body: Record<string, unknown> }[] = []
-  const fetchFn = (async (input: string | URL | Request, init?: RequestInit) => {
+  const calls: { url: string; body: unknown }[] = []
+  const fetchFn: typeof fetch = async (input, init) => {
     const url = String(input)
-    const body = JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>
+    const body: unknown = JSON.parse(String(init?.body ?? '{}'))
     calls.push({ url, body })
     return url.endsWith('/v1.0/oauth2/accessToken') ? onToken() : onGateway()
-  }) as typeof fetch
+  }
   return { fetchFn, calls }
 }
 
@@ -49,7 +49,9 @@ describe('dingding connect verification and saving', () => {
       userDataPath: dir,
       getBots: () => bots,
       seam: () => null,
-      host: (() => ({})) as unknown as DingdingHostServiceDeps['host'],
+      host: () => {
+        throw new Error('DingTalk setup should not open a conversation')
+      },
       credentialStore
     } satisfies DingdingHostServiceDeps)
     const updateBot = async (
@@ -57,11 +59,13 @@ describe('dingding connect verification and saving', () => {
       updater: (saved: Bot) => { dingdingApps: NonNullable<Bot['dingdingApps']> }
     ): Promise<unknown> => {
       const index = bots.findIndex((bot) => bot.id === botId)
-      if (index === -1) throw new Error('bot_not_found')
+      if (index === -1) {
+        throw new Error('bot_not_found')
+      }
       bots[index] = { ...bots[index]!, ...updater(bots[index]!) }
       return bots[index]
     }
-    return { dir, bots, credentialStore, host: host as DingdingHostService, updateBot }
+    return { dir, bots, credentialStore, host, updateBot }
   }
 
   it('validates AppKey/AppSecret(/robotCode), saves the app locally and adds a zero-secret bot record', async () => {
@@ -153,7 +157,7 @@ describe('dingding connect verification and saving', () => {
         dingdingApps: [{ appKey: 'ding-key-1', robotCode: 'ding-key-1' }]
       })
     )
-    const fetchFn = vi.fn() as unknown as typeof fetch
+    const fetchFn = vi.fn<typeof fetch>()
 
     const result = await connectDingdingManual(
       host,
@@ -166,9 +170,9 @@ describe('dingding connect verification and saving', () => {
   })
 
   it('reports request failures without echoing the secret', async () => {
-    const fetchFn = (async () => {
+    const fetchFn: typeof fetch = async () => {
       throw new TypeError(`connect failed for ${SECRET}`)
-    }) as typeof fetch
+    }
 
     const result = await verifyDingdingCredentials(
       { appKey: 'ding-key-1', appSecret: SECRET },

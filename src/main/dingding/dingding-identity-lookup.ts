@@ -1,6 +1,6 @@
 // Owner pairing completion for the local DingTalk connector: the first owner is recorded on the
 // credential (CAS on the same installation) and then mirrored on the bot's dingdingApps entry.
-import { botDingdingApps, type Bot } from '../../shared/bot-types'
+import { botDingdingApps, type Bot } from '#shared/bot-types'
 import type { DingdingCredential, DingdingCredentialPatch } from './dingding-credential-store'
 
 export function dingdingOwnerStaffId(

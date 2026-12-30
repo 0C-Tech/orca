@@ -1,12 +1,12 @@
 // Drains filled DingTalk rows from the shared reply outbox: sessionWebhook while fresh, then the
 // proactive robot API; long answers are split losslessly and already-delivered parts are skipped.
-import type { JournalConnectorReplyRow } from '../../shared/agent-session/journal/journal-connector-reply'
+import type { JournalConnectorReplyRow } from '#shared/agent-session/journal/journal-connector-reply'
 import type { ConnectorReplyJournal } from '../connector-cloud/connector-reply-outbox'
 import {
   drainLocalReplies,
   localReplyText
 } from '../external-conversations/local-connector-replies'
-import { dingdingReplyAccount } from './dingding-addressing'
+import { dingdingReplyAccount } from '../external-conversations/dingding-addressing'
 import { dingdingMarkdown, splitDingdingMarkdown } from './dingding-format'
 import type { DingdingRestClient } from './dingding-rest-client'
 import type { DingdingLinkRecord } from './dingding-state-codec'

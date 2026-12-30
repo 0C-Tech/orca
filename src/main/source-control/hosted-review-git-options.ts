@@ -10,7 +10,7 @@ export type HostedReviewLocalGitOptions = {
 export type HostedReviewExecutionOptions = {
   localGitExecOptions?: HostedReviewLocalGitOptions
   /** Configured 0tan shared links are clean only when untracked real symlinks, never user files. */
-  sharedLinkPaths?: readonly string[]
+  sharedLinks?: { repoPath: string; paths: readonly string[] }
 }
 
 export function getHostedReviewLocalGitOptions(

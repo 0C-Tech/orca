@@ -8,11 +8,12 @@ import {
   findActivityTerminalPortal,
   type ActivityTerminalPortalTarget
 } from '../../activity/terminal-portal/activity-terminal-portal'
+import { getTerminalPrewarmWorktrees } from '../../terminal/worktree-prewarm/terminal-worktree-prewarm'
 import type { HiddenTerminalPrewarm } from '../controller/terminal-pane-types'
 import {
   shouldMountBackgroundWorktreeTab,
   withUnadmittedMountTabIds
-} from '../../terminal/workspace-mounting/background-terminal-worktree-mount'
+} from '@/store/terminals/mounting/background-terminal-worktree-mount'
 import { useNativeChatToggleShortcut } from '../../native-chat/pane/routing/use-native-chat-toggle-shortcut'
 import { RetainedPaneHost } from '../../tab-group/retained-pane/RetainedPaneHost'
 import { TerminalOverlaySlot } from './TerminalOverlaySlot'
@@ -188,13 +189,10 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
       activeTerminalTabId && prewarmTabIds.has(activeTerminalTabId) ? activeTerminalTabId : null
     return createWorktreePanePrewarm(focus, {
       targetTabIds: prewarmTabIds,
+      isHovered: () => getTerminalPrewarmWorktrees().get(worktreeId)?.has('hover') === true,
       onFocusedReady: hiddenTerminalPrewarm.onFocusedReady
     })
-  }, [activeTerminalTabId, hiddenTerminalPrewarm, prewarmTabIds])
-
-  if (!worktreePath) {
-    return null
-  }
+  }, [activeTerminalTabId, hiddenTerminalPrewarm, prewarmTabIds, worktreeId])
 
   return (
     <>
@@ -215,6 +213,9 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
               <TerminalRestoringPlaceholder />
             </RetainedPaneHost>
           ) : null
+        }
+        if (!worktreePath) {
+          return null
         }
         const isActive = Boolean(isVisible && assignment?.groupId === activeGroupId)
         const activityTerminalPortal = findActivityTerminalPortal(activityTerminalPortals, {

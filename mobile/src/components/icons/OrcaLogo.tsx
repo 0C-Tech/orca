@@ -1,4 +1,5 @@
 import Svg, { Rect, Text as SvgText } from 'react-native-svg'
+import app from '../../../app.json'
 
 type Props = {
   size?: number
@@ -18,7 +19,7 @@ export function OrcaLogo({ size = 24 }: Props) {
         fontSize="19"
         fill="#FFFFFF"
       >
-        0tan
+        {app.expo.name}
       </SvgText>
     </Svg>
   )

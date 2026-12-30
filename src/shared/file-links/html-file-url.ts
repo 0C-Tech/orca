@@ -6,7 +6,7 @@ export type LocalFileUrl = {
   hash?: string
 }
 
-/** File authorities name this machine, never a 0tan SSH target. */
+/** File authorities name this machine (`localhost` or none), never a 0tan SSH target. */
 export function parseLocalFileUrl(input: string): LocalFileUrl | null {
   if (!/^file:\/\//i.test(input) || /\p{Cc}/u.test(input)) {
     return null
@@ -18,7 +18,11 @@ export function parseLocalFileUrl(input: string): LocalFileUrl | null {
   }
   try {
     const url = new URL(input)
-    if (url.hostname || url.pathname.startsWith('//') || url.search) {
+    if (
+      (url.hostname && url.hostname !== 'localhost') ||
+      url.pathname.startsWith('//') ||
+      url.search
+    ) {
       return null
     }
     const filePath = fileUriToFilesystemPath(url)
@@ -38,7 +42,11 @@ export function parseLocalFileUrl(input: string): LocalFileUrl | null {
   }
 }
 
+export function isHtmlFilePath(filePath: string): boolean {
+  return /\.html?$/i.test(filePath)
+}
+
 export function htmlFilePathFromUrl(input: string): string | null {
   const parsed = parseLocalFileUrl(input)
-  return parsed && !parsed.hash && /\.html?$/i.test(parsed.filePath) ? parsed.filePath : null
+  return parsed && !parsed.hash && isHtmlFilePath(parsed.filePath) ? parsed.filePath : null
 }

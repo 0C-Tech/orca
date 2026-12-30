@@ -1,18 +1,14 @@
 // Admission and seam bridge for DingTalk: pair the owner, enforce Who-can-ask, then hand the
 // message to the shared conversation seam under its one externalId (the conversationId).
-import { botDingdingApps, type Bot } from '../../shared/bot-types'
-import type { ConnectorAsker } from '../../shared/connectors/connector-cloud-contract'
+import { botDingdingApps, type Bot } from '#shared/bot-types'
+import type { ConnectorAsker } from '#shared/connectors/connector-cloud-contract'
 import type { ExternalConversationHost } from '../external-conversations/external-conversation-host'
 import type { ExternalConversationSeam } from '../external-conversations/external-conversation-seam'
-import {
-  canActOnLocalConversation,
-  deliverLocalMessage,
-  localSenderRole,
-  localTurnAwayNotice,
-  takeLocalNotice
-} from '../external-conversations/local-connector-admission'
+import { deliverLocalMessage } from '../external-conversations/local-connector-admission'
+import { canActOnLocalConversation, localSenderRole } from '../local-connectors/sender-role'
+import { localTurnAwayNotice, NOTICE_COOLDOWN_MS } from '../local-connectors/admission'
 import type { Delivery } from '../external-conversations/external-conversation-types'
-import { dingdingReplyAccount } from './dingding-addressing'
+import { dingdingReplyAccount } from '../external-conversations/dingding-addressing'
 import {
   dingdingRefusalText,
   isStopCommand,
@@ -30,7 +26,6 @@ import {
   resolveInboundAttachments
 } from '../external-conversations/connector-inbound-attachments'
 
-const NOTICE_COOLDOWN_MS = 60 * 60 * 1_000
 const OWNER_PAIRED_TEXT = 'Owner linked. You can message me here anytime.'
 const PLACE_ID_MAX_LENGTH = 256
 
@@ -320,10 +315,11 @@ export class DingdingBridge {
     const key = `${routed.appKey}:${routed.event.conversationId}:${routed.event.senderStaffId}:${
       bot.paused ? 'paused' : 'unauthorized'
     }`
-    if (!takeLocalNotice(this.noticeCooldown, key, now)) {
+    if (this.noticeCooldown.has(key)) {
       return
     }
-    if (!(await this.deliverNotice(routed.event, text))) {
+    this.noticeCooldown.set(key, now)
+    if (!(await this.deliverNotice(routed.event, text)) && this.noticeCooldown.get(key) === now) {
       this.noticeCooldown.delete(key)
     }
   }

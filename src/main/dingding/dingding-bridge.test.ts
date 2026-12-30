@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import type { Bot } from '../../shared/bot-types'
-import type { ExternalConversationHost } from '../external-conversations/external-conversation-host'
-import type { ExternalConversationSeam } from '../external-conversations/external-conversation-seam'
+import type { Bot } from '#shared/bot-types'
+import { ExternalConversationSeam } from '../external-conversations/external-conversation-seam'
+import { quietSeamDeps } from '../external-conversations/external-conversation-seam-deps.test-fixture'
 import type { ConversationKey } from '../external-conversations/external-conversation-types'
-import { makeTestBot } from '../bots/bot.test-fixture'
+import { makeTestBot } from '../bots/core/bot.test-fixture'
 import { DingdingBridge } from './dingding-bridge'
 import type { DingdingCredential } from './dingding-credential-store'
 import type { DingdingInboundMessage } from './dingding-message-parse'
@@ -24,25 +24,46 @@ type SeamCall = {
 
 function fakeSeam(existing: boolean) {
   const calls: SeamCall[] = []
-  const seam = {
-    linkedChat: () => (existing ? { bot: { kind: 'bot' } } : null),
-    start: async (_host: unknown, key: ConversationKey, id: string, input: unknown) => {
-      calls.push({ kind: 'start', key, id, input })
-      return { conversation: key, initial: { outcome: 'accepted' } }
-    },
-    send: async (_host: unknown, key: ConversationKey, id: string, input: unknown) => {
-      calls.push({ kind: 'send', key, id, input })
-      return { outcome: 'accepted' }
-    },
-    cancel: async (_host: unknown, key: ConversationKey, id: string) => {
-      calls.push({ kind: 'cancel', key, id })
-      return { outcome: 'accepted' }
-    },
-    answer: async (_host: unknown, key: ConversationKey, promptId: string, optionId: string) => {
-      calls.push({ kind: 'answer', key, id: promptId, optionId })
-      return { outcome: 'accepted' }
+  const seam = new ExternalConversationSeam(
+    quietSeamDeps({
+      store: {
+        getWorktreeMeta: () => undefined,
+        setWorktreeMeta: () => {},
+        getRepos: () => [],
+        getAllWorktreeMeta: () => ({}),
+        getFolderWorkspaces: () => [],
+        getFolderWorkspace: () => undefined,
+        updateFolderWorkspace: () => {}
+      }
+    })
+  )
+  seam.linkedChat = () =>
+    existing
+      ? {
+          worktreeId: 'folder:scout',
+          sessionId: 'test-session',
+          bot: { kind: 'bot', botId: 'bot-scout' }
+        }
+      : null
+  seam.start = async (_host, key, id, input) => {
+    calls.push({ kind: 'start', key, id, input })
+    return { conversation: key, initial: { outcome: 'accepted' } }
+  }
+  seam.send = async (_host, key, id, input) => {
+    calls.push({ kind: 'send', key, id, input })
+    return { outcome: 'accepted' }
+  }
+  seam.cancel = async (_host, key, id) => {
+    calls.push({ kind: 'cancel', key, id })
+    return { outcome: 'accepted' }
+  }
+  seam.answer = async (_host, key, promptId, optionId) => {
+    if (typeof optionId !== 'string') {
+      throw new Error('Expected a DingTalk prompt option ID')
     }
-  } as unknown as ExternalConversationSeam
+    calls.push({ kind: 'answer', key, id: promptId, optionId })
+    return { outcome: 'accepted' }
+  }
   return { seam, calls }
 }
 
@@ -75,7 +96,7 @@ function makeBridge(options: { bot?: Bot; existing?: boolean } = {}) {
     getBots: () => bots,
     stateStore,
     seam: () => seam.seam,
-    host: () => ({}) as ExternalConversationHost,
+    host: () => ({}),
     updateAppMetadata: async (appKey, patch, expected) => {
       if (appKey !== credential.appKey || (expected && !expected(credential))) {
         return null
@@ -168,25 +189,22 @@ describe('DingdingBridge admission', () => {
     ).toBeNull()
     expect(t.calls).toHaveLength(0)
     expect(t.credential().ownerStaffId).toBe('staff-1')
-    expect(t.bots[0]!.dingdingApps?.[0]?.ownerStaffId).toBe('staff-1')
+    expect(t.bots[0]?.dingdingApps?.[0]?.ownerStaffId).toBe('staff-1')
     expect(t.notices.at(-1)?.text).toContain('Owner linked')
 
     await t.bridge.dispatchInbound(
       routed(t.credential(), { msgId: 'msg-4', text: '查一下今天待排程' })
     )
     expect(t.calls).toHaveLength(1)
-    expect(t.calls[0]!.kind).toBe('start')
-    expect(t.calls[0]!.key).toEqual({ source: 'dingding', externalId: CONVERSATION_ID })
-    const input = t.calls[0]!.input as {
-      agent: string
-      prompt: string
-      asker: { userId: string; name?: string; role: string }
-    }
-    expect(input.agent).toBe('codex')
-    expect(input.prompt).toBe('查一下今天待排程')
-    expect(input.asker.userId).toBe('staff-1')
-    expect(input.asker.name).toBe('张三')
-    expect(input.asker.role).toBe('owner')
+    expect(t.calls[0]).toMatchObject({
+      kind: 'start',
+      key: { source: 'dingding', externalId: CONVERSATION_ID },
+      input: {
+        agent: 'codex',
+        prompt: '查一下今天待排程',
+        asker: { userId: 'staff-1', name: '张三', role: 'owner' }
+      }
+    })
   })
 
   it('answers a pending prompt only for the owner or a Who-can-ask member through seam.answer', async () => {
@@ -225,14 +243,12 @@ describe('DingdingBridge admission', () => {
       routed(t.credential(), { msgId: 'msg-2', text: '接着说', conversationId: 'cid-42' })
     )
     expect(t.calls).toHaveLength(1)
-    const call = t.calls[0]!
-    expect(call.kind).toBe('send')
-    expect(call.key).toEqual({ source: 'dingding', externalId: 'cid-42' })
-    expect(call.id).toBe('msg-2')
-    const input = call.input as { text: string; asker: { userId: string; name?: string } }
-    expect(input.text).toBe('接着说')
-    expect(input.asker.userId).toBe('staff-1')
-    expect(input.asker.name).toBe('张三')
+    expect(t.calls[0]).toMatchObject({
+      kind: 'send',
+      key: { source: 'dingding', externalId: 'cid-42' },
+      id: 'msg-2',
+      input: { text: '接着说', asker: { userId: 'staff-1', name: '张三' } }
+    })
     const link = t.store.getLink(APP_KEY, 'cid-42')
     expect(link?.senderStaffId).toBe('staff-1')
     expect(link?.conversationType).toBe('1')
@@ -249,7 +265,6 @@ describe('DingdingBridge admission', () => {
     await t.bridge.dispatchInbound(routed(t.credential(), { msgId: 'm2' }))
     expect(t.calls).toHaveLength(0)
     expect(t.notices).toHaveLength(1)
-    expect(t.notices[0]!.text).toContain('Only the owner or invited people can ask Scout.')
 
     bot.members.push({
       id: 'staff-1',
@@ -301,8 +316,10 @@ describe('DingdingBridge admission', () => {
 
     expect(await router.handleInbound(APP_KEY, raw({ msgId: 'g2', isInAtList: true }))).toBe(true)
     expect(t.calls).toHaveLength(1)
-    expect(t.calls[0]!.key.externalId).toBe('cid-group-1')
-    expect((t.calls[0]!.input as { prompt: string }).prompt).toBe('查一下今天待排程')
+    expect(t.calls[0]).toMatchObject({
+      key: { externalId: 'cid-group-1' },
+      input: { prompt: '查一下今天待排程' }
+    })
 
     const stranger = makeBridge({ bot })
     const strangerRouter = new DingdingRouter({

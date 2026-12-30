@@ -3,7 +3,7 @@
 import {
   DINGDING_API_BASE,
   type DingdingApiErrorRecord
-} from '../../shared/connector-bot-dingding-contract'
+} from '#shared/connector-bot-dingding-contract'
 import type { DingdingAccessTokenCache } from './dingding-access-token'
 import type { DingdingMarkdown } from './dingding-format'
 import {

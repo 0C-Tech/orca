@@ -1,45 +1,33 @@
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import { translate } from '@/i18n/i18n'
-import { translateSearchKeyword } from '../../search/settings-search-keywords'
+import { searchKeywords } from '../../search/settings-search-keywords'
 
 export const getDeleteAgentHistorySearchEntry = createLocalizedCatalog(() => ({
   title: translate(
     'components.settings.agents.deleteHistoryWithWorkspace.cliTitle',
-    'Delete Claude Code and Codex history when a workspace is deleted'
+    'Delete Claude Code and Codex chats with workspaces'
   ),
   description: translate(
     'components.settings.agents.deleteHistoryWithWorkspace.cliDescription',
-    "Claude Code and Codex transcripts from deleted workspaces are removed automatically to free disk space. They can't be recovered."
+    'Permanently delete Claude Code and Codex transcripts when you delete a workspace.'
   ),
-  keywords: [
-    ...translateSearchKeyword('components.settings.agents.deleteHistoryWithWorkspace.chat', 'chat'),
-    ...translateSearchKeyword(
-      'components.settings.agents.deleteHistoryWithWorkspace.chatHistory',
-      'delete chat history'
-    ),
-    ...translateSearchKeyword(
-      'components.settings.agents.deleteHistoryWithWorkspace.transcripts',
-      'transcripts'
-    ),
-    ...translateSearchKeyword(
-      'components.settings.agents.deleteHistoryWithWorkspace.diskSpace',
-      'disk space'
-    ),
-    ...translateSearchKeyword(
-      'components.settings.agents.deleteHistoryWithWorkspace.cleanup',
-      'cleanup'
-    )
-  ]
+  keywords: searchKeywords([
+    ['components.settings.agents.deleteHistoryWithWorkspace.chat', 'chat'],
+    ['components.settings.agents.deleteHistoryWithWorkspace.chatHistory', 'delete chat history'],
+    ['components.settings.agents.deleteHistoryWithWorkspace.transcripts', 'transcripts'],
+    ['components.settings.agents.deleteHistoryWithWorkspace.diskSpace', 'disk space'],
+    ['components.settings.agents.deleteHistoryWithWorkspace.cleanup', 'cleanup']
+  ])
 }))
 
 export const getDeleteOrcaChatsSearchEntry = createLocalizedCatalog(() => ({
   title: translate(
     'components.settings.agents.deleteHistoryWithWorkspace.orcaTitle',
-    'Delete 0tan chats when a workspace is deleted'
+    'Delete 0tan chats with workspaces'
   ),
   description: translate(
     'components.settings.agents.deleteHistoryWithWorkspace.orcaDescription',
-    "0tan chats from deleted workspaces are removed automatically to free disk space. They can't be recovered."
+    'Permanently delete 0tan chats when you delete a workspace.'
   ),
   keywords: getDeleteAgentHistorySearchEntry().keywords
 }))

@@ -3,7 +3,7 @@
     "NSCameraUsageDescription": "Разрешите 0tan использовать камеру для сканирования QR-кодов.",
     "NSLocalNetworkUsageDescription": "0tan подключается к настольному приложению в вашей локальной сети.",
     "NSMicrophoneUsageDescription": "Разрешите 0tan использовать микрофон для голосовой диктовки. Речь распознаётся на этом телефоне или на связанном компьютере.",
-    "NSPhotoLibraryAddUsageDescription": "Разрешите 0tan сохранять изображения из ваших сессий в Фото.",
+    "NSPhotoLibraryAddUsageDescription": "Разрешите 0tan сохранять изображения и видео в Фото.",
     "NSPhotoLibraryUsageDescription": "Разрешите 0tan прикреплять фотографии из медиатеки к сессии терминала на связанном компьютере."
   }
 }

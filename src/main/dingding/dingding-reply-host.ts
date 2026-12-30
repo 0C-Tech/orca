@@ -1,6 +1,6 @@
 // Reply-delivery coordinator for the DingTalk host: understands access tokens, the REST client per
 // app, the shared-outbox drainer and the seam watch, so the host service only delegates to it.
-import type { DingdingApiErrorRecord } from '../../shared/connector-bot-dingding-contract'
+import type { DingdingApiErrorRecord } from '#shared/connector-bot-dingding-contract'
 import type { ConnectorReplyJournal } from '../connector-cloud/connector-reply-outbox'
 import type {
   ConversationEvent,
@@ -8,12 +8,10 @@ import type {
 } from '../external-conversations/external-conversation-events'
 import type { ExternalConversationHost } from '../external-conversations/external-conversation-host'
 import type { ExternalConversationSeam } from '../external-conversations/external-conversation-seam'
-import { enqueueLocalTurnReply } from '../external-conversations/local-connector-replies'
 import { rewatchLocal } from '../external-conversations/external-conversation-watch-audiences'
 import { getStructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { Bot } from '../../shared/bot-types'
+import type { Bot } from '#shared/bot-types'
 import { DingdingAccessTokenCache } from './dingding-access-token'
-import { dingdingReplyAccount } from './dingding-addressing'
 import type { DingdingCredential, DingdingCredentialStore } from './dingding-credential-store'
 import type { DingdingFetchJson } from './dingding-http'
 import { DingdingReplyDrainer } from './dingding-reply-drainer'
@@ -36,7 +34,6 @@ export type DingdingReplyHostDeps = {
 
 export class DingdingReplyHost {
   private readonly deps: DingdingReplyHostDeps
-  private readonly replyJournal: () => ConnectorReplyJournal | null
   private readonly accessTokens: DingdingAccessTokenCache
   private readonly drainer: DingdingReplyDrainer
   private readonly restClients = new Map<string, DingdingRestClient>()
@@ -44,9 +41,6 @@ export class DingdingReplyHost {
 
   constructor(deps: DingdingReplyHostDeps) {
     this.deps = deps
-    this.replyJournal =
-      deps.replyJournal ??
-      (() => getStructuredAgentSessionHost()?.deps.store.connectorReplies() ?? null)
     this.accessTokens = new DingdingAccessTokenCache({
       getAppSecret: async (appKey) =>
         (await deps.credentialStore.getApp(appKey))?.appSecret ?? null,
@@ -57,7 +51,9 @@ export class DingdingReplyHost {
       stateStore: deps.stateStore,
       getClient: (appKey) => this.getRestClient(appKey),
       listAppKeys: () => [...deps.apps.keys()],
-      replyJournal: () => this.replyJournal(),
+      replyJournal:
+        deps.replyJournal ??
+        (() => getStructuredAgentSessionHost()?.deps.store.connectorReplies() ?? null),
       getBotNameForApp: (appKey) => botNameFor(deps, appKey),
       ...(deps.now ? { now: deps.now } : {}),
       ...(deps.retryBaseMs !== undefined ? { retryBaseMs: deps.retryBaseMs } : {})
@@ -130,21 +126,13 @@ export class DingdingReplyHost {
     return client
   }
 
-  /** A seam turn-ended is queued into the shared outbox when it is a conversation-owned answer. */
+  /** The seam owns persistence and retries. Never enqueue a second copy from a watch. */
   private async handleSeamEvent(event: ConversationEvent | ConversationSnapshot): Promise<void> {
     if (event.kind === 'snapshot' || event.conversation.source !== 'dingding') {
       return
     }
     if (event.kind !== 'turn-ended') {
       return
-    }
-    const journal = this.replyJournal()
-    if (journal) {
-      await enqueueLocalTurnReply(
-        journal,
-        dingdingReplyAccount(event.conversation.externalId),
-        event
-      ).catch(() => false)
     }
     await this.drainer.drain()
   }

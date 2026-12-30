@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import type { BotDingdingApp } from '../../../../../shared/bot-types'
-import type { ConnectorDingdingAppStatus } from '../../../../../shared/connector-bot-dingding-contract'
+import type { BotDingdingApp } from '#shared/bot-types'
+import type { ConnectorDingdingAppStatus } from '#shared/connector-bot-dingding-contract'
 import type { BotDingdingView } from '@/lib/bot-dingding-state'
-import { makeTestBot } from '../../../../../shared/bots/bot.test-fixture'
-import { botConnectorEntries } from '../../../../../shared/bots/bot-connector-entries'
-import { botConnectorEntries as desktopBotConnectorEntries } from '../bot-connector-entries'
+import { makeTestBot } from '#shared/bots/core/bot.test-fixture'
+import { botConnectorEntries } from '#shared/bots/connectors/bot-connector-entries'
+import { botConnectorEntries as desktopBotConnectorEntries } from '../connectors/bot-connector-entries'
 import { dingdingCardFace, formatDingdingPairingCommand } from './bot-dingding-card-face'
 
 const APP: BotDingdingApp = {

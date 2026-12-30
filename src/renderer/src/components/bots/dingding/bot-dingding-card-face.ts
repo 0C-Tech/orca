@@ -1,14 +1,14 @@
 // Pure card-face state logic for a connected DingTalk app row and detail page.
 import { translate } from '@/i18n/i18n'
 import type { BotDingdingView } from '@/lib/bot-dingding-state'
-import type { BotDingdingApp } from '../../../../../shared/bot-types'
-import type { ConnectorDingdingAppStatus } from '../../../../../shared/connector-bot-dingding-contract'
-import type { BotConnectorStatus } from '../bot-connector-row-parts'
+import type { BotDingdingApp } from '#shared/bot-types'
+import type { ConnectorDingdingAppStatus } from '#shared/connector-bot-dingding-contract'
+import type { BotConnectorStatus } from '../connectors/bot-connector-row-parts'
 import {
   connectorReconnectingStatus,
   localConnectorStartupError,
   localConnectorStartupStatus
-} from '../bot-connector-status'
+} from '../connectors/bot-connector-status'
 
 export type DingdingCardKind =
   | 'connected'

@@ -1,9 +1,9 @@
 // Notices and copy for the DingTalk admission bridge: session-webhook notices, readable refusal
 // lines and the stop verbs.
-import type { Bot } from '../../shared/bot-types'
-import type { ConnectorFailure } from '../../shared/connectors/connector-cloud-contract'
-import { connectorFailureSentence } from '../../shared/connectors/connector-failure-copy'
-import { localTurnAwayNotice } from '../external-conversations/local-connector-admission'
+import type { Bot } from '#shared/bot-types'
+import type { ConnectorFailure } from '#shared/connectors/connector-cloud-contract'
+import { connectorFailureSentence } from '#shared/connectors/connector-failure-copy'
+import { localTurnAwayNotice } from '../local-connectors/admission'
 import type { ConnectorRefusal } from '../external-conversations/external-conversation-types'
 import type { DingdingInboundMessage } from './dingding-message-parse'
 
@@ -42,7 +42,7 @@ export async function sendDingdingSessionNotice(
       return false
     }
     if (typeof body === 'object' && body !== null && 'errcode' in body) {
-      const errcode = (body as { errcode?: unknown }).errcode
+      const { errcode } = body
       return typeof errcode === 'number' ? errcode === 0 : true
     }
     return true

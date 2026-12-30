@@ -4,8 +4,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ConfirmationDialogProvider } from '@/components/dismiss/confirmation/confirmation-dialog'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import type { Bot } from '../../../../../shared/bot-types'
-import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
+import type { Bot } from '#shared/bot-types'
+import { LOCAL_EXECUTION_HOST_ID } from '#shared/execution-host/execution-host'
 import { BotDingdingSetupDialog } from './BotDingdingSetupDialog'
 
 const connectManualMock = vi.fn()
@@ -99,7 +99,7 @@ describe('BotDingdingSetupDialog', () => {
     connectManualMock.mockResolvedValue({ ok: true, value: {} })
     renderDialog()
 
-    const connect = screen.getByRole('button', { name: 'Connect' }) as HTMLButtonElement
+    const connect = screen.getByRole<HTMLButtonElement>('button', { name: 'Connect' })
     expect(connect.disabled).toBe(true)
     fireEvent.change(screen.getByLabelText('AppKey'), { target: { value: 'ding_key_0001' } })
     expect(connect.disabled).toBe(true)

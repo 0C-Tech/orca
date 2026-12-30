@@ -40,7 +40,6 @@ export const DINGDING_CONNECTION_STATES = [
   'failed'
 ] as const
 export type DingdingConnectionState = (typeof DINGDING_CONNECTION_STATES)[number]
-export const DingdingConnectionStateSchema = lazyZodSchema(() => z.enum(DINGDING_CONNECTION_STATES))
 
 export type DingdingWsFailureReason = 'auth_error' | 'other'
 

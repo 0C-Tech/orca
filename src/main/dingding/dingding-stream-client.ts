@@ -5,7 +5,7 @@ import WebSocket from 'ws'
 import type {
   DingdingConnectionState,
   DingdingWsFailureReason
-} from '../../shared/connector-bot-dingding-contract'
+} from '#shared/connector-bot-dingding-contract'
 import { createRoutedWebSocketAgentSelector } from '../network/websocket-proxy-route'
 import {
   dingdingFrameText,

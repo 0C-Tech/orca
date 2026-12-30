@@ -39,7 +39,7 @@ export const PLUGIN_HOST_ERROR_CODE_MEANINGS: Record<PluginErrorCode, string> = 
   timeout: '0tan gave up waiting',
   conflict:
     'the call was made against a stale version, e.g. an editor edit after an outside change',
-  too_large: 'the message is larger tha 0tan accepts'
+  too_large: 'the message is larger than 0tan accepts'
 }
 
 const version = (minor: number): string => `${PLUGIN_HOST_API_MAJOR}.${minor}`
@@ -81,6 +81,8 @@ export function renderPluginHostApiReference(): string {
           spec.paramsSince ?? {}
         )
           .map(([param, minor]) => ` (\`${param}\`: ${version(minor)})`)
+          .join('')}${Object.entries(spec.extendedSince ?? {})
+          .map(([field, minor]) => ` (\`${field}\` extended: ${version(minor)})`)
           .join(
             ''
           )}${spec.deprecatedSince === undefined ? '' : ` (deprecated ${version(spec.deprecatedSince)})`} | ${spec.summary} |`

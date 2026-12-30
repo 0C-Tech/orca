@@ -1,6 +1,6 @@
 // DingTalk is on by default, configured or not. 0tan Cloud can still turn it off for an account by
 // sending the flag as false, so the connector can be switched off without a release (mirrors lark).
-import { ORCA_CLOUD_DINGDING_CONNECTOR_FLAG } from '../../shared/orca-profiles/orca-cloud-capabilities'
+import { ORCA_CLOUD_DINGDING_CONNECTOR_FLAG } from '#shared/orca-profiles/orca-cloud-capabilities'
 import {
   isActiveCloudFlagOff,
   onTeamCapabilitiesInvalidated

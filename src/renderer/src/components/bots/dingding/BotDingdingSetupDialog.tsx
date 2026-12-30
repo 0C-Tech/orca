@@ -10,10 +10,10 @@ import { useTranslate } from '@/i18n/use-translate'
 import { refreshBotHost } from '@/lib/bot-catalog'
 import { botDingdingCalls } from '@/lib/bot-dingding-calls'
 import { refreshBotDingding } from '@/lib/bot-dingding-state'
-import type { Bot, BotDingdingApp } from '../../../../../shared/bot-types'
-import { botErrorMessage } from '../bot-presentation'
-import { ConnectorSetupHeader } from '../connector-connect-parts'
-import { ConnectorSetupDialog, useSetupStepAside } from '../connector-setup-surface'
+import type { Bot, BotDingdingApp } from '#shared/bot-types'
+import { botErrorMessage } from '../core/bot-presentation'
+import { ConnectorSetupHeader } from '../connectors/connector-connect-parts'
+import { ConnectorSetupDialog, useSetupStepAside } from '../connectors/connector-setup-surface'
 
 const DINGDING = { id: 'dingding', Icon: DingtalkIcon } as const
 

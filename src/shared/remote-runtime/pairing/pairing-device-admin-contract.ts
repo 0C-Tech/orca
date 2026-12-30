@@ -15,6 +15,8 @@ export type PairingDeviceSummary = {
   scope: DeviceScope
   pairedAt: number
   lastSeenAt: number | null
+  /** A phone signed in to this host's 0tan account: revoking it signs it out of 0tan too. */
+  signedIn?: true
 }
 
 export type PairingListDevicesResult = { devices: PairingDeviceSummary[] }

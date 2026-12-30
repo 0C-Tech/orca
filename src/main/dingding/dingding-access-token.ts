@@ -1,8 +1,5 @@
 // Access-token cache for one DingTalk app: refreshed 5 minutes before expiry, single-flight per app.
-import {
-  DINGDING_API_BASE,
-  DINGDING_TOKEN_PATH
-} from '../../shared/connector-bot-dingding-contract'
+import { DINGDING_API_BASE, DINGDING_TOKEN_PATH } from '#shared/connector-bot-dingding-contract'
 import {
   asDingdingRecord,
   DingdingApiError,

@@ -5,7 +5,7 @@ import type {
   DingdingConnectionState,
   DingdingWsFailureReason,
   DingdingWsHistoryEntry
-} from '../../shared/connector-bot-dingding-contract'
+} from '#shared/connector-bot-dingding-contract'
 import type { DingdingCredential } from './dingding-credential-store'
 
 export type DingdingAppStatusSources = {

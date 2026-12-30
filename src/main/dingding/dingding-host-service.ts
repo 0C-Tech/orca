@@ -2,7 +2,7 @@
 // serve / orcad. The foundation activates stored credentials and keeps their public status; the
 // Stream transport, router and reply drainer are layered on top by the DingTalk connector subitems.
 import { join } from 'node:path'
-import type { Bot } from '../../shared/bot-types'
+import type { Bot } from '#shared/bot-types'
 import {
   maskDingdingAppKey,
   type ConnectorDingdingAppStatus,
@@ -10,7 +10,7 @@ import {
   type DingdingConnectionState,
   type DingdingWsFailureReason,
   type DingdingWsHistoryEntry
-} from '../../shared/connector-bot-dingding-contract'
+} from '#shared/connector-bot-dingding-contract'
 import type { ConnectorReplyJournal } from '../connector-cloud/connector-reply-outbox'
 import type { ExternalConversationHost } from '../external-conversations/external-conversation-host'
 import type { ExternalConversationSeam } from '../external-conversations/external-conversation-seam'

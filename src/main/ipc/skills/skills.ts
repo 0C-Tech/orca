@@ -18,10 +18,9 @@ import {
 } from '../../skills/discovery/skill-discovery-target'
 import { unavailableWhileWslDistroStopped } from '../../skills/discovery/skill-discovery-stopped-wsl-roots'
 import { runAsWslUserAct, wslDistroForPath } from '../../wsl/filesystem/wsl-unc-access-gate'
-import { registerSkillCloudIpcHandlers } from './skill-cloud-ipc-handlers'
 import { handleMainWindowSkillIpc } from './skill-ipc-main-window'
 
-export function registerSkillsHandlers(store: Store, runtime?: OrcaRuntimeService): void {
+export function createSkillDiscovery(store: Store, runtime?: OrcaRuntimeService) {
   const discoverResolved = async (
     resolvedTarget: Awaited<ReturnType<typeof resolveSkillDiscoveryTarget>>,
     refresh: boolean,
@@ -63,6 +62,11 @@ export function registerSkillsHandlers(store: Store, runtime?: OrcaRuntimeServic
     )
   }
 
+  return { discover, discoverForUserAct }
+}
+
+export function registerSkillsHandlers(store: Store, runtime?: OrcaRuntimeService): void {
+  const { discover } = createSkillDiscovery(store, runtime)
   handleMainWindowSkillIpc(
     'skills:discover',
     async (_event, target?: SkillDiscoveryTarget): Promise<SkillDiscoveryResult> => discover(target)
@@ -71,9 +75,8 @@ export function registerSkillsHandlers(store: Store, runtime?: OrcaRuntimeServic
   if (!runtime) {
     return
   }
-  registerSkillCloudIpcHandlers(runtime, discoverForUserAct)
 
-  // Local host only; paired hosts pla 0tan's skills over RPC.
+  // Local host only; paired hosts plan 0tan's skills over RPC.
   handleMainWindowSkillIpc(
     'skills:bundledPlan',
     async (_event, value: unknown): Promise<BundledSkillPlan> =>

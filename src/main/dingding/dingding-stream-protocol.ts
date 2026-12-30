@@ -4,18 +4,12 @@ import {
   DINGDING_API_BASE,
   DINGDING_BOT_MESSAGE_TOPIC,
   DINGDING_STREAM_OPEN_PATH
-} from '../../shared/connector-bot-dingding-contract'
+} from '#shared/connector-bot-dingding-contract'
 
 export type DingdingStreamAppConfig = {
   appKey: string
   appSecret: string
   robotCode?: string
-}
-
-export type DingdingStreamFrame = {
-  type?: string
-  headers?: unknown
-  data?: unknown
 }
 
 export type DingdingParsedFrame = {
